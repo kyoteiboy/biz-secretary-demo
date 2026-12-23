@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5f63">
+<title>깨끗한우리집 입주청소 | 김대표 디지털 명함 (비즈비서 시범 샘플)</title>
+<meta name="description" content="깨끗한우리집 입주청소 디지털 명함 · 입주청소·이사청소·사무실 청소 예상 견적을 1초 만에 계산해 보세요. (비즈비서 시범 샘플 · 가상 단가)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M32 12l5.2 12.8L50 30l-12.8 5.2L32 48l-5.2-12.8L14 30l12.8-5.2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --teal:#0f766e;
+    --teal-deep:#0b5f63;
+    --teal-dark:#0a4f58;
+    --mint:#eaf6f2;
+    --mint-2:#f5faf8;
+    --line:#dfede8;
+    --ink:#12302e;
+    --ink-2:#3d5a57;
+    --muted:#6b8481;
+    --warm:#f59e0b;
+    --danger:#c2410c;
+    --card:#ffffff;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(10,60,60,.09);
+    --shadow-sm:0 3px 10px rgba(10,60,60,.06);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -160px, #d9f0e8 0%, rgba(217,240,232,0) 70%),
+      linear-gradient(180deg,#f1f8f5 0%, #edf4f2 45%, #f3f6f5 100%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  button{cursor:pointer;}
+  .page{max-width:440px;margin:0 auto;padding:12px 14px 30px;}
+  @media (min-width:560px){
+    .page{padding-top:28px;}
+    body{background-attachment:fixed;}
+  }
+
+  /* ===== Hero / Digital Business Card ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:26px;
+    padding:18px 18px 24px;
+    color:#fff;
+    background:linear-gradient(150deg,#12857c 0%, #0b666a 48%, #0a4f5c 100%);
+    box-shadow:0 16px 40px rgba(10,79,92,.28);
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+  }
+  .hero::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 70%);}
+  .hero::after{width:180px;height:180px;left:-60px;bottom:-90px;background:radial-gradient(circle,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 70%);}
+  .hero-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;}
+  .badge-demo{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:600;letter-spacing:-.1px;
+    color:#eafff9;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.26);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .badge-demo .dot{width:6px;height:6px;border-radius:50%;background:#8ff0c8;box-shadow:0 0 0 3px rgba(143,240,200,.22);}
+  .badge-soft{font-size:10.5px;color:rgba(255,255,255,.82);letter-spacing:-.1px;white-space:nowrap;}
+  .brand-row{position:relative;display:flex;align-items:center;gap:13px;}
+  .brand-logo{
+    flex:none;width:56px;height:56px;border-radius:18px;
+    background:#fff;display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .brand-logo svg{width:32px;height:32px;}
+  .brand-text{min-width:0;}
+  .brand-name{margin:0;font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.22;}
+  .brand-role{margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.9);letter-spacing:-.1px;}
+  .brand-role b{font-weight:700;color:#fff;}
+  .brand-role .bar{margin:0 5px;opacity:.5;}
+  .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chip{
+    font-size:12px;font-weight:600;letter-spacing:-.1px;
+    padding:5px 9px;border-radius:9px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
+    color:#f2fffb;
+  }
+  .chip.chip-key{background:#ffffff;color:var(--teal-deep);border-color:#fff;}
+  .region-line{position:relative;display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
+  .region-line svg{width:14px;height:14px;flex:none;opacity:.9;}
+  .trust-row{
+    position:relative;display:flex;flex-wrap:wrap;gap:6px 14px;
+    margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+    font-size:11.5px;color:rgba(255,255,255,.88);
+  }
+  .trust-row span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+  .trust-row svg{width:12px;height:12px;flex:none;}
+
+  /* ===== Quick actions ===== */
+  .quick-card{
+    position:relative;z-index:2;
+    margin:-14px 8px 0;
+    background:var(--card);border-radius:20px;padding:11px;
+    box-shadow:var(--shadow);border:1px solid rgba(15,118,110,.06);
+  }
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .qa-btn{
+    display:flex;align-items:center;gap:9px;
+    min-height:54px;padding:9px 10px;
+    text-align:left;border-radius:14px;color:inherit;text-decoration:none;
+    background:var(--mint-2);border:1px solid #e1efe9;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .qa-btn:visited{color:inherit;}
+  .qa-btn:hover{background:#eff8f4;border-color:#cfe6dd;}
+  .qa-btn:active{transform:scale(.975);}
+  .qa-btn:focus-visible,.seg-item:focus-visible,.btn:focus-visible,.step-btn:focus-visible,
+  .chip-btn:focus-visible,.btn-ghost:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(15,118,110,.38);outline-offset:2px;
+  }
+  .qa-ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;}
+  .qa-ic svg{width:19px;height:19px;}
+  .ic-teal{background:#dcf2ea;color:#0f766e;}
+  .ic-blue{background:#e0eefb;color:#2563a8;}
+  .ic-gold{background:#fdf0d2;color:#b26a00;}
+  .ic-violet{background:#eee7fb;color:#6d3fc0;}
+  .ic-rose{background:#fde4e8;color:#b83254;}
+  .ic-green{background:#dff3d8;color:#2f7a2b;}
+  .qa-txt{min-width:0;}
+  .qa-title{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.2px;line-height:1.25;}
+  .qa-sub{display:block;font-size:10px;color:var(--muted);letter-spacing:-.1px;margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .region-panel{
+    margin:10px 8px 0;background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:14px 16px;box-shadow:var(--shadow-sm);
+  }
+  .region-panel[hidden]{display:none;}
+  .region-panel h3{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;}
+  .region-panel h3 svg{width:16px;height:16px;color:var(--teal);}
+  .region-grid{display:grid;gap:7px;}
+  .region-item{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;}
+  .region-item b{color:var(--ink);font-weight:700;flex:none;min-width:52px;}
+  .region-note{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);}
+
+  /* ===== Sections ===== */
+  .section{margin-top:22px;}
+  .section-head{padding:0 4px;margin-bottom:10px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--teal);
+    background:#dff2ec;border-radius:999px;padding:3px 9px;margin-bottom:6px;
+  }
+  .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;}
+  .section-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:-.1px;}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    border:1px solid rgba(15,118,110,.08);
+    box-shadow:var(--shadow);padding:16px;
+  }
+
+  /* ===== Calculator ===== */
+  .field-label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.1px;margin:0 0 7px;}
+  .segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--mint);border-radius:14px;padding:5px;}
+  .seg-item{
+    border:0;background:transparent;border-radius:10px;padding:8px 4px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    color:var(--ink-2);transition:background .12s ease, box-shadow .12s ease, color .12s ease;
+  }
+  .seg-name{font-size:12.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;}
+  .seg-rate{font-size:10px;color:var(--muted);letter-spacing:-.1px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .seg-item.active{background:#fff;color:var(--teal-deep);box-shadow:0 2px 7px rgba(10,60,60,.13);}
+  .seg-item.active .seg-rate{color:var(--teal);}
+
+  .area-block{margin-top:16px;}
+  .area-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2px;}
+  .area-readout{display:flex;align-items:baseline;gap:2px;color:var(--teal-deep);}
+  .area-readout output{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1;font-variant-numeric:tabular-nums;}
+  .area-readout .unit{font-size:13px;font-weight:700;}
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{
+    height:8px;border-radius:999px;
+    background:linear-gradient(90deg,#0f766e 0%, #0f766e var(--pct,44%), #dbeae5 var(--pct,44%), #dbeae5 100%);
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;
+    background:#fff;border:3px solid var(--teal);box-shadow:0 3px 8px rgba(15,118,110,.3);
+  }
+  input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#dbeae5;}
+  input[type="range"]::-moz-range-progress{height:8px;border-radius:999px;background:#0f766e;}
+  input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--teal);}
+  .range-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:-2px;padding:0 2px;}
+  .area-controls{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .area-num-wrap{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+    border:1.5px solid var(--line);border-radius:12px;background:#fbfdfc;padding:5px 8px;
+  }
+  .area-num-wrap input[type="number"]{
+    width:58px;border:0;background:transparent;text-align:right;font-size:18px;font-weight:800;
+    color:var(--ink);outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+  }
+  .area-num-wrap input[type="number"]::-webkit-outer-spin-button,
+  .area-num-wrap input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .area-num-wrap span{font-size:13px;font-weight:700;color:var(--ink-2);}
+  .preset-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .chip-btn{
+    border:1px solid var(--line);background:#f7fbf9;border-radius:999px;
+    padding:5px 11px;font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;
+  }
+  .chip-btn:hover{background:#e9f5f1;border-color:#cbe4db;}
+  .chip-btn.on{background:#0f766e;border-color:#0f766e;color:#fff;}
+
+  .stepper-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 0;border-top:1px solid #edf4f1;margin-top:14px;
+  }
+  .stepper-row + .stepper-row{margin-top:0;}
+  .stepper-title{font-size:13.5px;font-weight:700;letter-spacing:-.2px;}
+  .stepper-sub{font-size:11px;color:var(--muted);margin-top:1px;letter-spacing:-.1px;}
+  .stepper{display:flex;align-items:center;gap:2px;background:var(--mint);border-radius:12px;padding:3px;flex:none;}
+  .step-btn{
+    width:34px;height:34px;border:0;border-radius:9px;background:#fff;color:var(--teal-deep);
+    font-size:18px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(10,60,60,.12);
+  }
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:disabled{opacity:.35;box-shadow:none;cursor:default;}
+  .stepper output{min-width:34px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
+
+  .addon-label{font-size:12px;font-weight:700;color:var(--ink-2);margin:4px 0 7px;padding-top:13px;border-top:1px solid #edf4f1;}
+  .addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .addon{position:relative;display:block;cursor:pointer;}
+  .addon input{position:absolute;opacity:0;width:1px;height:1px;}
+  .addon-box{
+    display:flex;align-items:center;gap:8px;padding:10px 10px;min-height:50px;
+    border-radius:13px;border:1.5px solid var(--line);background:#fbfdfc;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .addon-check{
+    flex:none;width:19px;height:19px;border-radius:6px;border:2px solid #c3d9d2;background:#fff;
+    display:grid;place-items:center;transition:all .12s ease;
+  }
+  .addon-check svg{width:12px;height:12px;opacity:0;transform:scale(.5);transition:all .12s ease;color:#fff;}
+  .addon-txt{min-width:0;display:flex;flex-direction:column;line-height:1.25;}
+  .addon-name{font-size:12px;font-weight:700;letter-spacing:-.2px;}
+  .addon-price{font-size:10.5px;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;}
+  .addon input:checked + .addon-box{border-color:#0f766e;background:#e7f5f0;box-shadow:0 2px 8px rgba(15,118,110,.10);}
+  .addon input:checked + .addon-box .addon-check{background:#0f766e;border-color:#0f766e;}
+  .addon input:checked + .addon-box .addon-check svg{opacity:1;transform:scale(1);}
+  .addon input:focus-visible + .addon-box{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+
+  .discount-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;
+    margin-top:12px;padding:12px 13px;border-radius:13px;
+    background:linear-gradient(90deg,#fff8e8,#fffdf7);border:1.5px solid #f6e2b4;
+  }
+  .discount-row .t{font-size:13px;font-weight:800;color:#7a4b00;letter-spacing:-.2px;}
+  .discount-row .s{font-size:11px;color:#a9782a;margin-top:1px;}
+  .switch{position:relative;flex:none;width:46px;height:27px;}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
+  .switch .slider{
+    position:absolute;inset:0;border-radius:999px;background:#d8cfba;transition:background .15s ease;
+  }
+  .switch .slider::after{
+    content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .15s ease;
+  }
+  .switch input:checked + .slider{background:#e59a0a;}
+  .switch input:checked + .slider::after{transform:translateX(19px);}
+  .switch input:focus-visible + .slider{outline:3px solid rgba(229,154,10,.45);outline-offset:2px;}
+
+  .quote-table{margin-top:15px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#fbfdfc;}
+  #quoteRows{display:block;}
+  .q-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:9px 13px;border-bottom:1px dashed #e4efeb;font-size:12.5px;color:var(--ink-2);
+  }
+  .q-label{min-width:0;letter-spacing:-.15px;}
+  .q-val{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.1px;}
+  .q-row.is-discount .q-val{color:#c2410c;}
+  .q-total{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 13px;background:linear-gradient(90deg,#0f766e,#0b5e68);color:#fff;
+  }
+  .q-total .lbl{font-size:13px;font-weight:700;letter-spacing:-.1px;opacity:.95;}
+  .q-total strong{font-size:22px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .fine{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:0;border-radius:14px;font-weight:800;letter-spacing:-.25px;
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn svg{width:17px;height:17px;flex:none;}
+  .btn-primary{
+    min-height:52px;padding:12px 16px;font-size:14.5px;color:#fff;
+    background:linear-gradient(135deg,#12857c,#0b5f6a);
+    box-shadow:0 8px 20px rgba(11,95,106,.28);
+  }
+  .btn-primary:hover{filter:brightness(1.06);}
+  .btn-block{display:flex;width:100%;margin-top:13px;}
+  .btn-ghost{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;
+    font-size:11.5px;font-weight:600;color:var(--ink-2);
+  }
+  .btn-ghost:hover{background:#f5faf8;}
+
+  /* ===== Form ===== */
+  .form-quote-chip{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 12px;border-radius:12px;margin-bottom:12px;
+    background:#e7f5f0;border:1px dashed #a9d6c8;font-size:12px;color:var(--teal-deep);font-weight:700;
+  }
+  .form-quote-chip strong{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .field{margin-bottom:11px;}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px;letter-spacing:-.1px;}
+  .req{color:#d9480f;margin-left:1px;}
+  .field input[type="text"],.field input[type="tel"],.field input[type="date"],.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfc;
+    padding:11px 12px;font-size:14px;color:var(--ink);outline:none;transition:border-color .12s ease, box-shadow .12s ease;
+    min-height:46px;
+  }
+  .field textarea{resize:vertical;min-height:76px;line-height:1.45;}
+  .field input:focus,.field textarea:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12);background:#fff;}
+  .field input.invalid,.field textarea.invalid{border-color:#e06a2b;box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .form-error{
+    margin:0 0 10px;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:600;
+    background:#fdeee4;border:1px solid #f6c9aa;color:#9a3d0c;
+  }
+  .form-note{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.5;}
+
+  /* ===== CRM preview ===== */
+  .crm-details{
+    background:var(--card);border-radius:var(--radius);border:1px solid rgba(15,118,110,.08);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .crm-details summary{
+    list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:15px 16px;user-select:none;
+  }
+  .crm-details summary::-webkit-details-marker{display:none;}
+  .crm-sum-title{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:800;letter-spacing:-.35px;margin-top:3px;}
+  .crm-badge{
+    display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:#0f766e;color:#fff;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .crm-chev{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal-deep);
+    transition:transform .18s ease;
+  }
+  .crm-chev svg{width:15px;height:15px;}
+  .crm-details[open] .crm-chev{transform:rotate(180deg);}
+  .crm-body{padding:0 14px 14px;border-top:1px solid #eef5f2;}
+  .crm-desc{margin:11px 2px 10px;font-size:12px;color:var(--muted);line-height:1.5;}
+  .crm-list{display:grid;gap:9px;}
+  .lead-card{
+    border:1px solid var(--line);border-left:4px solid #0f766e;border-radius:13px;
+    padding:11px 12px;background:#fbfdfc;
+  }
+  .lead-card[data-status="상담 완료"]{border-left-color:#2563a8;}
+  .lead-card[data-status="예약 확정"]{border-left-color:#b26a00;}
+  .lead-card[data-status="작업 완료"]{border-left-color:#2f7a2b;background:#f6fbf4;}
+  .lead-card.ghost{border-left-color:#c7d8d3;border-style:dashed;background:#f7faf9;opacity:.92;}
+  .lead-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;}
+  .lead-status{
+    font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:-.1px;
+    background:#dcf2ea;color:#0b5f56;
+  }
+  .lead-card[data-status="상담 완료"] .lead-status{background:#e0eefb;color:#215a97;}
+  .lead-card[data-status="예약 확정"] .lead-status{background:#fdf0d2;color:#965a00;}
+  .lead-card[data-status="작업 완료"] .lead-status{background:#dff3d8;color:#2a6d27;}
+  .lead-card.ghost .lead-status{background:#e8eeec;color:#687e7a;}
+  .lead-time{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .lead-main{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .lead-name{font-size:14px;font-weight:800;letter-spacing:-.2px;}
+  .lead-phone{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+  .lead-line{font-size:12px;color:var(--ink-2);margin-top:3px;letter-spacing:-.1px;}
+  .lead-quote{font-size:12px;color:var(--ink-2);margin-top:3px;}
+  .lead-quote strong{font-size:14.5px;color:var(--teal-deep);font-weight:800;font-variant-numeric:tabular-nums;}
+  .lead-memo{
+    margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid #e8f1ee;
+    font-size:11.5px;color:var(--ink-2);line-height:1.45;white-space:pre-wrap;
+  }
+  .lead-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;}
+  .lead-status-select{
+    border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 8px;font-size:11.5px;font-weight:600;color:var(--ink-2);
+  }
+  .lead-del{border:0;background:transparent;color:#9a3d0c;font-size:11px;font-weight:600;padding:4px 2px;text-decoration:underline;text-underline-offset:2px;}
+  .crm-empty-note{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 0 0;}
+  .crm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);}
+  .crm-foot .tiny{font-size:10.5px;color:var(--muted);line-height:1.45;}
+  .crm-foot .btn-ghost{white-space:nowrap;flex:none;}
+
+  /* ===== Notice / footer ===== */
+  .notice{
+    margin-top:22px;padding:15px 16px;border-radius:18px;
+    background:#fffdf7;border:1px solid #f3e6c8;
+  }
+  .notice h3{margin:0 0 8px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;color:#7a4b00;}
+  .notice h3 svg{width:15px;height:15px;flex:none;}
+  .notice ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;}
+  .notice li{position:relative;padding-left:14px;font-size:11.5px;color:#6d5627;line-height:1.5;}
+  .notice li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:#e2a93b;}
+  footer{
+    margin-top:18px;text-align:center;color:var(--muted);
+    display:flex;flex-direction:column;gap:3px;padding-bottom:6px;
+  }
+  footer .powered{font-size:11.5px;font-weight:700;letter-spacing:-.1px;color:#587571;}
+  footer .disclaim{font-size:10px;letter-spacing:-.05px;}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);
+    max-width:calc(100% - 32px);width:max-content;
+    background:rgba(12,42,42,.94);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.15px;
+    padding:11px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    z-index:60;text-align:center;line-height:1.4;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== 예상 가격 범위 (±5%) ===== */
+  .q-range{
+    padding:8px 12px 10px; border-top:1px solid var(--line); background:#f6fbf9;
+    font-size:11.5px; color:var(--muted); text-align:center; letter-spacing:-.1px;
+    line-height:1.45; font-variant-numeric:tabular-nums;
+  }
+  .q-range[hidden]{display:none;}
+
+  /* ===== 사장님 관리 모드 (?admin 전용) ===== */
+  .admin-panel{
+    margin-bottom:14px; padding:16px; border-radius:22px; background:#fff;
+    border:1.5px solid #a9d6c8; box-shadow:0 14px 34px rgba(10,79,92,.16);
+  }
+  .admin-panel[hidden]{display:none;}
+  .admin-head .admin-badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800;
+    color:#fff; background:linear-gradient(135deg,#12857c,#0b5f6a);
+    padding:4px 10px; border-radius:999px; letter-spacing:-.1px;
+  }
+  .admin-head h2{margin:8px 0 0; font-size:19px; font-weight:800; letter-spacing:-.45px; line-height:1.3;}
+  .admin-head p{margin:5px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5; letter-spacing:-.1px;}
+  .admin-group{margin-top:14px; padding-top:13px; border-top:1px solid #eaf3f0;}
+  .admin-group h3{margin:0 0 6px; font-size:12.5px; font-weight:800; color:var(--teal-deep); letter-spacing:-.15px;}
+  .admin-panel .field{margin-bottom:9px;}
+  .admin-panel .field label{display:block; font-size:11.5px; font-weight:700; color:var(--ink-2); margin-bottom:4px;}
+  .admin-panel input[type="text"],.admin-panel input[type="tel"],.admin-panel input[type="number"]{
+    width:100%; border:1.5px solid var(--line); border-radius:11px; background:#fbfdfc;
+    padding:9px 10px; font-size:13.5px; color:var(--ink); outline:none; min-height:42px;
+    transition:border-color .12s ease, box-shadow .12s ease;
+  }
+  .admin-panel input:focus{border-color:#0f766e; box-shadow:0 0 0 3px rgba(15,118,110,.12); background:#fff;}
+  .admin-panel input.invalid{border-color:#e06a2b; box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+  .admin-panel input[type="number"]{
+    text-align:right; font-weight:700; font-variant-numeric:tabular-nums; -moz-appearance:textfield;
+  }
+  .admin-panel input[type="number"]::-webkit-outer-spin-button,
+  .admin-panel input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .admin-row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:5px 0;}
+  .admin-row > label{font-size:12.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.1px;}
+  .unit-input{position:relative; flex:none; width:136px;}
+  .unit-input input{padding-right:44px !important;}
+  .unit-input span{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    font-size:11px; font-weight:700; color:var(--muted); pointer-events:none;
+  }
+  .admin-addon-row{display:grid; grid-template-columns:1fr 118px; gap:7px; margin-bottom:7px;}
+  .admin-addon-row .unit-input{width:100%;}
+  .admin-toggle-row{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer;
+    padding:10px 11px; border-radius:12px; background:#f2faf7; border:1.5px solid #cde7de;
+  }
+  .admin-toggle-row .t{display:block; font-size:12.5px; font-weight:800; color:var(--teal-deep); letter-spacing:-.15px;}
+  .admin-toggle-row .s{display:block; font-size:10.5px; color:var(--muted); margin-top:1px; line-height:1.35;}
+  .switch.switch-teal input:checked + .slider{background:#0f766e;}
+  .btn-reset{
+    min-height:48px; padding:11px 16px; font-size:13.5px; color:#9a3d0c;
+    background:#fff7f0; border:1.5px solid #f3d2b3;
+  }
+  .btn-reset:hover{background:#fff1e4;}
+  .admin-note{margin:10px 2px 0; font-size:10.5px; color:var(--muted); line-height:1.5;}
+  .admin-crm-row{
+    margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  .admin-crm-row .txt{font-size:11.5px; color:var(--ink-2); font-weight:600; line-height:1.4;}
+  .admin-crm-row .txt b{color:var(--teal-deep);}
+  .admin-crm-row .btn-ghost{white-space:nowrap; flex:none;}
+  .admin-link{font-size:10px; color:#9db3ae; text-decoration:none; letter-spacing:-.05px; padding:2px 4px; cursor:pointer;}
+  .admin-link:hover{text-decoration:underline;}
+  body.admin-mode .admin-link{display:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ 사장님 관리 모드 (?admin 전용) ============ -->
+  <section class="admin-panel" id="adminPanel" hidden aria-label="사장님 관리 모드 - 단가·정보 수정">
+    <div class="admin-head">
+      <span class="admin-badge">사장님 관리 모드</span>
+      <h2>단가·업체 정보 수정</h2>
+      <p>이 화면은 주소 끝에 <b>?admin</b>을 붙였을 때만 보여요. 고객 화면에는 전혀 나오지 않고, 바꾼 내용은 이 기기 브라우저에만 저장돼요.</p>
+    </div>
+    <form id="adminForm" novalidate autocomplete="off">
+      <div class="admin-group">
+        <h3>업체 기본 정보</h3>
+        <div class="field">
+          <label for="cfgBizName">상호명</label>
+          <input type="text" id="cfgBizName" maxlength="40" placeholder="예) 깨끗한우리집 입주청소">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cfgOwnerName">대표명</label>
+            <input type="text" id="cfgOwnerName" maxlength="20" placeholder="예) 김대표">
+          </div>
+          <div class="field">
+            <label for="cfgOwnerTitle">직함</label>
+            <input type="text" id="cfgOwnerTitle" maxlength="20" placeholder="예) 대표이사">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfgPhone">대표 번호</label>
+          <input type="tel" id="cfgPhone" inputmode="tel" maxlength="20" placeholder="예) 010-0000-0000">
+        </div>
+        <div class="field">
+          <label for="cfgRegion">영업지역</label>
+          <input type="text" id="cfgRegion" maxlength="60" placeholder="예) 경기·서울 전 지역 출장 가능">
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>청소 종류별 평당 단가</h3>
+        <div class="admin-row">
+          <label for="cfgRateMovein">입주청소 평당 단가</label>
+          <div class="unit-input"><input type="number" id="cfgRateMovein" inputmode="numeric" min="0" step="500"><span>원/평</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgRateMove">이사청소 평당 단가</label>
+          <div class="unit-input"><input type="number" id="cfgRateMove" inputmode="numeric" min="0" step="500"><span>원/평</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgRateOffice">사무실 청소 평당 단가</label>
+          <div class="unit-input"><input type="number" id="cfgRateOffice" inputmode="numeric" min="0" step="500"><span>원/평</span></div>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>추가 단가</h3>
+        <div class="admin-row">
+          <label for="cfgBathExtra">화장실 추가 (1개당)</label>
+          <div class="unit-input"><input type="number" id="cfgBathExtra" inputmode="numeric" min="0" step="1000"><span>원</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgVerandaExtra">베란다 추가 (1개당)</label>
+          <div class="unit-input"><input type="number" id="cfgVerandaExtra" inputmode="numeric" min="0" step="1000"><span>원</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgDiscount">첫 방문 할인 금액</label>
+          <div class="unit-input"><input type="number" id="cfgDiscount" inputmode="numeric" min="0" step="1000"><span>원</span></div>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>추가 옵션 4개 (이름·가격)</h3>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgAddonName_addMold" maxlength="24" aria-label="추가 옵션 1 이름" placeholder="옵션 1 이름">
+          <div class="unit-input"><input type="number" id="cfgAddonPrice_addMold" inputmode="numeric" min="0" step="1000" aria-label="추가 옵션 1 가격"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgAddonName_addAc" maxlength="24" aria-label="추가 옵션 2 이름" placeholder="옵션 2 이름">
+          <div class="unit-input"><input type="number" id="cfgAddonPrice_addAc" inputmode="numeric" min="0" step="1000" aria-label="추가 옵션 2 가격"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgAddonName_addPhyton" maxlength="24" aria-label="추가 옵션 3 이름" placeholder="옵션 3 이름">
+          <div class="unit-input"><input type="number" id="cfgAddonPrice_addPhyton" inputmode="numeric" min="0" step="1000" aria-label="추가 옵션 3 가격"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgAddonName_addHood" maxlength="24" aria-label="추가 옵션 4 이름" placeholder="옵션 4 이름">
+          <div class="unit-input"><input type="number" id="cfgAddonPrice_addHood" inputmode="numeric" min="0" step="1000" aria-label="추가 옵션 4 가격"><span>원</span></div>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>표시 설정</h3>
+        <label class="admin-toggle-row" for="cfgShowRange">
+          <span>
+            <span class="t">예상 가격 범위(±5%) 표시</span>
+            <span class="s">최종 견적 아래에 현장 상태 기준 예상 범위를 함께 보여 줘요.</span>
+          </span>
+          <span class="switch switch-teal">
+            <input type="checkbox" id="cfgShowRange" aria-label="예상 가격 범위(±5%) 표시">
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        저장하고 고객 화면 미리보기
+      </button>
+      <button type="button" class="btn btn-reset btn-block" id="adminResetBtn">
+        예시 기본값으로 복구
+      </button>
+      <p class="admin-note">※ 다시 수정하려면 주소 끝에 <b>?admin</b>을 붙여 열거나, 고객 화면 맨 아래의 <b>사장님 관리(?admin)</b>를 누르세요.</p>
+    </form>
+    <div class="admin-crm-row">
+      <span class="txt">사장님용 접수 내역 <b id="adminCrmCount">0</b>건 <span style="font-weight:500;color:var(--muted)">(아래 미니 CRM에 자동 정리)</span></span>
+      <a class="btn-ghost" href="#crm" id="adminCrmJump" style="text-decoration:none">접수 내역 보기</a>
+    </div>
+  </section>
+
+  <!-- ============ 디지털 명함 헤더 ============ -->
+  <header class="hero" id="card">
+    <div class="hero-top">
+      <span class="badge-demo"><span class="dot"></span>비즈비서 시범 샘플</span>
+      <span class="badge-soft">시범 샘플 · 가상 단가</span>
+    </div>
+    <div class="brand-row">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 3l3.1 7.6L27 14l-7.9 3.4L16 25l-3.1-7.6L5 14l7.9-3.4z" fill="#0f766e"/><circle cx="25" cy="7" r="2.2" fill="#f5b942"/><circle cx="7.5" cy="24.5" r="1.6" fill="#9ad9c4"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-name" id="heroBizName">깨끗한우리집 입주청소</h1>
+        <div class="brand-role"><b id="heroOwnerName">김대표</b><span class="bar">|</span><span id="heroOwnerTitle">대표이사</span></div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip chip-key">입주청소</span>
+      <span class="chip">이사청소</span>
+      <span class="chip">사무실 청소</span>
+    </div>
+    <div class="region-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span id="heroRegion">경기·서울 전 지역 출장 가능</span>
+    </div>
+    <div class="trust-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>1초 자동 견적</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>투명한 항목별 단가</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>현장 확인 후 확정</span>
+    </div>
+  </header>
+
+  <!-- ============ 퀵 액션 ============ -->
+  <nav class="quick-card" aria-label="빠른 상담 메뉴">
+    <div class="quick-grid">
+      <a class="qa-btn" id="callBtn" href="tel:010-0000-0000" data-demo-action="call">
+        <span class="qa-ic ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">전화 상담</span><span class="qa-sub" id="callSub" style="white-space:normal">010-0000-0000<br>(예시 번호)</span></span>
+      </a>
+      <a class="qa-btn" id="smsBtn" href="sms:010-0000-0000" data-demo-action="sms">
+        <span class="qa-ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">문자 상담</span><span class="qa-sub">견적·일정 문자 문의</span></span>
+      </a>
+      <button type="button" class="qa-btn" id="kakaoBtn">
+        <span class="qa-ic ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">카카오톡 상담</span><span class="qa-sub">채널 1:1 상담</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="regionBtn" aria-expanded="false" aria-controls="regionPanel">
+        <span class="qa-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">영업지역 안내</span><span class="qa-sub" id="regionBtnSub">경기·서울 전 지역</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="saveContactBtn">
+        <span class="qa-ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">연락처 저장</span><span class="qa-sub">주소록 .vcf 저장</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="shareCardBtn">
+        <span class="qa-ic ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+        <span class="qa-txt"><span class="qa-title">명함 공유</span><span class="qa-sub">링크·정보 복사</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 영업지역 안내 패널 -->
+  <section class="region-panel" id="regionPanel" hidden aria-label="영업지역 안내">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>영업지역 안내</h3>
+    <div class="region-grid">
+      <div class="region-item"><b>영업지역</b><span id="regionPanelMain">경기·서울 전 지역 출장 가능</span></div>
+      <div class="region-item"><b>일정</b><span>평일·주말 모두 가능 (예약 상황에 따라 조율)</span></div>
+    </div>
+    <p class="region-note">※ 예시 지역 안내: 서울 25개 자치구 · 경기 수원·성남·분당·판교·용인·고양·일산·부천·안양·산본·광교 등 주요 지역. 그 외 지역은 방문 여부를 확인한 뒤 안내드립니다.</p>
+  </section>
+
+  <!-- ============ 자동 견적 계산기 ============ -->
+  <section class="section" id="quote">
+    <div class="section-head">
+      <span class="eyebrow">자동 견적 계산기</span>
+      <h2>예상 견적 알아보기</h2>
+      <p>평수와 옵션만 고르면 금액이 바로 계산돼요.</p>
+    </div>
+    <div class="card calc-card">
+      <div class="field-label" id="serviceLabel">청소 종류</div>
+      <div class="segmented" role="radiogroup" aria-labelledby="serviceLabel">
+        <button type="button" class="seg-item active" role="radio" aria-checked="true" data-service="movein">
+          <span class="seg-name">입주청소</span><span class="seg-rate">평당 12,000원</span>
+        </button>
+        <button type="button" class="seg-item" role="radio" aria-checked="false" data-service="move">
+          <span class="seg-name">이사청소</span><span class="seg-rate">평당 11,000원</span>
+        </button>
+        <button type="button" class="seg-item" role="radio" aria-checked="false" data-service="office">
+          <span class="seg-name">사무실 청소</span><span class="seg-rate">평당 10,000원</span>
+        </button>
+      </div>
+
+      <!-- 면적 -->
+      <div class="area-block">
+        <div class="area-head">
+          <div class="field-label" style="margin:0">면적</div>
+          <div class="area-readout" aria-live="polite"><output id="areaOut">32</output><span class="unit">평</span></div>
+        </div>
+        <input type="range" id="areaRange" min="10" max="60" step="1" value="32" aria-label="면적(평)" style="--pct:44%">
+        <div class="range-scale"><span>10평</span><span>60평</span></div>
+        <div class="area-controls">
+          <button type="button" class="step-btn" id="areaMinus" aria-label="면적 1평 줄이기">−</button>
+          <div class="area-num-wrap">
+            <input type="number" id="areaInput" min="10" max="60" step="1" value="32" inputmode="numeric" aria-label="면적 직접 입력(평)">
+            <span>평</span>
+          </div>
+          <button type="button" class="step-btn" id="areaPlus" aria-label="면적 1평 늘리기">+</button>
+        </div>
+        <div class="preset-row" aria-label="면적 빠른 선택">
+          <button type="button" class="chip-btn" data-area="24">24평</button>
+          <button type="button" class="chip-btn on" data-area="32">32평</button>
+          <button type="button" class="chip-btn" data-area="42">42평</button>
+          <button type="button" class="chip-btn" data-area="54">54평</button>
+        </div>
+      </div>
+
+      <!-- 화장실 -->
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-title">화장실</div>
+          <div class="stepper-sub" id="bathSub">기본 2개 포함 · 추가 1개당 +20,000원</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="bath" data-delta="-1" aria-label="화장실 수 줄이기">−</button>
+          <output id="bathOut" aria-live="polite">2</output>
+          <button type="button" class="step-btn" data-step="bath" data-delta="1" aria-label="화장실 수 늘리기">+</button>
+        </div>
+      </div>
+
+      <!-- 베란다 -->
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-title">베란다</div>
+          <div class="stepper-sub" id="verandaSub">기본 1개 포함 · 추가 1개당 +15,000원</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="veranda" data-delta="-1" aria-label="베란다 수 줄이기">−</button>
+          <output id="verandaOut" aria-live="polite">1</output>
+          <button type="button" class="step-btn" data-step="veranda" data-delta="1" aria-label="베란다 수 늘리기">+</button>
+        </div>
+      </div>
+
+      <!-- 추가 옵션 -->
+      <div class="addon-label">추가 옵션</div>
+      <div class="addons-grid">
+        <label class="addon">
+          <input type="checkbox" id="addMold" checked>
+          <span class="addon-box">
+            <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="addon-txt"><span class="addon-name" id="addonName_addMold">곰팡이 제거</span><span class="addon-price" id="addonPrice_addMold">+30,000원</span></span>
+          </span>
+        </label>
+        <label class="addon">
+          <input type="checkbox" id="addAc" checked>
+          <span class="addon-box">
+            <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="addon-txt"><span class="addon-name" id="addonName_addAc">에어컨 청소</span><span class="addon-price" id="addonPrice_addAc">+50,000원</span></span>
+          </span>
+        </label>
+        <label class="addon">
+          <input type="checkbox" id="addPhyton">
+          <span class="addon-box">
+            <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="addon-txt"><span class="addon-name" id="addonName_addPhyton">피톤치드 시공</span><span class="addon-price" id="addonPrice_addPhyton">+40,000원</span></span>
+          </span>
+        </label>
+        <label class="addon">
+          <input type="checkbox" id="addHood">
+          <span class="addon-box">
+            <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="addon-txt"><span class="addon-name" id="addonName_addHood">주방 후드 집중</span><span class="addon-price" id="addonPrice_addHood">+30,000원</span></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- 할인 -->
+      <label class="discount-row" for="discount">
+        <span>
+          <span class="t" style="display:block">첫 방문 할인</span>
+          <span class="s" id="discountSub">신규 고객 1회 적용 · -20,000원</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="discount" checked aria-label="첫 방문 할인 적용">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <!-- 견적 표 -->
+      <div class="quote-table" aria-live="polite" aria-atomic="true">
+        <div id="quoteRows"></div>
+        <div class="q-total">
+          <span class="lbl">최종 예상 견적</span>
+          <strong id="totalOut" data-total="444000">444,000원</strong>
+        </div>
+        <div class="q-range" id="quoteRange">현장 상태 기준 예상 범위: 421,800원 ~ 466,200원 (±5%)</div>
+      </div>
+      <p class="fine">※ 시범 샘플 · 가상 단가 기준이며, 실제 금액은 현장 조건 확인 후 확정됩니다.</p>
+
+      <button type="button" id="copyQuoteBtn" class="btn btn-primary btn-block">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        견적 복사해서 카톡/문자 보내기
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 청소 신청하기 ============ -->
+  <section class="section" id="apply">
+    <div class="section-head">
+      <span class="eyebrow">청소 신청하기</span>
+      <h2>이 견적 그대로 상담 신청</h2>
+      <p>성함과 연락처만 남기면 사장님이 정리해서 연락드려요.</p>
+    </div>
+    <div class="card">
+      <form id="leadForm" novalidate>
+        <div class="form-quote-chip" id="formQuoteChip">
+          <span id="formQuoteLabel">입주청소 32평</span>
+          <strong id="formQuoteTotal">444,000원</strong>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="leadName">성함<span class="req">*</span></label>
+            <input type="text" id="leadName" name="name" autocomplete="name" placeholder="예) 홍길동" maxlength="30">
+          </div>
+          <div class="field">
+            <label for="leadPhone">연락처<span class="req">*</span></label>
+            <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="leadDate">희망 날짜</label>
+          <input type="date" id="leadDate" name="date">
+        </div>
+        <div class="field">
+          <label for="leadMemo">요청 메모</label>
+          <textarea id="leadMemo" name="memo" maxlength="300" placeholder="예) 이사 당일 오전 희망, 반려동물 있음, 베란다 곰팡이 심해요"></textarea>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="submitLeadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          청소 신청 보내기
+        </button>
+        <p class="form-note">※ 시범 데모라서 실제 전송 대신 이 기기(브라우저)에만 저장돼요. 실제 서비스에서는 사장님 계정으로만 전달됩니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 미니 CRM 미리보기 ============ -->
+  <section class="section" id="crm">
+    <details class="crm-details" id="crmDetails">
+      <summary aria-label="사장님용 접수 내역 미리보기 열기/닫기">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0">사장님용</span>
+          <div class="crm-sum-title">접수 내역 미리보기 <span class="crm-badge" id="crmCount">0</span></div>
+        </div>
+        <span class="crm-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </summary>
+      <div class="crm-body">
+        <p class="crm-desc">고객 신청이 카톡 대화에 묻히지 않고 이렇게 자동으로 정리돼요. 상태를 바꾸거나 정리된 내역을 확인해 보세요.</p>
+        <div class="crm-list" id="crmList"></div>
+        <div class="crm-foot">
+          <span class="tiny">※ 미리보기용 · 입력한 내용은 이 브라우저에만 저장됩니다.</span>
+          <button type="button" class="btn-ghost" id="clearLeadsBtn">접수 예시 비우기</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 안내 / 푸터 ============ -->
+  <section class="notice">
+    <h3>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      확정 전 꼭 확인해 주세요
+    </h3>
+    <ul>
+      <li>모든 견적은 상담과 현장 조건 확인 후 최종 금액이 확정됩니다.</li>
+      <li>평수·오염도·현장 상황(수압, 반려동물, 적재물 등)에 따라 작업 시간과 비용이 달라질 수 있습니다.</li>
+      <li>예약 확정은 전화 또는 문자 확인 후 완료됩니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="powered">Powered by 비즈비서 (데모)</span>
+    <span class="disclaim">시범 샘플 · 가상 업체 · 가상 단가 · 실제 상호 아님</span>
+    <a class="admin-link" id="adminLink" href="?admin">사장님 관리(?admin)</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 설정 (가상 단가 · ?admin에서 사장님이 수정 가능) ================= */
+  var SERVICES = {
+    movein: { name: '입주청소', rate: 12000 },
+    move:   { name: '이사청소', rate: 11000 },
+    office: { name: '사무실 청소', rate: 10000 }
+  };
+  var ADDONS = [
+    { id: 'addMold',   name: '곰팡이 제거',  price: 30000 },
+    { id: 'addAc',     name: '에어컨 청소',  price: 50000 },
+    { id: 'addPhyton', name: '피톤치드 시공', price: 40000 },
+    { id: 'addHood',   name: '주방 후드 집중', price: 30000 }
+  ];
+  var RULES = {
+    areaMin: 10, areaMax: 60, areaDefault: 32,
+    bathMin: 1, bathMax: 4, bathDefault: 2, bathIncluded: 2, bathExtra: 20000,
+    verandaMin: 0, verandaMax: 3, verandaDefault: 1, verandaIncluded: 1, verandaExtra: 15000,
+    discount: 20000
+  };
+  var DEMO_PHONE = '010-0000-0000';
+  var STORAGE_KEY = 'bizsecretary_demo_leads_v1';
+  var CONFIG_KEY = 'biz_cleaning_config_v1';
+  var SERVICE_TAGS = '입주청소 · 이사청소 · 사무실 청소';
+  var RANGE_PCT = 5;
+  var DEFAULT_CONFIG = {
+    bizName: '깨끗한우리집 입주청소',
+    ownerName: '김대표',
+    ownerTitle: '대표이사',
+    phone: DEMO_PHONE,
+    region: '경기·서울 전 지역 출장 가능',
+    rates: { movein: 12000, move: 11000, office: 10000 },
+    bathExtra: 20000,
+    verandaExtra: 15000,
+    addons: [
+      { name: '곰팡이 제거', price: 30000 },
+      { name: '에어컨 청소', price: 50000 },
+      { name: '피톤치드 시공', price: 40000 },
+      { name: '주방 후드 집중', price: 30000 }
+    ],
+    discount: 20000,
+    showRange: true
+  };
+  var currentConfig = null;
+
+  /* ================= 유틸 ================= */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function clamp(n, min, max){ return Math.min(max, Math.max(min, n)); }
+
+  /* ================= 사장님 설정 저장/불러오기 (biz_cleaning_config_v1) ================= */
+  function cloneDefaults(){ return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+  function strOr(v, fb, max){
+    if (typeof v !== 'string') return fb;
+    v = v.trim().slice(0, max || 60);
+    return v || fb;
+  }
+  function numOr(v, fb){
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return fb;
+    return Math.round(n);
+  }
+  function normalizeConfig(raw){
+    var def = cloneDefaults();
+    if (!raw || typeof raw !== 'object') return def;
+    var out = cloneDefaults();
+    out.bizName = strOr(raw.bizName, def.bizName, 40);
+    out.ownerName = strOr(raw.ownerName, def.ownerName, 20);
+    out.ownerTitle = strOr(raw.ownerTitle, def.ownerTitle, 20);
+    out.phone = strOr(raw.phone, def.phone, 20);
+    out.region = strOr(raw.region, def.region, 60);
+    if (raw.rates && typeof raw.rates === 'object') {
+      ['movein', 'move', 'office'].forEach(function(k){
+        var n = numOr(raw.rates[k], def.rates[k]);
+        out.rates[k] = n > 0 ? n : def.rates[k];
+      });
+    }
+    out.bathExtra = numOr(raw.bathExtra, def.bathExtra);
+    out.verandaExtra = numOr(raw.verandaExtra, def.verandaExtra);
+    if (Array.isArray(raw.addons)) {
+      for (var i = 0; i < out.addons.length; i++) {
+        var a = raw.addons[i];
+        if (a && typeof a === 'object') {
+          out.addons[i] = {
+            name: strOr(a.name, def.addons[i].name, 24),
+            price: numOr(a.price, def.addons[i].price)
+          };
+        }
+      }
+    }
+    out.discount = numOr(raw.discount, def.discount);
+    if (typeof raw.showRange === 'boolean') out.showRange = raw.showRange;
+    return out;
+  }
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      if (!raw) return cloneDefaults();
+      return normalizeConfig(JSON.parse(raw));
+    } catch (e) {
+      return cloneDefaults();
+    }
+  }
+  function saveConfig(cfg){
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); } catch (e) { /* 저장 불가 시 메모리만 유지 */ }
+  }
+  function clearSavedConfig(){
+    try { localStorage.removeItem(CONFIG_KEY); } catch (e) { /* ignore */ }
+  }
+  function isAdminMode(){
+    try {
+      if (new URLSearchParams(location.search).has('admin')) return true;
+    } catch (e) { /* ignore */ }
+    if (/[?&]admin(=|&|$)/.test(location.search)) return true;
+    return /(^#|&|=)admin(=|&|$)/.test(location.hash || '');
+  }
+  function phoneTag(){
+    return (currentConfig && currentConfig.phone === DEMO_PHONE) ? '예시 번호' : '대표 번호';
+  }
+  function phoneDigits(){
+    return String((currentConfig && currentConfig.phone) || DEMO_PHONE).replace(/[^0-9+]/g, '');
+  }
+  function rangeBounds(total){
+    var low = Math.round(total * (1 - RANGE_PCT / 100) / 100) * 100;
+    var high = Math.round(total * (1 + RANGE_PCT / 100) / 100) * 100;
+    return { low: low, high: high };
+  }
+
+  function applyConfig(){
+    var c = currentConfig;
+    SERVICES.movein.rate = c.rates.movein;
+    SERVICES.move.rate = c.rates.move;
+    SERVICES.office.rate = c.rates.office;
+    RULES.bathExtra = c.bathExtra;
+    RULES.verandaExtra = c.verandaExtra;
+    RULES.discount = c.discount;
+    ADDONS.forEach(function(a, i){
+      a.name = c.addons[i].name;
+      a.price = c.addons[i].price;
+    });
+
+    document.title = c.bizName + ' | ' + c.ownerName + ' 디지털 명함 (비즈비서 시범 샘플)';
+    $('heroBizName').textContent = c.bizName;
+    $('heroOwnerName').textContent = c.ownerName;
+    $('heroOwnerTitle').textContent = c.ownerTitle;
+    $('heroRegion').textContent = c.region;
+    $('regionBtnSub').textContent = c.region.replace(/\s*출장\s*가능\s*$/, '') || c.region;
+    $('regionPanelMain').textContent = c.region;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-item'), function(btn){
+      var key = btn.getAttribute('data-service');
+      var rateEl = btn.querySelector('.seg-rate');
+      if (rateEl && c.rates[key] !== undefined) rateEl.textContent = '평당 ' + fmt(c.rates[key]) + '원';
+    });
+    $('bathSub').textContent = '기본 ' + RULES.bathIncluded + '개 포함 · 추가 1개당 +' + won(c.bathExtra);
+    $('verandaSub').textContent = '기본 ' + RULES.verandaIncluded + '개 포함 · 추가 1개당 +' + won(c.verandaExtra);
+    ADDONS.forEach(function(a){
+      var nEl = $('addonName_' + a.id), pEl = $('addonPrice_' + a.id);
+      if (nEl) nEl.textContent = a.name;
+      if (pEl) pEl.textContent = '+' + won(a.price);
+    });
+    $('discountSub').textContent = '신규 고객 1회 적용 · -' + won(c.discount);
+
+    var digits = phoneDigits();
+    $('callBtn').setAttribute('href', 'tel:' + digits);
+    $('smsBtn').setAttribute('href', 'sms:' + digits);
+    var callSub = $('callSub');
+    callSub.textContent = c.phone;
+    callSub.appendChild(document.createElement('br'));
+    callSub.appendChild(document.createTextNode('(' + phoneTag() + ')'));
+  }
+
+  var toastTimer = null;
+  function toast(msg, ms){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, ms || 2600);
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ================= 계산기 상태 ================= */
+  var state = {
+    service: 'movein',
+    area: RULES.areaDefault,
+    bath: RULES.bathDefault,
+    veranda: RULES.verandaDefault
+  };
+
+  var els = {
+    areaRange: $('areaRange'),
+    areaInput: $('areaInput'),
+    areaOut: $('areaOut'),
+    bathOut: $('bathOut'),
+    verandaOut: $('verandaOut'),
+    quoteRows: $('quoteRows'),
+    totalOut: $('totalOut'),
+    formQuoteLabel: $('formQuoteLabel'),
+    formQuoteTotal: $('formQuoteTotal')
+  };
+
+  function computeQuote(){
+    var svc = SERVICES[state.service];
+    var rows = [];
+    var base = state.area * svc.rate;
+    rows.push({ key: 'base', label: svc.name + ' ' + state.area + '평 × ' + fmt(svc.rate) + '원', amount: base });
+
+    if (state.bath > RULES.bathIncluded) {
+      var extraBath = state.bath - RULES.bathIncluded;
+      rows.push({ key: 'bath', label: '화장실 추가 (' + state.bath + '개 · ' + extraBath + '개 초과)', amount: extraBath * RULES.bathExtra });
+    }
+    if (state.veranda > RULES.verandaIncluded) {
+      var extraVer = state.veranda - RULES.verandaIncluded;
+      rows.push({ key: 'veranda', label: '베란다 추가 (' + state.veranda + '개 · ' + extraVer + '개 초과)', amount: extraVer * RULES.verandaExtra });
+    }
+    ADDONS.forEach(function(a){
+      var cb = $(a.id);
+      if (cb && cb.checked) rows.push({ key: a.id, label: a.name, amount: a.price });
+    });
+    var discountOn = $('discount').checked;
+    if (discountOn) rows.push({ key: 'discount', label: '첫 방문 할인', amount: -RULES.discount });
+
+    var total = rows.reduce(function(sum, r){ return sum + r.amount; }, 0);
+    return {
+      serviceKey: state.service,
+      serviceName: svc.name,
+      rate: svc.rate,
+      area: state.area,
+      bath: state.bath,
+      veranda: state.veranda,
+      addons: ADDONS.filter(function(a){ return $(a.id) && $(a.id).checked; }).map(function(a){ return a.name; }),
+      discount: discountOn,
+      rows: rows,
+      total: total
+    };
+  }
+
+  var currentQuote = null;
+
+  function renderQuote(){
+    var q = computeQuote();
+    currentQuote = q;
+
+    // 항목별 표
+    els.quoteRows.textContent = '';
+    q.rows.forEach(function(r){
+      var row = document.createElement('div');
+      row.className = 'q-row' + (r.amount < 0 ? ' is-discount' : '');
+      row.setAttribute('data-row', r.key);
+      var lbl = document.createElement('span');
+      lbl.className = 'q-label';
+      lbl.textContent = r.label;
+      var val = document.createElement('span');
+      val.className = 'q-val';
+      val.textContent = (r.amount < 0 ? '-' : '') + won(Math.abs(r.amount));
+      row.appendChild(lbl);
+      row.appendChild(val);
+      els.quoteRows.appendChild(row);
+    });
+
+    // 최종 금액
+    els.totalOut.textContent = won(q.total);
+    els.totalOut.setAttribute('data-total', String(q.total));
+
+    // 현장 상태 기준 예상 범위 (±5%)
+    var rangeEl = $('quoteRange');
+    if (rangeEl) {
+      if (currentConfig && currentConfig.showRange) {
+        var rb = rangeBounds(q.total);
+        rangeEl.textContent = '현장 상태 기준 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RANGE_PCT + '%)';
+        rangeEl.removeAttribute('hidden');
+      } else {
+        rangeEl.textContent = '';
+        rangeEl.setAttribute('hidden', '');
+      }
+    }
+
+    // 신청서 상단 견적 요약
+    els.formQuoteLabel.textContent = q.serviceName + ' ' + q.area + '평' + (q.addons.length ? ' · ' + q.addons.join('+') : '');
+    els.formQuoteTotal.textContent = won(q.total);
+
+    // 면적 표시 & 슬라이더
+    els.areaOut.textContent = String(q.area);
+    if (els.areaRange.value !== String(q.area)) els.areaRange.value = String(q.area);
+    if (document.activeElement !== els.areaInput || els.areaInput.value === '') {
+      if (els.areaInput.value !== String(q.area)) els.areaInput.value = String(q.area);
+    }
+    var pct = ((q.area - RULES.areaMin) / (RULES.areaMax - RULES.areaMin)) * 100;
+    els.areaRange.style.setProperty('--pct', pct.toFixed(1) + '%');
+
+    // 프리셋 칩
+    Array.prototype.forEach.call(document.querySelectorAll('.chip-btn[data-area]'), function(btn){
+      btn.classList.toggle('on', Number(btn.getAttribute('data-area')) === q.area);
+    });
+
+    // 스테퍼 출력 & 비활성화
+    els.bathOut.textContent = String(q.bath);
+    els.verandaOut.textContent = String(q.veranda);
+    Array.prototype.forEach.call(document.querySelectorAll('.step-btn[data-step]'), function(btn){
+      var target = btn.getAttribute('data-step');
+      var delta = Number(btn.getAttribute('data-delta'));
+      if (target === 'bath') btn.disabled = (q.bath + delta < RULES.bathMin) || (q.bath + delta > RULES.bathMax);
+      if (target === 'veranda') btn.disabled = (q.veranda + delta < RULES.verandaMin) || (q.veranda + delta > RULES.verandaMax);
+    });
+    var areaMinus = $('areaMinus'), areaPlus = $('areaPlus');
+    if (areaMinus) areaMinus.disabled = q.area <= RULES.areaMin;
+    if (areaPlus) areaPlus.disabled = q.area >= RULES.areaMax;
+
+    // 청소 종류 세그먼트
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-item'), function(btn){
+      var on = btn.getAttribute('data-service') === q.serviceKey;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function setArea(v){
+    var n = Number(v);
+    if (!isFinite(n) || isNaN(n)) return;
+    state.area = clamp(Math.round(n), RULES.areaMin, RULES.areaMax);
+    renderQuote();
+  }
+
+  function buildQuoteText(q){
+    var lines = [];
+    lines.push('[' + currentConfig.bizName + ' · 예상 견적]');
+    lines.push('');
+    q.rows.forEach(function(r){
+      lines.push('• ' + r.label + ': ' + (r.amount < 0 ? '-' : '') + won(Math.abs(r.amount)));
+    });
+    lines.push('────────────────');
+    lines.push('최종 예상 견적: ' + won(q.total));
+    if (currentConfig.showRange) {
+      var rb = rangeBounds(q.total);
+      lines.push('현장 상태 기준 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RANGE_PCT + '%)');
+    }
+    lines.push('');
+    lines.push('※ 시범 샘플 · 가상 단가 기준이며 현장 조건에 따라 최종 금액이 확정됩니다.');
+    lines.push('문의: ' + currentConfig.phone + ' (' + phoneTag() + ')');
+    return lines.join('\n');
+  }
+
+  /* ================= 계산기 이벤트 ================= */
+  Array.prototype.forEach.call(document.querySelectorAll('.seg-item'), function(btn){
+    btn.addEventListener('click', function(){
+      state.service = btn.getAttribute('data-service');
+      renderQuote();
+    });
+  });
+
+  els.areaRange.addEventListener('input', function(){ setArea(els.areaRange.value); });
+  els.areaInput.addEventListener('input', function(){
+    var v = els.areaInput.value;
+    if (v === '') return;
+    var n = Number(v);
+    if (!isFinite(n)) return;
+    state.area = clamp(Math.round(n), RULES.areaMin, RULES.areaMax);
+    renderQuote();
+  });
+  els.areaInput.addEventListener('blur', function(){
+    if (els.areaInput.value === '' || !isFinite(Number(els.areaInput.value))) {
+      els.areaInput.value = String(state.area);
+    } else {
+      setArea(els.areaInput.value);
+      els.areaInput.value = String(state.area);
+    }
+  });
+  $('areaMinus').addEventListener('click', function(){ setArea(state.area - 1); });
+  $('areaPlus').addEventListener('click', function(){ setArea(state.area + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip-btn[data-area]'), function(btn){
+    btn.addEventListener('click', function(){ setArea(btn.getAttribute('data-area')); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.step-btn[data-step]'), function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-step');
+      var delta = Number(btn.getAttribute('data-delta'));
+      if (target === 'bath') state.bath = clamp(state.bath + delta, RULES.bathMin, RULES.bathMax);
+      if (target === 'veranda') state.veranda = clamp(state.veranda + delta, RULES.verandaMin, RULES.verandaMax);
+      renderQuote();
+    });
+  });
+
+  ADDONS.forEach(function(a){
+    var cb = $(a.id);
+    if (cb) cb.addEventListener('change', renderQuote);
+  });
+  $('discount').addEventListener('change', renderQuote);
+
+  $('copyQuoteBtn').addEventListener('click', function(){
+    if (!currentQuote) return;
+    var text = buildQuoteText(currentQuote);
+    copyText(text).then(function(result){
+      if (result === false) {
+        toast('복사가 막혀 있으면 견적 표를 길게 눌러 직접 복사해 주세요.');
+      } else {
+        toast('견적을 복사했어요. 카카오톡·문자에 붙여넣기 해 주세요!');
+      }
+    });
+  });
+
+  /* ================= 퀵 액션 ================= */
+  $('callBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    toast('시범 샘플이에요 · 실제 번호는 ' + currentConfig.phone + '(' + phoneTag() + ')로 등록돼 있어요.');
+  });
+  $('smsBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    toast('시범 샘플이에요 · 실제 문자는 ' + currentConfig.phone + '(' + phoneTag() + ')로 보내면 돼요.');
+  });
+  $('kakaoBtn').addEventListener('click', function(){
+    toast('시범 샘플에서는 카카오톡 채널 대신 이 안내만 보여 드려요. 실제 서비스에선 채널 1:1 상담으로 연결돼요.');
+  });
+
+  $('regionBtn').addEventListener('click', function(){
+    var panel = $('regionPanel');
+    var open = panel.hasAttribute('hidden');
+    if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+    $('regionBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // 연락처 저장 (.vcf)
+  function buildVCard(){
+    var c = currentConfig;
+    var namePart = c.ownerName.length > 1
+      ? c.ownerName.charAt(0) + ';' + c.ownerName.slice(1) + ';;;'
+      : c.ownerName + ';;;;';
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:' + namePart,
+      'FN:' + c.ownerName + ' (' + c.bizName + ')',
+      'ORG:' + c.bizName,
+      'TITLE:' + c.ownerTitle,
+      'TEL;TYPE=CELL:' + c.phone,
+      'ADR;TYPE=WORK:;;' + c.region + ';;;;',
+      'NOTE:' + SERVICE_TAGS + ' | 비즈비서 시범 샘플(' + phoneTag() + ')',
+      'END:VCARD'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  $('saveContactBtn').addEventListener('click', function(){
+    var blob = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = currentConfig.bizName + '_' + currentConfig.ownerName + '.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast('연락처 파일(.vcf)을 저장했어요. 열면 주소록에 바로 들어가요!');
+  });
+
+  // 명함 공유
+  $('shareCardBtn').addEventListener('click', function(){
+    var c = currentConfig;
+    var shareUrl = '(데모 파일 미리보기)';
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('admin');
+      u.hash = '';
+      if (u.protocol === 'http:' || u.protocol === 'https:') shareUrl = u.toString();
+    } catch (e) { /* ignore */ }
+    var text = [
+      '[디지털 명함] ' + c.bizName,
+      c.ownerName + ' | ' + c.ownerTitle + ' · ' + SERVICE_TAGS,
+      c.region,
+      '예상 견적 1초 계산: ' + shareUrl,
+      '전화: ' + c.phone + ' (' + phoneTag() + ')',
+      '※ 비즈비서 시범 샘플 · 가상 업체입니다.'
+    ].join('\n');
+    copyText(text).then(function(result){
+      if (result === false) toast('공유 문구 복사가 막혀 있어요. 직접 길게 눌러 복사해 주세요.');
+      else toast('명함 정보를 복사했어요. 카카오톡·문자에 붙여넣어 공유해 보세요!');
+    });
+  });
+
+  /* ================= 접수 / 미니 CRM ================= */
+  var memoryLeads = [];
+  function loadLeads(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed;
+    } catch (e) {
+      return memoryLeads.slice();
+    }
+  }
+  function saveLeads(list){
+    memoryLeads = list.slice();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) { /* 저장 불가 시 메모리 유지 */ }
+  }
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function formatShort(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function formatDateKR(ymd){
+    if (!ymd) return '미정';
+    var p = ymd.split('-');
+    if (p.length !== 3) return ymd;
+    return p[0] + '.' + p[1] + '.' + p[2];
+  }
+  var STATUSES = ['신규 접수', '상담 완료', '예약 확정', '작업 완료'];
+
+  function renderCrm(){
+    var leads = loadLeads();
+    var list = $('crmList');
+    list.textContent = '';
+    $('crmCount').textContent = String(leads.length);
+    var adminCount = $('adminCrmCount');
+    if (adminCount) adminCount.textContent = String(leads.length);
+
+    if (leads.length === 0) {
+      // 안내용 예시 카드
+      var ghost = document.createElement('article');
+      ghost.className = 'lead-card ghost';
+      ghost.setAttribute('data-ghost', 'true');
+
+      var top = document.createElement('div');
+      top.className = 'lead-top';
+      var st = document.createElement('span');
+      st.className = 'lead-status';
+      st.textContent = '예시';
+      var tm = document.createElement('span');
+      tm.className = 'lead-time';
+      tm.textContent = '샘플 미리보기';
+      top.appendChild(st); top.appendChild(tm);
+
+      var main = document.createElement('div');
+      main.className = 'lead-main';
+      var nm = document.createElement('span');
+      nm.className = 'lead-name';
+      nm.textContent = '예시 고객';
+      var ph = document.createElement('span');
+      ph.className = 'lead-phone';
+      ph.textContent = '010-0000-0000';
+      main.appendChild(nm); main.appendChild(ph);
+
+      var l1 = document.createElement('div');
+      l1.className = 'lead-line';
+      l1.textContent = '입주청소 32평 · 곰팡이 제거 + 에어컨 청소 · 희망일 2026.12.27';
+      var l2 = document.createElement('div');
+      l2.className = 'lead-quote';
+      l2.textContent = '예상 견적 ';
+      var strong = document.createElement('strong');
+      strong.textContent = '444,000원';
+      l2.appendChild(strong);
+
+      var memo = document.createElement('p');
+      memo.className = 'lead-memo';
+      memo.textContent = '신청 버튼을 누르면 이 자리에 실제 접수 내역이 자동으로 정리돼요.';
+
+      ghost.appendChild(top); ghost.appendChild(main); ghost.appendChild(l1); ghost.appendChild(l2); ghost.appendChild(memo);
+      list.appendChild(ghost);
+      return;
+    }
+
+    leads.forEach(function(lead){
+      var card = document.createElement('article');
+      card.className = 'lead-card';
+      card.setAttribute('data-lead-id', lead.id);
+      card.setAttribute('data-status', lead.status || STATUSES[0]);
+
+      var top = document.createElement('div');
+      top.className = 'lead-top';
+      var st = document.createElement('span');
+      st.className = 'lead-status';
+      st.textContent = lead.status || STATUSES[0];
+      var tm = document.createElement('span');
+      tm.className = 'lead-time';
+      tm.textContent = formatShort(lead.createdAt);
+      top.appendChild(st); top.appendChild(tm);
+
+      var main = document.createElement('div');
+      main.className = 'lead-main';
+      var nm = document.createElement('span');
+      nm.className = 'lead-name';
+      nm.textContent = lead.name;
+      var ph = document.createElement('span');
+      ph.className = 'lead-phone';
+      ph.textContent = lead.phone;
+      main.appendChild(nm); main.appendChild(ph);
+
+      var l1 = document.createElement('div');
+      l1.className = 'lead-line';
+      var optText = (lead.addons && lead.addons.length) ? ' · ' + lead.addons.join(' + ') : '';
+      l1.textContent = lead.serviceName + ' ' + lead.area + '평' + optText + ' · 희망일 ' + formatDateKR(lead.date);
+
+      var l2 = document.createElement('div');
+      l2.className = 'lead-quote';
+      l2.textContent = '예상 견적 ';
+      var strong = document.createElement('strong');
+      strong.textContent = won(lead.total);
+      l2.appendChild(strong);
+
+      card.appendChild(top);
+      card.appendChild(main);
+      card.appendChild(l1);
+      card.appendChild(l2);
+
+      if (lead.memo) {
+        var memo = document.createElement('p');
+        memo.className = 'lead-memo';
+        memo.textContent = lead.memo;
+        card.appendChild(memo);
+      }
+
+      var actions = document.createElement('div');
+      actions.className = 'lead-actions';
+      var sel = document.createElement('select');
+      sel.className = 'lead-status-select';
+      sel.setAttribute('aria-label', lead.name + ' 진행 상태');
+      STATUSES.forEach(function(s){
+        var opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        if ((lead.status || STATUSES[0]) === s) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function(){
+        var all = loadLeads();
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === lead.id) { all[i].status = sel.value; break; }
+        }
+        saveLeads(all);
+        renderCrm();
+        toast('상태를 "' + sel.value + '"로 바꿨어요.');
+      });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'lead-del';
+      del.textContent = '삭제';
+      del.addEventListener('click', function(){
+        var all = loadLeads().filter(function(l){ return l.id !== lead.id; });
+        saveLeads(all);
+        renderCrm();
+        toast('접수 내역을 삭제했어요.');
+      });
+      actions.appendChild(sel);
+      actions.appendChild(del);
+      card.appendChild(actions);
+
+      list.appendChild(card);
+    });
+  }
+
+  // 폼 검증 & 제출
+  var form = $('leadForm');
+  function showFormError(msg, field){
+    var err = $('formError');
+    err.textContent = msg;
+    err.hidden = false;
+    if (field) { field.classList.add('invalid'); field.focus(); }
+  }
+  function clearFormError(){
+    var err = $('formError');
+    err.hidden = true;
+    err.textContent = '';
+    $('leadName').classList.remove('invalid');
+    $('leadPhone').classList.remove('invalid');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearFormError();
+
+    var nameEl = $('leadName'), phoneEl = $('leadPhone'), dateEl = $('leadDate'), memoEl = $('leadMemo');
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+
+    if (name.length < 1) { showFormError('성함을 입력해 주세요.', nameEl); return; }
+    if (!/^0\d{8,10}$/.test(digits)) { showFormError('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요.', phoneEl); return; }
+
+    var q = computeQuote();
+    var lead = {
+      id: 'lead_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      createdAt: new Date().toISOString(),
+      name: name,
+      phone: phone,
+      date: dateEl.value || '',
+      memo: memoEl.value.trim(),
+      serviceKey: q.serviceKey,
+      serviceName: q.serviceName,
+      area: q.area,
+      addons: q.addons,
+      total: q.total,
+      status: STATUSES[0]
+    };
+
+    var leads = loadLeads();
+    leads.unshift(lead);
+    saveLeads(leads);
+
+    form.reset();
+    var d = new Date();
+    var minDate = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    dateEl.setAttribute('min', minDate);
+
+    renderCrm();
+    var details = $('crmDetails');
+    details.open = true;
+    toast('접수 완료! 사장님용 접수 내역에 바로 정리했어요.');
+
+    setTimeout(function(){
+      try { $('crm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { $('crm').scrollIntoView(); }
+    }, 60);
+  });
+
+  $('clearLeadsBtn').addEventListener('click', function(){
+    saveLeads([]);
+    renderCrm();
+    toast('접수 예시를 비웠어요.');
+  });
+
+  /* ================= 사장님 관리 모드 (?admin) ================= */
+  function fillAdminForm(cfg){
+    $('cfgBizName').value = cfg.bizName;
+    $('cfgOwnerName').value = cfg.ownerName;
+    $('cfgOwnerTitle').value = cfg.ownerTitle;
+    $('cfgPhone').value = cfg.phone;
+    $('cfgRegion').value = cfg.region;
+    $('cfgRateMovein').value = cfg.rates.movein;
+    $('cfgRateMove').value = cfg.rates.move;
+    $('cfgRateOffice').value = cfg.rates.office;
+    $('cfgBathExtra').value = cfg.bathExtra;
+    $('cfgVerandaExtra').value = cfg.verandaExtra;
+    $('cfgDiscount').value = cfg.discount;
+    ADDONS.forEach(function(a, i){
+      $('cfgAddonName_' + a.id).value = cfg.addons[i].name;
+      $('cfgAddonPrice_' + a.id).value = cfg.addons[i].price;
+    });
+    $('cfgShowRange').checked = !!cfg.showRange;
+  }
+
+  function adminFieldError(el, msg){
+    toast(msg, 3200);
+    if (el) {
+      el.classList.add('invalid');
+      try { el.focus(); } catch (e) { /* ignore */ }
+      var clearInvalid = function(){ el.classList.remove('invalid'); el.removeEventListener('input', clearInvalid); };
+      el.addEventListener('input', clearInvalid);
+    }
+    return null;
+  }
+
+  function readAdminText(id, label, maxLen){
+    var el = $(id);
+    var v = String(el.value || '').trim();
+    if (!v) return adminFieldError(el, label + ' 값을 입력해 주세요.');
+    return v.slice(0, maxLen);
+  }
+
+  function readAdminNumber(id, label, min, max){
+    var el = $(id);
+    var raw = String(el.value || '').replace(/,/g, '').trim();
+    var n = Number(raw);
+    if (raw === '' || !isFinite(n) || n < min || n > max) {
+      return adminFieldError(el, label + ' 값은 ' + fmt(min) + '~' + fmt(max) + ' 사이 숫자로 입력해 주세요.');
+    }
+    return Math.round(n);
+  }
+
+  function readAdminForm(){
+    var c = cloneDefaults();
+    var v;
+    v = readAdminText('cfgBizName', '상호명', 40); if (v === null) return null; c.bizName = v;
+    v = readAdminText('cfgOwnerName', '대표명', 20); if (v === null) return null; c.ownerName = v;
+    v = readAdminText('cfgOwnerTitle', '직함', 20); if (v === null) return null; c.ownerTitle = v;
+    v = readAdminText('cfgPhone', '대표 번호', 20); if (v === null) return null; c.phone = v;
+    v = readAdminText('cfgRegion', '영업지역', 60); if (v === null) return null; c.region = v;
+    v = readAdminNumber('cfgRateMovein', '입주청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.movein = v;
+    v = readAdminNumber('cfgRateMove', '이사청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.move = v;
+    v = readAdminNumber('cfgRateOffice', '사무실 청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.office = v;
+    v = readAdminNumber('cfgBathExtra', '화장실 추가 단가', 0, 10000000); if (v === null) return null; c.bathExtra = v;
+    v = readAdminNumber('cfgVerandaExtra', '베란다 추가 단가', 0, 10000000); if (v === null) return null; c.verandaExtra = v;
+    v = readAdminNumber('cfgDiscount', '첫 방문 할인 금액', 0, 10000000); if (v === null) return null; c.discount = v;
+    for (var i = 0; i < ADDONS.length; i++) {
+      var aid = ADDONS[i].id;
+      var nm = readAdminText('cfgAddonName_' + aid, '추가 옵션 ' + (i + 1) + ' 이름', 24); if (nm === null) return null;
+      var pr = readAdminNumber('cfgAddonPrice_' + aid, '추가 옵션 ' + (i + 1) + ' 가격', 0, 10000000); if (pr === null) return null;
+      c.addons[i] = { name: nm, price: pr };
+    }
+    c.showRange = !!$('cfgShowRange').checked;
+    return c;
+  }
+
+  function saveAdminAndPreview(){
+    var c = readAdminForm();
+    if (!c) return;
+    currentConfig = c;
+    saveConfig(c);
+    applyConfig();
+    renderQuote();
+    // 저장 후 관리 파라미터를 뺀 고객 화면 주소로 이동해 바로 미리보기
+    var target;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('admin');
+      u.hash = '';
+      target = u.toString();
+    } catch (e) {
+      target = location.pathname;
+    }
+    location.href = target;
+  }
+
+  function resetAdminDefaults(){
+    clearSavedConfig();
+    currentConfig = cloneDefaults();
+    applyConfig();
+    fillAdminForm(currentConfig);
+    renderQuote();
+    toast('예시 기본값으로 복구했어요.');
+  }
+
+  function enterAdminUI(){
+    if (document.body.classList.contains('admin-mode')) return;
+    document.body.classList.add('admin-mode');
+    $('adminPanel').removeAttribute('hidden');
+    fillAdminForm(currentConfig);
+    $('crmDetails').open = true;
+  }
+
+  function initAdmin(){
+    if (isAdminMode()) enterAdminUI();
+    window.addEventListener('hashchange', function(){
+      if (isAdminMode()) enterAdminUI();
+    });
+    $('adminForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      saveAdminAndPreview();
+    });
+    $('adminResetBtn').addEventListener('click', function(){
+      resetAdminDefaults();
+    });
+    var jump = $('adminCrmJump');
+    if (jump) {
+      jump.addEventListener('click', function(e){
+        e.preventDefault();
+        $('crmDetails').open = true;
+        try { $('crm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { $('crm').scrollIntoView(); }
+      });
+    }
+  }
+
+  /* ================= 초기화 ================= */
+  (function init(){
+    // 희망 날짜 최소값 = 오늘
+    var d = new Date();
+    var minDate = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    $('leadDate').setAttribute('min', minDate);
+
+    currentConfig = loadConfig();
+    applyConfig();
+    initAdmin();
+    renderQuote();
+    renderCrm();
+  })();
+})();
+</script>
+</body>
+</html>
