@@ -294,8 +294,12 @@
   .incl-row.excl .incl-k{background:#9a6a2c;}
   .incl-row p{margin:0;color:var(--ink-2);min-width:0;}
   .fine{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
-  .photo-tip{margin:11px 0 0;padding:9px 11px;border-radius:12px;background:var(--mint-2);border:1px dashed #b9dcc6;font-size:11.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
-  .photo-tip b{color:var(--green-deep);font-weight:800;}
+  .photo-tip{margin:11px 0 0;padding:10px 12px;border-radius:12px;background:var(--mint-2);border:1px dashed #b9dcc6;font-size:11.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .photo-tip .pt-line{display:flex;align-items:center;gap:5px;}
+  .photo-tip .pt-title{color:var(--green-deep);font-weight:800;}
+  .photo-tip .pt-desc{display:block;margin-top:2px;font-weight:700;color:var(--ink);}
+  .photo-tip .pt-foot{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #cfe6d8;font-size:11px;color:var(--muted);}
+  .photo-tip .pt-plus{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 3px;margin:0 1px;border-radius:5px;background:var(--green);color:#fff;font-weight:800;font-size:11px;line-height:1;vertical-align:-1px;}
 
   .confirm-box{
     display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 13px;border-radius:14px;
@@ -625,7 +629,7 @@
       <span>하남 · 미사 · 서울 강동구 · 남양주 다산</span>
     </div>
     <div class="trust-row">
-      <span>🕘 월~목 09:00–20:00 · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</span>
+      <span>🕘 월~목 09:00–20:00 · 금 (확인 필요) · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</span>
       <span>📍 경기 하남시 대청로 119-1, 지하1층 112호 · 아파트단지 주차 가능</span>
     </div>
   </header>
@@ -771,7 +775,25 @@
         <textarea id="memoInput" rows="2" maxlength="200" placeholder="예) 3월 입주 예정, 주방 상판 교체 포함"></textarea>
       </div>
 
-      <p class="photo-tip" id="photoTip">📸 문자 상담 시 <b>거실·주방·욕실·현관·베란다 사진이나 평면도</b>를 함께 첨부해 주시면 방문 전 작업환경을 더 정확히 확인할 수 있어요. (선택사항)</p>
+      <div class="field">
+        <span class="field-label" id="budgetLabel">고객 희망 예산 <span>(선택)</span></span>
+        <div class="chip-row" id="budgetChips" role="group" aria-labelledby="budgetLabel"></div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="residenceLabel">현재 거주 상태 <span>(선택)</span></span>
+        <div class="chip-row" id="residenceChips" role="group" aria-labelledby="residenceLabel"></div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="callTimeLabel">통화 가능 시간 <span>(선택)</span></span>
+        <div class="chip-row" id="callTimeChips" role="group" aria-labelledby="callTimeLabel"></div>
+      </div>
+      <p class="fine" style="margin-top:8px">※ 위 항목은 전부 선택사항이에요. 고르지 않아도 상담 신청은 그대로 가능합니다.</p>
+
+      <div class="photo-tip" id="photoTip" aria-live="polite">
+        <span class="pt-line"><span aria-hidden="true">📸</span><b class="pt-title" id="photoTipTitle">사진 촬영 안내</b></span>
+        <span class="pt-desc" id="photoTipDesc">공사 유형을 선택하시면 그에 맞는 촬영 안내가 여기에 표시됩니다.</span>
+        <span class="pt-foot">아래 버튼을 누른 뒤 문자 앱의 <b class="pt-plus">+</b> 버튼으로 사진을 첨부해 주세요. (사진 없이도 상담 가능합니다.)</span>
+      </div>
 
       <a class="btn btn-primary btn-block" id="smsApplyBtn" href="sms:01089878869">💬 문자로 상담 신청하기</a>
       <button type="button" class="btn btn-secondary btn-block" id="copySummaryBtn">📋 상담 내용 복사하기</button>
@@ -785,7 +807,7 @@
     <h3>신한디자인 안내</h3>
     <ul>
       <li>전문 분야: 전체 리모델링 · 부분 수리(주방·욕실·필름·도배·마루·조명) · 화재전문청소 및 화재인테리어 · AS 신속정확</li>
-      <li>영업시간: 월~목 09:00–20:00 · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</li>
+      <li>영업시간: 월~목 09:00–20:00 · 금 (확인 필요) · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</li>
       <li>주소: 경기 하남시 대청로 119-1, 지하1층 112호 (아파트단지 주차 가능)</li>
       <li>주요 시공 지역: 하남 · 미사 · 서울 강동구 · 남양주 다산</li>
     </ul>
@@ -921,6 +943,28 @@
   ];
   var TIMINGS = ['1개월 이내', '2~3개월', '3개월 이후', '미정'];
 
+  /* 고객 선택 입력 3항목 (전부 선택사항 · '선택 안 함' = 미입력) */
+  var BUDGET_OPTIONS = ['선택 안 함', '500만 원 이하', '500만~1,000만', '1,000만~2,000만', '2,000만~3,000만', '3,000만~5,000만', '5,000만~1억', '1억 원 이상', '상담 후 결정'];
+  var RESIDENCE_OPTIONS = ['선택 안 함', '공실', '거주 중', '입주 예정', '미정'];
+  var CALLTIME_OPTIONS = ['선택 안 함', '오전', '오후', '저녁', '문자 선호'];
+  var OPTION_FIELDS = [
+    { box: 'budgetChips', key: 'budget', label: '고객 희망 예산', options: BUDGET_OPTIONS, attr: 'data-budget' },
+    { box: 'residenceChips', key: 'residence', label: '현재 거주 상태', options: RESIDENCE_OPTIONS, attr: 'data-residence' },
+    { box: 'callTimeChips', key: 'callTime', label: '통화 가능 시간', options: CALLTIME_OPTIONS, attr: 'data-calltime' }
+  ];
+
+  /* 부분 수리 범위별 맞춤 사진 촬영 안내 */
+  var PARTIAL_PHOTO = {
+    demo: '철거·확장할 구역',
+    kitchen: '싱크대 상·하부장',
+    bath: '욕실 전체(바닥·벽면)',
+    wall: '도배 벽면·마루',
+    film: '필름 문·문틀',
+    light: '조명·실링팬',
+    sash: '샷시(창호)',
+    tile: '줄눈·타일'
+  };
+
   var DEFAULT_CONFIG = {
     fullRates: {
       value:    { min: 88,  max: 118 },
@@ -955,6 +999,9 @@
     grade: 'standard',
     scope: { full: {}, partial: {}, fire: {} },
     timing: '',
+    budget: '',
+    residence: '',
+    callTime: '',
     confirmed: false
   };
   FULL_SCOPE.forEach(function(it){ state.scope.full[it.id] = true; });
@@ -1164,7 +1211,7 @@
   function buildSummaryText(est){
     if (!est) return '';
     var lines = [];
-    lines.push('[신한디자인] 예산 범위 확인 후 상담 신청');
+    lines.push('[신한디자인 공사 상담 신청]');
     lines.push('');
     lines.push('· 공사 유형: ' + TYPE_NAMES[state.type]);
     lines.push('· 평수: ' + state.pyeong + '평');
@@ -1172,6 +1219,9 @@
     lines.push('· 마감 등급: ' + GRADES[state.grade].name);
     lines.push('· 참고 예산 범위: ' + est.text + ' (현장 확인 전 참고용)');
     lines.push('· 희망 시기: ' + (state.timing || '미정'));
+    if (state.budget) lines.push('· 희망 예산: ' + state.budget);
+    if (state.residence) lines.push('· 현재 거주 상태: ' + state.residence);
+    if (state.callTime) lines.push('· 통화 가능 시간: ' + state.callTime);
     var area = cleanLine($('areaInput').value, 40);
     var memo = cleanLine($('memoInput').value, 200);
     if (area) lines.push('· 지역/아파트: ' + area);
@@ -1179,7 +1229,6 @@
     lines.push('');
     lines.push('※ 위 예산 범위를 확인했으며, 확정 견적은 상담 및 현장 확인 후 안내받겠습니다.');
     lines.push('※ 신한디자인 전자명함에서 보낸 상담입니다: ' + LIVE_URL);
-    lines.push('※ (선택) 현장 사진·평면도가 있으시면 이 문자에 함께 첨부해 보내주세요.');
     return lines.join('\n');
   }
 
@@ -1252,6 +1301,65 @@
       btns[i].classList.toggle('on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+  }
+
+  /* ================= 고객 선택 입력 3항목 (전부 선택사항) ================= */
+  function buildOptionChips(field){
+    var box = $(field.box);
+    if (!box) return;
+    box.textContent = '';
+    field.options.forEach(function(label){
+      var val = (label === '선택 안 함') ? '' : label;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn';
+      b.setAttribute(field.attr, label);
+      b.textContent = label;
+      b.addEventListener('click', function(){
+        // 이미 고른 칩을 다시 누르면 '선택 안 함'(미입력)으로 해제
+        var cur = state[field.key];
+        state[field.key] = (val !== '' && cur === val) ? '' : val;
+        renderOptionChips(field);
+        refreshOutputs();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderOptionChips(field){
+    var btns = document.querySelectorAll('#' + field.box + ' .chip-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var label = btns[i].getAttribute(field.attr);
+      var val = (label === '선택 안 함') ? '' : label;
+      var on = state[field.key] === val;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ================= 맞춤 사진 촬영 안내 (공사 유형·범위에 따라 자동 변경) ================= */
+  function photoTipContent(){
+    if (state.type === 'full') {
+      return { title: '전체 리모델링 사진 촬영 안내', desc: '거실·주방·욕실 전체 사진과 평면도(있을 경우)' };
+    }
+    if (state.type === 'fire') {
+      return { title: '화재전문청소 · 화재인테리어 사진 촬영 안내', desc: '안전이 확인된 장소에서 촬영한 기존 피해·공간 사진' };
+    }
+    if (state.type === 'partial') {
+      var picked = [];
+      PART_ITEMS.forEach(function(it){
+        if (state.scope.partial[it.id] && PARTIAL_PHOTO[it.id]) picked.push(PARTIAL_PHOTO[it.id]);
+      });
+      if (picked.length) return { title: '부분 수리 사진 촬영 안내', desc: picked.join(' / ') + ' 사진' };
+      return { title: '부분 수리 사진 촬영 안내', desc: '고칠 곳을 체크하시면 선택한 범위에 맞는 촬영 안내가 여기에 표시됩니다.' };
+    }
+    return { title: '사진 촬영 안내', desc: '공사 유형을 선택하시면 그에 맞는 촬영 안내가 여기에 표시됩니다.' };
+  }
+  function renderPhotoTip(){
+    var c = photoTipContent();
+    var t = $('photoTipTitle');
+    var d = $('photoTipDesc');
+    if (t) t.textContent = c.title;
+    if (d) d.textContent = c.desc;
   }
 
   /* ================= 렌더: Step 3 범위 체크 ================= */
@@ -1337,8 +1445,8 @@
     var rangeEmpty = $('rangeEmpty');
     var rangeBox = $('rangeBox');
     var cond = $('resultCond');
-    var smsBtn = $('smsApplyBtn');
 
+    renderPhotoTip();
     $('inclText').textContent = currentConfig.includeText;
     $('exclText').textContent = currentConfig.excludeText;
     $('resultNotice').textContent = '※ ' + currentConfig.noticeText;
@@ -1348,7 +1456,7 @@
       rangeBox.setAttribute('hidden', '');
       cond.textContent = state.type && !state.pyeong ? TYPE_NAMES[state.type] + ' · 평수 선택 전' : '1~4단계 선택 전';
       lastRangeText = '';
-      smsBtn.setAttribute('href', 'sms:' + PHONE_TEL);
+      setSmsHrefs();
       buildPrintSheet(null);
       return;
     }
@@ -1360,7 +1468,7 @@
         : '공사 범위를 1개 이상 체크하면 참고 예산 범위가 여기에 표시됩니다.';
       cond.textContent = est.cond || TYPE_NAMES[state.type] + ' · ' + state.pyeong + '평';
       lastRangeText = '';
-      smsBtn.setAttribute('href', 'sms:' + PHONE_TEL);
+      setSmsHrefs();
       buildPrintSheet(null);
       return;
     }
@@ -1397,10 +1505,20 @@
     }
     lastRangeText = est.text;
 
-    // 문자 링크(본문 자동 조합)
-    var summary = buildSummaryText(est);
-    smsBtn.setAttribute('href', 'sms:' + PHONE_TEL + '?body=' + encodeURIComponent(summary));
+    // 문자 링크(본문 자동 조합) — 확인 체크 후 상단·하단·결과 카드 모든 문자 버튼에 같은 본문
+    setSmsHrefs();
     buildPrintSheet(est);
+  }
+
+  function setSmsHrefs(){
+    var est = computeEstimate();
+    var ready = !!(est && !est.incomplete && state.confirmed);
+    var href = 'sms:' + PHONE_TEL + (ready ? '?body=' + encodeURIComponent(buildSummaryText(est)) : '');
+    ['smsBtn', 'smsApplyBtn', 'bbSms'].forEach(function(id){
+      var el = $(id);
+      if (el) el.setAttribute('href', href);
+    });
+    return ready;
   }
 
   /* ================= 인쇄 / PDF 요약 ================= */
@@ -1418,6 +1536,9 @@
       ['공사 범위', est.scopeNames.join(', ')],
       ['참고 예산 범위', '<span class="ps-range">' + esc(est.text) + '</span>'],
       ['희망 공사 시기', state.timing || '미정'],
+      ['희망 예산', state.budget || '미정'],
+      ['현재 거주 상태', state.residence || '미정'],
+      ['통화 가능 시간', state.callTime || '미정'],
       ['지역/아파트명', area || '-'],
       ['메모', memo || '-'],
       ['예산 범위 확인', state.confirmed ? '확인함' : '미확인']
@@ -1461,11 +1582,17 @@
     return est;
   }
 
-  $('smsApplyBtn').addEventListener('click', function(e){
-    var est = computeEstimate();
-    if (!est || est.incomplete) { e.preventDefault(); requireReady(); return; }
-    if (!state.confirmed) { e.preventDefault(); requireReady(); return; }
-    this.setAttribute('href', 'sms:' + PHONE_TEL + '?body=' + encodeURIComponent(buildSummaryText(est)));
+  // 상단·하단·결과 카드 문자 버튼 모두 같은 자동 작성 본문 사용
+  // (확인 체크 전에는 빈 문자로 넘어가지 않게 막고 확인 위치로 안내만 해요.)
+  ['smsBtn', 'smsApplyBtn', 'bbSms'].forEach(function(id){
+    var btn = $(id);
+    if (!btn) return;
+    btn.addEventListener('click', function(e){
+      var est = computeEstimate();
+      if (!est || est.incomplete) { e.preventDefault(); requireReady(); return; }
+      if (!state.confirmed) { e.preventDefault(); requireReady(); return; }
+      this.setAttribute('href', 'sms:' + PHONE_TEL + '?body=' + encodeURIComponent(buildSummaryText(est)));
+    });
   });
 
   $('copySummaryBtn').addEventListener('click', function(){
@@ -1489,10 +1616,8 @@
   // 입력칸·시기 변경 시 요약·인쇄·문자 본문 반영
   function refreshOutputs(){
     var est = computeEstimate();
-    if (est && !est.incomplete) {
-      buildPrintSheet(est);
-      $('smsApplyBtn').setAttribute('href', 'sms:' + PHONE_TEL + '?body=' + encodeURIComponent(buildSummaryText(est)));
-    }
+    if (est && !est.incomplete) buildPrintSheet(est);
+    setSmsHrefs();
   }
   ['areaInput', 'memoInput'].forEach(function(id){
     $(id).addEventListener('input', refreshOutputs);
@@ -1560,6 +1685,7 @@
     }
     var est2 = computeEstimate();
     if (est2 && !est2.incomplete) buildPrintSheet(est2);
+    setSmsHrefs();
   });
 
   /* ================= 원터치 명함 : 연락처 저장 / 공유 ================= */
@@ -1829,6 +1955,7 @@
     currentConfig = loadConfig();
     buildPyeongChips();
     buildTimingChips();
+    OPTION_FIELDS.forEach(function(f){ buildOptionChips(f); renderOptionChips(f); });
     applyConfig();
     renderTypeButtons();
     renderPyeong();
