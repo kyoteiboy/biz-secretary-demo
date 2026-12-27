@@ -420,6 +420,54 @@
   footer .powered{font-size:11.5px;font-weight:700;letter-spacing:-.1px;color:#587571;}
   footer .disclaim{font-size:10px;letter-spacing:-.05px;}
 
+  /* ===== 비즈비서 무료 전자명함 배너 (v2) ===== */
+  .promo-banner{
+    display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;
+    margin-top:4px;padding:14px 16px;border-radius:18px;text-decoration:none;cursor:pointer;font:inherit;
+    background:linear-gradient(135deg,#eaf6f2,#f6fbf9);border:1.5px solid #cfe7de;
+    box-shadow:var(--shadow-sm);
+  }
+  .promo-banner:active{transform:scale(.985);}
+  .promo-banner:visited{color:inherit;}
+  .promo-q{font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.2px;}
+  .promo-cta{font-size:14.5px;font-weight:800;color:var(--teal-deep);letter-spacing:-.25px;}
+  .promo-powered{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.05px;}
+
+  /* ===== 비즈비서 문의·소개 연락처 모달 ===== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(8,34,34,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .modal-backdrop[hidden]{display:none;}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;max-height:calc(100vh - 36px);overflow-y:auto;
+    background:#fff;border-radius:22px;padding:22px 18px 18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.32);border:1px solid rgba(15,118,110,.10);
+  }
+  .modal-close{
+    position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;
+    background:#f1f7f5;color:var(--ink-2);font-size:20px;font-weight:700;line-height:1;
+  }
+  .modal-close:hover{background:#e3f0eb;}
+  .modal-close:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+  .modal-badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+    color:#fff;background:linear-gradient(135deg,#12857c,#0b5f6a);
+    padding:4px 10px;border-radius:999px;letter-spacing:-.1px;
+  }
+  .modal-card h3{margin:10px 0 0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;padding-right:30px;}
+  .modal-desc{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .modal-mail-row{
+    margin-top:13px;padding:12px 13px;border-radius:14px;background:#f2faf7;
+    border:1.5px dashed #a9d6c8;text-align:center;
+  }
+  .modal-mail-k{display:block;font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:-.1px;}
+  .modal-mail{display:block;margin-top:3px;font-size:17px;font-weight:800;color:var(--teal-deep);letter-spacing:-.2px;word-break:break-all;}
+  .modal-notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;}
+  .modal-notes li{position:relative;padding-left:14px;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .modal-notes li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:#9ccfc2;}
+  .modal-notes li b{color:var(--ink-2);font-weight:800;}
+
   /* ===== Toast ===== */
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);
@@ -850,7 +898,7 @@
           </div>
           <div class="field">
             <label for="leadPhone">연락처<span class="req">*</span></label>
-            <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="20">
+            <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20">
           </div>
         </div>
         <div class="field">
@@ -908,10 +956,41 @@
   </section>
 
   <footer>
-    <span class="powered">Powered by 비즈비서 (데모)</span>
+    <button type="button" class="promo-banner" id="bizPromo" aria-label="비즈비서 무료 전자명함 만들기 안내">
+      <span class="promo-q">사장님도 이런 전자명함이 필요하신가요?</span>
+      <span class="promo-cta">무료 전자명함 만들기 →</span>
+      <span class="promo-powered">Powered by 비즈비서</span>
+    </button>
     <span class="disclaim">시범 샘플 · 가상 업체 · 가상 단가 · 실제 상호 아님</span>
     <a class="admin-link" id="adminLink" href="?admin">사장님 관리(?admin)</a>
   </footer>
+</div>
+
+<!-- ============ 비즈비서 문의·소개 연락처 모달 (하단 v2 배너 클릭) ============ -->
+<div class="modal-backdrop" id="bizModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-describedby="bizModalDesc">
+    <button type="button" class="modal-close" id="bizModalClose" aria-label="문의 안내 닫기">×</button>
+    <span class="modal-badge">비즈비서 · 무료 전자명함</span>
+    <h3 id="bizModalTitle">소개·문의 연락처</h3>
+    <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br>메일(<b>kyotei22@gmail.com</b>)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, AI 비서가 직접 전화 또는 메일로 안내드립니다.</p>
+    <div class="modal-mail-row">
+      <span class="modal-mail-k">비즈비서 공식 이메일</span>
+      <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+      이메일로 보내기
+    </a>
+    <button type="button" class="btn btn-secondary btn-block" id="bizModalCopy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      이메일 주소 복사
+    </button>
+    <ul class="modal-notes">
+      <li><b>개인 정보 없이 이메일로 바로 접수</b>돼요. (전화번호·집주소는 필수가 아니에요)</li>
+      <li>보내실 때 <b>업종·상호</b>만 적어 주세요. 원하시면 <b>연락처·편한 시간</b>도 함께 적어 주세요.</li>
+      <li>무료 기본형 전자명함 · 자동견적·전 기기 동기화·문의관리는 유료 선택 기능(10만 원~)</li>
+    </ul>
+  </section>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1354,6 +1433,47 @@
     toast('시범 샘플에서는 카카오톡 채널 대신 이 안내만 보여 드려요. 실제 서비스에선 채널 1:1 상담으로 연결돼요.');
   });
 
+  /* ================= 비즈비서 문의·소개 연락처 모달 ================= */
+  var BIZ_EMAIL = 'kyotei22@gmail.com';
+  var modalLastFocus = null;
+  (function initBizModalMailto(){
+    var a = $('bizModalMailto');
+    if (!a) return;
+    var subject = '[비즈비서] 무료 전자명함 문의';
+    var body = '업종: \n상호: \n연락처(선택): \n편한 시간(선택): \n\n위 업종·상호로 무료 전자명함 문의드립니다.';
+    a.setAttribute('href', 'mailto:' + BIZ_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+  })();
+  function openBizModal(){
+    var m = $('bizModal');
+    if (!m) return;
+    modalLastFocus = document.activeElement;
+    m.removeAttribute('hidden');
+    var closeBtn = $('bizModalClose');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeBizModal(){
+    var m = $('bizModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (modalLastFocus && modalLastFocus.focus) { try { modalLastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  $('bizPromo').addEventListener('click', function(){
+    openBizModal();
+  });
+  $('bizModalClose').addEventListener('click', closeBizModal);
+  $('bizModal').addEventListener('click', function(e){
+    if (e.target === $('bizModal')) closeBizModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeBizModal();
+  });
+  $('bizModalCopy').addEventListener('click', function(){
+    copyText(BIZ_EMAIL).then(function(result){
+      if (result === false) toast('복사가 막혀 있으면 주소를 길게 눌러 직접 복사해 주세요.');
+      else toast('이메일 주소를 복사했어요: ' + BIZ_EMAIL);
+    });
+  });
+
   $('regionBtn').addEventListener('click', function(){
     var panel = $('regionPanel');
     var open = panel.hasAttribute('hidden');
@@ -1618,7 +1738,7 @@
     var digits = phone.replace(/[^0-9]/g, '');
 
     if (name.length < 1) { showFormError('성함을 입력해 주세요.', nameEl); return; }
-    if (!/^0\d{8,10}$/.test(digits)) { showFormError('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요.', phoneEl); return; }
+    if (!/^0\d{8,10}$/.test(digits)) { showFormError('연락처를 010-0000-0000 형식으로 정확히 입력해 주세요.', phoneEl); return; }
 
     var q = computeQuote();
     var lead = {
@@ -1754,6 +1874,7 @@
   }
 
   function resetAdminDefaults(){
+    closeBizModal();
     clearSavedConfig();
     currentConfig = cloneDefaults();
     applyConfig();

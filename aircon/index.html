@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b5f63">
-<title>OO에어컨케어 (샘플) | 에어컨 분해청소 디지털 명함 (비즈비서 시범 샘플)</title>
-<meta name="description" content="OO에어컨케어 에어컨 분해청소 디지털 명함 · 벽걸이·스탠드·투인원·천장형 에어컨 분해청소 예상 견적을 1초 만에 계산해 보세요. (비즈비서 시범 샘플 · 가상 단가)">
+<title>OO클린케어 (샘플) | 에어컨·세탁기 분해청소 디지털 명함 (비즈비서 시범 샘플)</title>
+<meta name="description" content="OO클린케어 에어컨·세탁기 분해청소 디지털 명함 · 벽걸이·스탠드·투인원·천장형 에어컨과 통돌이·드럼 세탁기·건조기·워시타워 분해청소 예상 견적을 1초 만에 계산해 보세요. (비즈비서 시범 샘플 · 가상 단가)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M32 12v40M15 22l34 20M49 22L15 42' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -317,6 +317,41 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
+  /* ===== 비즈비서 문의·소개 연락처 모달 ===== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(8,34,34,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .modal-backdrop[hidden]{display:none;}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;max-height:calc(100vh - 36px);overflow-y:auto;
+    background:#fff;border-radius:22px;padding:22px 18px 18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.32);border:1px solid rgba(15,118,110,.10);
+  }
+  .modal-close{
+    position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;
+    background:#f1f7f5;color:var(--ink-2);font-size:20px;font-weight:700;line-height:1;
+  }
+  .modal-close:hover{background:#e3f0eb;}
+  .modal-close:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+  .modal-badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+    color:#fff;background:linear-gradient(135deg,#12857c,#0b5f6a);
+    padding:4px 10px;border-radius:999px;letter-spacing:-.1px;
+  }
+  .modal-card h3{margin:10px 0 0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;padding-right:30px;}
+  .modal-desc{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .modal-mail-row{
+    margin-top:13px;padding:12px 13px;border-radius:14px;background:#f2faf7;
+    border:1.5px dashed #a9d6c8;text-align:center;
+  }
+  .modal-mail-k{display:block;font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:-.1px;}
+  .modal-mail{display:block;margin-top:3px;font-size:17px;font-weight:800;color:var(--teal-deep);letter-spacing:-.2px;word-break:break-all;}
+  .modal-notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;}
+  .modal-notes li{position:relative;padding-left:14px;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .modal-notes li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:#9ccfc2;}
+  .modal-notes li b{color:var(--ink-2);font-weight:800;}
+
   /* ===== 사장님 관리 모드 (?admin 전용) ===== */
   .admin-panel{
     margin-bottom:14px; padding:16px; border-radius:22px; background:#fff;
@@ -408,7 +443,7 @@
         <h3>업체 기본 정보</h3>
         <div class="field">
           <label for="cfgBizName">상호명</label>
-          <input type="text" id="cfgBizName" maxlength="40" placeholder="예) 한빛에어컨케어">
+          <input type="text" id="cfgBizName" maxlength="40" placeholder="예) 한빛클린케어">
         </div>
         <div class="field-row" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
           <div class="field">
@@ -435,31 +470,47 @@
       </div>
 
       <div class="admin-group">
-        <h3>기종별 단가</h3>
-        <p class="g-note">1대 기준 금액 · 투인원 세트는 1세트(2대) 기준 금액이에요.</p>
+        <h3>에어컨·세탁기 품목별 단가</h3>
+        <p class="g-note">1대 기준 금액 · 투인원 세트는 1세트(2대) 기준 금액이에요. 세탁기·건조기·워시타워도 1대 기준이에요.</p>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_wall" maxlength="28" aria-label="기종 1 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_wall" inputmode="numeric" min="0" step="1000" aria-label="기종 1 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_wall" maxlength="28" aria-label="품목 1 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_wall" inputmode="numeric" min="0" step="1000" aria-label="품목 1 단가"><span>원</span></div>
         </div>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_stand" maxlength="28" aria-label="기종 2 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_stand" inputmode="numeric" min="0" step="1000" aria-label="기종 2 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_stand" maxlength="28" aria-label="품목 2 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_stand" inputmode="numeric" min="0" step="1000" aria-label="품목 2 단가"><span>원</span></div>
         </div>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_standSmart" maxlength="28" aria-label="기종 3 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_standSmart" inputmode="numeric" min="0" step="1000" aria-label="기종 3 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_standSmart" maxlength="28" aria-label="품목 3 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_standSmart" inputmode="numeric" min="0" step="1000" aria-label="품목 3 단가"><span>원</span></div>
         </div>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_twoinone" maxlength="28" aria-label="기종 4 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_twoinone" inputmode="numeric" min="0" step="1000" aria-label="기종 4 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_twoinone" maxlength="28" aria-label="품목 4 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_twoinone" inputmode="numeric" min="0" step="1000" aria-label="품목 4 단가"><span>원</span></div>
         </div>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_ceil1" maxlength="28" aria-label="기종 5 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_ceil1" inputmode="numeric" min="0" step="1000" aria-label="기종 5 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_ceil1" maxlength="28" aria-label="품목 5 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_ceil1" inputmode="numeric" min="0" step="1000" aria-label="품목 5 단가"><span>원</span></div>
         </div>
         <div class="admin-addon-row">
-          <input type="text" id="cfgItemName_ceil4" maxlength="28" aria-label="기종 6 이름">
-          <div class="unit-input"><input type="number" id="cfgItemPrice_ceil4" inputmode="numeric" min="0" step="1000" aria-label="기종 6 단가"><span>원</span></div>
+          <input type="text" id="cfgItemName_ceil4" maxlength="28" aria-label="품목 6 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_ceil4" inputmode="numeric" min="0" step="1000" aria-label="품목 6 단가"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgItemName_washerTop" maxlength="28" aria-label="품목 7 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_washerTop" inputmode="numeric" min="0" step="1000" aria-label="품목 7 단가"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgItemName_washerDrum" maxlength="28" aria-label="품목 8 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_washerDrum" inputmode="numeric" min="0" step="1000" aria-label="품목 8 단가"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgItemName_dryer" maxlength="28" aria-label="품목 9 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_dryer" inputmode="numeric" min="0" step="1000" aria-label="품목 9 단가"><span>원</span></div>
+        </div>
+        <div class="admin-addon-row">
+          <input type="text" id="cfgItemName_washTower" maxlength="28" aria-label="품목 10 이름">
+          <div class="unit-input"><input type="number" id="cfgItemPrice_washTower" inputmode="numeric" min="0" step="1000" aria-label="품목 10 단가"><span>원</span></div>
         </div>
       </div>
 
@@ -483,7 +534,7 @@
           <label for="cfgPctDiscount">3대 이상 할인율</label>
           <div class="unit-input"><input type="number" id="cfgPctDiscount" inputmode="numeric" min="0" max="50" step="1"><span>%</span></div>
         </div>
-        <p class="g-note" style="margin-top:4px;">3대 이상이면 두 할인 중 <b>더 큰 금액 하나만</b> 자동 적용돼요. 할인은 기종 청소 금액 합계에만 적용되고 추가 옵션에는 붙지 않아요.</p>
+        <p class="g-note" style="margin-top:4px;">3대 이상이면 두 할인 중 <b>더 큰 금액 하나만</b> 자동 적용돼요. 할인은 에어컨·세탁기 청소 금액 합계에만 적용되고 추가 옵션에는 붙지 않아요.</p>
       </div>
 
       <div class="admin-group">
@@ -543,15 +594,15 @@
         <svg viewBox="0 0 32 32" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"/><path d="M16 8.5l-2.2 2.2M16 8.5l2.2 2.2M16 23.5l-2.2-2.2M16 23.5l2.2-2.2M9.6 11.4l.2 3M9.6 11.4l3 .7M22.4 20.6l-.2-3M22.4 20.6l-3-.7M22.4 11.4l-.2 3M22.4 11.4l-3 .7M9.6 20.6l.2-3M9.6 20.6l3-.7"/><circle cx="25.6" cy="6.4" r="1.9" fill="#f5b942" stroke="none"/></svg>
       </div>
       <div class="brand-text">
-        <h1 class="brand-name" id="heroBizName">OO에어컨케어 (샘플)</h1>
+        <h1 class="brand-name" id="heroBizName">OO클린케어 (샘플)</h1>
         <div class="brand-role"><b id="heroOwnerName">대표님</b><span class="bar">|</span><span id="heroOwnerTitle">대표</span></div>
       </div>
     </div>
     <div class="chips">
-      <span class="chip chip-key">에어컨 분해청소</span>
+      <span class="chip chip-key">에어컨·세탁기 분해청소</span>
+      <span class="chip">세탁기·건조기</span>
       <span class="chip">실외기 고압세척</span>
       <span class="chip">항균 코팅</span>
-      <span class="chip">천장형·투인원</span>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -559,7 +610,7 @@
     </div>
     <div class="trust-row">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>1초 자동 견적</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>기종별 투명한 단가</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>품목별 투명한 단가</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>현장 확인 후 확정</span>
     </div>
   </header>
@@ -608,11 +659,11 @@
   <section class="section" id="quote">
     <div class="section-head">
       <span class="eyebrow">자동 견적 계산기</span>
-      <h2>에어컨 분해청소 예상 견적</h2>
-      <p>기종과 대수만 고르면 예상 금액이 바로 계산돼요.</p>
+      <h2>에어컨·세탁기 분해청소 예상 견적</h2>
+      <p>에어컨 기종·세탁기 종류와 대수만 고르면 예상 금액이 바로 계산돼요.</p>
     </div>
     <div class="card calc-card">
-      <div class="field-label">기종별 청소 대수</div>
+      <div class="field-label">에어컨·세탁기 종류별 청소 대수</div>
       <p class="calc-hint">＋ － 로 대수를 고르세요 · 투인원 세트는 2대로 계산돼요.</p>
 
       <div class="item-list">
@@ -680,6 +731,51 @@
             <button type="button" class="step-btn" data-item="ceil4" data-delta="-1" aria-label="천장형 4Way 수 줄이기">−</button>
             <output id="itemCount_ceil4" aria-live="polite">0</output>
             <button type="button" class="step-btn" data-item="ceil4" data-delta="1" aria-label="천장형 4Way 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="field-label" style="margin:12px 8px 4px;padding-top:12px;border-top:1px solid #edf4f1;">세탁기·건조기 분해청소</div>
+        <div class="stepper-row" data-item="washerTop">
+          <div class="stepper-info">
+            <div class="stepper-title" id="itemName_washerTop">통돌이 세탁기 (일반)</div>
+            <div class="stepper-sub" id="itemSub_washerTop">1대 80,000원</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-item="washerTop" data-delta="-1" aria-label="통돌이 세탁기 (일반) 수 줄이기">−</button>
+            <output id="itemCount_washerTop" aria-live="polite">0</output>
+            <button type="button" class="step-btn" data-item="washerTop" data-delta="1" aria-label="통돌이 세탁기 (일반) 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-item="washerDrum">
+          <div class="stepper-info">
+            <div class="stepper-title" id="itemName_washerDrum">드럼 세탁기</div>
+            <div class="stepper-sub" id="itemSub_washerDrum">1대 120,000원</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-item="washerDrum" data-delta="-1" aria-label="드럼 세탁기 수 줄이기">−</button>
+            <output id="itemCount_washerDrum" aria-live="polite">0</output>
+            <button type="button" class="step-btn" data-item="washerDrum" data-delta="1" aria-label="드럼 세탁기 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-item="dryer">
+          <div class="stepper-info">
+            <div class="stepper-title" id="itemName_dryer">건조기 분해청소</div>
+            <div class="stepper-sub" id="itemSub_dryer">1대 110,000원</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-item="dryer" data-delta="-1" aria-label="건조기 분해청소 수 줄이기">−</button>
+            <output id="itemCount_dryer" aria-live="polite">0</output>
+            <button type="button" class="step-btn" data-item="dryer" data-delta="1" aria-label="건조기 분해청소 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-item="washTower">
+          <div class="stepper-info">
+            <div class="stepper-title" id="itemName_washTower">워시타워/세트</div>
+            <div class="stepper-sub" id="itemSub_washTower">1대 190,000원</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-item="washTower" data-delta="-1" aria-label="워시타워/세트 수 줄이기">−</button>
+            <output id="itemCount_washTower" aria-live="polite">0</output>
+            <button type="button" class="step-btn" data-item="washTower" data-delta="1" aria-label="워시타워/세트 수 늘리기">+</button>
           </div>
         </div>
       </div>
@@ -756,7 +852,7 @@
     </h3>
     <ul>
       <li>모든 견적은 상담과 현장 조건 확인 후 최종 금액이 확정됩니다.</li>
-      <li>기종(형식)·설치 위치(베란다·실외기 접근성)·오염도에 따라 작업 시간과 비용이 달라질 수 있습니다.</li>
+      <li>기종(형식)·설치 위치(베란다·실외기 접근성·세탁기 설치 형태)·오염도에 따라 작업 시간과 비용이 달라질 수 있습니다.</li>
       <li>표시된 ±5% 범위는 업체가 설정한 참고용 금액입니다.</li>
       <li>예약 확정은 전화 또는 문자 확인 후 완료됩니다.</li>
     </ul>
@@ -773,6 +869,33 @@
   </footer>
 </div>
 
+<!-- ============ 비즈비서 문의·소개 연락처 모달 (하단 v2 배너 클릭) ============ -->
+<div class="modal-backdrop" id="bizModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-describedby="bizModalDesc">
+    <button type="button" class="modal-close" id="bizModalClose" aria-label="문의 안내 닫기">×</button>
+    <span class="modal-badge">비즈비서 · 무료 전자명함</span>
+    <h3 id="bizModalTitle">소개·문의 연락처</h3>
+    <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br>메일(<b>kyotei22@gmail.com</b>)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, AI 비서가 직접 전화 또는 메일로 안내드립니다.</p>
+    <div class="modal-mail-row">
+      <span class="modal-mail-k">비즈비서 공식 이메일</span>
+      <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+      이메일로 보내기
+    </a>
+    <button type="button" class="btn btn-secondary btn-block" id="bizModalCopy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      이메일 주소 복사
+    </button>
+    <ul class="modal-notes">
+      <li><b>개인 정보 없이 이메일로 바로 접수</b>돼요. (전화번호·집주소는 필수가 아니에요)</li>
+      <li>보내실 때 <b>업종·상호</b>만 적어 주세요. 원하시면 <b>연락처·편한 시간</b>도 함께 적어 주세요.</li>
+      <li>무료 기본형 전자명함 · 자동견적·전 기기 동기화·문의관리는 유료 선택 기능(10만 원~)</li>
+    </ul>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -786,7 +909,11 @@
     { id: 'standSmart', name: '스마트/무풍 스탠드',        price: 140000, units: 1 },
     { id: 'twoinone',   name: '투인원 세트(벽걸이+스탠드)', price: 170000, units: 2 },
     { id: 'ceil1',      name: '천장형 1Way',              price: 100000, units: 1 },
-    { id: 'ceil4',      name: '천장형 4Way',              price: 140000, units: 1 }
+    { id: 'ceil4',      name: '천장형 4Way',              price: 140000, units: 1 },
+    { id: 'washerTop',  name: '통돌이 세탁기 (일반)',      price: 80000,  units: 1 },
+    { id: 'washerDrum', name: '드럼 세탁기',              price: 120000, units: 1 },
+    { id: 'dryer',      name: '건조기 분해청소',           price: 110000, units: 1 },
+    { id: 'washTower',  name: '워시타워/세트',             price: 190000, units: 1 }
   ];
   var ADDONS = [
     { id: 'addOutdoor', name: '실외기 고압세척',  price: 30000 },
@@ -802,9 +929,9 @@
   };
   var DEMO_PHONE = '010-0000-0000';
   var CONFIG_KEY = 'biz_aircon_config_v1';
-  var SERVICE_TAGS = '에어컨 분해청소 · 실외기 고압세척 · 항균 코팅';
+  var SERVICE_TAGS = '에어컨·세탁기 분해청소 · 실외기 고압세척 · 항균 코팅';
   var DEFAULT_CONFIG = {
-    bizName: 'OO에어컨케어 (샘플)',
+    bizName: 'OO클린케어 (샘플)',
     ownerName: '대표님',
     ownerTitle: '대표',
     phone: DEMO_PHONE,
@@ -816,7 +943,11 @@
       { name: '스마트/무풍 스탠드',        price: 140000 },
       { name: '투인원 세트(벽걸이+스탠드)', price: 170000 },
       { name: '천장형 1Way',              price: 100000 },
-      { name: '천장형 4Way',              price: 140000 }
+      { name: '천장형 4Way',              price: 140000 },
+      { name: '통돌이 세탁기 (일반)',      price: 80000 },
+      { name: '드럼 세탁기',              price: 120000 },
+      { name: '건조기 분해청소',           price: 110000 },
+      { name: '워시타워/세트',             price: 190000 }
     ],
     discountEnabled: true,
     flatDiscount: 10000,
@@ -1018,7 +1149,7 @@
   }
 
   /* ================= 계산기 상태 ================= */
-  var counts = { wall: 1, stand: 1, standSmart: 0, twoinone: 0, ceil1: 0, ceil4: 0 };
+  var counts = { wall: 1, stand: 1, standSmart: 0, twoinone: 0, ceil1: 0, ceil4: 0, washerTop: 0, washerDrum: 0, dryer: 0, washTower: 0 };
   var currentQuote = null;
 
   var els = {
@@ -1104,7 +1235,7 @@
     if (q.itemRows.length === 0) {
       var empty = document.createElement('div');
       empty.className = 'q-row q-empty';
-      empty.textContent = '기종을 1대 이상 선택해 주세요.';
+      empty.textContent = '에어컨·세탁기를 1대 이상 선택해 주세요.';
       els.quoteRows.appendChild(empty);
     }
     q.itemRows.forEach(function(r){
@@ -1162,7 +1293,7 @@
         els.quoteRange.textContent = '참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RULES.rangePct + '% · 업체 설정 참고용)';
         els.quoteRange.removeAttribute('hidden');
       } else if (q.total <= 0) {
-        els.quoteRange.textContent = '기종을 선택하면 참고용 예상 범위(±' + RULES.rangePct + '%)가 함께 표시돼요.';
+        els.quoteRange.textContent = '에어컨·세탁기를 선택하면 참고용 예상 범위(±' + RULES.rangePct + '%)가 함께 표시돼요.';
         els.quoteRange.removeAttribute('hidden');
       } else {
         els.quoteRange.textContent = '';
@@ -1209,14 +1340,14 @@
     if (!el) return;
     var body = (q && q.total > 0)
       ? buildQuoteText(q)
-      : '에어컨 분해청소 견적 문의드립니다.';
+      : '에어컨·세탁기 분해청소 견적 문의드립니다.';
     el.setAttribute('href', 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(body));
   }
 
   function buildQuoteText(q){
     var c = currentConfig;
     var lines = [];
-    lines.push('[' + c.bizName + ' · 에어컨 분해청소 예상 견적]');
+    lines.push('[' + c.bizName + ' · 에어컨·세탁기 분해청소 예상 견적]');
     lines.push('');
     q.itemRows.forEach(function(r){
       lines.push('• ' + r.label + ': ' + won(r.amount));
@@ -1257,7 +1388,7 @@
 
   $('copyQuoteBtn').addEventListener('click', function(){
     if (!currentQuote || currentQuote.total <= 0) {
-      toast('기종을 먼저 1대 이상 선택해 주세요.');
+      toast('에어컨·세탁기를 먼저 1대 이상 선택해 주세요.');
       return;
     }
     var text = buildQuoteText(currentQuote);
@@ -1297,8 +1428,45 @@
     }
   });
 
+  /* ================= 비즈비서 문의·소개 연락처 모달 ================= */
+  var BIZ_EMAIL = 'kyotei22@gmail.com';
+  var modalLastFocus = null;
+  (function initBizModalMailto(){
+    var a = $('bizModalMailto');
+    if (!a) return;
+    var subject = '[비즈비서] 무료 전자명함 문의';
+    var body = '업종: \n상호: \n연락처(선택): \n편한 시간(선택): \n\n위 업종·상호로 무료 전자명함 문의드립니다.';
+    a.setAttribute('href', 'mailto:' + BIZ_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+  })();
+  function openBizModal(){
+    var m = $('bizModal');
+    if (!m) return;
+    modalLastFocus = document.activeElement;
+    m.removeAttribute('hidden');
+    var closeBtn = $('bizModalClose');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeBizModal(){
+    var m = $('bizModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (modalLastFocus && modalLastFocus.focus) { try { modalLastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
   $('bizPromo').addEventListener('click', function(){
-    toast('비즈비서 무료 전자명함 문의는 이 링크를 보내드린 카톡 대화에 편하게 남겨 주세요 :)', 3600);
+    openBizModal();
+  });
+  $('bizModalClose').addEventListener('click', closeBizModal);
+  $('bizModal').addEventListener('click', function(e){
+    if (e.target === $('bizModal')) closeBizModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeBizModal();
+  });
+  $('bizModalCopy').addEventListener('click', function(){
+    copyText(BIZ_EMAIL).then(function(result){
+      if (result === false) toast('복사가 막혀 있으면 주소를 길게 눌러 직접 복사해 주세요.');
+      else toast('이메일 주소를 복사했어요: ' + BIZ_EMAIL);
+    });
   });
 
   $('regionBtn').addEventListener('click', function(){
@@ -1444,8 +1612,8 @@
     v = readAdminKakaoUrl(); if (v === null) return null; c.kakaoUrl = v;
     for (var i = 0; i < ITEMS.length; i++) {
       var iid = ITEMS[i].id;
-      var nm = readAdminText('cfgItemName_' + iid, '기종 ' + (i + 1) + ' 이름', 28); if (nm === null) return null;
-      var pr = readAdminNumber('cfgItemPrice_' + iid, '기종 ' + (i + 1) + ' 단가', RULES.priceMin, RULES.priceMax); if (pr === null) return null;
+      var nm = readAdminText('cfgItemName_' + iid, '품목 ' + (i + 1) + ' 이름', 28); if (nm === null) return null;
+      var pr = readAdminNumber('cfgItemPrice_' + iid, '품목 ' + (i + 1) + ' 단가', RULES.priceMin, RULES.priceMax); if (pr === null) return null;
       c.items[i] = { name: nm, price: pr };
     }
     c.discountEnabled = !!$('cfgDiscountEnabled').checked;
@@ -1482,6 +1650,7 @@
   }
 
   function resetAdminDefaults(){
+    closeBizModal();
     clearSavedConfig();
     currentConfig = cloneDefaults();
     applyConfig();
