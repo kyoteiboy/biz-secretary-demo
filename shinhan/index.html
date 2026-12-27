@@ -88,12 +88,19 @@
   .brand-slogan{margin:4px 0 0;font-size:13.5px;color:rgba(255,255,255,.92);letter-spacing:.1px;}
   .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chip{
-    font-size:11.5px;font-weight:600;letter-spacing:-.1px;
-    padding:5px 9px;border-radius:9px;
+    appearance:none;-webkit-appearance:none;margin:0;
+    font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:-.1px;line-height:1.35;
+    padding:5px 9px;border-radius:9px;text-align:center;
     background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.15);
-    color:#f2fff7;
+    color:#f2fff7;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,transform .12s ease,box-shadow .15s ease;
   }
+  .chip:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.42);}
+  .chip:active{transform:scale(.96);}
+  .chip:focus-visible{outline:3px solid rgba(255,255,255,.82);outline-offset:2px;}
   .chip.chip-key{background:#ffffff;color:var(--green-deep);border-color:#fff;}
+  .chip.chip-key:hover{background:#eafff2;border-color:#fff;}
+  .chip.chip-key:focus-visible{outline-color:#9df0be;}
   .region-line{position:relative;display:flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.94);}
   .region-line svg{width:14px;height:14px;flex:none;opacity:.9;}
   .trust-row{
@@ -366,6 +373,12 @@
   .notice ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;}
   .notice li{position:relative;padding-left:14px;font-size:11.5px;color:var(--ink-2);line-height:1.55;}
   .notice li::before{content:"";position:absolute;left:3px;top:7px;width:5px;height:5px;border-radius:50%;background:#5ea77a;}
+  .notice.is-flash{border-color:var(--green);background:#f3faf5;animation:noticeFlash 1.8s ease;}
+  @keyframes noticeFlash{
+    0%{box-shadow:0 0 0 0 rgba(27,107,58,.42);}
+    28%{box-shadow:0 0 0 7px rgba(27,107,58,.16);}
+    100%{box-shadow:var(--shadow-sm);}
+  }
 
   /* ===== Footer / promo ===== */
   .promo-banner{
@@ -618,11 +631,11 @@
         <p class="brand-slogan">당신의 품격을 지킵니다</p>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip chip-key">전체 리모델링</span>
-      <span class="chip">부분 수리</span>
-      <span class="chip">화재전문청소 · 화재인테리어</span>
-      <span class="chip">AS 신속정확</span>
+    <div class="chips" role="group" aria-label="공사 유형 빠른 선택 · 업체 안내">
+      <button type="button" class="chip chip-key" data-chip="full" aria-pressed="false">전체 리모델링</button>
+      <button type="button" class="chip" data-chip="partial" aria-pressed="false">부분 수리</button>
+      <button type="button" class="chip" data-chip="fire" aria-pressed="false">화재전문청소 · 화재인테리어</button>
+      <button type="button" class="chip" data-chip="notice">AS 신속정확</button>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1273,6 +1286,15 @@
       btns[i].classList.toggle('on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    /* 상단 히어로 배지 — 선택한 유형을 흰색(chip-key)으로 강조, 선택 전에는 첫 배지만 강조 */
+    var chips = document.querySelectorAll('.chips .chip[data-chip]');
+    for (var j = 0; j < chips.length; j++) {
+      var ck = chips[j].getAttribute('data-chip');
+      if (ck === 'notice') continue;
+      var cOn = ck === state.type;
+      chips[j].setAttribute('aria-pressed', cOn ? 'true' : 'false');
+      chips[j].classList.toggle('chip-key', cOn || (!state.type && j === 0));
+    }
   }
 
   function buildPyeongChips(){
@@ -1681,6 +1703,35 @@
   });
 
   /* ================= 이벤트: 1~4단계 ================= */
+  var heroFlashTimer = null;
+  function scrollToTarget(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (e) { el.scrollIntoView(); }
+  }
+  function selectTypeFromHero(type){
+    /* 기존 공사 유형 버튼 클릭 로직 재사용 — state.type·범위·사진안내·결과가 모두 갱신됨 */
+    var typeBtn = document.querySelector('.type-btn[data-type="' + type + '"]');
+    if (typeBtn) typeBtn.click();
+    scrollToTarget($('step2'), 'start');
+  }
+  function flashNoticeSection(){
+    var box = document.querySelector('.notice');
+    if (!box) return;
+    scrollToTarget(box, 'center');
+    box.classList.remove('is-flash');
+    void box.offsetWidth;
+    box.classList.add('is-flash');
+    if (heroFlashTimer) clearTimeout(heroFlashTimer);
+    heroFlashTimer = setTimeout(function(){ box.classList.remove('is-flash'); }, 1900);
+  }
+  document.querySelectorAll('.chips .chip[data-chip]').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var act = chip.getAttribute('data-chip');
+      if (act === 'full' || act === 'partial' || act === 'fire') selectTypeFromHero(act);
+      else if (act === 'notice') flashNoticeSection();
+    });
+  });
   document.querySelectorAll('.type-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
       state.type = btn.getAttribute('data-type');
