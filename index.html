@@ -559,6 +559,73 @@
     *{transition:none!important;scroll-behavior:auto!important;}
   }
 </style>
+
+<style id="v11-css">
+/* ================= V1.1 공통 UI (서버비 0원 정적 기능) ================= */
+body{padding-bottom:88px;}
+#toast{bottom:98px;}
+.v11-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px;}
+.v11-quick-note{width:100%;margin:0 2px 1px;font-size:11px;font-weight:700;color:var(--muted,#6b8481);letter-spacing:-.1px;}
+.v11-quick-btn{border:1.5px solid #cfe7de;background:#fff;color:var(--teal-deep,#0b5f63);font-weight:800;font-size:12px;letter-spacing:-.2px;padding:8px 11px;border-radius:999px;min-height:36px;box-shadow:0 2px 6px rgba(10,60,60,.05);}
+.v11-quick-btn:active{transform:scale(.97);}
+.v11-quick-btn.is-example{background:var(--mint,#eaf6f2);}
+.v11-quick-btn.is-reset{margin-left:auto;color:#7a4a12;border-color:#f0d9b5;background:#fff8ee;}
+.v11-cat-tabs{display:flex;gap:6px;margin:0 0 8px;}
+.v11-cat-tab{flex:1;min-height:38px;border-radius:12px;border:1.5px solid #cfe7de;background:#fff;font-size:12px;font-weight:800;color:#3d5a57;padding:4px 6px;letter-spacing:-.2px;}
+.v11-cat-tab.on{background:#0f766e;color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(15,118,110,.22);}
+.stepper-row[hidden],.item-list .field-label[hidden]{display:none!important;}
+.v11-extra-btns{display:grid;gap:6px;margin:10px 2px 2px;}
+.v11-extra-btn{min-height:42px;border-radius:12px;border:1.5px dashed #b9dfd2;background:#f7fbfa;color:#0b5f63;font-size:12px;font-weight:800;padding:6px 10px;letter-spacing:-.2px;}
+.v11-extra-btn:active{transform:scale(.98);}
+.v11-addon-step{display:inline-flex;align-items:center;gap:2px;margin-top:4px;background:#eaf6f2;border-radius:9px;padding:2px;width:max-content;}
+.v11-addon-step[hidden]{display:none;}
+.v11-addon-step button{width:26px;height:26px;border-radius:7px;border:0;background:#fff;color:#0b5f63;font-size:15px;font-weight:800;line-height:1;padding:0;}
+.v11-addon-step button:disabled{opacity:.35;}
+.v11-addon-step output{min-width:22px;text-align:center;font-size:12.5px;font-weight:800;color:#0b5f63;}
+.v11-costinfo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#f5faf8;border:1px solid #e1efe9;font-size:11.5px;color:#3d5a57;line-height:1.6;letter-spacing:-.1px;}
+.v11-costinfo b{color:#0b5f63;font-weight:800;}
+.v11-costinfo .v11-minwarn{display:block;margin-top:4px;color:#b45309;font-weight:700;}
+.v11-range-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 12px;border-radius:14px;border:1px dashed #cfe7de;background:#fff;font-size:12px;font-weight:800;color:#3d5a57;letter-spacing:-.1px;}
+.v11-range-row select{min-height:36px;border:1.5px solid #cfe7de;border-radius:10px;padding:4px 8px;font-weight:800;background:#fff;color:#0b5f63;}
+.v11-print-btn{margin-top:8px;}
+.v11-term-help{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:5px;border-radius:50%;border:1.5px solid #9fd4c6;background:#fff;color:#0b5f63;font-size:11px;font-weight:800;line-height:1;vertical-align:middle;padding:0;}
+.v11-term-help:active{transform:scale(.95);}
+.v11-bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-width:440px;margin:0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dcebe5;box-shadow:0 -8px 24px rgba(10,60,60,.12);}
+.v11-bb-btn{display:flex;align-items:center;justify-content:center;gap:3px;min-height:46px;border-radius:14px;border:1.5px solid #cfe7de;background:#fff;color:#0b5f63;font-size:12.5px;font-weight:800;text-decoration:none;padding:4px 4px;letter-spacing:-.4px;white-space:nowrap;}
+.v11-bb-btn.primary{background:linear-gradient(135deg,#12857c,#0b5f6a);color:#fff;border-color:transparent;}
+.v11-bb-btn:active{transform:scale(.98);}
+.v11-modal-backdrop{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:18px;background:rgba(8,35,38,.55);}
+.v11-modal-backdrop[hidden]{display:none;}
+.v11-modal-card{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;max-height:88vh;overflow:auto;}
+.v11-modal-card h3{margin:0 0 8px;padding-right:30px;font-size:17px;font-weight:800;letter-spacing:-.4px;color:#12302e;line-height:1.35;}
+.v11-modal-card p{margin:0 0 12px;font-size:13px;line-height:1.65;color:#3d5a57;letter-spacing:-.1px;}
+.v11-modal-card .v11-modal-close{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:0;background:#eef5f2;color:#3d5a57;font-size:18px;font-weight:700;line-height:1;}
+.v11-modal-btns{display:grid;gap:8px;}
+.v11-modal-ok{width:100%;min-height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#12857c,#0b5f6a);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.v11-modal-sub{width:100%;min-height:44px;border-radius:14px;border:1.5px solid #cfe7de;background:#fff;color:#0b5f63;font-size:13px;font-weight:800;padding:6px 10px;}
+.admin-row select{min-height:40px;border:1.5px solid #d5eae2;border-radius:12px;padding:6px 10px;font-weight:700;background:#fff;color:#12302e;}
+.v11-print-sheet{display:none;}
+@media print{
+  @page{size:A4;margin:14mm 12mm;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;font-size:12px!important;color:#111!important;line-height:1.5;}
+  body > *{display:none!important;}
+  #v11PrintSheet{display:block!important;position:static!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;color:#111!important;}
+  #v11PrintSheet .ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:12px;}
+  #v11PrintSheet h1{margin:0;font-size:21px;letter-spacing:-.3px;color:#0b5f63;font-weight:800;}
+  #v11PrintSheet .ps-sub{margin-top:4px;font-size:11px;color:#333;}
+  #v11PrintSheet .ps-title{font-size:13px;font-weight:800;text-align:right;white-space:nowrap;}
+  #v11PrintSheet .ps-title small{display:block;margin-top:2px;font-size:10px;font-weight:600;color:#555;}
+  #v11PrintSheet table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px;}
+  #v11PrintSheet th,#v11PrintSheet td{border:1px solid #b9c4c2;padding:7px 8px;text-align:left;vertical-align:top;}
+  #v11PrintSheet th{background:#f1f7f5;font-weight:800;color:#0b5f63;}
+  #v11PrintSheet td.num,#v11PrintSheet th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  #v11PrintSheet tr.disc td{color:#0b5f63;}
+  #v11PrintSheet .ps-total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border:1.5px solid #0f766e;border-radius:8px;font-size:15px;font-weight:800;color:#0b5f63;}
+  #v11PrintSheet .ps-info{margin-top:8px;font-size:10.5px;color:#333;line-height:1.6;}
+  #v11PrintSheet .ps-note{margin-top:10px;font-size:10px;color:#555;line-height:1.6;white-space:pre-line;}
+  #v11PrintSheet .ps-foot{margin-top:16px;padding-top:8px;border-top:1px solid #bbb;font-size:10px;color:#666;display:flex;justify-content:space-between;gap:8px;}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -594,6 +661,10 @@
         <div class="field">
           <label for="cfgRegion">영업지역</label>
           <input type="text" id="cfgRegion" maxlength="60" placeholder="예) 경기·서울 전 지역 출장 가능">
+        </div>
+        <div class="field">
+          <label for="cfgKakaoUrl">카카오톡 채널 주소 (선택)</label>
+          <input type="url" id="cfgKakaoUrl" maxlength="120" inputmode="url" placeholder="예) https://pf.kakao.com/_xxxxxxxx">
         </div>
       </div>
 
@@ -649,18 +720,29 @@
         </div>
       </div>
 
-      <div class="admin-group">
-        <h3>표시 설정</h3>
-        <label class="admin-toggle-row" for="cfgShowRange">
-          <span>
-            <span class="t">예상 가격 범위(±5%) 표시</span>
-            <span class="s">최종 견적 아래에 현장 상태 기준 예상 범위를 함께 보여 줘요.</span>
-          </span>
-          <span class="switch switch-teal">
-            <input type="checkbox" id="cfgShowRange" aria-label="예상 가격 범위(±5%) 표시">
-            <span class="slider"></span>
-          </span>
-        </label>
+      <div class="admin-group" id="v11AdminGroup">
+        <h3>V1.1 비용 안내 · 오차 범위 설정</h3>
+        <div class="field">
+          <label for="cfgVatText">부가세 안내 문구</label>
+          <input type="text" id="cfgVatText" maxlength="30" placeholder="예) 부가세 포함">
+        </div>
+        <div class="field">
+          <label for="cfgTravelText">출장비 안내 문구</label>
+          <input type="text" id="cfgTravelText" maxlength="40" placeholder="예) 출장비 무료 (서울·경기)">
+        </div>
+        <div class="admin-row">
+          <label for="cfgMinJob">최소 시공비</label>
+          <div class="unit-input"><input type="number" id="cfgMinJob" inputmode="numeric" min="0" step="10000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="cfgWarrantyText">보증 / A/S 안내 문구</label>
+          <input type="text" id="cfgWarrantyText" maxlength="60" placeholder="예) 시공 후 1년 A/S 보증">
+        </div>
+        <div class="admin-row">
+          <label for="cfgRangePct">오차 범위 기본값</label>
+          <select id="cfgRangePct" aria-label="오차 범위 기본값"><option value="5">±5%</option><option value="10">±10%</option><option value="15">±15%</option><option value="20">±20%</option><option value="0">미표시</option></select>
+        </div>
+        <p class="g-note" style="margin-top:4px;">고객 화면의 견적 아래에 <b>부가세 · 출장비 · 최소 시공비 · 보증/AS · 오차 범위</b>가 한 줄로 표시돼요. ‘미표시’를 고르면 범위 표시가 꺼져요.</p>
       </div>
 
       <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">
@@ -722,7 +804,7 @@
       </a>
       <button type="button" class="qa-btn" id="kakaoBtn">
         <span class="qa-ic ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
-        <span class="qa-txt"><span class="qa-title">카카오톡 상담</span><span class="qa-sub">채널 1:1 상담</span></span>
+        <span class="qa-txt"><span class="qa-title">카카오톡 상담</span><span class="qa-sub" id="kakaoSub">채널 1:1 상담</span></span>
       </button>
       <button type="button" class="qa-btn" id="regionBtn" aria-expanded="false" aria-controls="regionPanel">
         <span class="qa-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
@@ -758,6 +840,7 @@
     </div>
     <div class="card calc-card">
       <div class="field-label" id="serviceLabel">청소 종류</div>
+      <div class="v11-quick" id="v11Quick" role="group" aria-label="빠른 패키지와 예시 견적"></div>
       <div class="segmented" role="radiogroup" aria-labelledby="serviceLabel">
         <button type="button" class="seg-item active" role="radio" aria-checked="true" data-service="movein">
           <span class="seg-name">입주청소</span><span class="seg-rate">평당 12,000원</span>
@@ -774,21 +857,21 @@
       <div class="area-block">
         <div class="area-head">
           <div class="field-label" style="margin:0">면적</div>
-          <div class="area-readout" aria-live="polite"><output id="areaOut">32</output><span class="unit">평</span></div>
+          <div class="area-readout" aria-live="polite"><output id="areaOut">0</output><span class="unit">평</span></div>
         </div>
-        <input type="range" id="areaRange" min="10" max="60" step="1" value="32" aria-label="면적(평)" style="--pct:44%">
+        <input type="range" id="areaRange" min="10" max="60" step="1" value="10" aria-label="면적(평)" style="--pct:0%">
         <div class="range-scale"><span>10평</span><span>60평</span></div>
         <div class="area-controls">
           <button type="button" class="step-btn" id="areaMinus" aria-label="면적 1평 줄이기">−</button>
           <div class="area-num-wrap">
-            <input type="number" id="areaInput" min="10" max="60" step="1" value="32" inputmode="numeric" aria-label="면적 직접 입력(평)">
+            <input type="number" id="areaInput" min="10" max="60" step="1" value="" placeholder="0" inputmode="numeric" aria-label="면적 직접 입력(평)">
             <span>평</span>
           </div>
           <button type="button" class="step-btn" id="areaPlus" aria-label="면적 1평 늘리기">+</button>
         </div>
         <div class="preset-row" aria-label="면적 빠른 선택">
           <button type="button" class="chip-btn" data-area="24">24평</button>
-          <button type="button" class="chip-btn on" data-area="32">32평</button>
+          <button type="button" class="chip-btn" data-area="32">32평</button>
           <button type="button" class="chip-btn" data-area="42">42평</button>
           <button type="button" class="chip-btn" data-area="54">54평</button>
         </div>
@@ -824,14 +907,14 @@
       <div class="addon-label">추가 옵션</div>
       <div class="addons-grid">
         <label class="addon">
-          <input type="checkbox" id="addMold" checked>
+          <input type="checkbox" id="addMold">
           <span class="addon-box">
             <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
             <span class="addon-txt"><span class="addon-name" id="addonName_addMold">곰팡이 제거</span><span class="addon-price" id="addonPrice_addMold">+30,000원</span></span>
           </span>
         </label>
         <label class="addon">
-          <input type="checkbox" id="addAc" checked>
+          <input type="checkbox" id="addAc">
           <span class="addon-box">
             <span class="addon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
             <span class="addon-txt"><span class="addon-name" id="addonName_addAc">에어컨 청소</span><span class="addon-price" id="addonPrice_addAc">+50,000원</span></span>
@@ -860,19 +943,27 @@
           <span class="s" id="discountSub">신규 고객 1회 적용 · -20,000원</span>
         </span>
         <span class="switch">
-          <input type="checkbox" id="discount" checked aria-label="첫 방문 할인 적용">
+          <input type="checkbox" id="discount" aria-label="첫 방문 할인 적용">
           <span class="slider"></span>
         </span>
       </label>
 
+      <!-- V1.1 비용 안내 + 오차 범위 선택 -->
+      <div class="v11-costinfo" id="v11CostInfo" aria-live="polite"></div>
+      <div class="v11-range-row">
+        <label for="v11RangeSelect">오차 범위 표시</label>
+        <select id="v11RangeSelect" aria-label="오차 범위 선택">
+          <option value="5">±5%</option><option value="10">±10%</option><option value="15">±15%</option><option value="20">±20%</option><option value="0">미표시</option>
+        </select>
+      </div>
       <!-- 견적 표 -->
       <div class="quote-table" aria-live="polite" aria-atomic="true">
         <div id="quoteRows"></div>
         <div class="q-total">
           <span class="lbl">최종 예상 견적</span>
-          <strong id="totalOut" data-total="444000">444,000원</strong>
+          <strong id="totalOut" data-total="0">0원</strong>
         </div>
-        <div class="q-range" id="quoteRange">현장 상태 기준 예상 범위: 421,800원 ~ 466,200원 (±5%)</div>
+        <div class="q-range" id="quoteRange">평수를 선택하면 현장 상태 기준 예상 범위가 함께 표시돼요.</div>
       </div>
       <p class="fine">※ 시범 샘플 · 가상 단가 기준이며, 실제 금액은 현장 조건 확인 후 확정됩니다.</p>
 
@@ -884,6 +975,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
         이 견적 그대로 문자 보내기
       </a>
+      <button type="button" id="printQuoteBtn" class="btn btn-secondary btn-block v11-print-btn">🖨 예상 견적서 인쇄 / PDF 저장</button>
     </div>
   </section>
 
@@ -897,8 +989,8 @@
     <div class="card">
       <form id="leadForm" novalidate>
         <div class="form-quote-chip" id="formQuoteChip">
-          <span id="formQuoteLabel">입주청소 32평</span>
-          <strong id="formQuoteTotal">444,000원</strong>
+          <span id="formQuoteLabel">평수를 선택해 주세요</span>
+          <strong id="formQuoteTotal">0원</strong>
         </div>
         <div class="field-row">
           <div class="field">
@@ -981,7 +1073,7 @@
     <button type="button" class="modal-close" id="bizModalClose" aria-label="문의 안내 닫기">×</button>
     <span class="modal-badge">비즈비서 · 무료 전자명함</span>
     <h3 id="bizModalTitle">소개·문의 연락처</h3>
-    <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br>메일(<b>kyotei22@gmail.com</b>)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, AI 비서가 직접 전화 또는 메일로 안내드립니다.</p>
+    <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br>메일(<b>kyotei22@gmail.com</b>)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, 사용설명서를 이메일로 보내드리고 추가 문의는 담당자가 안내해 드립니다.</p>
     <div class="modal-mail-row">
       <span class="modal-mail-k">비즈비서 공식 이메일</span>
       <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
@@ -997,10 +1089,31 @@
     <ul class="modal-notes">
       <li><b>개인 정보 없이 이메일로 바로 접수</b>돼요. (전화번호·집주소는 필수가 아니에요)</li>
       <li>보내실 때 <b>업종·상호</b>만 적어 주세요. 원하시면 <b>연락처·편한 시간</b>도 함께 적어 주세요.</li>
-      <li>무료 기본형 전자명함 · 자동견적·전 기기 동기화·문의관리는 유료 선택 기능(10만 원~)</li>
+      <li>업종별 선착순 3곳(총 12곳) <b>초기 사례 무료 제작</b> · 전 기기 동기화·CRM·AI 상담은 유료 선택 기능</li>
     </ul>
   </section>
 </div>
+
+
+<!-- ============ V1.1 모바일 하단 고정 바 ============ -->
+<nav class="v11-bottom-bar" id="v11BottomBar" aria-label="전화 상담 · 카톡 · 견적 신청">
+  <button type="button" class="v11-bb-btn" id="v11BbCall">📞 전화 상담</button>
+  <button type="button" class="v11-bb-btn" id="v11BbKakao">💬 카톡</button>
+  <button type="button" class="v11-bb-btn primary" id="v11BbApply">📅 견적 신청</button>
+</nav>
+
+<!-- ============ V1.1 안내 모달 (전문용어 · 예시번호 안내 · 사진상담 · 대량견적) ============ -->
+<div class="v11-modal-backdrop" id="v11InfoModal" hidden>
+  <section class="v11-modal-card" role="dialog" aria-modal="true" aria-labelledby="v11InfoTitle" aria-describedby="v11InfoBody">
+    <button type="button" class="v11-modal-close" id="v11InfoClose" aria-label="안내 닫기">×</button>
+    <h3 id="v11InfoTitle">안내</h3>
+    <p id="v11InfoBody"></p>
+    <div class="v11-modal-btns" id="v11InfoBtns"></div>
+  </section>
+</div>
+
+<!-- ============ V1.1 브라우저 인쇄/PDF 전용 견적서 ============ -->
+<div class="v11-print-sheet" id="v11PrintSheet" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1047,7 +1160,13 @@
       { name: '주방 후드 집중', price: 30000 }
     ],
     discount: 20000,
-    showRange: true
+    showRange: true,
+    kakaoUrl: '',
+    vatText: '부가세 포함',
+    travelText: '출장비 무료 (경기·서울)',
+    minJob: 250000,
+    warrantyText: '시공 후 7일 하자 보증',
+    rangePct: 5
   };
   var currentConfig = null;
 
@@ -1098,7 +1217,17 @@
       }
     }
     out.discount = numOr(raw.discount, def.discount);
-    if (typeof raw.showRange === 'boolean') out.showRange = raw.showRange;
+    out.kakaoUrl = strOr(raw.kakaoUrl, '', 120);
+    out.vatText = strOr(raw.vatText, def.vatText, 30);
+    out.travelText = strOr(raw.travelText, def.travelText, 40);
+    out.minJob = numOr(raw.minJob, def.minJob);
+    out.warrantyText = strOr(raw.warrantyText, def.warrantyText, 60);
+    var v11Allowed = [0, 5, 10, 15, 20];
+    var v11rp = (raw.rangePct === undefined || raw.rangePct === null)
+      ? (raw.showRange === false ? 0 : def.rangePct) : Number(raw.rangePct);
+    if (v11Allowed.indexOf(v11rp) < 0) v11rp = def.rangePct;
+    out.rangePct = v11rp;
+    out.showRange = v11rp > 0;
     return out;
   }
   function loadConfig(){
@@ -1140,6 +1269,7 @@
 
   function applyConfig(){
     var c = currentConfig;
+    RANGE_PCT = c.showRange ? c.rangePct : 0;
     SERVICES.movein.rate = c.rates.movein;
     SERVICES.move.rate = c.rates.move;
     SERVICES.office.rate = c.rates.office;
@@ -1180,6 +1310,7 @@
     callSub.textContent = c.phone;
     callSub.appendChild(document.createElement('br'));
     callSub.appendChild(document.createTextNode('(' + phoneTag() + ')'));
+    var kSub = $('kakaoSub'); if (kSub) kSub.textContent = hasKakao() ? '채널 1:1 상담' : '채널 주소 미등록';
   }
 
   var toastTimer = null;
@@ -1215,7 +1346,7 @@
   /* ================= 계산기 상태 ================= */
   var state = {
     service: 'movein',
-    area: RULES.areaDefault,
+    area: 0,
     bath: RULES.bathDefault,
     veranda: RULES.verandaDefault
   };
@@ -1235,6 +1366,10 @@
   function computeQuote(){
     var svc = SERVICES[state.service];
     var rows = [];
+    if (!(state.area > 0)) {
+      return { serviceKey: state.service, serviceName: svc.name, rate: svc.rate, area: 0,
+        bath: state.bath, veranda: state.veranda, addons: [], discount: false, rows: [], total: 0 };
+    }
     var base = state.area * svc.rate;
     rows.push({ key: 'base', label: svc.name + ' ' + state.area + '평 × ' + fmt(svc.rate) + '원', amount: base });
 
@@ -1276,6 +1411,12 @@
 
     // 항목별 표
     els.quoteRows.textContent = '';
+    if (q.rows.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'q-row q-empty';
+      empty.textContent = '청소 종류와 평수를 선택하면 예상 견적이 바로 계산돼요.';
+      els.quoteRows.appendChild(empty);
+    }
     q.rows.forEach(function(r){
       var row = document.createElement('div');
       row.className = 'q-row' + (r.amount < 0 ? ' is-discount' : '');
@@ -1298,9 +1439,12 @@
     // 현장 상태 기준 예상 범위 (±5%)
     var rangeEl = $('quoteRange');
     if (rangeEl) {
-      if (currentConfig && currentConfig.showRange) {
+      if (currentConfig && currentConfig.showRange && RANGE_PCT > 0 && q.total > 0) {
         var rb = rangeBounds(q.total);
         rangeEl.textContent = '현장 상태 기준 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RANGE_PCT + '%)';
+        rangeEl.removeAttribute('hidden');
+      } else if (q.total <= 0 && currentConfig && currentConfig.showRange && RANGE_PCT > 0) {
+        rangeEl.textContent = '평수와 옵션을 선택하면 예상 범위(±' + RANGE_PCT + '%)가 함께 표시돼요.';
         rangeEl.removeAttribute('hidden');
       } else {
         rangeEl.textContent = '';
@@ -1309,24 +1453,31 @@
     }
 
     // 신청서 상단 견적 요약
-    els.formQuoteLabel.textContent = q.serviceName + ' ' + q.area + '평' + (q.addons.length ? ' · ' + q.addons.join('+') : '');
+    els.formQuoteLabel.textContent = q.area > 0
+      ? (q.serviceName + ' ' + q.area + '평' + (q.addons.length ? ' · ' + q.addons.join('+') : ''))
+      : (q.serviceName + ' · 평수 미선택');
     els.formQuoteTotal.textContent = won(q.total);
 
     // 견적 그대로 문자 보내기 링크 갱신
     updateSmsQuoteLink(q);
 
     // 면적 표시 & 슬라이더
-    els.areaOut.textContent = String(q.area);
-    if (els.areaRange.value !== String(q.area)) els.areaRange.value = String(q.area);
-    if (document.activeElement !== els.areaInput || els.areaInput.value === '') {
-      if (els.areaInput.value !== String(q.area)) els.areaInput.value = String(q.area);
+    els.areaOut.textContent = q.area > 0 ? String(q.area) : '0';
+    if (q.area > 0) {
+      if (els.areaRange.value !== String(q.area)) els.areaRange.value = String(q.area);
+      if (document.activeElement !== els.areaInput || els.areaInput.value === '') {
+        if (els.areaInput.value !== String(q.area)) els.areaInput.value = String(q.area);
+      }
+    } else {
+      if (els.areaRange.value !== String(RULES.areaMin)) els.areaRange.value = String(RULES.areaMin);
+      if (document.activeElement !== els.areaInput && els.areaInput.value !== '') els.areaInput.value = '';
     }
-    var pct = ((q.area - RULES.areaMin) / (RULES.areaMax - RULES.areaMin)) * 100;
+    var pct = q.area > 0 ? ((q.area - RULES.areaMin) / (RULES.areaMax - RULES.areaMin)) * 100 : 0;
     els.areaRange.style.setProperty('--pct', pct.toFixed(1) + '%');
 
     // 프리셋 칩
     Array.prototype.forEach.call(document.querySelectorAll('.chip-btn[data-area]'), function(btn){
-      btn.classList.toggle('on', Number(btn.getAttribute('data-area')) === q.area);
+      btn.classList.toggle('on', q.area > 0 && Number(btn.getAttribute('data-area')) === q.area);
     });
 
     // 스테퍼 출력 & 비활성화
@@ -1348,6 +1499,7 @@
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
     });
+    v11UpdateMeta(q);
   }
 
   function setArea(v){
@@ -1366,7 +1518,7 @@
     });
     lines.push('────────────────');
     lines.push('최종 예상 견적: ' + won(q.total));
-    if (currentConfig.showRange) {
+    if (currentConfig.showRange && RANGE_PCT > 0 && q.total > 0) {
       var rb = rangeBounds(q.total);
       lines.push('현장 상태 기준 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RANGE_PCT + '%)');
     }
@@ -1402,7 +1554,7 @@
   });
   els.areaInput.addEventListener('blur', function(){
     if (els.areaInput.value === '' || !isFinite(Number(els.areaInput.value))) {
-      els.areaInput.value = String(state.area);
+      els.areaInput.value = state.area > 0 ? String(state.area) : '';
     } else {
       setArea(els.areaInput.value);
       els.areaInput.value = String(state.area);
@@ -1458,7 +1610,8 @@
     toast('시범 샘플이에요 · 실제 문자는 ' + currentConfig.phone + '(' + phoneTag() + ')로 보내면 돼요.');
   });
   $('kakaoBtn').addEventListener('click', function(){
-    toast('시범 샘플에서는 카카오톡 채널 대신 이 안내만 보여 드려요. 실제 서비스에선 채널 1:1 상담으로 연결돼요.');
+    if (hasKakao()) { window.open(currentConfig.kakaoUrl, '_blank', 'noopener'); return; }
+    toast('시범 샘플에서는 카카오톡 채널 대신 이 안내만 보여 드려요. ?admin에서 채널 주소를 넣으면 바로 연결돼요.');
   });
 
   /* ================= 비즈비서 문의·소개 연락처 모달 ================= */
@@ -1826,7 +1979,12 @@
       $('cfgAddonName_' + a.id).value = cfg.addons[i].name;
       $('cfgAddonPrice_' + a.id).value = cfg.addons[i].price;
     });
-    $('cfgShowRange').checked = !!cfg.showRange;
+    $('cfgKakaoUrl').value = cfg.kakaoUrl || '';
+    $('cfgVatText').value = cfg.vatText;
+    $('cfgTravelText').value = cfg.travelText;
+    $('cfgMinJob').value = cfg.minJob;
+    $('cfgWarrantyText').value = cfg.warrantyText;
+    $('cfgRangePct').value = String(cfg.rangePct);
   }
 
   function adminFieldError(el, msg){
@@ -1865,6 +2023,9 @@
     v = readAdminText('cfgOwnerTitle', '직함', 20); if (v === null) return null; c.ownerTitle = v;
     v = readAdminText('cfgPhone', '대표 번호', 20); if (v === null) return null; c.phone = v;
     v = readAdminText('cfgRegion', '영업지역', 60); if (v === null) return null; c.region = v;
+    var kEl = $('cfgKakaoUrl'); var kv = String(kEl.value || '').trim();
+    if (kv && (!/^https?:\/\/\S+$/i.test(kv) || kv.length > 120)) return adminFieldError(kEl, '카카오톡 채널 주소는 https://로 시작하는 주소를 넣거나 비워 두세요.');
+    c.kakaoUrl = kv;
     v = readAdminNumber('cfgRateMovein', '입주청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.movein = v;
     v = readAdminNumber('cfgRateMove', '이사청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.move = v;
     v = readAdminNumber('cfgRateOffice', '사무실 청소 평당 단가', 100, 1000000); if (v === null) return null; c.rates.office = v;
@@ -1877,7 +2038,13 @@
       var pr = readAdminNumber('cfgAddonPrice_' + aid, '추가 옵션 ' + (i + 1) + ' 가격', 0, 10000000); if (pr === null) return null;
       c.addons[i] = { name: nm, price: pr };
     }
-    c.showRange = !!$('cfgShowRange').checked;
+    v = readAdminText('cfgVatText', '부가세 안내', 30); if (v === null) return null; c.vatText = v;
+    v = readAdminText('cfgTravelText', '출장비 안내', 40); if (v === null) return null; c.travelText = v;
+    v = readAdminNumber('cfgMinJob', '최소 시공비', 0, 10000000); if (v === null) return null; c.minJob = v;
+    v = readAdminText('cfgWarrantyText', '보증 / A/S 안내', 60); if (v === null) return null; c.warrantyText = v;
+    var v11rpv = Number($('cfgRangePct').value);
+    c.rangePct = [0, 5, 10, 15, 20].indexOf(v11rpv) >= 0 ? v11rpv : 5;
+    c.showRange = c.rangePct > 0;
     return c;
   }
 
@@ -1940,6 +2107,306 @@
       });
     }
   }
+
+
+
+  /* ================= V1.1 입주청소 특화 + 공통 ================= */
+  function v11SetCleaning(service, area, bath, veranda, addonIds, discountOn){
+    state.service = service;
+    state.area = area;
+    state.bath = bath;
+    state.veranda = veranda;
+    ADDONS.forEach(function(a){ var cb = $(a.id); if (cb) cb.checked = addonIds.indexOf(a.id) >= 0; });
+    var dc = $('discount'); if (dc) dc.checked = !!discountOn;
+  }
+  function v11ResetCleaning(){
+    state.service = 'movein';
+    state.area = 0;
+    state.bath = RULES.bathDefault;
+    state.veranda = RULES.verandaDefault;
+    ADDONS.forEach(function(a){ var cb = $(a.id); if (cb) cb.checked = false; });
+    var dc = $('discount'); if (dc) dc.checked = false;
+  }
+
+  /* ================= V1.1 통합 업그레이드 (공통) ================= */
+  function v11Esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  var v11InfoLastFocus = null;
+  function v11OpenInfo(title, bodyHtml, buttons){
+    $('v11InfoTitle').textContent = title;
+    $('v11InfoBody').innerHTML = bodyHtml;
+    var box = $('v11InfoBtns');
+    box.textContent = '';
+    (buttons || [{label:'확인', kind:'ok', act:'close'}]).forEach(function(b){
+      var el = document.createElement(b.href ? 'a' : 'button');
+      if (b.href) {
+        el.href = b.href; el.className = 'v11-modal-ok'; el.style.textDecoration = 'none';
+        el.setAttribute('data-v11-close', '1');
+      } else {
+        el.type = 'button'; el.className = b.kind === 'sub' ? 'v11-modal-sub' : 'v11-modal-ok';
+        el.setAttribute('data-v11-act', b.act || 'close');
+      }
+      if (b.id) el.id = b.id;
+      el.textContent = b.label;
+      box.appendChild(el);
+    });
+    v11InfoLastFocus = document.activeElement;
+    $('v11InfoModal').removeAttribute('hidden');
+    var c = $('v11InfoClose');
+    if (c) { try { c.focus(); } catch (e) { /* ignore */ } }
+  }
+  function v11CloseInfo(){
+    var m = $('v11InfoModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (v11InfoLastFocus && v11InfoLastFocus.focus) { try { v11InfoLastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  $('v11InfoClose').addEventListener('click', v11CloseInfo);
+  $('v11InfoModal').addEventListener('click', function(e){ if (e.target === $('v11InfoModal')) v11CloseInfo(); });
+  $('v11InfoBtns').addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-v11-close],[data-v11-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-v11-act') || 'close';
+    if (act === 'admin') { location.href = location.pathname + '?admin'; return; }
+    if (act === 'call' || act === 'sms' || act === 'kakao') {
+      v11CloseInfo();
+      setTimeout(function(){ v11DemoNotice(act); }, 40);
+      return;
+    }
+    v11CloseInfo();
+  });
+
+  function v11DemoNotice(kind){
+    var phone = (currentConfig && currentConfig.phone) || DEMO_PHONE;
+    var isKakao = kind === 'kakao', isSms = kind === 'sms' || kind === 'smsQuote';
+    var title = isKakao ? '카카오톡 상담 안내' : (isSms ? '문자 상담 안내' : '전화 상담 안내');
+    var body;
+    if (isKakao) {
+      body = '지금 보시는 화면은 <b>시범 샘플</b>이라 카카오톡 채널로 바로 연결되지 않아요.<br>실제 영업용 전자명함에서는 <b>사장님 카카오톡 채널 1:1 상담</b>으로 바로 연결됩니다.';
+    } else if (isSms) {
+      body = '지금 보시는 화면은 <b>시범 샘플</b>이고 표시된 번호(' + v11Esc(phone) + ')는 <b>예시 번호</b>라 실제 문자는 발송되지 않아요.<br>실제 영업용 전자명함에서는 <b>사장님 대표 번호</b>로 문자가 바로 열립니다.';
+    } else {
+      body = '지금 보시는 화면은 <b>시범 샘플</b>이고 표시된 번호(' + v11Esc(phone) + ')는 <b>예시 번호</b>라 실제로 전화가 걸리지 않아요.<br>실제 영업용 전자명함에서는 <b>사장님 대표 번호</b>로 바로 연결됩니다.';
+    }
+    v11OpenInfo(title, body, [
+      {label:'사장님 관리에서 번호·채널 넣어 보기', kind:'sub', act:'admin'},
+      {label:'확인', kind:'ok', act:'close'}
+    ]);
+  }
+
+  // 샘플 예시 번호·미등록 카톡은 캡처 단계에서 가로채 안내창을 띄우고, 실제 번호/채널이면 기존 동작 유지
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('#callBtn, #smsBtn, #smsQuoteBtn, #kakaoBtn, #v11BbCall, #v11BbKakao') : null;
+    if (!t) return;
+    if (t.id === 'kakaoBtn' || t.id === 'v11BbKakao') {
+      if (hasKakao()) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        window.open(currentConfig.kakaoUrl, '_blank', 'noopener');
+        return;
+      }
+      e.preventDefault(); e.stopImmediatePropagation();
+      v11DemoNotice('kakao');
+      return;
+    }
+    if (isDemoPhone()) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      v11DemoNotice(t.id === 'smsBtn' || t.id === 'smsQuoteBtn' ? 'sms' : 'call');
+      return;
+    }
+    if (t.id === 'v11BbCall') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      location.href = 'tel:' + phoneDigits();
+    }
+  }, true);
+
+  // 전문용어 '?' 도움말
+  var V11_TERMS = {};
+  function v11AttachTerms(list){
+    list.forEach(function(t){
+      var el = $(t.id);
+      if (!el) return;
+      t.terms.forEach(function(term){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'v11-term-help';
+        b.setAttribute('data-term', term);
+        b.setAttribute('aria-label', term + ' 용어 설명');
+        b.textContent = '?';
+        b.addEventListener('click', function(e){
+          e.preventDefault(); e.stopPropagation();
+          var def = V11_TERMS[term] || '';
+          v11OpenInfo(term + ' 이란?', '<span>' + v11Esc(def) + '</span>', [{label:'확인', kind:'ok', act:'close'}]);
+        });
+        el.insertAdjacentElement('afterend', b);
+      });
+    });
+  }
+
+  // 하단 고정 바: 견적 신청 → 견적 계산기/신청서로 이동
+  var v11ApplyBtn = $('v11BbApply');
+  if (v11ApplyBtn) {
+    v11ApplyBtn.addEventListener('click', function(){
+      var target = $('apply') || $('quote');
+      if (target) {
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(); }
+      }
+    });
+  }
+
+  // 오차 범위 선택 (고객 화면)
+  var v11RangeSel = $('v11RangeSelect');
+  if (v11RangeSel) {
+    v11RangeSel.addEventListener('change', function(){
+      var v = Number(v11RangeSel.value) || 0;
+      v11SetRangePct(v);
+      currentConfig.showRange = v > 0;
+      renderQuote();
+    });
+  }
+
+  // 인쇄/PDF 버튼
+  $('printQuoteBtn').addEventListener('click', function(){
+    if (!currentQuote || !(currentQuote.total > 0)) {
+      toast('항목을 먼저 선택하면 예상 견적서를 인쇄하거나 PDF로 저장할 수 있어요.');
+      return;
+    }
+    v11BuildPrintSheet(currentQuote);
+    window.print();
+  });
+  window.addEventListener('beforeprint', function(){ if (currentQuote) v11BuildPrintSheet(currentQuote); });
+
+  function v11CostInfoText(q){
+    var c = currentConfig;
+    var s = '부가세 ' + c.vatText + ' · 출장비 ' + c.travelText + ' · 최소 시공비 ' + won(c.minJob) + ' · 보증/AS ' + c.warrantyText;
+    if (v11GetPct() > 0) s += ' · 오차 범위 ±' + v11GetPct() + '%';
+    if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) s += ' (최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요)';
+    return s;
+  }
+  function v11CostInfoHtml(q){
+    var c = currentConfig;
+    var s = '<b>부가세</b> ' + v11Esc(c.vatText) + ' · <b>출장비</b> ' + v11Esc(c.travelText) + ' · <b>최소 시공비</b> ' + won(c.minJob) + ' · <b>보증/AS</b> ' + v11Esc(c.warrantyText);
+    if (v11GetPct() > 0) s += ' · <b>오차 범위</b> ±' + v11GetPct() + '%';
+    if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) {
+      s += '<span class="v11-minwarn">※ 최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요.</span>';
+    }
+    return s;
+  }
+  function v11UpdateMeta(q){
+    var ci = $('v11CostInfo');
+    if (ci) ci.innerHTML = v11CostInfoHtml(q);
+    var sel = $('v11RangeSelect');
+    if (sel) { var cur = String(v11GetPct() || 0); if (sel.value !== cur) sel.value = cur; }
+    var bb = $('v11BbCall');
+    if (bb) bb.setAttribute('data-phone', phoneDigits());
+    if (q) v11BuildPrintSheet(q);
+  }
+
+  function v11PrintHead(){
+    var c = currentConfig;
+    var d = new Date();
+    var date = d.getFullYear() + '.' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '.' + (d.getDate() < 10 ? '0' : '') + d.getDate();
+    return '<div class="ps-head"><div><h1>예상 견적서</h1>'
+      + '<div class="ps-sub">' + v11Esc(c.bizName) + ' · ' + v11Esc(c.ownerName) + ' ' + v11Esc(c.ownerTitle) + ' · ' + v11Esc(c.phone) + '</div></div>'
+      + '<div class="ps-title">' + date + '<small>비즈비서 자동견적 · 참고용</small></div></div>';
+  }
+  function v11PrintFoot(){
+    var c = currentConfig;
+    return '<div class="ps-foot"><span>비즈비서 시범 샘플 · 가상 업체 · 가상 단가 (실제 상호 아님)</span><span>' + v11Esc(c.bizName) + ' · ' + v11Esc(c.phone) + '</span></div>';
+  }
+  function v11PrintRowsHtml(rows){
+    var html = '';
+    rows.forEach(function(r){
+      html += '<tr' + (r.amount < 0 ? ' class="disc"' : '') + '><td>' + v11Esc(r.label) + '</td><td class="num">' + (r.amount < 0 ? '-' : '') + won(Math.abs(r.amount)) + '</td></tr>';
+    });
+    return html;
+  }
+  function v11PrintNote(){
+    return '※ 본 견적서는 참고용 예상 금액이며, 현장 조건(오염도·기종·면적·자재) 확인 후 최종 금액이 확정됩니다.\n※ 부가세·출장비·최소 시공비·보증/AS 안내: ' + v11CostInfoText(currentQuote) + '\n※ 예약 확정은 전화 또는 문자 확인 후 완료됩니다.';
+  }
+  function v11RangeLine(q){
+    if (!(currentConfig && currentConfig.showRange && v11GetPct() > 0 && q && q.total > 0)) return '';
+    var rb = rangeBounds(q.total);
+    return '참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + v11GetPct() + '% · 업체 설정 참고용)';
+  }
+
+  /* ---- V1.1 빠른 패키지 · 예시 · 전체 초기화 ---- */
+  var V11_PACKS = [
+    { label: '20평대', apply: function(){ v11SetCleaning('movein', 24, 2, 1, [], true); } },
+    { label: '30평대', apply: function(){ v11SetCleaning('movein', 32, 2, 1, [], true); } },
+    { label: '40평대', apply: function(){ v11SetCleaning('movein', 42, 2, 2, [], true); } }
+  ];
+  function v11BuildQuick(){
+    var box = $('v11Quick');
+    if (!box) return;
+    box.textContent = '';
+    var note = document.createElement('div');
+    note.className = 'v11-quick-note';
+    note.textContent = '빠른 패키지 · 예시 견적 (누르면 자동 입력돼요)';
+    box.appendChild(note);
+    V11_PACKS.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'v11-quick-btn';
+      b.setAttribute('data-pack', p.label);
+      b.textContent = p.label;
+      b.addEventListener('click', function(){
+        p.apply();
+        renderQuote();
+        toast('‘' + p.label + '’ 패키지를 불러왔어요. 필요 없는 항목은 − 로 빼 주세요.');
+      });
+      box.appendChild(b);
+    });
+    var ex = document.createElement('button');
+    ex.type = 'button'; ex.id = 'v11ExampleBtn'; ex.className = 'v11-quick-btn is-example';
+    ex.textContent = '예시 견적 불러오기';
+    ex.addEventListener('click', function(){
+      (function(){ v11SetCleaning('movein', 32, 2, 1, ['addMold', 'addAc'], true); })();
+      renderQuote();
+      toast('예시 견적을 불러왔어요. 필요 없는 항목은 − 로 빼 주세요.');
+    });
+    box.appendChild(ex);
+    var rs = document.createElement('button');
+    rs.type = 'button'; rs.id = 'v11ResetBtn'; rs.className = 'v11-quick-btn is-reset';
+    rs.textContent = '전체 초기화';
+    rs.addEventListener('click', function(){
+      (function(){ v11ResetCleaning(); })();
+      renderQuote();
+      toast('모든 선택을 초기화했어요. (0원)');
+    });
+    box.appendChild(rs);
+  }
+  v11BuildQuick();
+
+  /* ---- V1.1 입주청소 특화 ---- */
+  function hasKakao(){ return !!(currentConfig && /^https?:\/\//i.test(currentConfig.kakaoUrl || '')); }
+  function v11GetPct(){ return RANGE_PCT; }
+  function v11SetRangePct(v){ RANGE_PCT = Number(v) || 0; }
+
+  function v11BuildPrintSheet(q){
+    var el = $('v11PrintSheet');
+    if (!el || !q) return;
+    var totalLabel = '최종 예상 견적' + (q.area > 0 ? ' (' + q.serviceName + ' ' + q.area + '평)' : '');
+    el.innerHTML = v11PrintHead()
+      + '<table><thead><tr><th>항목</th><th class="num">금액</th></tr></thead><tbody>'
+      + (q.rows.length ? v11PrintRowsHtml(q.rows) : '<tr><td colspan="2">선택된 항목이 없습니다.</td></tr>')
+      + '</tbody></table>'
+      + '<div class="ps-total"><span>' + v11Esc(totalLabel) + '</span><span>' + won(q.total) + '</span></div>'
+      + '<div class="ps-info">' + v11Esc(v11CostInfoText(q)) + '</div>'
+      + '<div class="ps-note">' + v11Esc(v11PrintNote()) + '</div>'
+      + v11PrintFoot();
+  }
+
+  V11_TERMS = {
+    '피톤치드': '소나무 등에서 나오는 천연 물질을 시공 후 실내에 뿌려 냄새·곰팡이를 줄여 주는 마감이에요. 입주 전 새집 냄새 제거에 많이 써요.',
+    '곰팡이 제거': '욕실·베란다·창틀의 곰팡이를 약품으로 깊게 제거하는 작업이에요. 오염이 심하면 현장에서 추가 요금이 생길 수 있어요.',
+    '에어컨 청소': '에어컨을 분해해서 필터·열교환기·송풍팬까지 세척하는 작업이에요. 1대 기준이에요.',
+    '주방 후드 집중': '주방 후드 안팎의 기름때를 집중적으로 닦는 작업이에요. 기름때가 심하면 작업 시간이 조금 더 걸려요.'
+  };
+  v11AttachTerms([
+    { id: 'addonName_addMold', terms: ['곰팡이 제거'] },
+    { id: 'addonName_addAc', terms: ['에어컨 청소'] },
+    { id: 'addonName_addPhyton', terms: ['피톤치드'] },
+    { id: 'addonName_addHood', terms: ['주방 후드 집중'] }
+  ]);
 
   /* ================= 초기화 ================= */
   (function init(){
