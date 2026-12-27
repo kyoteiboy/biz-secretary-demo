@@ -1219,7 +1219,7 @@ body{padding-bottom:88px;}
       it.name = c.items[i].name;
       it.price = c.items[i].price;
       var nEl = $('itemName_' + it.id);
-      if (nEl) nEl.textContent = it.name;
+      if (nEl) v11SetLabel(nEl, it.name);
       var sEl = $('itemSub_' + it.id);
       if (sEl) sEl.textContent = it.subPrefix + won(it.price);
       var minus = document.querySelector('.step-btn[data-item="' + it.id + '"][data-delta="-1"]');
@@ -1231,7 +1231,7 @@ body{padding-bottom:88px;}
       a.name = c.addons[i].name;
       a.price = c.addons[i].price;
       var nEl = $('addonName_' + a.id), pEl = $('addonPrice_' + a.id);
-      if (nEl) nEl.textContent = a.name;
+      if (nEl) v11SetLabel(nEl, a.name);
       if (pEl) pEl.textContent = '+' + won(a.price);
     });
 
@@ -1867,12 +1867,23 @@ body{padding-bottom:88px;}
     }
   }, true);
 
-  // 전문용어 '?' 도움말
+  // 전문용어 '?' 도움말 (제목·옵션명 안에 인라인으로 붙고, ?admin 이름 변경에도 유지)
   var V11_TERMS = {};
+  function v11SetLabel(el, text){
+    if (!el) return;
+    var sp = el.querySelector ? el.querySelector('.v11-term-label') : null;
+    if (sp) sp.textContent = text; else el.textContent = text;
+  }
   function v11AttachTerms(list){
     list.forEach(function(t){
       var el = $(t.id);
       if (!el) return;
+      if (!el.querySelector('.v11-term-label')) {
+        var sp = document.createElement('span');
+        sp.className = 'v11-term-label';
+        while (el.firstChild) sp.appendChild(el.firstChild);
+        el.appendChild(sp);
+      }
       t.terms.forEach(function(term){
         var b = document.createElement('button');
         b.type = 'button';
@@ -1885,7 +1896,7 @@ body{padding-bottom:88px;}
           var def = V11_TERMS[term] || '';
           v11OpenInfo(term + ' 이란?', '<span>' + v11Esc(def) + '</span>', [{label:'확인', kind:'ok', act:'close'}]);
         });
-        el.insertAdjacentElement('afterend', b);
+        el.appendChild(b);
       });
     });
   }
