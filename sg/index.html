@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2744">
+<title>SG Clean Demo (Sample) | Instant Sample Cleaning Estimate — Singapore</title>
+<meta name="description" content="SG Clean Demo (Sample) — instant sample cleaning estimate for HDB, Condo and Landed homes in Singapore. Sample rates only (SGD, GST 9% not included). Final quote confirmed after photo review or on-site inspection. Powered by BizSecretary.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2744'/%3E%3Cpath d='M14 34 L32 18 L50 34 M19 30 V49 H45 V30' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z' fill='%236EE7B7'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0F2744;
+    --navy-deep:#0A1B30;
+    --navy-mid:#173A5E;
+    --emerald:#0E8F6E;
+    --emerald-deep:#0A6F55;
+    --emerald-dark:#07543F;
+    --mint:#E9F7F2;
+    --mint-2:#F5FBF9;
+    --line:#D7E6EC;
+    --ink:#10263A;
+    --ink-2:#3A5468;
+    --muted:#64798B;
+    --gold:#B7791F;
+    --amber-bg:#FFF8E8;
+    --amber-line:#F2DFB2;
+    --amber-ink:#7A4B00;
+    --card:#ffffff;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(15,39,68,.09);
+    --shadow-sm:0 3px 10px rgba(15,39,68,.06);
+    --font:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Liberation Sans",Arial,"Noto Sans","Noto Sans CJK KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -160px, #d5e7f2 0%, rgba(213,231,242,0) 70%),
+      linear-gradient(180deg,#f0f6fa 0%, #eef4f7 45%, #f4f8fa 100%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    overflow-wrap:anywhere;
+    padding-bottom:92px;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  button{cursor:pointer;}
+  .page{max-width:460px;margin:0 auto;padding:12px 14px 30px;}
+  @media (min-width:560px){ .page{padding-top:28px;} }
+
+  /* ===== Hero / Digital Business Card ===== */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 24px;color:#fff;
+    background:linear-gradient(150deg,#1B446B 0%, #0F2744 52%, #0A1B30 100%);
+    box-shadow:0 16px 40px rgba(10,27,48,.30);
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
+  .hero::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(110,231,183,.22) 0%,rgba(110,231,183,0) 70%);}
+  .hero::after{width:180px;height:180px;left:-60px;bottom:-90px;background:radial-gradient(circle,rgba(14,143,110,.30) 0%,rgba(14,143,110,0) 70%);}
+  .hero-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;}
+  .badge-hero{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:#eafff6;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .badge-hero .dot{width:6px;height:6px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 0 3px rgba(110,231,183,.22);}
+  .badge-soft{font-size:10.5px;color:rgba(255,255,255,.84);white-space:nowrap;}
+  .brand-row{position:relative;display:flex;align-items:center;gap:13px;}
+  .brand-logo{
+    flex:none;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);color:#fff;display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.14);
+  }
+  .brand-logo svg{width:36px;height:36px;display:block;}
+  .brand-text{min-width:0;}
+  .brand-name{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.2;}
+  .brand-name .sample-tag{font-size:12px;font-weight:700;color:#6EE7B7;letter-spacing:0;vertical-align:2px;margin-left:2px;}
+  .brand-slogan{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.9);line-height:1.4;}
+  .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chip{
+    font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:9px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);color:#f2fff9;
+  }
+  .chip.chip-key{background:#6EE7B7;color:#083a2c;border-color:#6EE7B7;font-weight:800;}
+  .region-line{position:relative;display:flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
+  .trust-row{
+    position:relative;display:flex;flex-direction:column;gap:4px;margin-top:13px;
+    padding-top:11px;border-top:1px solid rgba(255,255,255,.16);
+    font-size:11.5px;color:rgba(255,255,255,.88);line-height:1.45;
+  }
+
+  /* ===== Quick actions ===== */
+  .quick-card{
+    position:relative;z-index:2;margin:-14px 8px 0;background:var(--card);border-radius:20px;padding:11px;
+    box-shadow:var(--shadow);border:1px solid rgba(15,39,68,.07);
+  }
+  .quick-head{display:flex;align-items:center;justify-content:space-between;padding:1px 4px 7px;}
+  .quick-head b{font-size:12px;font-weight:800;color:var(--navy);}
+  .quick-head span{font-size:10.5px;color:var(--muted);}
+  .quick-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+  .qa-btn{
+    display:flex;align-items:center;gap:9px;min-height:54px;padding:9px 10px;text-align:left;min-width:0;
+    border-radius:14px;color:inherit;text-decoration:none;background:var(--mint-2);
+    border:1px solid #dcece7;font:inherit;cursor:pointer;width:100%;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .qa-btn:visited{color:inherit;}
+  .qa-btn:hover{background:#eef8f5;border-color:#c8e3da;}
+  .qa-btn:active{transform:scale(.975);}
+  .qa-btn.qa-wide{margin-top:8px;min-height:46px;}
+  .qa-btn[hidden]{display:none;}
+  .qa-btn:focus-visible,.btn:focus-visible,.type-btn:focus-visible,.chip-btn:focus-visible,
+  .promo-banner:focus-visible,.admin-link:focus-visible,.step-btn:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(14,143,110,.38);outline-offset:2px;
+  }
+  .qa-ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#dcf2ea;}
+  .ic-blue{background:#dcebf8;color:#1f5f9e;}
+  .ic-amber{background:#fdf0d2;color:#9a5c00;}
+  .ic-rose{background:#fde4e8;color:#b83254;}
+  .ic-emerald{background:#d9f4ea;color:#0A6F55;}
+  .qa-txt{min-width:0;flex:1;overflow:hidden;}
+  .qa-title{display:block;font-size:13px;font-weight:800;line-height:1.25;color:var(--ink);}
+  .qa-sub{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* ===== Reference banner ===== */
+  .ref-banner{margin:14px 2px 0;padding:13px 15px;border-radius:18px;background:var(--amber-bg);border:1px solid var(--amber-line);}
+  .badge-ref{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+    color:#7A4B00;background:#FBEBC6;border:1px solid #EFD9A3;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .ref-banner p{margin:7px 0 0;font-size:12.5px;color:#5E4412;line-height:1.55;}
+  .ref-banner p b{font-weight:800;color:#4a340a;}
+
+  /* ===== Sections ===== */
+  .section{margin-top:22px;}
+  .section-head{padding:0 4px;margin-bottom:10px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.02em;
+    color:var(--emerald-deep);background:#d9f2e9;border-radius:999px;padding:3px 9px;margin-bottom:6px;
+  }
+  .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.35px;line-height:1.3;}
+  .section-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);border:1px solid rgba(15,39,68,.09);
+    box-shadow:var(--shadow);padding:16px;
+  }
+  .step-card{margin-top:11px;}
+  .step-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .step-no{flex:none;width:26px;height:26px;border-radius:9px;background:var(--emerald);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;}
+  .step-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.3;}
+  .step-hint{margin:-4px 0 10px;font-size:11.5px;color:var(--muted);}
+
+  /* Step property type / service type */
+  .type-grid{display:grid;gap:8px;}
+  .type-btn{
+    display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;min-height:62px;text-align:left;
+    background:#fbfdfe;border:1.5px solid var(--line);border-radius:15px;font:inherit;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .type-btn .type-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:19px;}
+  .type-btn .type-tx{min-width:0;flex:1;}
+  .type-btn b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.3;}
+  .type-btn small{display:block;font-size:11px;color:var(--muted);margin-top:1px;line-height:1.35;}
+  .type-btn .type-arrow{flex:none;font-size:20px;color:#a7bfce;line-height:1;}
+  .type-btn.on{border-color:var(--emerald);background:#e6f6f0;box-shadow:0 4px 14px rgba(14,143,110,.13);}
+  .type-btn.on .type-arrow{color:var(--emerald);}
+
+  .size-stage{margin-top:13px;padding-top:12px;border-top:1px dashed #dcebe7;}
+  .sub-head{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--navy);}
+  .chip-grid{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip-btn{
+    border:1.5px solid var(--line);background:#fbfdfe;color:var(--ink-2);
+    font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:12px;min-height:40px;transition:all .12s ease;
+  }
+  .chip-btn:active{transform:scale(.97);}
+  .chip-btn.on{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(14,143,110,.22);}
+
+  /* Step add-ons */
+  .addon-list{display:grid;gap:8px;}
+  .addon{
+    display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;
+    border:1.5px solid var(--line);background:#fbfdfe;
+  }
+  .addon.has-qty{border-color:var(--emerald);background:#eef9f5;}
+  .addon-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:17px;}
+  .addon-tx{flex:1;min-width:0;}
+  .addon-tx b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.3;}
+  .addon-tx small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.3;}
+  .addon-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+  .stepper{display:flex;align-items:center;gap:5px;}
+  .step-btn{
+    width:34px;height:34px;border-radius:10px;border:1.5px solid #b9d9cf;background:#fff;
+    color:var(--emerald-deep);font-size:18px;font-weight:800;line-height:1;display:grid;place-items:center;padding:0;
+  }
+  .step-btn:active{transform:scale(.95);}
+  .step-btn[disabled]{opacity:.35;pointer-events:none;}
+  .stepper input{
+    width:44px;height:34px;border:1.5px solid var(--line);border-radius:10px;background:#fff;text-align:center;
+    font-size:14px;font-weight:800;color:var(--ink);outline:none;-moz-appearance:textfield;font-variant-numeric:tabular-nums;
+  }
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .addon-sub{font-size:10.5px;font-weight:800;color:var(--emerald-deep);font-variant-numeric:tabular-nums;}
+  .addon-sub.zero{color:var(--muted);font-weight:600;}
+
+  /* Step optional fields */
+  .field{margin-top:12px;}
+  .field:first-of-type{margin-top:0;}
+  .field-label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin:0 0 5px;}
+  .field-label span{font-weight:600;color:var(--muted);font-size:11px;}
+  .field input[type="text"],.field input[type="date"],.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfe;
+    padding:10px 11px;font-size:13.5px;color:var(--ink);outline:none;min-height:44px;
+  }
+  .field textarea{resize:vertical;min-height:58px;line-height:1.5;}
+  .field input:focus,.field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(14,143,110,.13);background:#fff;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+
+  /* ===== Result card ===== */
+  .result-card{margin-top:16px;border:1.5px solid #b3dccf;box-shadow:0 14px 34px rgba(10,111,85,.13);}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .result-cond{font-size:11px;font-weight:700;color:var(--muted);}
+  .range-box{margin-top:11px;border-radius:16px;overflow:hidden;border:1px solid #bfe0d6;background:#f8fcfb;}
+  .range-label{padding:9px 13px 0;font-size:11px;font-weight:800;color:var(--emerald);}
+  .range-main{padding:2px 13px 8px;font-size:23px;font-weight:800;letter-spacing:-.5px;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums;}
+  .range-sub{padding:0 13px 11px;font-size:11.5px;color:var(--ink-2);line-height:1.5;}
+  .range-wide{padding:0 13px 11px;margin-top:-4px;font-size:11.5px;font-weight:700;color:#7A4B00;}
+  .range-wide[hidden]{display:none;}
+  .range-break{border-top:1px dashed #cfe6dd;padding:9px 13px 11px;display:grid;gap:5px;background:#fff;}
+  .range-break[hidden]{display:none;}
+  .rb-row{display:flex;gap:8px;font-size:11px;line-height:1.45;}
+  .rb-row .rb-k{flex:none;min-width:52px;font-weight:800;color:var(--emerald-deep);}
+  .rb-row .rb-v{color:var(--ink-2);min-width:0;}
+
+  .incl-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .incl-row{display:flex;gap:9px;padding:9px 11px;background:#fbfdfe;font-size:11.5px;line-height:1.5;}
+  .incl-row + .incl-row{border-top:1px dashed var(--line);}
+  .incl-k{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--emerald);border-radius:7px;padding:2px 7px;height:fit-content;margin-top:1px;white-space:nowrap;}
+  .incl-row.excl .incl-k{background:#9a6a2c;}
+  .incl-row p{margin:0;color:var(--ink-2);min-width:0;}
+  .fine{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.5;}
+  .fine b{color:#7A4B00;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;
+    font-weight:800;text-decoration:none;font-family:inherit;
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn-primary{min-height:52px;padding:12px 16px;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#12A07C,#0A6F55);box-shadow:0 8px 20px rgba(10,111,85,.26);}
+  .btn-primary:hover{filter:brightness(1.07);}
+  .btn-secondary{min-height:48px;padding:11px 16px;font-size:13.5px;color:var(--navy);background:#fff;border:1.5px solid #a9d2c5;}
+  .btn-secondary:hover{background:#f3faf8;}
+  .btn-block{display:flex;width:100%;margin-top:10px;}
+  .btn-block:first-of-type{margin-top:14px;}
+
+  /* ===== Notice ===== */
+  .notice{margin-top:22px;padding:15px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+  .notice h3{margin:0 0 8px;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--navy);}
+  .notice ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;}
+  .notice li{position:relative;padding-left:14px;font-size:11.5px;color:var(--ink-2);line-height:1.55;}
+  .notice li::before{content:"";position:absolute;left:3px;top:7px;width:5px;height:5px;border-radius:50%;background:#3aa98c;}
+
+  /* ===== Footer / promo ===== */
+  .promo-banner{
+    display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-top:20px;padding:14px 16px;
+    border-radius:18px;text-decoration:none;cursor:pointer;font:inherit;
+    background:linear-gradient(135deg,#e7f2f9,#f6fbfa);border:1.5px solid #cfe2ea;box-shadow:var(--shadow-sm);
+  }
+  .promo-banner:active{transform:scale(.985);}
+  .promo-q{font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:center;}
+  .promo-cta{font-size:14.5px;font-weight:800;color:var(--navy);}
+  .promo-powered{font-size:10.5px;font-weight:700;color:var(--muted);}
+  footer{margin-top:18px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:6px;}
+  footer .disclaim{font-size:10px;}
+  .admin-link{font-size:10px;color:#9db0be;text-decoration:none;padding:2px 4px;cursor:pointer;}
+  .admin-link:hover{text-decoration:underline;}
+  body.admin-mode .admin-link{display:none;}
+  body.admin-mode{padding-bottom:30px;}
+  body.admin-mode .bottom-bar{display:none;}
+
+  /* ===== Bottom bar ===== */
+  .bottom-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:7px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);
+    border-top:1px solid #d5e3ea;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 -6px 20px rgba(15,39,68,.08);
+  }
+  .bottom-bar .bb-inner{display:flex;gap:7px;width:100%;max-width:432px;}
+  .bb-btn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border-radius:14px;
+    border:1.5px solid #c3d9e3;background:#fff;color:var(--navy);font-size:13px;font-weight:800;
+    text-decoration:none;font-family:inherit;
+  }
+  .bb-btn.primary{flex:1.4;border:0;background:linear-gradient(135deg,#12A07C,#0A6F55);color:#fff;box-shadow:0 6px 16px rgba(10,111,85,.24);}
+  .bb-btn:active{transform:scale(.98);}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);max-width:calc(100% - 32px);width:max-content;
+    background:rgba(10,27,48,.96);color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:14px;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    z-index:90;text-align:center;line-height:1.4;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== Modals ===== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(8,23,42,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .modal-backdrop[hidden]{display:none;}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;max-height:calc(100vh - 36px);overflow-y:auto;
+    background:#fff;border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.32);
+    border:1px solid rgba(15,39,68,.10);
+  }
+  .modal-close{
+    position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;
+    background:#eff5f8;color:var(--ink-2);font-size:20px;font-weight:700;line-height:1;
+  }
+  .modal-close:hover{background:#e1edf3;}
+  .modal-badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#173A5E,#0F2744);padding:4px 10px;border-radius:999px;
+  }
+  .modal-card h3{margin:10px 0 0;font-size:19px;font-weight:800;letter-spacing:-.35px;line-height:1.3;padding-right:30px;}
+  .modal-desc{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;}
+  .modal-mail-row{margin-top:13px;padding:12px 13px;border-radius:14px;background:#f1faf7;border:1.5px dashed #9fd4c4;text-align:center;}
+  .modal-mail-k{display:block;font-size:10.5px;font-weight:800;color:var(--emerald-deep);}
+  .modal-mail{display:block;margin-top:3px;font-size:17px;font-weight:800;color:var(--navy);word-break:break-all;}
+  .modal-notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;}
+  .modal-notes li{position:relative;padding-left:14px;font-size:11.5px;color:var(--muted);line-height:1.5;}
+  .modal-notes li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:#8cc9b8;}
+  .modal-notes li b{color:var(--ink-2);font-weight:800;}
+  .summary-box{
+    margin:12px 0 0;padding:11px 12px;border-radius:14px;background:#f5fafc;border:1px solid var(--line);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;
+    color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:220px;overflow-y:auto;text-align:left;
+  }
+  .share-url{display:block;margin:12px 0 2px;padding:9px 10px;border-radius:11px;background:var(--mint);font-size:11px;color:var(--navy);word-break:break-all;text-align:center;font-weight:700;}
+
+  /* ===== Admin (only ?admin) ===== */
+  .admin-panel{margin-bottom:14px;padding:16px;border-radius:22px;background:#fff;border:1.5px solid #a9d2c5;box-shadow:0 14px 34px rgba(15,39,68,.16);}
+  .admin-panel[hidden]{display:none;}
+  .admin-head .admin-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#173A5E,#0F2744);padding:4px 10px;border-radius:999px;}
+  .admin-head h2{margin:8px 0 0;font-size:19px;font-weight:800;letter-spacing:-.35px;line-height:1.3;}
+  .admin-head p{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;}
+  .admin-storage-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--amber-bg);border:1px dashed #ecd7a6;font-size:10.5px;color:#7a5a1c;line-height:1.5;}
+  .admin-back{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--emerald-deep);text-decoration:underline;}
+  .admin-group{margin-top:14px;padding-top:13px;border-top:1px solid #eaf2f5;}
+  .admin-group h3{margin:0 0 5px;font-size:12.5px;font-weight:800;color:var(--navy);}
+  .admin-group .g-note{margin:0 0 8px;font-size:10.5px;color:var(--muted);line-height:1.45;}
+  .admin-sub{margin:8px 0 5px;font-size:10.5px;font-weight:800;color:var(--emerald-deep);text-transform:uppercase;letter-spacing:.04em;}
+  .rate-row{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:8px;margin-bottom:7px;}
+  .rate-row .rate-name{font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.3;}
+  .rate-row input,.admin-group textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fbfdfe;padding:8px 9px;
+    font-size:13px;font-weight:700;color:var(--ink);outline:none;min-height:40px;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .rate-row input:focus,.admin-group textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(14,143,110,.13);background:#fff;}
+  .rate-row input.invalid,.admin-group textarea.invalid{border-color:#e06a2b;box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+  .rate-row input::-webkit-outer-spin-button,.rate-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .rate-row input[type="number"]{-moz-appearance:textfield;}
+  .admin-group .field{margin-top:0;}
+  .admin-group .field + .field{margin-top:9px;}
+  .admin-group .field input[type="text"],.admin-group .field textarea{text-align:left;font-weight:500;}
+  .admin-group textarea{min-height:54px;line-height:1.5;resize:vertical;}
+
+  /* ===== Print sheet ===== */
+  .print-sheet{display:none;}
+  .print-sheet .ps-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F2744;padding-bottom:8px;}
+  .print-sheet .ps-brand{font-size:20px;font-weight:800;color:#0F2744;letter-spacing:-.4px;}
+  .print-sheet .ps-brand small{display:block;font-size:10.5px;font-weight:600;color:#3A5468;letter-spacing:0;margin-top:2px;}
+  .print-sheet .ps-date{font-size:11px;color:#3A5468;text-align:right;line-height:1.4;}
+  .print-sheet .ps-date small{display:block;font-size:9.5px;color:#7A4B00;}
+  .print-sheet h1.ps-title{margin:14px 0 10px;font-size:17px;font-weight:800;color:#10263A;letter-spacing:-.3px;}
+  .print-sheet table.ps-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+  .print-sheet table.ps-table th,.print-sheet table.ps-table td{border:1px solid #cfdfe6;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.5;}
+  .print-sheet table.ps-table th{width:110px;background:#EAF4F9;color:#0F2744;font-weight:800;white-space:nowrap;}
+  .print-sheet .ps-notice{margin-top:10px;padding:8px 10px;border:1px dashed #e2c98f;background:#FFF8E8;border-radius:8px;font-size:10.5px;color:#6b4e12;line-height:1.55;}
+  .print-sheet .ps-contact{margin-top:12px;padding-top:8px;border-top:1px solid #cfdfe6;font-size:11px;font-weight:700;color:#0F2744;line-height:1.6;}
+  .print-sheet .ps-foot{margin-top:10px;font-size:10px;color:#64798B;line-height:1.5;}
+
+  @media print{
+    @page{size:A4;margin:12mm;}
+    html,body{background:#fff !important;}
+    body{padding:0 !important;font-size:11.5px;}
+    body > *{display:none !important;}
+    body > .print-sheet{display:block !important;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;animation:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ Admin preview mode (?admin only) ============ -->
+  <section class="admin-panel" id="adminPanel" hidden aria-label="Admin preview mode — edit sample rates and business details">
+    <div class="admin-head">
+      <span class="admin-badge">Admin preview mode · ?admin</span>
+      <h2>Edit sample rates &amp; card details</h2>
+      <p>Change any value and press Save — the preview and customer view update immediately.</p>
+      <p class="admin-storage-note">※ Demo note: these settings are saved only in this browser (localStorage). They are not shared with other visitors or other devices. In a real service the business's settings apply to every device.</p>
+      <a class="admin-back" id="adminBackLink" href="./">← View customer card (open without ?admin)</a>
+    </div>
+    <form id="adminForm" novalidate autocomplete="off">
+      <div class="admin-group">
+        <h3>Business details</h3>
+        <div class="field"><label class="field-label" for="cfgBusinessName">Business name</label><input type="text" id="cfgBusinessName" maxlength="40"></div>
+        <div class="field"><label class="field-label" for="cfgTagline">Tagline</label><input type="text" id="cfgTagline" maxlength="90"></div>
+        <div class="field"><label class="field-label" for="cfgEmail">Inquiry email</label><input type="text" id="cfgEmail" maxlength="60" inputmode="email"></div>
+        <div class="field"><label class="field-label" for="cfgWhatsapp">WhatsApp link <span>(optional — e.g. https://wa.me/&lt;your-number&gt;, leave empty to hide)</span></label><input type="text" id="cfgWhatsapp" maxlength="120" placeholder="https://wa.me/&lt;your-number&gt;"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>Base sample rate (S$ · General House Cleaning)</h3>
+        <p class="g-note">The starting figure for each property size before the service multiplier and add-ons.</p>
+        <div id="adminBases"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>Service multiplier (%)</h3>
+        <p class="g-note">100 = same as the base sample rate. 210 = 2.1× the base.</p>
+        <div id="adminMults"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>Add-on unit rates (S$ each)</h3>
+        <div id="adminAddons"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">Save and preview</button>
+      <button type="button" class="btn btn-secondary btn-block" id="adminResetBtn">Restore defaults</button>
+    </form>
+  </section>
+
+  <header class="hero" id="card">
+    <div class="hero-top">
+      <span class="badge-hero"><span class="dot"></span> SAMPLE DEMO · SINGAPORE</span>
+      <span class="badge-soft">Instant Sample Estimate</span>
+    </div>
+    <div class="brand-row">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M8 26 L24 12 L40 26" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 23 V38 H35 V23" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 8 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 z" fill="#6EE7B7"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-name"><span id="brandName">SG Clean Demo</span><span class="sample-tag">(Sample)</span></h1>
+        <p class="brand-slogan" id="brandTagline">Instant sample cleaning estimate for Singapore homes</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip chip-key">HDB</span>
+      <span class="chip">Condo</span>
+      <span class="chip">Landed</span>
+      <span class="chip">Move-in / Move-out</span>
+      <span class="chip">GST 9% excluded</span>
+    </div>
+    <div class="region-line">📍 HDB · Condo · Landed — all Singapore districts</div>
+    <div class="trust-row">
+      <span>• Sample rates only — not a final quotation</span>
+      <span>• Final quote confirmed after photo review or on-site inspection</span>
+    </div>
+  </header>
+
+  <div class="quick-card" id="quickCard">
+    <div class="quick-head"><b>Quick actions</b><span>You can ask without filling anything</span></div>
+    <div class="quick-grid">
+      <button type="button" class="qa-btn" id="generalInquiryBtn">
+        <span class="qa-ic ic-blue" aria-hidden="true">💬</span>
+        <span class="qa-txt"><span class="qa-title">General Inquiry</span><span class="qa-sub">Copy or email anytime</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="quickSampleBtn">
+        <span class="qa-ic ic-amber" aria-hidden="true">⚡</span>
+        <span class="qa-txt"><span class="qa-title">Quick Sample</span><span class="qa-sub">HDB 4-room example</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="resetBtn">
+        <span class="qa-ic ic-rose" aria-hidden="true">↺</span>
+        <span class="qa-txt"><span class="qa-title">Reset</span><span class="qa-sub">Clear all → S$0</span></span>
+      </button>
+      <button type="button" class="qa-btn" id="shareCardBtn">
+        <span class="qa-ic ic-emerald" aria-hidden="true">🔗</span>
+        <span class="qa-txt"><span class="qa-title">Share Card</span><span class="qa-sub">Copy the card link</span></span>
+      </button>
+    </div>
+    <a class="qa-btn qa-wide" id="waBtn" href="#" target="_blank" rel="noopener" hidden>
+      <span class="qa-ic ic-emerald" aria-hidden="true">🟢</span>
+      <span class="qa-txt"><span class="qa-title">Chat on WhatsApp</span><span class="qa-sub">Opens the business's WhatsApp link</span></span>
+    </a>
+  </div>
+
+  <section class="ref-banner" id="refBanner" aria-label="Sample estimate notice">
+    <span class="badge-ref">⚠ SAMPLE ESTIMATE · SGD (S$)</span>
+    <p><b>These are sample rates for a demo card.</b> GST (9%) is <b>not included</b> — GST treatment depends on the actual business and must be confirmed. <b>Final quote confirmed after photo review or on-site inspection.</b></p>
+  </section>
+
+  <main>
+    <section class="section" id="filter">
+      <div class="section-head">
+        <span class="eyebrow">SAMPLE ESTIMATE</span>
+        <h2>Build your sample estimate</h2>
+        <p>About 20 seconds. All figures are sample numbers in SGD.</p>
+      </div>
+
+      <!-- Step 1: Property type & size -->
+      <div class="card step-card" id="step1">
+        <div class="step-head"><span class="step-no">1</span><h3>Property type &amp; size</h3></div>
+        <p class="step-hint">Choose the housing type first, then the layout.</p>
+        <div class="type-grid" id="ptypeGrid" role="group" aria-label="Property type">
+          <button type="button" class="type-btn" data-ptype="hdb" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🏢</span>
+            <span class="type-tx"><b>HDB</b><small>2 / 3 / 4 / 5-room · Executive</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="type-btn" data-ptype="condo" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🏙️</span>
+            <span class="type-tx"><b>Condo</b><small>1 / 2 / 3 / 4-bed</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="type-btn" data-ptype="landed" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🏡</span>
+            <span class="type-tx"><b>Landed</b><small>Terrace · Semi-D · Bungalow</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="size-stage" id="sizeStage">
+          <h4 class="sub-head" id="sizeTitle">Choose a property type first</h4>
+          <div class="chip-grid" id="sizeChips" role="group" aria-label="Property size"></div>
+        </div>
+      </div>
+
+      <!-- Step 2: Service type -->
+      <div class="card step-card" id="step2">
+        <div class="step-head"><span class="step-no">2</span><h3>Service type</h3></div>
+        <p class="step-hint">Pick the kind of cleaning you need.</p>
+        <div class="type-grid" id="serviceGrid" role="group" aria-label="Service type">
+          <button type="button" class="type-btn" data-service="moveout" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🚚</span>
+            <span class="type-tx"><b>Move-In / Move-Out (End-of-Tenancy)</b><small>Handover clean for tenants &amp; landlords</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="type-btn" data-service="reno" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🛠️</span>
+            <span class="type-tx"><b>Post-Renovation</b><small>Dust, paint specks &amp; debris after renovation</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="type-btn" data-service="deep" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">✨</span>
+            <span class="type-tx"><b>Deep Cleaning</b><small>Top-to-bottom detailed clean</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="type-btn" data-service="general" aria-pressed="false">
+            <span class="type-ic" aria-hidden="true">🧹</span>
+            <span class="type-tx"><b>General House Cleaning</b><small>Regular or one-off home cleaning</small></span>
+            <span class="type-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Add-ons -->
+      <div class="card step-card" id="step3">
+        <div class="step-head"><span class="step-no">3</span><h3>Add-ons</h3></div>
+        <p class="step-hint">Each add-on is charged per unit shown. Leave at 0 if not needed.</p>
+        <div class="addon-list" id="addonList" role="group" aria-label="Add-ons"></div>
+      </div>
+
+      <!-- Step 4: Optional customer info -->
+      <div class="card step-card" id="step4">
+        <div class="step-head"><span class="step-no">4</span><h3>Optional details</h3></div>
+        <p class="step-hint">All optional — the sample estimate still works if you skip them.</p>
+        <div class="field">
+          <label class="field-label" for="prefDate">Preferred date <span>(optional)</span></label>
+          <input type="date" id="prefDate">
+        </div>
+        <div class="field">
+          <span class="field-label" id="statusLabel">Property status <span>(optional)</span></span>
+          <div class="chip-row" id="statusChips" role="group" aria-labelledby="statusLabel">
+            <button type="button" class="chip-btn" data-status="Vacant" aria-pressed="false">Vacant</button>
+            <button type="button" class="chip-btn" data-status="Furnished" aria-pressed="false">Furnished</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="contactLabel">Preferred contact method <span>(optional)</span></span>
+          <div class="chip-row" id="contactChips" role="group" aria-labelledby="contactLabel">
+            <button type="button" class="chip-btn" data-contact="WhatsApp" aria-pressed="false">WhatsApp</button>
+            <button type="button" class="chip-btn" data-contact="Email" aria-pressed="false">Email</button>
+            <button type="button" class="chip-btn" data-contact="Phone" aria-pressed="false">Phone</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="custName">Your name <span>(optional)</span></label>
+          <input type="text" id="custName" maxlength="40" placeholder="e.g. Alex" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field-label" for="notesInput">Notes <span>(optional)</span></label>
+          <textarea id="notesInput" rows="2" maxlength="200" placeholder="e.g. 4-room HDB in Tampines, keys available after 2 pm"></textarea>
+        </div>
+      </div>
+
+      <!-- Result card -->
+      <div class="card result-card" id="result" aria-label="Sample estimate result">
+        <div class="result-head">
+          <span class="eyebrow">SAMPLE ESTIMATE · SGD</span>
+          <span class="result-cond" id="resultCond">Not selected yet</span>
+        </div>
+        <div class="range-box" id="rangeBox">
+          <div class="range-label">Sample range (±5%)</div>
+          <div class="range-main" id="rangeMain" aria-live="polite">S$0</div>
+          <div class="range-sub" id="rangeSub">Select a property size and service type to see a sample range.</div>
+          <div class="range-wide" id="rangeWide" hidden></div>
+          <div class="range-break" id="rangeBreak" hidden></div>
+        </div>
+        <div class="incl-box">
+          <div class="incl-row"><span class="incl-k">Included</span><p>Cleaning labour and standard supplies for the selected property and service.</p></div>
+          <div class="incl-row excl"><span class="incl-k">Not included</span><p>GST (9%), high-rise exterior windows, pest control, bulky-item disposal, furniture dismantling.</p></div>
+        </div>
+        <p class="fine" id="resultNotice"><b>Sample estimate only.</b> GST (9%) is not included — GST treatment depends on the actual business and must be confirmed. Final quote confirmed after photo review or on-site inspection.</p>
+        <button type="button" class="btn btn-primary btn-block" id="copySummaryBtn">📋 Copy Summary (for WhatsApp)</button>
+        <button type="button" class="btn btn-secondary btn-block" id="emailInquiryBtn">✉️ Send Email Inquiry</button>
+        <button type="button" class="btn btn-secondary btn-block" id="printBtn">🖨️ Save / Print PDF</button>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="Important notes">
+      <h3>📌 Important notes</h3>
+      <ul>
+        <li>All amounts on this page are <b>sample figures in SGD (S$)</b> for a demo card — they are not a final quotation.</li>
+        <li><b>Final quote confirmed after photo review or on-site inspection.</b></li>
+        <li><b>GST (9%) is not included.</b> GST treatment depends on the actual business and must be confirmed.</li>
+        <li>The ±5% and ±10% ranges are indicative only and may change with the actual condition, access and scope of work.</li>
+        <li>No payment, booking or personal data is collected on this page.</li>
+        <li>This is a sample demo card made with BizSecretary; no real cleaning business is being represented.</li>
+      </ul>
+    </section>
+
+    <button type="button" class="promo-banner" id="bizPromo" aria-label="Powered by BizSecretary — about this card">
+      <span class="promo-q">Run a cleaning business? Want an instant sample-estimate card like this?</span>
+      <span class="promo-cta">Powered by BizSecretary →</span>
+      <span class="promo-powered">Click to see how it works · Sample demo</span>
+    </button>
+
+    <footer>
+      <span class="disclaim">SG Clean Demo (Sample) · Sample rates only · Final quote confirmed after photo review or on-site inspection</span>
+      <a class="admin-link" id="adminLink" href="?admin">Admin preview (?admin)</a>
+    </footer>
+  </main>
+</div>
+
+<nav class="bottom-bar" id="bottomBar" aria-label="Quick contact and estimate">
+  <div class="bb-inner">
+    <button type="button" class="bb-btn" id="bbInquiry">💬 Inquiry</button>
+    <button type="button" class="bb-btn" id="bbCopy">📋 Copy</button>
+    <button type="button" class="bb-btn primary" id="bbResult">Sample Estimate →</button>
+  </div>
+</nav>
+
+<!-- Powered by BizSecretary modal -->
+<div class="modal-backdrop" id="bizModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-describedby="bizModalDesc">
+    <button type="button" class="modal-close" id="bizModalClose" aria-label="Close">×</button>
+    <span class="modal-badge">Powered by BizSecretary</span>
+    <h3 id="bizModalTitle">Instant quote card for your business</h3>
+    <p class="modal-desc" id="bizModalDesc">This card is a sample made with <b>BizSecretary</b>. If you run a cleaning business, we can set up a card like this with your own rates and contact channel. <b>Email us with your trade and business name</b> and we will reply with how it works.</p>
+    <div class="modal-mail-row">
+      <span class="modal-mail-k">Contact email</span>
+      <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com">Email BizSecretary</a>
+    <button type="button" class="btn btn-secondary btn-block" id="bizModalCopy">Copy email address</button>
+    <ul class="modal-notes">
+      <li><b>Sample only:</b> this demo is not an offer from any real cleaning business.</li>
+      <li>No payment, booking or personal data is collected on this page.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- General inquiry modal -->
+<div class="modal-backdrop" id="inquiryModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <button type="button" class="modal-close" id="inquiryClose" aria-label="Close">×</button>
+    <span class="modal-badge">General Inquiry</span>
+    <h3 id="inquiryTitle">Ask without filling the estimate</h3>
+    <p class="modal-desc">This summary is ready even if nothing is selected yet. Copy it into WhatsApp, or open your email app with it filled in.</p>
+    <pre class="summary-box" id="inquirySummary"></pre>
+    <a class="btn btn-primary btn-block" id="inquiryEmail" href="mailto:kyotei22@gmail.com">✉️ Open Email App</a>
+    <button type="button" class="btn btn-secondary btn-block" id="inquiryCopy">📋 Copy inquiry text</button>
+    <button type="button" class="btn btn-secondary btn-block" id="inquiryClose2">Back to the estimate</button>
+  </section>
+</div>
+
+<!-- Email inquiry modal -->
+<div class="modal-backdrop" id="emailModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+    <button type="button" class="modal-close" id="emailClose" aria-label="Close">×</button>
+    <span class="modal-badge">Email Inquiry</span>
+    <h3 id="emailTitle">Send your sample estimate by email</h3>
+    <p class="modal-desc">Press the button to open your email app with this summary filled in, or copy it first. In this sample demo the inquiry address is <b id="emailModalAddr">kyotei22@gmail.com</b>.</p>
+    <pre class="summary-box" id="emailSummary"></pre>
+    <a class="btn btn-primary btn-block" id="emailOpen" href="mailto:kyotei22@gmail.com">✉️ Open Email App</a>
+    <button type="button" class="btn btn-secondary btn-block" id="emailCopy">📋 Copy Summary (for WhatsApp)</button>
+    <p class="fine">Sample demo only — nothing is sent until you press send in your own email app.</p>
+  </section>
+</div>
+
+<!-- Share modal -->
+<div class="modal-backdrop" id="shareModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button type="button" class="modal-close" id="shareClose" aria-label="Close">×</button>
+    <span class="modal-badge">Share</span>
+    <h3 id="shareTitle">Share this sample card</h3>
+    <span class="share-url" id="shareUrlText">https://kyoteiboy.github.io/biz-secretary-demo/sg/</span>
+    <button type="button" class="btn btn-primary btn-block" id="shareCopyLink">Copy link</button>
+    <button type="button" class="btn btn-secondary btn-block" id="shareNativeBtn">Share…</button>
+  </section>
+</div>
+
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= Public contact (demo) ================= */
+  var LIVE_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/sg/';
+  var BIZ_EMAIL = 'kyotei22@gmail.com';
+  var CONFIG_KEY = 'biz_sg_config_v1';
+  var GST_NOTE = 'GST (9%) is not included — GST treatment depends on the actual business and must be confirmed.';
+  var FINAL_NOTE = 'Final quote confirmed after photo review or on-site inspection.';
+
+  /* ================= Rate data (sample) ================= */
+  var PTYPES = {
+    hdb:    { name: 'HDB',    sub: '2 / 3 / 4 / 5-room · Executive' },
+    condo:  { name: 'Condo',  sub: '1 / 2 / 3 / 4-bed' },
+    landed: { name: 'Landed', sub: 'Terrace · Semi-D · Bungalow' }
+  };
+  var SIZES = {
+    hdb: [
+      { id: 'hdb_2',    label: '2-room',    base: 90 },
+      { id: 'hdb_3',    label: '3-room',    base: 110 },
+      { id: 'hdb_4',    label: '4-room',    base: 130 },
+      { id: 'hdb_5',    label: '5-room',    base: 155 },
+      { id: 'hdb_exec', label: 'Executive', base: 175 }
+    ],
+    condo: [
+      { id: 'condo_1', label: '1-bed', base: 120 },
+      { id: 'condo_2', label: '2-bed', base: 160 },
+      { id: 'condo_3', label: '3-bed', base: 200 },
+      { id: 'condo_4', label: '4-bed', base: 240 }
+    ],
+    landed: [
+      { id: 'landed_s', label: 'Small (≤2,000 sqft)',        base: 290 },
+      { id: 'landed_m', label: 'Medium (2,000–3,500 sqft)', base: 380 },
+      { id: 'landed_l', label: 'Large (3,500+ sqft)',       base: 480 }
+    ]
+  };
+  var SERVICES = {
+    general: { name: 'General House Cleaning',                 shortName: 'General cleaning',   icon: '🧹', mult: 100 },
+    deep:    { name: 'Deep Cleaning',                           shortName: 'Deep cleaning',      icon: '✨', mult: 170 },
+    moveout: { name: 'Move-In / Move-Out (End-of-Tenancy)',     shortName: 'Move-in / Move-out', icon: '🚚', mult: 210 },
+    reno:    { name: 'Post-Renovation',                         shortName: 'Post-renovation',    icon: '🛠️', mult: 270 }
+  };
+  var ADDONS = [
+    { id: 'oven',     name: 'Oven / Range Hood',        unit: 'per unit',     unitShort: 'unit',     price: 35, icon: '🔥', max: 4  },
+    { id: 'fridge',   name: 'Fridge Inside',            unit: 'per unit',     unitShort: 'unit',     price: 25, icon: '🧊', max: 4  },
+    { id: 'windows',  name: 'Interior Windows',         unit: 'per panel',    unitShort: 'panel',    price: 12, icon: '🪟', max: 30 },
+    { id: 'mattress', name: 'Mattress Steam',           unit: 'per mattress', unitShort: 'mattress', price: 45, icon: '🛏️', max: 6  },
+    { id: 'aircon',   name: 'Aircon General Servicing', unit: 'per unit',     unitShort: 'unit',     price: 75, icon: '❄️', max: 8  }
+  ];
+
+  function defaultConfig(){
+    var bases = {};
+    Object.keys(SIZES).forEach(function(t){
+      SIZES[t].forEach(function(s){ bases[s.id] = s.base; });
+    });
+    var mults = {};
+    Object.keys(SERVICES).forEach(function(k){ mults[k] = SERVICES[k].mult; });
+    var addons = {};
+    ADDONS.forEach(function(a){ addons[a.id] = a.price; });
+    return {
+      businessName: 'SG Clean Demo',
+      tagline: 'Instant sample cleaning estimate for Singapore homes',
+      email: BIZ_EMAIL,
+      whatsapp: '',
+      bases: bases,
+      mults: mults,
+      addons: addons
+    };
+  }
+  var DEFAULT_CONFIG = defaultConfig();
+  var currentConfig = null;
+
+  /* ================= State ================= */
+  var state = {
+    ptype: null,
+    size: null,
+    service: null,
+    addons: {},
+    status: '',
+    contact: ''
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function r5(n){ return Math.round(n / 5) * 5; }
+  function sgd(n){ return 'S$' + Number(n).toLocaleString('en-SG'); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+
+  function isAdminMode(){
+    return /[?&]admin(=|&|$)/.test(location.search) || location.hash === '#admin';
+  }
+
+  var toastTimer = null;
+  function toast(msg, ms){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, ms || 2400);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* ================= Config load/save ================= */
+  function normalizeConfig(raw){
+    var d = clone(DEFAULT_CONFIG);
+    if (!raw || typeof raw !== 'object') return d;
+    if (typeof raw.businessName === 'string' && raw.businessName.trim()) d.businessName = raw.businessName.trim().slice(0, 40);
+    if (typeof raw.tagline === 'string' && raw.tagline.trim()) d.tagline = raw.tagline.trim().slice(0, 90);
+    if (typeof raw.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.email.trim())) d.email = raw.email.trim().slice(0, 60);
+    if (typeof raw.whatsapp === 'string' && /^https?:\/\//i.test(raw.whatsapp.trim())) d.whatsapp = raw.whatsapp.trim().slice(0, 120);
+    if (raw.bases && typeof raw.bases === 'object') {
+      Object.keys(d.bases).forEach(function(k){
+        var v = Number(raw.bases[k]);
+        if (isFinite(v) && v >= 1 && v <= 5000) d.bases[k] = Math.round(v);
+      });
+    }
+    if (raw.mults && typeof raw.mults === 'object') {
+      Object.keys(d.mults).forEach(function(k){
+        var v = Number(raw.mults[k]);
+        if (isFinite(v) && v >= 10 && v <= 1000) d.mults[k] = Math.round(v);
+      });
+    }
+    if (raw.addons && typeof raw.addons === 'object') {
+      Object.keys(d.addons).forEach(function(k){
+        var v = Number(raw.addons[k]);
+        if (isFinite(v) && v >= 0 && v <= 1000) d.addons[k] = Math.round(v);
+      });
+    }
+    return d;
+  }
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      if (raw) return normalizeConfig(JSON.parse(raw));
+    } catch (e) {}
+    return clone(DEFAULT_CONFIG);
+  }
+  function saveConfig(cfg){
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); return true; } catch (e) { return false; }
+  }
+  function clearSavedConfig(){
+    try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
+  }
+
+  /* ================= Lookup helpers ================= */
+  function sizeDef(id){
+    var found = null;
+    Object.keys(SIZES).forEach(function(t){
+      SIZES[t].forEach(function(s){ if (s.id === id) found = { type: t, def: s }; });
+    });
+    return found;
+  }
+  function sizeLabel(id){
+    var f = sizeDef(id);
+    return f ? f.def.label : '';
+  }
+  function addonDef(id){
+    for (var i = 0; i < ADDONS.length; i++) if (ADDONS[i].id === id) return ADDONS[i];
+    return null;
+  }
+
+  /* ================= Calculation ================= */
+  function calc(){
+    var cfg = currentConfig;
+    if (!state.ptype || !state.size || !state.service) return null;
+    var base = Number(cfg.bases[state.size]);
+    var mult = Number(cfg.mults[state.service]);
+    if (!isFinite(base) || !isFinite(mult)) return null;
+    var baseAmt = Math.round(base * mult / 100);
+    var addonAmt = 0;
+    var rows = [];
+    ADDONS.forEach(function(a){
+      var q = state.addons[a.id] || 0;
+      if (q > 0) {
+        var price = Number(cfg.addons[a.id]) || 0;
+        var sub = price * q;
+        addonAmt += sub;
+        rows.push({ id: a.id, name: a.name, qty: q, unit: a.unitShort, price: price, sub: sub });
+      }
+    });
+    var total = baseAmt + addonAmt;
+    return {
+      baseAmt: baseAmt, addonAmt: addonAmt, total: total,
+      low5: r5(total * 0.95), high5: r5(total * 1.05),
+      low10: r5(total * 0.90), high10: r5(total * 1.10),
+      rows: rows
+    };
+  }
+  function addonCount(){
+    var n = 0;
+    ADDONS.forEach(function(a){ n += (state.addons[a.id] || 0) > 0 ? 1 : 0; });
+    return n;
+  }
+  function addonQtyTotal(){
+    var n = 0;
+    ADDONS.forEach(function(a){ n += (state.addons[a.id] || 0); });
+    return n;
+  }
+
+  /* ================= Rendering ================= */
+  function renderPtype(){
+    var btns = document.querySelectorAll('#ptypeGrid .type-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-ptype') === state.ptype;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function renderSizes(){
+    var box = $('sizeChips');
+    var title = $('sizeTitle');
+    if (!state.ptype) {
+      title.textContent = 'Choose a property type first';
+      box.innerHTML = '';
+      return;
+    }
+    title.textContent = 'Select ' + PTYPES[state.ptype].name + ' size';
+    var html = '';
+    SIZES[state.ptype].forEach(function(s){
+      var on = state.size === s.id;
+      html += '<button type="button" class="chip-btn' + (on ? ' on' : '') + '" data-size="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s.label) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+  function renderServices(){
+    var btns = document.querySelectorAll('#serviceGrid .type-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-service') === state.service;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function buildAddons(){
+    var html = '';
+    ADDONS.forEach(function(a){
+      var price = Number(currentConfig.addons[a.id]) || 0;
+      html += '<div class="addon" data-addon="' + a.id + '">' +
+        '<span class="addon-ic" aria-hidden="true">' + a.icon + '</span>' +
+        '<div class="addon-tx"><b>' + esc(a.name) + '</b><small>' + esc(a.unit) + ' · ' + sgd(price) + ' each (sample)</small></div>' +
+        '<div class="addon-right">' +
+          '<div class="stepper">' +
+            '<button type="button" class="step-btn" data-step="-1" data-addon-btn="' + a.id + '" aria-label="Decrease ' + esc(a.name) + '">−</button>' +
+            '<input type="number" inputmode="numeric" min="0" max="' + a.max + '" step="1" value="0" data-addon-input="' + a.id + '" aria-label="' + esc(a.name) + ' quantity">' +
+            '<button type="button" class="step-btn" data-step="1" data-addon-btn="' + a.id + '" aria-label="Increase ' + esc(a.name) + '">+</button>' +
+          '</div>' +
+          '<span class="addon-sub zero" data-addon-sub="' + a.id + '">S$0</span>' +
+        '</div>' +
+      '</div>';
+    });
+    $('addonList').innerHTML = html;
+    renderAddons();
+  }
+  function renderAddons(){
+    ADDONS.forEach(function(a){
+      var q = state.addons[a.id] || 0;
+      var row = document.querySelector('.addon[data-addon="' + a.id + '"]');
+      if (!row) return;
+      var input = row.querySelector('input[data-addon-input]');
+      if (input && document.activeElement !== input) input.value = String(q);
+      var minus = row.querySelector('.step-btn[data-step="-1"]');
+      var plus = row.querySelector('.step-btn[data-step="1"]');
+      if (minus) minus.disabled = q <= 0;
+      if (plus) plus.disabled = q >= a.max;
+      var price = Number(currentConfig.addons[a.id]) || 0;
+      var subEl = row.querySelector('[data-addon-sub]');
+      if (subEl) {
+        subEl.textContent = sgd(price * q);
+        subEl.classList.toggle('zero', q <= 0);
+      }
+      var small = row.querySelector('.addon-tx small');
+      if (small) small.textContent = a.unit + ' · ' + sgd(price) + ' each (sample)';
+      row.classList.toggle('has-qty', q > 0);
+    });
+  }
+  function renderChips(){
+    var sbtns = document.querySelectorAll('#statusChips .chip-btn');
+    for (var i = 0; i < sbtns.length; i++) {
+      var son = sbtns[i].getAttribute('data-status') === state.status;
+      sbtns[i].classList.toggle('on', son);
+      sbtns[i].setAttribute('aria-pressed', son ? 'true' : 'false');
+    }
+    var cbtns = document.querySelectorAll('#contactChips .chip-btn');
+    for (var j = 0; j < cbtns.length; j++) {
+      var con = cbtns[j].getAttribute('data-contact') === state.contact;
+      cbtns[j].classList.toggle('on', con);
+      cbtns[j].setAttribute('aria-pressed', con ? 'true' : 'false');
+    }
+  }
+  function renderResult(){
+    var c = calc();
+    var cond = $('resultCond'), main = $('rangeMain'), sub = $('rangeSub'), wide = $('rangeWide'), brk = $('rangeBreak');
+    if (!c) {
+      main.textContent = 'S$0';
+      if (!state.ptype) {
+        cond.textContent = 'Not selected yet';
+        sub.textContent = 'Select a property size and service type to see a sample range.';
+      } else if (!state.size) {
+        cond.textContent = PTYPES[state.ptype].name + ' · size not selected';
+        sub.textContent = 'Now select a ' + PTYPES[state.ptype].name + ' size to see a sample range.';
+      } else {
+        cond.textContent = PTYPES[state.ptype].name + ' · ' + sizeLabel(state.size) + ' · service not selected';
+        sub.textContent = 'Now choose a service type to see a sample range.';
+      }
+      wide.hidden = true;
+      wide.textContent = '';
+      brk.hidden = true;
+      brk.innerHTML = '';
+      return;
+    }
+    var sizeText = PTYPES[state.ptype].name + ' · ' + sizeLabel(state.size);
+    var svcText = SERVICES[state.service].name;
+    cond.textContent = sizeText + ' · ' + SERVICES[state.service].shortName + (c.rows.length ? ' · ' + addonCount() + ' add-on' + (addonCount() > 1 ? 's' : '') : '');
+    main.textContent = sgd(c.low5) + ' – ' + sgd(c.high5);
+    sub.textContent = 'Sample ±5% range · Base ' + sgd(c.baseAmt) + ' (' + sizeText + ' × ' + SERVICES[state.service].shortName + ')' + ' + Add-ons ' + sgd(c.addonAmt);
+    wide.textContent = 'Wide range (±10%): ' + sgd(c.low10) + ' – ' + sgd(c.high10) + ' · Excl. GST (9%)';
+    wide.hidden = false;
+    var rows = [];
+    rows.push(['Base', sizeText + ' × ' + svcText + ' — ' + sgd(c.baseAmt)]);
+    c.rows.forEach(function(r){
+      rows.push(['Add-on', r.name + ' ×' + r.qty + ' (' + r.unit + ' @ ' + sgd(r.price) + ') — ' + sgd(r.sub)]);
+    });
+    rows.push(['Total', sgd(c.total) + ' sample midpoint (before the ± range)']);
+    rows.push(['GST', 'Not included (9%) — to be confirmed with the business']);
+    var html = '';
+    rows.forEach(function(r){
+      html += '<div class="rb-row"><span class="rb-k">' + esc(r[0]) + '</span><span class="rb-v">' + esc(r[1]) + '</span></div>';
+    });
+    brk.innerHTML = html;
+    brk.hidden = false;
+  }
+  function renderAll(){
+    renderPtype();
+    renderSizes();
+    renderServices();
+    renderAddons();
+    renderChips();
+    renderResult();
+  }
+
+  /* ================= Summary text ================= */
+  function getExtras(){
+    var lines = [];
+    var d = $('prefDate') && $('prefDate').value ? $('prefDate').value : '';
+    var name = $('custName') && $('custName').value ? $('custName').value.trim() : '';
+    var notes = $('notesInput') && $('notesInput').value ? $('notesInput').value.trim() : '';
+    if (d) lines.push('Preferred date: ' + d);
+    if (state.status) lines.push('Property status: ' + state.status);
+    if (state.contact) lines.push('Preferred contact: ' + state.contact);
+    if (name) lines.push('Name: ' + name);
+    if (notes) lines.push('Notes: ' + notes);
+    return lines;
+  }
+
+  function buildSummary(kind){
+    var c = calc();
+    var biz = currentConfig.businessName + ' (Sample)';
+    var lines = [];
+    if (kind === 'inquiry') {
+      lines.push('[' + biz + ' — General Inquiry]');
+      lines.push('Hello, I would like to ask about home cleaning services.');
+    } else {
+      lines.push('[' + biz + ' — Sample Estimate]');
+      lines.push('Hello, I would like a quote based on this sample estimate.');
+    }
+    lines.push('');
+    if (state.ptype && state.size) lines.push('Property: ' + PTYPES[state.ptype].name + ' · ' + sizeLabel(state.size));
+    else if (state.ptype) lines.push('Property: ' + PTYPES[state.ptype].name + ' (size not selected yet)');
+    else lines.push('Property: not selected yet');
+    lines.push('Service: ' + (state.service ? SERVICES[state.service].name : 'not selected yet'));
+    if (c) {
+      var addTxt = c.rows.length ? c.rows.map(function(r){ return r.name + ' ×' + r.qty + ' (' + r.unit + ')'; }).join(', ') : 'none';
+      lines.push('Add-ons: ' + addTxt);
+      lines.push('Sample estimate range (±5%): ' + sgd(c.low5) + ' – ' + sgd(c.high5));
+      lines.push('Wide range (±10%): ' + sgd(c.low10) + ' – ' + sgd(c.high10));
+      lines.push('(Base ' + sgd(c.baseAmt) + ' + Add-ons ' + sgd(c.addonAmt) + ' = ' + sgd(c.total) + ' midpoint)');
+    } else {
+      lines.push('Sample estimate range: S$0 (nothing selected yet)');
+    }
+    lines.push('Note: ' + GST_NOTE);
+    lines.push('Note: Sample estimate only. ' + FINAL_NOTE);
+    var extras = getExtras();
+    if (extras.length) {
+      lines.push('');
+      lines = lines.concat(extras);
+    }
+    lines.push('');
+    lines.push('Sent from the ' + biz + ' demo card — Powered by BizSecretary');
+    return lines.join('\n');
+  }
+
+  function mailtoHref(subject, body){
+    var to = currentConfig.email || BIZ_EMAIL;
+    return 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ================= Print sheet ================= */
+  function buildPrintSheet(){
+    var c = calc();
+    var today = new Date().toLocaleDateString('en-SG', { year: 'numeric', month: 'short', day: 'numeric' });
+    var dd = $('prefDate') && $('prefDate').value ? $('prefDate').value : '—';
+    var name = $('custName') && $('custName').value ? $('custName').value.trim() : '';
+    var notes = $('notesInput') && $('notesInput').value ? $('notesInput').value.trim() : '';
+    var rows = [];
+    rows.push(['Card', currentConfig.businessName + ' (Sample) · Powered by BizSecretary']);
+    rows.push(['Property', (state.ptype ? PTYPES[state.ptype].name : '—') + (state.size ? ' · ' + sizeLabel(state.size) : '')]);
+    rows.push(['Service', state.service ? SERVICES[state.service].name : '—']);
+    if (c) {
+      rows.push(['Add-ons', c.rows.length ? c.rows.map(function(r){ return r.name + ' ×' + r.qty + ' (' + r.unit + ') — ' + sgd(r.sub); }).join('; ') : 'None']);
+      rows.push(['Sample range (±5%)', sgd(c.low5) + ' – ' + sgd(c.high5)]);
+      rows.push(['Wide range (±10%)', sgd(c.low10) + ' – ' + sgd(c.high10)]);
+      rows.push(['Breakdown', 'Base ' + sgd(c.baseAmt) + ' + Add-ons ' + sgd(c.addonAmt) + ' = ' + sgd(c.total) + ' midpoint']);
+    } else {
+      rows.push(['Sample range', 'S$0 (nothing selected)']);
+    }
+    rows.push(['GST', 'Not included (9%) — to be confirmed with the business']);
+    rows.push(['Preferred date', dd]);
+    rows.push(['Property status', state.status || '—']);
+    rows.push(['Preferred contact', state.contact || '—']);
+    if (name) rows.push(['Name', name]);
+    if (notes) rows.push(['Notes', notes]);
+
+    var html = '<div class="ps-head"><div class="ps-brand">' + esc(currentConfig.businessName) + ' (Sample)<small>Powered by BizSecretary</small></div>' +
+      '<div class="ps-date">' + esc(today) + '<small>Sample estimate — not a final quote</small></div></div>' +
+      '<h1 class="ps-title">Sample Cleaning Estimate (SGD)</h1>' +
+      '<table class="ps-table"><tbody>';
+    rows.forEach(function(r){
+      html += '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+    });
+    html += '</tbody></table>' +
+      '<div class="ps-notice">Sample estimate only. ' + esc(GST_NOTE) + ' ' + esc(FINAL_NOTE) + ' The ±5% and ±10% ranges are indicative only. No payment or booking is made through this page.</div>' +
+      '<div class="ps-contact">Contact: ' + esc(currentConfig.email || BIZ_EMAIL) + (currentConfig.whatsapp ? ' · WhatsApp link: ' + esc(currentConfig.whatsapp) : '') + '</div>' +
+      '<div class="ps-foot">This is a sample demo card made with BizSecretary. It is not an offer from a real cleaning business.</div>';
+    $('printSheet').innerHTML = html;
+  }
+
+  /* ================= Modals ================= */
+  var lastFocused = null;
+  function openModal(id){
+    lastFocused = document.activeElement;
+    $(id).hidden = false;
+    var closeBtn = $(id).querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(id){
+    $(id).hidden = true;
+    if (lastFocused && lastFocused.focus) { try { lastFocused.focus(); } catch (e) {} }
+  }
+  function anyModalOpen(){
+    var ids = ['bizModal', 'inquiryModal', 'emailModal', 'shareModal'];
+    for (var i = 0; i < ids.length; i++) if (!$(ids[i]).hidden) return ids[i];
+    return null;
+  }
+
+  function openInquiry(){
+    var text = buildSummary('inquiry');
+    $('inquirySummary').textContent = text;
+    $('inquiryEmail').href = mailtoHref('General inquiry — ' + currentConfig.businessName + ' (Sample)', text);
+    openModal('inquiryModal');
+  }
+  function openEmailInquiry(){
+    var text = buildSummary('estimate');
+    $('emailSummary').textContent = text;
+    $('emailOpen').href = mailtoHref('Sample estimate inquiry — ' + currentConfig.businessName + ' (Sample)', text);
+    $('emailModalAddr').textContent = currentConfig.email || BIZ_EMAIL;
+    openModal('emailModal');
+  }
+  function openShare(){
+    $('shareUrlText').textContent = LIVE_URL;
+    openModal('shareModal');
+  }
+
+  /* ================= Config application ================= */
+  function applyConfig(){
+    $('brandName').textContent = currentConfig.businessName;
+    $('brandTagline').textContent = currentConfig.tagline;
+    var wa = $('waBtn');
+    if (currentConfig.whatsapp) {
+      wa.hidden = false;
+      wa.href = currentConfig.whatsapp;
+    } else {
+      wa.hidden = true;
+      wa.href = '#';
+    }
+    var email = currentConfig.email || BIZ_EMAIL;
+    $('bizModalEmail').textContent = email;
+    $('bizModalMailto').href = mailtoHref('BizSecretary — instant quote card inquiry', 'Hello BizSecretary,\n\nTrade: \nBusiness name: \nPreferred contact channel (optional): \n\nI would like to know how the instant quote card works.');
+    document.title = currentConfig.businessName + ' (Sample) | Instant Sample Cleaning Estimate — Singapore';
+    renderAddons();
+  }
+
+  /* ================= Admin panel ================= */
+  function buildAdminFields(){
+    var baseHtml = '';
+    var baseIds = [];
+    ['hdb', 'condo', 'landed'].forEach(function(t){
+      baseHtml += '<div class="admin-sub">' + esc(PTYPES[t].name) + '</div>';
+      SIZES[t].forEach(function(s){
+        baseIds.push(s.id);
+        baseHtml += '<div class="rate-row"><label class="rate-name" for="cfgBase_' + s.id + '">' + esc(s.label) + '</label>' +
+          '<input type="number" id="cfgBase_' + s.id + '" inputmode="numeric" min="1" max="5000" step="1" data-cfg-base="' + s.id + '"></div>';
+      });
+    });
+    $('adminBases').innerHTML = baseHtml;
+
+    var multHtml = '';
+    Object.keys(SERVICES).forEach(function(k){
+      multHtml += '<div class="rate-row"><label class="rate-name" for="cfgMult_' + k + '">' + esc(SERVICES[k].shortName) + ' (%)</label>' +
+        '<input type="number" id="cfgMult_' + k + '" inputmode="numeric" min="10" max="1000" step="1" data-cfg-mult="' + k + '"></div>';
+    });
+    $('adminMults').innerHTML = multHtml;
+
+    var addHtml = '';
+    ADDONS.forEach(function(a){
+      addHtml += '<div class="rate-row"><label class="rate-name" for="cfgAddon_' + a.id + '">' + esc(a.name) + ' <span style="color:#64798B;font-weight:600">(' + esc(a.unit) + ')</span></label>' +
+        '<input type="number" id="cfgAddon_' + a.id + '" inputmode="numeric" min="0" max="1000" step="1" data-cfg-addon="' + a.id + '"></div>';
+    });
+    $('adminAddons').innerHTML = addHtml;
+  }
+  function fillAdminForm(){
+    $('cfgBusinessName').value = currentConfig.businessName;
+    $('cfgTagline').value = currentConfig.tagline;
+    $('cfgEmail').value = currentConfig.email;
+    $('cfgWhatsapp').value = currentConfig.whatsapp;
+    var bs = document.querySelectorAll('[data-cfg-base]');
+    for (var i = 0; i < bs.length; i++) bs[i].value = currentConfig.bases[bs[i].getAttribute('data-cfg-base')];
+    var ms = document.querySelectorAll('[data-cfg-mult]');
+    for (var j = 0; j < ms.length; j++) ms[j].value = currentConfig.mults[ms[j].getAttribute('data-cfg-mult')];
+    var as = document.querySelectorAll('[data-cfg-addon]');
+    for (var k = 0; k < as.length; k++) as[k].value = currentConfig.addons[as[k].getAttribute('data-cfg-addon')];
+    var inv = document.querySelectorAll('#adminForm .invalid');
+    for (var n = 0; n < inv.length; n++) inv[n].classList.remove('invalid');
+  }
+  function readAdminForm(){
+    var errs = [];
+    var cfg = clone(DEFAULT_CONFIG);
+    function mark(el, bad){ if (el) el.classList.toggle('invalid', !!bad); return bad; }
+    var nameEl = $('cfgBusinessName'), tagEl = $('cfgTagline'), mailEl = $('cfgEmail'), waEl = $('cfgWhatsapp');
+
+    var name = nameEl.value.trim();
+    if (mark(nameEl, !name || name.length > 40)) errs.push('Business name');
+    cfg.businessName = name || DEFAULT_CONFIG.businessName;
+
+    var tag = tagEl.value.trim();
+    if (mark(tagEl, tag.length > 90)) errs.push('Tagline');
+    cfg.tagline = tag || DEFAULT_CONFIG.tagline;
+
+    var mail = mailEl.value.trim();
+    if (mark(mailEl, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))) errs.push('Inquiry email');
+    cfg.email = mail || DEFAULT_CONFIG.email;
+
+    var wa = waEl.value.trim();
+    var waBad = wa !== '' && !/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(wa);
+    if (mark(waEl, waBad)) errs.push('WhatsApp link');
+    cfg.whatsapp = waBad ? '' : wa;
+
+    ['hdb', 'condo', 'landed'].forEach(function(t){
+      SIZES[t].forEach(function(s){
+        var el = document.getElementById('cfgBase_' + s.id);
+        var v = Number(el.value);
+        if (mark(el, !(isFinite(v) && v >= 1 && v <= 5000 && Math.floor(v) === v))) errs.push(s.label);
+        cfg.bases[s.id] = isFinite(v) ? Math.round(v) : DEFAULT_CONFIG.bases[s.id];
+      });
+    });
+    Object.keys(SERVICES).forEach(function(k){
+      var el = document.getElementById('cfgMult_' + k);
+      var v = Number(el.value);
+      if (mark(el, !(isFinite(v) && v >= 10 && v <= 1000 && Math.floor(v) === v))) errs.push(SERVICES[k].shortName + ' multiplier');
+      cfg.mults[k] = isFinite(v) ? Math.round(v) : DEFAULT_CONFIG.mults[k];
+    });
+    ADDONS.forEach(function(a){
+      var el = document.getElementById('cfgAddon_' + a.id);
+      var v = Number(el.value);
+      if (mark(el, !(isFinite(v) && v >= 0 && v <= 1000 && Math.floor(v) === v))) errs.push(a.name + ' rate');
+      cfg.addons[a.id] = isFinite(v) ? Math.round(v) : DEFAULT_CONFIG.addons[a.id];
+    });
+    return { cfg: cfg, errs: errs };
+  }
+
+  /* ================= Actions ================= */
+  function resetAll(){
+    state.ptype = null;
+    state.size = null;
+    state.service = null;
+    state.addons = {};
+    state.status = '';
+    state.contact = '';
+    $('prefDate').value = '';
+    $('custName').value = '';
+    $('notesInput').value = '';
+    renderAll();
+    toast('Reset — all selections cleared');
+  }
+
+  function applyQuickSample(){
+    state.ptype = 'hdb';
+    state.size = 'hdb_4';
+    state.service = 'moveout';
+    state.addons = { oven: 1, windows: 4, aircon: 1 };
+    state.status = 'Vacant';
+    state.contact = 'WhatsApp';
+    $('prefDate').value = '';
+    $('custName').value = '';
+    $('notesInput').value = 'Example: keys available after 2 pm';
+    renderAll();
+    toast('Quick Sample loaded: HDB 4-room · Move-In / Move-Out + 3 add-ons');
+    var res = $('result');
+    if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function setAddonQty(id, q){
+    var a = addonDef(id);
+    if (!a) return;
+    q = clamp(Math.round(Number(q) || 0), 0, a.max);
+    if (q > 0) state.addons[id] = q; else delete state.addons[id];
+    renderAddons();
+    renderResult();
+  }
+
+  /* ================= Event wiring ================= */
+  function wire(){
+    // property type
+    var pbtns = document.querySelectorAll('#ptypeGrid .type-btn');
+    for (var i = 0; i < pbtns.length; i++) {
+      pbtns[i].addEventListener('click', function(){
+        var t = this.getAttribute('data-ptype');
+        state.ptype = t;
+        if (!state.size || !sizeDef(state.size) || sizeDef(state.size).type !== t) state.size = null;
+        renderPtype();
+        renderSizes();
+        renderResult();
+      });
+    }
+    // size chips (delegated)
+    $('sizeChips').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-size]') : null;
+      if (!btn) return;
+      state.size = btn.getAttribute('data-size');
+      renderSizes();
+      renderResult();
+    });
+    // service
+    var sbtns = document.querySelectorAll('#serviceGrid .type-btn');
+    for (var j = 0; j < sbtns.length; j++) {
+      sbtns[j].addEventListener('click', function(){
+        state.service = this.getAttribute('data-service');
+        renderServices();
+        renderResult();
+      });
+    }
+    // addon steppers + inputs (delegated)
+    $('addonList').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-addon-btn]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-addon-btn');
+      var step = Number(btn.getAttribute('data-step'));
+      setAddonQty(id, (state.addons[id] || 0) + step);
+    });
+    $('addonList').addEventListener('input', function(e){
+      var inp = e.target && e.target.matches && e.target.matches('input[data-addon-input]') ? e.target : null;
+      if (!inp) return;
+      var id = inp.getAttribute('data-addon-input');
+      var a = addonDef(id);
+      var v = Number(inp.value);
+      if (!isFinite(v)) v = 0;
+      v = clamp(Math.round(v), 0, a.max);
+      if (String(v) !== inp.value && (inp.value === '' || v !== Number(inp.value))) inp.value = String(v);
+      if (v > 0) state.addons[id] = v; else delete state.addons[id];
+      renderAddons();
+      renderResult();
+    });
+    // status chips
+    $('statusChips').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-status]') : null;
+      if (!btn) return;
+      var v = btn.getAttribute('data-status');
+      state.status = state.status === v ? '' : v;
+      renderChips();
+    });
+    // contact chips
+    $('contactChips').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-contact]') : null;
+      if (!btn) return;
+      var v = btn.getAttribute('data-contact');
+      state.contact = state.contact === v ? '' : v;
+      renderChips();
+    });
+
+    // quick actions
+    $('generalInquiryBtn').addEventListener('click', openInquiry);
+    $('bbInquiry').addEventListener('click', openInquiry);
+    $('quickSampleBtn').addEventListener('click', applyQuickSample);
+    $('resetBtn').addEventListener('click', resetAll);
+    $('shareCardBtn').addEventListener('click', openShare);
+    $('bbResult').addEventListener('click', function(){ $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('bbCopy').addEventListener('click', function(){
+      if (!state.ptype || !state.size || !state.service) { toast('Select property and service first, or use General Inquiry'); return; }
+      var t = buildSummary('estimate');
+      copyText(t).then(function(ok){ toast(ok ? 'Summary copied — paste it into WhatsApp' : 'Copy failed — please copy manually'); });
+    });
+
+    // result buttons
+    $('copySummaryBtn').addEventListener('click', function(){
+      var t = buildSummary('estimate');
+      copyText(t).then(function(ok){ toast(ok ? 'Summary copied — paste it into WhatsApp' : 'Copy failed — please copy manually'); });
+    });
+    $('emailInquiryBtn').addEventListener('click', openEmailInquiry);
+    $('printBtn').addEventListener('click', function(){ buildPrintSheet(); toast('Opening print / save as PDF…', 1200); window.print(); });
+
+    // inquiry modal
+    $('inquiryClose').addEventListener('click', function(){ closeModal('inquiryModal'); });
+    $('inquiryClose2').addEventListener('click', function(){ closeModal('inquiryModal'); });
+    $('inquiryCopy').addEventListener('click', function(){
+      copyText($('inquirySummary').textContent).then(function(ok){ toast(ok ? 'Inquiry text copied' : 'Copy failed — please copy manually'); });
+    });
+    // email modal
+    $('emailClose').addEventListener('click', function(){ closeModal('emailModal'); });
+    $('emailCopy').addEventListener('click', function(){
+      copyText($('emailSummary').textContent).then(function(ok){ toast(ok ? 'Summary copied — paste it into WhatsApp or email' : 'Copy failed — please copy manually'); });
+    });
+    // share modal
+    $('shareClose').addEventListener('click', function(){ closeModal('shareModal'); });
+    $('shareCopyLink').addEventListener('click', function(){
+      copyText(LIVE_URL).then(function(ok){ toast(ok ? 'Link copied' : LIVE_URL); });
+    });
+    $('shareNativeBtn').addEventListener('click', function(){
+      if (navigator.share) {
+        navigator.share({ title: currentConfig.businessName + ' (Sample) — instant sample cleaning estimate', url: LIVE_URL }).catch(function(){});
+      } else {
+        toast('Sharing is not available in this browser — copy the link instead');
+      }
+    });
+    // biz modal
+    $('bizPromo').addEventListener('click', function(){
+      $('bizModalMailto').href = mailtoHref('BizSecretary — instant quote card inquiry', 'Hello BizSecretary,\n\nTrade: \nBusiness name: \nPreferred contact channel (optional): \n\nI would like to know how the instant quote card works.');
+      openModal('bizModal');
+    });
+    $('bizModalClose').addEventListener('click', function(){ closeModal('bizModal'); });
+    $('bizModalCopy').addEventListener('click', function(){
+      var e = currentConfig.email || BIZ_EMAIL;
+      copyText(e).then(function(ok){ toast(ok ? 'Email address copied: ' + e : e); });
+    });
+    // backdrop click to close
+    ['bizModal', 'inquiryModal', 'emailModal', 'shareModal'].forEach(function(id){
+      $(id).addEventListener('click', function(e){ if (e.target === this) closeModal(id); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { var id = anyModalOpen(); if (id) closeModal(id); }
+    });
+
+    // admin form
+    $('adminForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var res = readAdminForm();
+      if (res.errs.length) {
+        toast('Please check: ' + res.errs.slice(0, 3).join(', '));
+        var firstBad = document.querySelector('#adminForm .invalid');
+        if (firstBad && firstBad.focus) firstBad.focus();
+        return;
+      }
+      currentConfig = normalizeConfig(res.cfg);
+      var ok = saveConfig(currentConfig);
+      applyConfig();
+      renderResult();
+      toast(ok ? 'Saved — preview updated (this browser only)' : 'Saved for this preview (storage unavailable)');
+    });
+    $('adminResetBtn').addEventListener('click', function(){
+      clearSavedConfig();
+      currentConfig = clone(DEFAULT_CONFIG);
+      fillAdminForm();
+      applyConfig();
+      renderAll();
+      toast('Restored default sample rates');
+    });
+    $('adminBackLink').addEventListener('click', function(e){
+      e.preventDefault();
+      location.href = location.pathname;
+    });
+  }
+
+  /* ================= Init ================= */
+  function init(){
+    currentConfig = loadConfig();
+    buildAdminFields();
+    buildAddons();
+    renderAll();
+    applyConfig();
+    wire();
+
+    if (isAdminMode()) {
+      document.body.classList.add('admin-mode');
+      $('adminPanel').hidden = false;
+      fillAdminForm();
+      if (location.search && location.search.indexOf('admin') >= 0) {
+        // Admin preview: show panel at top
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
