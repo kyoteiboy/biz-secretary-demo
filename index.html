@@ -298,7 +298,7 @@
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    border:0;border-radius:14px;font-weight:800;letter-spacing:-.25px;
+    border:0;border-radius:14px;font-weight:800;letter-spacing:-.25px;text-decoration:none;
     transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
   }
   .btn:active{transform:scale(.985);}
@@ -309,6 +309,11 @@
     box-shadow:0 8px 20px rgba(11,95,106,.28);
   }
   .btn-primary:hover{filter:brightness(1.06);}
+  .btn-secondary{
+    min-height:48px;padding:11px 16px;font-size:13.5px;color:var(--teal-deep);
+    background:#fff;border:1.5px solid #a9d6c8;
+  }
+  .btn-secondary:hover{background:#f3faf7;}
   .btn-block{display:flex;width:100%;margin-top:13px;}
   .btn-ghost{
     border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;
@@ -875,6 +880,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         견적 복사해서 카톡/문자 보내기
       </button>
+      <a id="smsQuoteBtn" class="btn btn-secondary btn-block" href="sms:010-0000-0000">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+        이 견적 그대로 문자 보내기
+      </a>
     </div>
   </section>
 
@@ -1120,6 +1129,9 @@
   function phoneDigits(){
     return String((currentConfig && currentConfig.phone) || DEMO_PHONE).replace(/[^0-9+]/g, '');
   }
+  function isDemoPhone(){
+    return phoneDigits() === DEMO_PHONE.replace(/[^0-9]/g, '');
+  }
   function rangeBounds(total){
     var low = Math.round(total * (1 - RANGE_PCT / 100) / 100) * 100;
     var high = Math.round(total * (1 + RANGE_PCT / 100) / 100) * 100;
@@ -1300,6 +1312,9 @@
     els.formQuoteLabel.textContent = q.serviceName + ' ' + q.area + '평' + (q.addons.length ? ' · ' + q.addons.join('+') : '');
     els.formQuoteTotal.textContent = won(q.total);
 
+    // 견적 그대로 문자 보내기 링크 갱신
+    updateSmsQuoteLink(q);
+
     // 면적 표시 & 슬라이더
     els.areaOut.textContent = String(q.area);
     if (els.areaRange.value !== String(q.area)) els.areaRange.value = String(q.area);
@@ -1361,6 +1376,13 @@
     return lines.join('\n');
   }
 
+  function updateSmsQuoteLink(q){
+    var el = $('smsQuoteBtn');
+    if (!el) return;
+    var body = (q && q.total > 0) ? buildQuoteText(q) : '입주청소 견적 문의드립니다.';
+    el.setAttribute('href', 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(body));
+  }
+
   /* ================= 계산기 이벤트 ================= */
   Array.prototype.forEach.call(document.querySelectorAll('.seg-item'), function(btn){
     btn.addEventListener('click', function(){
@@ -1418,6 +1440,12 @@
         toast('견적을 복사했어요. 카카오톡·문자에 붙여넣기 해 주세요!');
       }
     });
+  });
+  $('smsQuoteBtn').addEventListener('click', function(e){
+    if (isDemoPhone()) {
+      e.preventDefault();
+      toast('시범 샘플이에요 · 실제 번호를 ?admin에서 넣으면 이 견적 그대로 문자가 열려요.');
+    }
   });
 
   /* ================= 퀵 액션 ================= */
