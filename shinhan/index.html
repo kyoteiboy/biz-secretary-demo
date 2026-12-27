@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14522C">
 <title>신한디자인 | 하남·미사 인테리어 참고 예산 확인 전자명함</title>
-<meta name="description" content="신한디자인(하남·미사·강동·다산) 전체 리모델링·부분 수리·화재전문청소·화재인테리어 참고 예산 범위 확인 및 무료 방문 실측 상담 신청. 당신의 품격을 지킵니다.">
+<meta name="description" content="신한디자인(하남·미사·강동·다산) 전체 리모델링·부분 수리·화재전문청소·화재인테리어 참고 예산 범위 확인 및 상담 신청. 확정 견적은 고객과 상담하고 현장 상태를 확인한 후 확정. 당신의 품격을 지킵니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B6B3A'/%3E%3Cpath d='M12 32 L32 15 L52 32 M17 28 V50 H47 V28' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 45 C25 42 25 34 33 32 C37 37 37 42 32 45 Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -294,6 +294,8 @@
   .incl-row.excl .incl-k{background:#9a6a2c;}
   .incl-row p{margin:0;color:var(--ink-2);min-width:0;}
   .fine{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .photo-tip{margin:11px 0 0;padding:9px 11px;border-radius:12px;background:var(--mint-2);border:1px dashed #b9dcc6;font-size:11.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .photo-tip b{color:var(--green-deep);font-weight:800;}
 
   .confirm-box{
     display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 13px;border-radius:14px;
@@ -542,7 +544,7 @@
     <form id="adminForm" novalidate autocomplete="off">
       <div class="admin-group">
         <h3>전체 리모델링 평당 기준가 (만원 / 평)</h3>
-        <p class="g-note">최소~최대를 넓게 잡을수록 허수 문의가 줄어요. 숫자만 입력하세요.</p>
+        <p class="g-note">최소~최대를 넓게 잡을수록 예산이 맞지 않는 문의가 줄어요. 숫자만 입력하세요.</p>
         <div class="rate-row"><span class="rate-name">실속형</span><input type="number" id="cfgFull_value_min" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 실속형 최소"><span class="tilde">~</span><input type="number" id="cfgFull_value_max" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 실속형 최대"></div>
         <div class="rate-row"><span class="rate-name">표준형</span><input type="number" id="cfgFull_standard_min" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 표준형 최소"><span class="tilde">~</span><input type="number" id="cfgFull_standard_max" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 표준형 최대"></div>
         <div class="rate-row"><span class="rate-name">프리미엄</span><input type="number" id="cfgFull_premium_min" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 프리미엄 최소"><span class="tilde">~</span><input type="number" id="cfgFull_premium_max" inputmode="numeric" min="1" max="500" step="1" aria-label="전체 리모델링 프리미엄 최대"></div>
@@ -662,7 +664,7 @@
   <!-- ============ 참고 예산 안내 배지 ============ -->
   <section class="ref-banner" id="refBanner" aria-label="참고 예산 안내">
     <span class="badge-ref">참고용 범위 · 확정 견적 아님</span>
-    <p id="noticeTop">현장·자재에 따라 달라지는 참고 예산 범위입니다. 확정 견적은 무료 방문 실측 후 안내됩니다.</p>
+    <p id="noticeTop">현장·자재에 따라 달라지는 참고 예산 범위입니다. 확정 견적은 고객과 상담하고 현장 상태를 확인한 후 확정됩니다.</p>
   </section>
 
   <!-- ============ 1차 예산 필터 ============ -->
@@ -738,7 +740,7 @@
       </div>
       <div class="range-empty" id="rangeEmpty">위 1~4단계를 선택하면 참고 예산 범위가 여기에 표시됩니다.</div>
       <div class="range-box" id="rangeBox" hidden>
-        <div class="range-label">예상 참고 예산 (실측 전)</div>
+        <div class="range-label">예상 참고 예산 (현장 확인 전)</div>
         <div class="range-main" id="rangeMain" aria-live="polite">약 0만 ~ 0만 원대</div>
         <div class="range-sub" id="rangeSub"></div>
         <div class="range-break" id="rangeBreak"></div>
@@ -753,7 +755,7 @@
       <label class="confirm-box" id="confirmBox" for="confirmRange">
         <input type="checkbox" id="confirmRange">
         <span class="cbx" aria-hidden="true"></span>
-        <span class="confirm-txt"><b>✓ 위 예산 범위 확인했어요</b><small>실측 전 참고 범위임을 확인했습니다.</small></span>
+        <span class="confirm-txt"><b>✓ 위 예산 범위 확인했어요</b><small>현장 확인 전 참고 범위임을 확인했습니다.</small></span>
       </label>
 
       <div class="field">
@@ -768,6 +770,8 @@
         <label class="field-label" for="memoInput">메모 <span>(선택)</span></label>
         <textarea id="memoInput" rows="2" maxlength="200" placeholder="예) 3월 입주 예정, 주방 상판 교체 포함"></textarea>
       </div>
+
+      <p class="photo-tip" id="photoTip">📸 문자 상담 시 <b>거실·주방·욕실·현관·베란다 사진이나 평면도</b>를 함께 첨부해 주시면 방문 전 작업환경을 더 정확히 확인할 수 있어요. (선택사항)</p>
 
       <a class="btn btn-primary btn-block" id="smsApplyBtn" href="sms:01089878869">💬 문자로 상담 신청하기</a>
       <button type="button" class="btn btn-secondary btn-block" id="copySummaryBtn">📋 상담 내용 복사하기</button>
@@ -792,7 +796,7 @@
       <span class="promo-q">이런 전자명함이 필요하신가요?</span>
       <span class="promo-cta">Powered by 비즈비서 · 무료 기본 전자명함</span>
     </button>
-    <span class="disclaim">참고 예산 범위는 실측 전 안내용이며 확정 견적이 아닙니다.</span>
+    <span class="disclaim">참고 예산 범위는 현장 확인 전 안내용이며 확정 견적이 아닙니다.</span>
     <a class="admin-link" id="adminLink" href="?admin">사장님 관리(?admin)</a>
   </footer>
 </div>
@@ -930,7 +934,7 @@
     },
     partItems: PART_ITEMS.map(function(it){ return { min: it.min, max: it.max }; }),
     minJob: 150,
-    noticeText: '현장·자재에 따라 달라지는 참고 예산 범위입니다. 확정 견적은 무료 방문 실측 후 안내됩니다.',
+    noticeText: '현장·자재에 따라 달라지는 참고 예산 범위입니다. 확정 견적은 고객과 상담하고 현장 상태를 확인한 후 확정됩니다.',
     includeText: '선택한 공정의 자재·인건비, 일반 폐기물 처리, 공정 관리, 기본 A/S',
     excludeText: '가전·가구·커튼, 특수 철거(석면·누수·곰팡이 과다), 관리사무소 예치금·보양비, 확장 인허가 비용, 입주 청소·이사 비용'
   };
@@ -1166,15 +1170,16 @@
     lines.push('· 평수: ' + state.pyeong + '평');
     lines.push('· 공사 범위: ' + est.scopeNames.join(', '));
     lines.push('· 마감 등급: ' + GRADES[state.grade].name);
-    lines.push('· 참고 예산 범위: ' + est.text + ' (실측 전 참고용)');
+    lines.push('· 참고 예산 범위: ' + est.text + ' (현장 확인 전 참고용)');
     lines.push('· 희망 시기: ' + (state.timing || '미정'));
     var area = cleanLine($('areaInput').value, 40);
     var memo = cleanLine($('memoInput').value, 200);
     if (area) lines.push('· 지역/아파트: ' + area);
     if (memo) lines.push('· 메모: ' + memo);
     lines.push('');
-    lines.push('※ 위 예산 범위를 확인했으며, 확정 견적은 무료 방문 실측 후 안내받겠습니다.');
+    lines.push('※ 위 예산 범위를 확인했으며, 확정 견적은 상담 및 현장 확인 후 안내받겠습니다.');
     lines.push('※ 신한디자인 전자명함에서 보낸 상담입니다: ' + LIVE_URL);
+    lines.push('※ (선택) 현장 사진·평면도가 있으시면 이 문자에 함께 첨부해 보내주세요.');
     return lines.join('\n');
   }
 
@@ -1320,7 +1325,7 @@
 
   /* ================= 렌더: 결과 ================= */
   function onRangeInputChanged(){
-    // 예산 범위가 바뀌면 '확인했어요' 체크를 다시 받는다 (허수 문의 필터)
+    // 예산 범위가 바뀌면 '확인했어요' 체크를 다시 받는다 (사전 상담 조건 확인)
     if (state.confirmed) {
       state.confirmed = false;
       $('confirmRange').checked = false;
