@@ -69,6 +69,27 @@
     background:#B9811E;color:#fff;font-size:10px;font-weight:800;letter-spacing:-.05px;
   }
 
+  /* ===== V1.3 예시 견적 체험 배너 (스크롤해도 상단 고정) ===== */
+  .example-banner{
+    position:sticky;top:8px;z-index:30;
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    margin:0 0 10px;padding:9px 11px;border-radius:13px;
+    background:linear-gradient(135deg,#EAF8FF 0%,#D6F0FC 100%);
+    border:1.5px solid #7FCBEA;color:#0B3B57;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.1px;
+    box-shadow:0 6px 16px rgba(10,30,51,.16);
+  }
+  .example-banner b{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+    background:#0A93BE;color:#fff;font-size:10px;font-weight:800;letter-spacing:-.05px;
+  }
+  .example-banner span{flex:1 1 170px;min-width:0;}
+  .example-banner .eb-btn{
+    flex:none;appearance:none;-webkit-appearance:none;min-height:30px;padding:5px 10px;border-radius:9px;
+    border:0;background:linear-gradient(135deg,#9BE6F8 0%, #22C4EC 60%, #0A93BE 100%);color:#04263A;
+    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;cursor:pointer;
+  }
+  .subhint.note-warn{margin-top:6px;padding:7px 9px;border-radius:10px;background:#FFF4E5;border:1px solid #F0C894;color:#8A4A12;}
+
   /* ===== Hero ===== */
   .hero{
     position:relative;overflow:hidden;border-radius:26px;padding:16px 16px 16px;color:#F2F9FF;
@@ -324,6 +345,7 @@
   .check-row small{font-size:10px;font-weight:600;color:var(--muted);line-height:1.4;letter-spacing:-.05px;}
   .check-row.on{border-color:var(--cyan);background:linear-gradient(135deg,#F0FAFF 0%, #E3F4FB 100%);}
   .subhint{margin:6px 1px 0;font-size:10px;color:var(--steel);font-weight:700;line-height:1.45;letter-spacing:-.05px;}
+  @media print{ .example-banner{display:none !important;} }
   .result-actions{margin-top:12px;}
   .result-sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;}
   .preview-wrap{margin-top:11px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);}
@@ -576,6 +598,13 @@
   <!-- ============ 최상단 시연용 데모 배너 ============ -->
   <div class="demo-banner" id="demoBanner"><b>시연용 데모</b><span>비즈비서 서비스 시연용 페이지 · 상호·연락처·단가는 기능 설명을 위한 가상 예시입니다.</span></div>
 
+  <!-- ============ V1.3 예시 견적 체험 배너 (예시 불러오기 시 표시) ============ -->
+  <div class="example-banner" id="exampleBanner" hidden role="status">
+    <b>🧪 예시 견적 체험 중</b>
+    <span>현재 예시 견적을 체험 중입니다. 실제 상담 시 고객님 정보로 수정하거나 '초기화' 후 입력해 주세요.</span>
+    <button type="button" class="eb-btn" id="exampleResetBtn">내 조건으로 다시 작성하기</button>
+  </div>
+
   <!-- ============ 히어로 (전자명함) ============ -->
   <header class="hero" id="hero">
     <div class="hero-top">
@@ -670,6 +699,7 @@
       <div class="field" style="margin-top:10px;">
         <label class="field-label" for="productNote">제품명 메모 <em>선택</em></label>
         <input type="text" id="productNote" maxlength="30" placeholder="예) 삼성 무풍 투인원" autocomplete="off">
+        <p class="subhint note-warn" id="productNoteHint" hidden role="status">기종이 바뀌었어요. 입력한 제품명과 맞는지 확인해 주세요.</p>
       </div>
     </div>
   </section>
@@ -769,6 +799,7 @@
         <input type="text" id="toRegion" maxlength="40" placeholder="예) 경기 하남시 미사동" autocomplete="off">
       </div>
       <p class="subhint" id="regionHint">상담 문자(SMS·카톡 복사)를 보낼 때는 설치 지역이 꼭 필요합니다.</p>
+      <p class="subhint note-warn" id="regionChangeNote" hidden role="status"></p>
       <div class="field" style="margin-top:10px;">
         <span class="field-label">설치 환경 <em>건물 유형</em></span>
         <div class="chip-row" id="buildingChips">
@@ -1015,6 +1046,8 @@
     { key: 'pump',    chip: 'pumpUnk',    label: '배수펌프 필요 여부' },
     { key: 'flush',   chip: 'flushUnk',   label: '매립배관 세척 필요 여부' }
   ];
+  /* V1.3 ② 기종 변경 시 입력 제품명 재확인 안내 */
+  var NOTE_MISMATCH_MSG = '기종이 바뀌었어요. 입력한 제품명과 맞는지 확인해 주세요.';
 
   /* ================= 기준 데이터 ================= */
   var DEFAULT_BIZ = {
@@ -1107,11 +1140,14 @@
     unk: { bracket: false, pump: false, flush: false },
     consult: { refrigerant: false, high: false, ladder: false },
     building: '', elevator: 'unknown',
-    files: []
+    files: [],
+    noteWarn: false, example: false
   };
 
   var currentConfig = cloneDefaults();
   var toastTimer = null;
+  /* V1.3 ① 서비스 전환 시 철거 · 설치 지역을 각각 보관 (잘못된 주소 덮어쓰기 방지) */
+  var regionMem = { demolish: '', install: '' };
 
   /* ================= 유틸 ================= */
   function $(id){ return document.getElementById(id); }
@@ -1262,12 +1298,84 @@
     if (state.pipeKnown !== 'extra') state.extraPipe = 0;
     if (state.service === 'refrigerant') state.consult.refrigerant = false;
   }
+  /* V1.3 ① 서비스 전환 시 철거 · 설치 지역을 각각 보관해 잘못된 주소를 덮어쓰지 않는다 */
+  function captureRegionSlots(){
+    if (state.service === 'move') {
+      regionMem.demolish = cleanLine($('fromRegion').value, 40);
+      regionMem.install = cleanLine($('toRegion').value, 40);
+    } else if (state.service === 'remove') {
+      regionMem.demolish = cleanLine($('toRegion').value, 40);
+    } else {
+      regionMem.install = cleanLine($('toRegion').value, 40);
+    }
+  }
+  function applyRegionSlots(svc){
+    if (svc === 'move') {
+      $('fromRegion').value = regionMem.demolish;
+      $('toRegion').value = regionMem.install;
+    } else if (svc === 'remove') {
+      $('toRegion').value = regionMem.demolish;
+    } else {
+      $('toRegion').value = regionMem.install;
+    }
+  }
+  function resetRegionMem(){
+    regionMem.demolish = ''; regionMem.install = '';
+  }
+  function setRegionNote(msg){
+    var el = $('regionChangeNote');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.removeAttribute('hidden'); }
+    else { el.textContent = ''; el.setAttribute('hidden', ''); }
+  }
+  function regionChangeNoteText(prev, next){
+    var from = regionMem.demolish, to = regionMem.install;
+    var lbPrev = SERVICE_LABELS[prev] || SERVICE_LABELS.new, lbNext = SERVICE_LABELS[next] || SERVICE_LABELS.new;
+    var isPos = function(s){ return s === 'new' || s === 'outdoor' || s === 'refrigerant'; };
+    if (prev === 'move' && next === 'remove') {
+      return from
+        ? '철거 지역에 기존 철거 주소(' + from + ')를 그대로 유지했어요. 기존 설치 지역(' + (to || '미입력') + ')으로 덮어쓰지 않았어요.'
+        : '입력된 철거 주소가 없어 철거 지역을 비워 두었어요. 기존 설치 지역(' + (to || '미입력') + ')은 철거 주소로 사용하지 않았어요.';
+    }
+    if (prev === 'move' && isPos(next)) {
+      return to ? ('기존 설치 지역(' + to + ')을 ' + lbNext.region + '으로 유지했어요. 다르면 수정해 주세요.') : '';
+    }
+    if (prev === 'remove' && next === 'move') {
+      return '기존 철거 지역(' + (from || '미입력') + ')을 철거 지역 칸에 연결했어요. 설치 지역을 확인해 주세요.';
+    }
+    if (prev === 'remove' && isPos(next)) {
+      return to
+        ? ('이전에 입력한 설치 지역(' + to + ')을 그대로 불러왔어요. 다르면 수정해 주세요.')
+        : ('철거 지역은 ' + lbNext.region + '으로 사용하지 않았어요. ' + lbNext.region + '을 입력해 주세요.');
+    }
+    if (next === 'move') {
+      return (to ? ('기존 ' + lbPrev.region + '(' + to + ')을 설치 지역으로 유지했어요. ') : '') + '철거 지역을 입력해 주세요.';
+    }
+    if (next === 'remove') {
+      if (from) return '이전에 입력한 철거 지역(' + from + ')을 그대로 불러왔어요. 기존 ' + lbPrev.region + '(' + (to || '미입력') + ')은 철거 주소로 사용하지 않았어요.';
+      return to
+        ? ('기존 ' + lbPrev.region + '(' + to + ')은 철거 주소로 단정하지 않고 비워 두었어요. 실제 철거 지역을 입력해 주세요.')
+        : ('철거 지역은 기존 ' + lbPrev.region + '과 다를 수 있어 비워 두었어요. 실제 철거 주소를 입력해 주세요.');
+    }
+    return to ? ('기존 ' + lbPrev.region + '(' + to + ')을 ' + lbNext.region + '으로 유지했어요. 다르면 수정해 주세요.') : '';
+  }
+  function uncheckAgree(){
+    var el = $('agreeChk');
+    if (el && el.checked) el.checked = false;
+  }
   function changeService(id){
     if (!SERVICE_MAP[id]) return;
     var prev = state.service;
-    state.service = id;
-    if (id === 'move' && prev !== 'move') state.oldRemove = 0; /* 이전설치 전환 시 '다른 기존 에어컨 추가 철거'는 기본 미체크 */
-    sanitizeForService();
+    if (prev !== id) {
+      captureRegionSlots();
+      applyRegionSlots(id);
+      state.service = id;
+      if (id === 'move' && prev !== 'move') state.oldRemove = 0; /* 이전설치 전환 시 '다른 기존 에어컨 추가 철거'는 기본 미체크 */
+      sanitizeForService();
+      uncheckAgree();
+      clearRegionInvalid();
+      setRegionNote(regionChangeNoteText(prev, id));
+    }
     renderAll();
   }
 
@@ -1379,25 +1487,28 @@
     if (!m) return '';
     return Number(m[2]) + '월 ' + Number(m[3]) + '일';
   }
+  function ymdAfterDays(days){
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
   function envText(){
     var fl = digits($('floorNo').value).slice(0, 2);
-    var flTxt = (fl && Number(fl) > 0) ? (' ' + Number(fl) + '층') : '';
+    var flNum = (fl && Number(fl) > 0) ? Number(fl) : 0;
     var b = state.building, e = state.elevator;
     /* V1.2 ③: 아무것도 고르지 않았으면 '아파트 / 있음'을 지어내지 않고 정직하게 표시 */
-    if (!b && e === 'unknown') return '건물/엘리베이터: 현장 확인 필요 (미선택)';
-    var bTxt = b ? (b + flTxt) : '건물 유형 미확인';
+    if (!b && e === 'unknown' && !flNum) return '건물/엘리베이터: 현장 확인 필요 (미선택)';
     var eTxt = e === 'yes' ? '엘리베이터 있음' : (e === 'no' ? '엘리베이터 없음' : '엘리베이터 미확인');
-    return bTxt + ' / ' + eTxt;
+    /* V1.3 ④: 건물 유형을 고르지 않아도 입력한 층수는 독립 항목으로 그대로 표시 */
+    if (!b) return '건물 유형 미확인' + (flNum ? ' / ' + flNum + '층' : '') + ' / ' + eTxt;
+    return b + (flNum ? ' ' + flNum + '층' : '') + ' / ' + eTxt;
   }
   function regionValueText(){
     if (state.service === 'move') {
       return '철거: ' + (cleanLine($('fromRegion').value, 40) || '미입력') + ' / 설치: ' + (cleanLine($('toRegion').value, 40) || '미입력');
     }
     return cleanLine($('toRegion').value, 40) || '미입력';
-  }
-  function productText(q){
-    var note = cleanLine($('productNote').value, 30);
-    return (note || q.mdl.name) + ' ' + q.qty + q.mdl.unit;
   }
   function pipeText(q){
     var pol = currentConfig.policy;
@@ -1430,8 +1541,11 @@
     var L = [], allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
     var lb = serviceLabels();
     L.push('[에어컨 ' + q.svc.short + ' 상담 신청]');
-    L.push('■ 제품');
-    L.push(productText(q));
+    /* V1.3 ②: 선택 기종과 고객 입력 제품명을 분리 표시 */
+    L.push('■ 선택 기종');
+    L.push(q.mdl.name + ' ' + q.qty + q.mdl.unit);
+    var note = cleanLine($('productNote').value, 30);
+    if (note) { L.push('■ 입력 제품명(참고)'); L.push(note); }
     L.push('■ ' + lb.region);
     L.push(regionValueText());
     L.push('■ 설치 환경');
@@ -1598,6 +1712,7 @@
     else if (state.service === 'outdoor') hint = '실외기 이전은 기종과 무관하게 현장 확인 후 별도 안내드립니다.';
     else hint = '냉매 관련 작업은 기종과 무관하게 현장 확인 후 비용을 안내드립니다.';
     $('modelHint').textContent = hint;
+    $('productNoteHint').hidden = !state.noteWarn;
   }
 
   function renderOptions(){
@@ -1771,6 +1886,11 @@
     updateContactLinks(q);
   }
 
+  function renderExampleBanner(){
+    var eb = $('exampleBanner');
+    if (eb) eb.hidden = !state.example;
+  }
+
   function renderAll(){
     renderServices();
     renderModels();
@@ -1778,6 +1898,7 @@
     renderEnv();
     renderResult();
     refreshOutputs();
+    renderExampleBanner();
   }
 
   function renderFileNote(){
@@ -1800,9 +1921,10 @@
     var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
 
     var lb = serviceLabels();
+    var pNote = cleanLine($('productNote').value, 30);
     var condRows = row('서비스', q.svc.name) +
-      row('기종 · 수량', q.mdl.name + ' ' + q.qty + q.mdl.unit) +
-      row('제품명 메모', cleanLine($('productNote').value, 30) || '—') +
+      row('선택 기종', q.mdl.name + ' ' + q.qty + q.mdl.unit) +
+      (pNote ? row('입력 제품명(참고)', pNote) : '') +
       row(lb.region, regionValueText()) +
       row('설치 환경', envText()) +
       (allow.pipe ? row('추가 배관', pipeText(q)) : '') +
@@ -1936,6 +2058,13 @@
     $('floorNo').value = (fn && Number(fn) > 0) ? String(Number(fn)) : '';
     $('fromRegion').value = cleanLine(p.fr, 40);
     $('toRegion').value = cleanLine(p.to, 40);
+    /* V1.3 ①: 인계 상태에서도 서비스별 지역 보관값 동기화 */
+    if (state.service === 'move') { regionMem.demolish = cleanLine(p.fr, 40); regionMem.install = cleanLine(p.to, 40); }
+    else if (state.service === 'remove') { regionMem.demolish = cleanLine(p.to, 40); regionMem.install = ''; }
+    else { regionMem.demolish = ''; regionMem.install = cleanLine(p.to, 40); }
+    state.example = false; state.noteWarn = false;
+    setRegionNote('');
+    clearRegionInvalid();
     var wd = cleanLine(p.wd, 20);
     $('wantDate').value = /^\d{4}-\d{2}-\d{2}$/.test(wd) ? wd : '';
     $('wantTime').value = TIMES.indexOf(String(p.wt)) >= 0 ? String(p.wt) : TIMES[0];
@@ -2197,6 +2326,7 @@
     });
   }
   function applyConfig(){
+    uncheckAgree();
     applyBizInfo();
     renderAll();
   }
@@ -2244,26 +2374,38 @@
     var mcards = document.querySelectorAll('.model-card');
     for (var m = 0; m < mcards.length; m++) {
       mcards[m].addEventListener('click', function(){
-        state.model = this.getAttribute('data-model');
+        var nextModel = this.getAttribute('data-model');
+        if (nextModel !== state.model) {
+          state.model = nextModel;
+          uncheckAgree();
+          /* V1.3 ②: 기종을 바꿨는데 입력 제품명 메모가 남아 있으면 재확인 안내 */
+          if (cleanLine($('productNote').value, 30)) {
+            state.noteWarn = true;
+            toast(NOTE_MISMATCH_MSG, 2800);
+          } else {
+            state.noteWarn = false;
+          }
+        }
         renderAll();
       });
     }
-    $('qtyPlus').addEventListener('click', function(){ state.qty = Math.min(MAX_QTY, state.qty + 1); renderAll(); });
-    $('qtyMinus').addEventListener('click', function(){ state.qty = Math.max(1, state.qty - 1); renderAll(); });
+    $('qtyPlus').addEventListener('click', function(){ var n = Math.min(MAX_QTY, state.qty + 1); if (n !== state.qty) { state.qty = n; uncheckAgree(); } renderAll(); });
+    $('qtyMinus').addEventListener('click', function(){ var n = Math.max(1, state.qty - 1); if (n !== state.qty) { state.qty = n; uncheckAgree(); } renderAll(); });
 
     // 배관 길이 인지 여부
     var pchips = document.querySelectorAll('.pipe-know-chip');
     for (var pc = 0; pc < pchips.length; pc++) {
       pchips[pc].addEventListener('click', function(){
-        state.pipeKnown = this.getAttribute('data-pipeknow');
+        var pk = this.getAttribute('data-pipeknow');
+        if (pk !== state.pipeKnown) { state.pipeKnown = pk; uncheckAgree(); }
         if (state.pipeKnown !== 'extra') state.extraPipe = 0;
         renderAll();
       });
     }
     // 추가 옵션
-    $('pipeRange').addEventListener('input', function(){ state.extraPipe = clampInt(this.value, 0, MAX_PIPE, 0); renderAll(); });
-    $('pipePlus').addEventListener('click', function(){ state.extraPipe = Math.min(MAX_PIPE, state.extraPipe + 1); renderAll(); });
-    $('pipeMinus').addEventListener('click', function(){ state.extraPipe = Math.max(0, state.extraPipe - 1); renderAll(); });
+    $('pipeRange').addEventListener('input', function(){ var n = clampInt(this.value, 0, MAX_PIPE, 0); if (n !== state.extraPipe) { state.extraPipe = n; uncheckAgree(); } renderAll(); });
+    $('pipePlus').addEventListener('click', function(){ var n = Math.min(MAX_PIPE, state.extraPipe + 1); if (n !== state.extraPipe) { state.extraPipe = n; uncheckAgree(); } renderAll(); });
+    $('pipeMinus').addEventListener('click', function(){ var n = Math.max(0, state.extraPipe - 1); if (n !== state.extraPipe) { state.extraPipe = n; uncheckAgree(); } renderAll(); });
     var steps = [
       ['hole', 'extraHoles', MAX_HOLE],
       ['bracket', 'bracket', MAX_BRACKET],
@@ -2275,13 +2417,15 @@
       var key = st[0], prop = st[1], max = st[2];
       $(key + 'Plus').addEventListener('click', function(){
         if (key === 'old' && (state.service === 'remove' || state.service === 'move')) return;
-        state[prop] = Math.min(max, state[prop] + 1);
+        var n = Math.min(max, state[prop] + 1);
+        if (n !== state[prop]) { state[prop] = n; uncheckAgree(); }
         if (state.unk[key]) state.unk[key] = false;
         renderAll();
       });
       $(key + 'Minus').addEventListener('click', function(){
         if (key === 'old' && (state.service === 'remove' || state.service === 'move')) return;
-        state[prop] = Math.max(0, state[prop] - 1);
+        var n = Math.max(0, state[prop] - 1);
+        if (n !== state[prop]) { state[prop] = n; uncheckAgree(); }
         renderAll();
       });
     });
@@ -2291,17 +2435,20 @@
         if (!allow[ud.key]) return;
         state.unk[ud.key] = !state.unk[ud.key];
         if (state.unk[ud.key]) state[ud.key] = 0;
+        uncheckAgree();
         renderAll();
       });
     });
     $('oldExtraChk').addEventListener('change', function(){
       state.oldRemove = this.checked ? 1 : 0;
+      uncheckAgree();
       renderAll();
     });
     [['optRefrigerant', 'refrigerant'], ['optHigh', 'high'], ['optLadder', 'ladder']].forEach(function(tg){
       $(tg[0]).addEventListener('click', function(){
         if (tg[1] === 'refrigerant' && state.service === 'refrigerant') return;
         state.consult[tg[1]] = !state.consult[tg[1]];
+        uncheckAgree();
         renderAll();
       });
     });
@@ -2312,26 +2459,33 @@
       state.unk = { bracket: false, pump: false, flush: false };
       state.consult = { refrigerant: false, high: false, ladder: false };
       state.building = '아파트'; state.elevator = 'yes'; state.files = [];
+      state.noteWarn = false; state.example = true;
+      regionMem.demolish = '서울 강동구'; regionMem.install = '경기 하남시 미사동';
+      setRegionNote(''); clearRegionInvalid();
       $('productNote').value = '삼성 무풍 투인원';
       $('fromRegion').value = '서울 강동구';
       $('toRegion').value = '경기 하남시 미사동';
       $('floorNo').value = '12';
-      $('wantDate').value = '2027-01-15';
+      /* V1.3 ⑤: 예시 날짜는 고정 날짜 대신 오늘 + 7일로 동적 계산 */
+      $('wantDate').value = ymdAfterDays(7);
       $('wantTime').value = '오전';
       $('inqName').value = ''; $('inqPhone').value = ''; $('inqMemo').value = '';
       $('photoFiles').value = '';
-      $('agreeChk').checked = true;
+      /* V1.3 ③: 예시 불러오기 시 최종 확인 동의는 자동 체크하지 않는다 */
+      $('agreeChk').checked = false;
       renderFileNote();
       renderAll();
       toast('이전 설치 예시 견적을 불러왔어요. (투인원 · 추가 배관 3m · 실외기 앵글 1개)');
       scrollToTarget($('resultSec'), 'start');
     });
-    $('resetCalcBtn').addEventListener('click', function(){
+    function resetCalc(){
       state.service = 'new'; state.model = 'wall'; state.qty = 1;
       state.pipeKnown = 'unknown'; state.extraPipe = 0; state.extraHoles = 0; state.bracket = 0; state.pump = 0; state.oldRemove = 0; state.flush = 0;
       state.unk = { bracket: false, pump: false, flush: false };
       state.consult = { refrigerant: false, high: false, ladder: false };
       state.building = ''; state.elevator = 'unknown'; state.files = [];
+      state.noteWarn = false; state.example = false;
+      resetRegionMem(); setRegionNote('');
       clearRegionInvalid();
       $('productNote').value = ''; $('fromRegion').value = ''; $('toRegion').value = ''; $('floorNo').value = '';
       $('wantDate').value = ''; $('wantTime').value = '오전';
@@ -2341,7 +2495,9 @@
       renderAll();
       toast('입력한 조건을 초기화했어요.');
       scrollToTarget($('serviceSec'), 'start');
-    });
+    }
+    $('resetCalcBtn').addEventListener('click', resetCalc);
+    $('exampleResetBtn').addEventListener('click', resetCalc);
 
     // 현장 환경
     var bchips = document.querySelectorAll('.building-chip');
@@ -2353,7 +2509,17 @@
       echips[e].addEventListener('click', function(){ state.elevator = this.getAttribute('data-elevator'); renderAll(); });
     }
     ['fromRegion', 'toRegion', 'floorNo', 'wantDate', 'wantTime', 'productNote', 'inqName', 'inqPhone', 'inqMemo'].forEach(function(id){
-      $(id).addEventListener('input', function(){ if (id === 'fromRegion' || id === 'toRegion') this.classList.remove('invalid'); renderAll(); });
+      $(id).addEventListener('input', function(){
+        if (id === 'fromRegion') { this.classList.remove('invalid'); regionMem.demolish = cleanLine(this.value, 40); setRegionNote(''); }
+        if (id === 'toRegion') {
+          this.classList.remove('invalid');
+          if (state.service === 'remove') regionMem.demolish = cleanLine(this.value, 40);
+          else regionMem.install = cleanLine(this.value, 40);
+          setRegionNote('');
+        }
+        if (id === 'productNote') state.noteWarn = false;
+        renderAll();
+      });
       $(id).addEventListener('change', function(){ renderAll(); });
     });
     $('agreeChk').addEventListener('change', function(){ renderAll(); });
