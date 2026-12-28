@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2654">
+<title>유일 YUIL | 위생용품 정기 렌탈·소모품 납품 · 월 예상 견적 전자명함</title>
+<meta name="description" content="유일(YUIL Hygienic Service) 위생용품 B2B 정기 렌탈·소모품 납품 전자명함. 로고매트·웰컴매트·방향제·거품비누기/손소독기·자동분사식 변기세정기·기름걸레 세탁서비스와 점보화장지·핸드타올·종이컵·냅킨·칵테일냅킨을 고르면 월 예상 견적과 주문 문자를 바로 만들 수 있습니다. 시연용 예시 단가.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B356E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' font-style='italic' fill='%23FFFFFF'%3Ey%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#2B2654;
+    --navy-2:#3B356E;
+    --navy-3:#1C183E;
+    --steel:#5F5A8C;
+    --steel-2:#8A85B3;
+    --lav:#6357BE;
+    --lav-2:#9C92E6;
+    --lav-soft:#EFEDFA;
+    --lav-line:#CBC5EA;
+    --bg:#F3F2F9;
+    --card:#FFFFFF;
+    --card-2:#F8F7FD;
+    --line:#E1DEF0;
+    --line-strong:#CAC5E3;
+    --ink:#211D47;
+    --ink-2:#494470;
+    --muted:#767299;
+    --gold:#C29A3C;
+    --gold-2:#F4D28A;
+    --gold-deep:#8F6A1A;
+    --gold-soft:#FDF4E1;
+    --silver:#A9AFC0;
+    --ok:#16806A;
+    --danger:#C0503A;
+    --radius:20px;
+    --shadow:0 12px 30px rgba(43,38,84,.10);
+    --shadow-sm:0 3px 10px rgba(43,38,84,.07);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  [hidden]{display:none !important;}
+  body{
+    margin:0;font-family:var(--font);color:var(--ink);
+    background:
+      radial-gradient(760px 400px at 50% -160px, #DCD8F4 0%, rgba(220,216,244,0) 70%),
+      radial-gradient(560px 340px at 100% 32%, rgba(156,146,230,.12) 0%, rgba(156,146,230,0) 70%),
+      linear-gradient(180deg,#F8F7FD 0%, #F3F2F9 46%, #EEECF8 100%);
+    background-attachment:fixed;
+    line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px;
+    word-break:keep-all;overflow-wrap:anywhere;padding-bottom:92px;
+  }
+  .page{position:relative;max-width:460px;margin:0 auto;padding:10px 14px 30px;}
+  @media (min-width:560px){ .page{padding-top:24px;} }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  button{cursor:pointer;}
+  a{color:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ===== 최상단 시연용 배너 ===== */
+  .demo-banner{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:0 0 10px;padding:9px 12px;border-radius:13px;
+    background:linear-gradient(135deg,#FFF7E3 0%,#FCEFD0 100%);
+    border:1.5px solid #E9CE8A;color:#6B4A12;font-size:10.5px;font-weight:600;line-height:1.5;letter-spacing:-.1px;
+  }
+  .demo-banner b{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+    background:#B9811E;color:#fff;font-size:10px;font-weight:800;letter-spacing:-.05px;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;padding:16px 16px 16px;color:#F5F3FF;
+    background:
+      radial-gradient(320px 220px at 88% -10%, rgba(156,146,230,.34) 0%, rgba(156,146,230,0) 70%),
+      radial-gradient(260px 200px at -10% 112%, rgba(156,146,230,.16) 0%, rgba(156,146,230,0) 70%),
+      linear-gradient(158deg,#4A4288 0%, #3B356E 46%, #2B2654 100%);
+    border:1px solid rgba(156,146,230,.40);
+    box-shadow:0 20px 44px rgba(28,24,62,.34), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .hero::before{
+    content:"";position:absolute;left:22px;right:22px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(214,210,246,.85),transparent);
+  }
+  .hero-top{display:flex;align-items:center;gap:11px;}
+  .yl-logo{flex:none;width:48px;height:48px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.3);}
+  .hero-brand{flex:1;min-width:0;}
+  .brand-name{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#FBFAFF;}
+  .brand-name-en{display:block;margin-top:3px;font-size:9.5px;font-weight:700;color:#C3BCEF;letter-spacing:.14em;}
+  .hero-badge{
+    flex:none;align-self:flex-start;padding:3px 8px;border-radius:999px;font-size:9.5px;font-weight:800;
+    color:#1C183E;background:linear-gradient(135deg,#E4E0FA,#9C92E6);letter-spacing:-.05px;
+  }
+  .brand-slogan{margin:10px 0 0;font-size:12px;font-weight:700;color:#D5D0F5;letter-spacing:-.1px;}
+  .hero-slogan-en{margin:3px 0 0;font-size:10px;font-weight:700;color:#A9A0DE;letter-spacing:.08em;font-style:italic;}
+  .hero-manager-row{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap;}
+  .hero-manager{font-size:15px;font-weight:800;color:#FFFFFF;letter-spacing:-.25px;}
+  .hero-manager-tag{font-size:10.5px;font-weight:700;color:#B7AEEA;letter-spacing:-.05px;}
+  .hero-mobile{
+    appearance:none;border:0;background:transparent;padding:0;margin:0;text-decoration:none;
+    font-size:14px;font-weight:800;color:#FFFFFF;letter-spacing:-.1px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .hero-mobile::after{content:"☎";font-size:11px;color:#B7AEEA;}
+  .hero-info{margin-top:11px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(203,197,234,.24);padding:9px 11px;display:grid;gap:5px;}
+  .hi-row{display:flex;gap:8px;font-size:11px;line-height:1.45;letter-spacing:-.1px;}
+  .hi-k{flex:none;width:44px;color:#B7AEEA;font-weight:700;}
+  .hi-v{flex:1;min-width:0;color:#ECE9FD;font-weight:600;}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px;}
+  .act-btn{
+    display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 4px;border-radius:13px;
+    border:1.5px solid rgba(203,197,234,.42);background:rgba(255,255,255,.08);color:#F3F0FF;
+    font-size:12px;font-weight:800;letter-spacing:-.2px;text-decoration:none;white-space:nowrap;
+    cursor:pointer;transition:transform .12s ease, background .12s ease;
+  }
+  .act-btn:active{transform:scale(.97);}
+  .act-btn.primary{border:0;color:#FFFFFF;background:linear-gradient(135deg,#8477D8 0%, #6357BE 55%, #4B409E 100%);box-shadow:0 4px 14px rgba(99,87,190,.4);}
+  .hero-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;}
+  .hero-chip{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;padding:5px 2px;
+    border-radius:12px;border:1px solid rgba(203,197,234,.28);background:rgba(255,255,255,.05);color:#E7E3FB;
+    font-family:inherit;font-size:10px;font-weight:800;letter-spacing:-.2px;line-height:1.25;text-align:center;
+  }
+  .hero-chip small{font-size:8.5px;font-weight:700;color:#B7AEEA;letter-spacing:-.05px;}
+  .hero-chip:active{transform:scale(.97);}
+  .hero-demo-note{margin:10px 0 0;font-size:9.5px;color:#A9A2D2;line-height:1.45;letter-spacing:-.05px;}
+
+  /* ===== 서비스 요약 (명함 앞·뒷면 통합) ===== */
+  .svc-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .ss-card{min-width:0;padding:11px 11px 11px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+  .ss-card h3{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px;display:flex;align-items:center;gap:5px;}
+  .ss-card ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;}
+  .ss-card li{position:relative;padding-left:9px;font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.4;letter-spacing:-.15px;}
+  .ss-card li::before{content:"";position:absolute;left:1px;top:5px;width:3.5px;height:3.5px;border-radius:50%;background:var(--lav-2);}
+
+  /* ===== 안전 표시 · 상단 안내 ===== */
+  .safety-banner{
+    margin:10px 0 0;padding:9px 11px;border-radius:12px;
+    background:#FFF8E8;border:1px dashed #E2C271;color:#6E4E12;
+    font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.1px;
+  }
+  .notice-top{margin:8px 4px 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.05px;}
+
+  /* ===== 섹션 공통 ===== */
+  .section{margin-top:22px;scroll-margin-top:10px;}
+  .section-head{padding:0 4px;margin-bottom:10px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--lav);letter-spacing:.08em;text-transform:uppercase;}
+  .section-head h2{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.28;color:var(--ink);}
+  .section-head p{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;letter-spacing:-.1px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 13px 14px;box-shadow:var(--shadow-sm);
+  }
+  .card + .card{margin-top:10px;}
+  .fine{margin:9px 2px 0;font-size:10px;color:var(--muted);line-height:1.55;letter-spacing:-.05px;}
+  .hint-line{margin:9px 2px 0;font-size:10.5px;color:var(--steel);font-weight:700;line-height:1.5;letter-spacing:-.1px;}
+
+  /* ===== Step 01 · 업종 프리셋 ===== */
+  .preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+  .preset-btn{
+    appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:62px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.25;text-align:center;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .preset-btn .p-ico{font-size:18px;line-height:1;}
+  .preset-btn:active{transform:scale(.98);}
+  .preset-btn.on{border-color:var(--lav);background:linear-gradient(150deg,#F7F5FF 0%, #E9E5FA 100%);box-shadow:0 4px 14px rgba(99,87,190,.14);color:var(--navy);}
+  .preset-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:9px;}
+
+  /* ===== Step 02 · 상담 유형 4종 ===== */
+  .type-list{display:grid;gap:7px;}
+  .type-card{
+    appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:11px 12px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .type-card:active{transform:scale(.99);}
+  .type-card.on{border-color:var(--lav);background:linear-gradient(135deg,#F7F5FF 0%, #EAE6FA 100%);box-shadow:0 4px 14px rgba(99,87,190,.14);}
+  .type-ico{flex:none;width:34px;height:34px;border-radius:11px;background:var(--lav-soft);display:grid;place-items:center;font-size:16px;line-height:1;}
+  .type-card.on .type-ico{background:#DDD8F5;}
+  .type-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .type-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.25px;line-height:1.3;}
+  .type-tx small{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:-.1px;line-height:1.4;}
+  .type-radio{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;position:relative;}
+  .type-card.on .type-radio{border-color:var(--lav);}
+  .type-card.on .type-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--lav);}
+
+  /* ===== 정기 렌탈 카드 ===== */
+  .rent-card{
+    padding:11px 12px 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .rent-card + .rent-card{margin-top:8px;}
+  .rent-card.on{border-color:var(--lav);background:linear-gradient(150deg,#FBFAFF 0%, #F1EFFB 100%);box-shadow:0 4px 14px rgba(99,87,190,.12);}
+  .rent-head{display:flex;align-items:flex-start;gap:9px;}
+  .rent-ico{flex:none;width:34px;height:34px;border-radius:11px;background:var(--lav-soft);display:grid;place-items:center;font-size:16px;line-height:1;}
+  .rent-card.on .rent-ico{background:#DDD8F5;}
+  .rent-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .rent-tx b{font-size:13px;font-weight:800;letter-spacing:-.25px;line-height:1.3;}
+  .rent-tx b small{font-size:9.5px;font-weight:700;color:var(--lav);margin-left:4px;letter-spacing:-.05px;}
+  .rent-tx span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:-.05px;line-height:1.4;}
+  .rent-qty{flex:none;}
+  .cycle-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px;}
+  .cycle-chip{
+    appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:44px;padding:5px 2px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.1px;line-height:1.25;
+  }
+  .cycle-chip em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--steel);font-variant-numeric:tabular-nums;letter-spacing:-.15px;}
+  .cycle-chip.on{border-color:var(--lav);background:var(--lav-soft);color:var(--navy);}
+  .cycle-chip.on em{color:var(--lav);}
+  .cycle-chip:active{transform:scale(.98);}
+  .rent-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.1px;}
+  .rent-line b{flex:none;font-size:11.5px;font-weight:800;color:var(--steel-2);font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+  .rent-card.on .rent-line{color:var(--steel);}
+  .rent-card.on .rent-line b{color:var(--lav);}
+
+  /* ===== 소모품 카드 ===== */
+  .sup-card{padding:11px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;}
+  .sup-card + .sup-card{margin-top:8px;}
+  .sup-card.on{border-color:var(--lav);background:linear-gradient(150deg,#FBFAFF 0%, #F1EFFB 100%);box-shadow:0 4px 14px rgba(99,87,190,.12);}
+  .sup-head{display:flex;align-items:flex-start;gap:9px;}
+  .sup-card.on .rent-ico{background:#DDD8F5;}
+  .sup-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.1px;}
+  .sup-line b{flex:none;font-size:11.5px;font-weight:800;color:var(--steel-2);font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+  .sup-card.on .sup-line{color:var(--steel);}
+  .sup-card.on .sup-line b{color:var(--lav);}
+
+  /* ===== 스텝퍼 ===== */
+  .stepper{display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--line-strong);border-radius:12px;background:#fff;overflow:hidden;flex:none;}
+  .step-btn{
+    appearance:none;border:0;background:#F3F1FB;color:var(--navy-2);width:38px;height:38px;font-size:18px;font-weight:800;line-height:1;
+    display:grid;place-items:center;
+  }
+  .step-btn:active{background:#E2DEFA;}
+  .step-btn:disabled{opacity:.38;cursor:not-allowed;}
+  .qty-val{min-width:40px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.1px;color:var(--ink);}
+  .stepper.sm .step-btn{width:34px;height:34px;font-size:16px;}
+  .stepper.sm .qty-val{min-width:32px;font-size:13px;}
+
+  /* ===== 버튼 ===== */
+  .btn{
+    appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:46px;padding:10px 14px;border-radius:14px;border:0;font-family:inherit;font-size:13px;font-weight:800;
+    letter-spacing:-.2px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-block{display:flex;width:100%;}
+  .btn-primary{color:#FFFFFF;background:linear-gradient(135deg,#8477D8 0%, #6357BE 52%, #4B409E 100%);box-shadow:0 6px 18px rgba(99,87,190,.32);min-height:52px;font-size:14.5px;}
+  .btn-gold{color:#3A2A06;background:linear-gradient(135deg,#F7E0A6 0%, #E2B356 48%, #C9952E 100%);box-shadow:0 6px 18px rgba(201,149,46,.30);min-height:50px;font-size:14px;}
+  .btn-steel{color:var(--navy-2);background:#EFEDFA;border:1.5px solid var(--line-strong);}
+  .btn-lav{color:#241E52;background:linear-gradient(135deg,#D9D4F8,#9C92E6);box-shadow:0 6px 16px rgba(99,87,190,.24);}
+  .btn-dark{color:#ECE9FD;background:var(--navy-2);}
+
+  /* ===== 폼 필드 ===== */
+  .field{min-width:0;}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .field + .field, .field-grid + .field, .field + .field-grid, .field-grid + .field-grid{margin-top:10px;}
+  .field-label{display:block;margin-bottom:4px;font-size:10.5px;font-weight:800;color:var(--steel);letter-spacing:-.1px;}
+  .field-label em{font-style:normal;color:var(--lav);font-weight:800;}
+  .field input[type="text"],.field input[type="tel"],.field input[type="number"],.field select,.field textarea{
+    display:block;width:100%;min-width:0;min-height:44px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line-strong);
+    background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;outline:none;letter-spacing:-.1px;
+  }
+  .field textarea{resize:vertical;min-height:58px;line-height:1.5;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(99,87,190,.14);}
+  .field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236357BE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:10px 7px;padding-right:28px;}
+
+  /* ===== 재주문 빠른 안내 ===== */
+  #reorderSec{scroll-margin-top:10px;}
+  .reorder-card{margin-top:10px;padding:13px 13px 13px;border-radius:var(--radius);background:linear-gradient(165deg,#F8F6FF 0%, #EEEBFB 100%);border:1.5px solid var(--lav-line);}
+  .reorder-card h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--navy-2);display:flex;align-items:center;gap:6px;}
+  .reorder-card p{margin:5px 0 0;font-size:11px;color:var(--steel);line-height:1.55;letter-spacing:-.1px;font-weight:600;}
+  .reorder-card ul{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px;}
+  .reorder-card li{position:relative;padding-left:11px;font-size:10.5px;color:var(--ink-2);font-weight:700;line-height:1.5;letter-spacing:-.1px;}
+  .reorder-card li::before{content:"";position:absolute;left:1px;top:6px;width:4px;height:4px;border-radius:50%;background:var(--lav);}
+  .reorder-card .btn{margin-top:9px;min-height:42px;font-size:12.5px;}
+
+  /* ===== 실시간 월 예상 합계 카드 ===== */
+  .result-card{
+    position:relative;overflow:hidden;border-radius:24px;padding:15px 14px 15px;
+    background:var(--card);border:1.5px solid var(--lav-line);box-shadow:0 16px 36px rgba(43,38,84,.12);
+  }
+  .result-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#9C92E6,#3B356E 70%,#C29A3C);}
+  .result-top{display:flex;flex-direction:column;gap:3px;}
+  .result-eyebrow{font-size:9.5px;font-weight:800;color:var(--lav);letter-spacing:.06em;}
+  .result-cond{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.25px;line-height:1.4;}
+  .quote-items{margin-top:10px;border-top:1px solid var(--line);}
+  .q-empty{padding:16px 6px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.6;letter-spacing:-.1px;}
+  .q-group{display:flex;align-items:center;gap:6px;padding:9px 0 3px;}
+  .q-group-k{font-size:9.5px;font-weight:800;color:var(--lav);letter-spacing:.04em;}
+  .q-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);}
+  .q-item-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .q-item-tx b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.15px;line-height:1.4;}
+  .q-item-tx span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:-.05px;line-height:1.45;}
+  .q-item em{flex:none;font-style:normal;font-size:12.5px;font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px;padding-top:1px;}
+  .sub-rows{margin-top:4px;padding-top:8px;display:grid;gap:5px;}
+  .sub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.1px;}
+  .sub-row b{font-size:12.5px;font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+  .grand-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:2px solid var(--navy-2);}
+  .grand-row .grand-k{display:block;font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:-.05px;}
+  .grand-row small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;margin-top:1px;letter-spacing:-.05px;}
+  .grand{font-size:27px;font-weight:800;color:var(--navy);letter-spacing:-.9px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .vat-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;}
+  .vat-item{padding:8px 9px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .vat-item span{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.05px;line-height:1.35;}
+  .vat-item b{font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.2px;white-space:nowrap;}
+  .total-note{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.05px;}
+  .result-actions{margin-top:12px;}
+  .result-sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;}
+  .preview-wrap{margin-top:11px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);}
+  .preview-wrap summary{padding:9px 11px;font-size:11px;font-weight:800;color:var(--steel);cursor:pointer;letter-spacing:-.05px;}
+  .quote-preview{margin:0;padding:0 11px 11px;font-family:inherit;font-size:10.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;font-weight:600;letter-spacing:-.05px;}
+  .result-notice{margin:11px 0 0;padding-top:9px;border-top:1px dashed var(--line-strong);font-size:9.5px;color:var(--muted);line-height:1.5;letter-spacing:-.05px;}
+
+  /* ===== 업체 안내 · Footer ===== */
+  .notice{margin-top:22px;padding:15px 14px 14px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+  .notice h3{margin:0 0 7px;font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--navy);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .notice-demo{font-size:9px;font-weight:800;color:var(--lav);border:1px solid var(--lav-line);border-radius:999px;padding:2px 7px;letter-spacing:.06em;}
+  .notice p{margin:0 0 8px;font-size:11.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.1px;}
+  .notice ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;}
+  .notice li{position:relative;padding-left:12px;font-size:11px;color:var(--ink-2);line-height:1.55;letter-spacing:-.1px;}
+  .notice li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--lav);opacity:.85;}
+  .notice li b{color:var(--navy);font-weight:800;}
+  footer{margin-top:18px;padding:0 4px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+  .promo-banner{
+    appearance:none;-webkit-appearance:none;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+    padding:13px 14px;border-radius:16px;text-decoration:none;cursor:pointer;
+    background:linear-gradient(140deg,#2B2654 0%, #3B356E 60%, #1C183E 100%);
+    border:1.5px solid rgba(156,146,230,.45);color:#ECE9FD;
+  }
+  .promo-banner:active{transform:scale(.985);}
+  .promo-q{font-size:11.5px;font-weight:700;color:#C3BCEF;letter-spacing:-.15px;}
+  .promo-cta{font-size:13.5px;font-weight:800;color:#FFFFFF;letter-spacing:-.2px;}
+  .disclaim{font-size:10px;color:var(--muted);line-height:1.5;letter-spacing:-.05px;}
+  .admin-link{font-size:10px;color:var(--muted);text-decoration:none;letter-spacing:-.05px;padding:2px 4px;cursor:pointer;}
+  .admin-link:hover{text-decoration:underline;}
+  body.admin-mode .admin-link{display:none;}
+  body.admin-mode{padding-bottom:30px;}
+  body.admin-mode .bottom-bar{display:none;}
+
+  /* ===== 하단 고정 바 ===== */
+  .bottom-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.95);border-top:1px solid var(--line-strong);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -6px 20px rgba(43,38,84,.08);
+  }
+  .bb-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px;}
+  .bb-btn{
+    display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 6px;border-radius:13px;
+    border:1.5px solid var(--line-strong);background:#fff;color:var(--navy-2);
+    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.15px;text-decoration:none;cursor:pointer;white-space:nowrap;
+  }
+  .bb-btn:active{transform:scale(.97);}
+  .bb-btn.primary{border:0;color:#FFFFFF;background:linear-gradient(135deg,#8477D8 0%, #6357BE 55%, #4B409E 100%);box-shadow:0 4px 14px rgba(99,87,190,.3);}
+
+  /* ===== 토스트 ===== */
+  .toast{
+    position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);z-index:95;max-width:min(360px,calc(100vw - 32px));
+    padding:11px 16px;border-radius:14px;background:rgba(43,38,84,.97);color:#F5F3FF;border:1px solid rgba(156,146,230,.55);
+    font-size:12px;font-weight:700;line-height:1.45;letter-spacing:-.15px;text-align:center;box-shadow:0 12px 30px rgba(28,24,62,.35);
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== 모달 ===== */
+  .modal-backdrop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,15,44,.62);}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;max-height:calc(100vh - 36px);overflow-y:auto;
+    background:#fff;border-radius:22px;padding:22px 18px 18px;box-shadow:0 26px 64px rgba(18,15,44,.45);border:1px solid var(--lav-line);
+  }
+  .modal-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#EEECF9;color:var(--steel);font-size:20px;font-weight:700;line-height:1;}
+  .modal-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#1C183E;background:linear-gradient(135deg,#E4E0FA,#9C92E6);padding:4px 10px;border-radius:999px;letter-spacing:-.05px;}
+  .modal-card h3{margin:10px 0 0;font-size:18px;font-weight:800;letter-spacing:-.45px;line-height:1.3;padding-right:30px;color:var(--navy);}
+  .modal-desc{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.58;letter-spacing:-.15px;}
+  .modal-desc b{color:var(--navy);}
+  .modal-mail-row{margin-top:13px;padding:12px 13px;border-radius:14px;background:var(--lav-soft);border:1.5px dashed var(--lav-line);text-align:center;}
+  .modal-mail-k{display:block;font-size:10.5px;font-weight:800;color:var(--lav);letter-spacing:-.05px;}
+  .modal-mail{display:block;margin-top:3px;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.2px;word-break:break-all;}
+  .modal-notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;}
+  .modal-notes li{position:relative;padding-left:14px;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .modal-notes li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--lav);}
+  .modal-notes li b{color:var(--ink-2);font-weight:800;}
+  .modal-card .btn + .btn{margin-top:8px;}
+  .kakao-steps{display:grid;gap:6px;margin:12px 0 4px;}
+  .kakao-steps span{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);letter-spacing:-.1px;}
+  .kakao-steps .no{flex:none;width:20px;height:20px;border-radius:50%;background:var(--lav);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;}
+  .kakao-compact{margin:10px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+
+  /* ===== 인쇄용 견적서 ===== */
+  .print-sheet{display:none;}
+  .print-sheet .ps-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:8px;border-bottom:2px solid #2B2654;}
+  .print-sheet .ps-brand{font-size:20px;font-weight:800;color:#2B2654;letter-spacing:.04em;line-height:1.2;}
+  .print-sheet .ps-brand small{display:block;font-size:9.5px;font-weight:600;color:#5C587C;margin-top:2px;letter-spacing:.04em;}
+  .print-sheet .ps-date{font-size:11px;font-weight:700;color:#6357BE;text-align:right;white-space:nowrap;}
+  .print-sheet .ps-date small{display:block;font-size:8.5px;font-weight:600;color:#5C587C;}
+  .print-sheet .ps-title{margin:11px 0 7px;font-size:16px;font-weight:800;color:#2B2654;letter-spacing:-.3px;}
+  .print-sheet .ps-sub{margin:11px 0 4px;font-size:11px;font-weight:800;color:#6357BE;letter-spacing:-.2px;}
+  .print-sheet table.ps-table{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.5;table-layout:fixed;}
+  .print-sheet table.ps-table th,.print-sheet table.ps-table td{border:1px solid #CBC7E2;padding:5px 8px;text-align:left;vertical-align:top;letter-spacing:-.1px;word-break:break-all;}
+  .print-sheet table.ps-table th{width:104px;background:#F0EEFA;color:#2B2654;font-weight:800;white-space:nowrap;}
+  .print-sheet table.ps-table td.ps-r{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .print-sheet table.ps-table td.ps-c{text-align:center;white-space:nowrap;}
+  .print-sheet table.ps-table tr.ps-total th,.print-sheet table.ps-table tr.ps-total td{background:#F0EEFA;font-weight:800;color:#2B2654;}
+  .print-sheet table.ps-items th{width:auto;font-size:9.5px;white-space:nowrap;padding:5px 6px;}
+  .print-sheet table.ps-items td{padding:5px 6px;}
+  .print-sheet .ps-notice{margin-top:10px;padding:8px 10px;border:1px dashed #C29A3C;background:#FDF8EC;border-radius:8px;font-size:10px;color:#5E4A1F;line-height:1.55;}
+  .print-sheet .ps-none{padding:4px 0;font-size:10px;color:#5C587C;}
+  .print-sheet .ps-contact{margin-top:10px;padding-top:8px;border-top:1px solid #CBC7E2;font-size:10.5px;font-weight:700;color:#2B2654;line-height:1.6;}
+  .print-sheet .ps-foot{margin-top:9px;font-size:9.5px;color:#5C587C;line-height:1.5;}
+
+  @media print{
+    @page{size:A4;margin:11mm;}
+    html,body{background:#fff !important;}
+    body{padding:0 !important;font-size:11.5px;color:#111;}
+    body > *{display:none !important;}
+    body > .print-sheet{display:block !important;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;animation:none!important;}
+  }
+
+  /* ===== 관리자 체험 모드 (?admin) ===== */
+  .admin-panel{
+    position:relative;background:linear-gradient(165deg,#FFFFFF 0%, #F6F5FD 100%);
+    border-radius:22px;padding:16px 14px 18px;margin-bottom:14px;
+    border:1.5px solid var(--lav);box-shadow:0 16px 38px rgba(43,38,84,.14);
+  }
+  .admin-head .admin-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#1C183E;background:linear-gradient(135deg,#E4E0FA,#9C92E6);border-radius:999px;padding:4px 10px;letter-spacing:-.05px;}
+  .admin-head h2{margin:8px 0 0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;color:var(--navy);}
+  .admin-head p{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .admin-storage-note{margin-top:8px !important;padding:9px 10px;border-radius:10px;background:#FFF8E3;border:1.5px dashed #E2C271;color:#6E4E12 !important;font-weight:700;}
+  .admin-storage-note b{color:#5A3E0C;}
+  .admin-back{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--lav);text-decoration:underline;}
+  .admin-group{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);}
+  .admin-group h3{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .g-count{font-size:10.5px;font-weight:700;color:#1C183E;background:linear-gradient(135deg,#E4E0FA,#9C92E6);border-radius:999px;padding:1px 8px;}
+  .g-note{margin:0 0 8px;font-size:10.5px;color:var(--muted);line-height:1.5;}
+  .adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .adm-grid .field{margin-top:0;}
+  .adm-grid .field-label{font-size:10px;margin-bottom:3px;}
+  .adm-grid .field input,.adm-grid .field select{min-height:38px;padding:7px 9px;font-size:12px;border-radius:10px;}
+  .adm-fl{grid-column:1 / -1;}
+  .adm-rent-block{padding:9px 10px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-bottom:8px;}
+  .adm-rent-block > b{display:block;font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:-.1px;}
+  .adm-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .adm-tri label{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:9.5px;font-weight:700;color:var(--muted);}
+  .adm-tri input{width:100%;min-width:0;min-height:36px;padding:6px 7px;font-size:12px;border-radius:9px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);outline:none;text-align:right;font-variant-numeric:tabular-nums;}
+  .adm-tri input:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(99,87,190,.14);}
+  .adm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
+  .adm-row .rate-name{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.3;}
+  .adm-row .unit-input{flex:none;display:flex;align-items:center;gap:4px;width:140px;}
+  .adm-row .unit-input input{width:100%;min-width:0;min-height:38px;padding:7px 8px;font-size:12.5px;border-radius:10px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);outline:none;text-align:right;font-variant-numeric:tabular-nums;}
+  .adm-row .unit-input input:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(99,87,190,.14);}
+  .adm-row .unit-input span{flex:none;font-size:10.5px;color:var(--muted);font-weight:700;width:14px;}
+  .admin-group textarea{display:block;width:100%;min-width:0;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;padding:8px 9px;font-size:12px;font-weight:500;color:var(--ink);outline:none;line-height:1.5;resize:vertical;min-height:50px;}
+  .admin-group textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(99,87,190,.14);}
+  .admin-group textarea.invalid,.admin-group input.invalid{border-color:#D08762;box-shadow:0 0 0 3px rgba(208,135,98,.16);}
+  #adminSaveBtn{margin-top:16px;}
+  #adminResetBtn{margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ 관리자 체험 모드 (?admin 일 때만 표시) ============ -->
+  <section class="admin-panel" id="adminPanel" hidden>
+    <div class="admin-head">
+      <span class="admin-badge">사장님 관리 · 체험 모드</span>
+      <h2>전자명함 정보 · 단가 바꿔보기</h2>
+      <p>아래 값을 바꾸고 저장하면 고객 화면에 바로 반영돼요. (시연용 체험 기능)</p>
+      <p class="admin-storage-note" id="adminStorageNote"><b>저장 위치 안내</b> — 저장한 설정은 이 기기 브라우저(localStorage['biz_yuil_config_v1'])에만 남는 체험용 값이며, 다른 기기·다른 고객 화면에는 반영되지 않습니다. 실제 반영은 단가표를 받아 제작 시 페이지에 반영합니다.</p>
+      <a class="admin-back" id="adminBackLink" href="./">← 고객 화면으로 돌아가기</a>
+    </div>
+    <form id="adminForm" novalidate>
+      <div class="admin-group">
+        <h3>1. 상호 · 담당자 · 연락처</h3>
+        <div class="adm-grid">
+          <label class="field"><span class="field-label">상호</span><input type="text" id="cfgBizName" maxlength="30" autocomplete="off"></label>
+          <label class="field"><span class="field-label">영문 표기</span><input type="text" id="cfgBizNameEn" maxlength="40" autocomplete="off"></label>
+          <label class="field adm-fl"><span class="field-label">슬로건</span><input type="text" id="cfgSlogan" maxlength="60" autocomplete="off"></label>
+          <label class="field"><span class="field-label">영문 슬로건</span><input type="text" id="cfgSloganEn" maxlength="40" autocomplete="off"></label>
+          <label class="field"><span class="field-label">담당자 이름</span><input type="text" id="cfgManagerName" maxlength="20" autocomplete="off"></label>
+          <label class="field adm-fl"><span class="field-label">휴대폰 번호 (전화·문자 연동)</span><input type="tel" id="cfgMobile" maxlength="20" autocomplete="off" placeholder="휴대폰 번호 (숫자 10~11자리)"></label>
+          <label class="field adm-fl"><span class="field-label">업종 문구 (문서 제목)</span><input type="text" id="cfgTagline" maxlength="60" autocomplete="off"></label>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>2. 정기 렌탈 단가 <span class="g-count">6종 × 3주기 = 18개</span></h3>
+        <p class="g-note">품목별 · 교체 주기별 <b>월 렌탈료(1개 기준)</b>입니다. 시연용 예시 금액이니 실제 단가로 바꿔 보세요.</p>
+        <div id="admRentRows"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>3. 소모품 납품 단가 <span class="g-count">5종</span></h3>
+        <p class="g-note">박스 단위 · 월 1회 납품 기준 금액입니다.</p>
+        <div id="admSupplyRows"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>4. 안내 문구</h3>
+        <div class="field">
+          <label class="field-label" for="cfgNoticeTop">상단 안내문</label>
+          <textarea id="cfgNoticeTop" maxlength="300"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgIncludeText">포함 기준</label>
+          <textarea id="cfgIncludeText" maxlength="300"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgExcludeText">별도 항목</label>
+          <textarea id="cfgExcludeText" maxlength="300"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgGuideText">하단 업체 안내</label>
+          <textarea id="cfgGuideText" maxlength="300"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgResultNote">결과 카드 안내</label>
+          <textarea id="cfgResultNote" maxlength="300"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">저장하고 고객 화면에 반영</button>
+      <button type="button" class="btn btn-steel btn-block" id="adminResetBtn">기본값으로 복구</button>
+    </form>
+  </section>
+
+  <!-- ============ 최상단 시연용 배너 ============ -->
+  <div class="demo-banner" id="demoBanner"><b>시연용 샘플</b><span>시연용 샘플 견적서입니다 · 표시된 렌탈료·납품 단가는 테스트용 예시 금액이며, 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다.</span></div>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero" id="hero">
+    <div class="hero-top">
+      <svg class="yl-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="ylg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B60BE"/><stop offset="1" stop-color="#2B2654"/></linearGradient></defs>
+        <rect width="64" height="64" rx="15" fill="url(#ylg)"/>
+        <text x="30" y="45" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="40" font-weight="700" font-style="italic" fill="#FFFFFF">y</text>
+        <circle cx="45" cy="20" r="3.4" fill="#D9D4F8"/>
+      </svg>
+      <div class="hero-brand">
+        <strong class="brand-name">유일</strong>
+        <span class="brand-name-en">YUIL Hygienic Service</span>
+      </div>
+      <span class="hero-badge">위생용품 렌탈·납품</span>
+    </div>
+    <p class="brand-slogan">완벽한 서비스 · 완벽한 청결솔루션</p>
+    <p class="hero-slogan-en" id="heroSloganEn">Customer Satisfaction</p>
+    <div class="hero-manager-row">
+      <span class="hero-manager" id="heroManager">정상윤</span>
+      <span class="hero-manager-tag">담당자</span>
+    </div>
+    <div class="hero-info">
+      <div class="hi-row"><span class="hi-k">연락처</span><a class="hero-mobile" id="heroMobile" href="tel:01036522132" aria-label="연락처 010-3652-2132">010-3652-2132</a></div>
+      <div class="hi-row"><span class="hi-k">서비스</span><span class="hi-v">정기 렌탈 6종 · 소모품 납품 5종</span></div>
+      <div class="hi-row"><span class="hi-k">진행</span><span class="hi-v">상담 후 방문 일정 · 월 견적 확정</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="act-btn primary" id="actCall" href="tel:01036522132">📞 전화 상담</a>
+      <a class="act-btn" id="actSms" href="sms:01036522132">💬 문자 상담</a>
+      <button type="button" class="act-btn" id="actCopyMobile">📋 번호 복사</button>
+    </div>
+    <div class="hero-chips" id="heroChips">
+      <button type="button" class="hero-chip" data-goto="rentalSec"><b>정기 렌탈</b><small>6종</small></button>
+      <button type="button" class="hero-chip" data-goto="supplySec"><b>소모품 납품</b><small>5종</small></button>
+      <button type="button" class="hero-chip" data-goto="resultSec"><b>월 견적</b><small>실시간</small></button>
+      <button type="button" class="hero-chip" data-goto="reorderSec"><b>재주문</b><small>빠른 안내</small></button>
+    </div>
+    <p class="hero-demo-note" id="heroDemoNote">시연용 예시 단가 · 제작: 비즈비서</p>
+  </header>
+
+  <!-- ============ 명함 앞·뒷면 서비스 요약 ============ -->
+  <div class="svc-summary" id="svcSummary">
+    <div class="ss-card">
+      <h3>🔄 렌탈 서비스</h3>
+      <ul>
+        <li>로고매트 (맞춤 제작)</li>
+        <li>웰컴매트 (일반 매트)</li>
+        <li>방향제</li>
+        <li>거품비누기 / 손소독기</li>
+        <li>자동분사식 변기세정기</li>
+        <li>기름걸레 세탁서비스</li>
+      </ul>
+    </div>
+    <div class="ss-card">
+      <h3>📦 납품 서비스</h3>
+      <ul>
+        <li>점보화장지 (점보롤)</li>
+        <li>핸드타올 (페이퍼타올)</li>
+        <li>종이컵</li>
+        <li>냅킨</li>
+        <li>칵테일냅킨</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="safety-banner" id="safetyBanner">본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)</div>
+  <p class="notice-top" id="noticeTop">월 예상 견적은 시연용 예시 단가로 계산되며, 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다.</p>
+
+  <!-- ============ STEP 01 · 업종 프리셋 ============ -->
+  <section class="section" id="presetSec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 01 · 원탭 업종 프리셋</span>
+      <h2>업종을 누르면 추천 조합이 바로 세팅돼요</h2>
+      <p>자주 쓰는 렌탈·소모품 조합을 예시로 불러옵니다. 누른 뒤 수량과 교체 주기는 자유롭게 바꿀 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="preset-grid" id="presetRow">
+        <button type="button" class="preset-btn" data-preset="restaurant" id="preset_restaurant"><span class="p-ico" aria-hidden="true">🍚</span>식당/주점</button>
+        <button type="button" class="preset-btn" data-preset="cafe" id="preset_cafe"><span class="p-ico" aria-hidden="true">☕</span>카페</button>
+        <button type="button" class="preset-btn" data-preset="office" id="preset_office"><span class="p-ico" aria-hidden="true">🏢</span>사무실/오피스</button>
+        <button type="button" class="preset-btn" data-preset="hospital" id="preset_hospital"><span class="p-ico" aria-hidden="true">🏥</span>병원/약국</button>
+        <button type="button" class="preset-btn" data-preset="building" id="preset_building"><span class="p-ico" aria-hidden="true">🏬</span>빌딩/상가</button>
+      </div>
+      <div class="preset-actions">
+        <button type="button" class="btn btn-steel" id="presetResetBtn">초기화</button>
+      </div>
+      <p class="hint-line" id="presetHint">업종 버튼을 누르면 추천 렌탈+소모품 조합이 즉시 세팅됩니다. (시연용 예시 단가)</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 02 · 상담 유형 ============ -->
+  <section class="section" id="typeSec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 02 · 상담 유형</span>
+      <h2>어떤 상담이 필요하세요?</h2>
+      <p>상담 유형을 고르면 문자(SMS)와 견적서 제목에 함께 담깁니다.</p>
+    </div>
+    <div class="type-list" id="typeList">
+      <button type="button" class="type-card" data-type="rental" id="type_rental"><span class="type-ico" aria-hidden="true">🔄</span><span class="type-tx"><b>정기 렌탈 신규</b><small>로고매트·웰컴매트·방향제 등 정기 렌탈</small></span><span class="type-radio" aria-hidden="true"></span></button>
+      <button type="button" class="type-card" data-type="supply" id="type_supply"><span class="type-ico" aria-hidden="true">📦</span><span class="type-tx"><b>소모품 납품</b><small>화장지·핸드타올·종이컵·냅킨 박스 단위 납품</small></span><span class="type-radio" aria-hidden="true"></span></button>
+      <button type="button" class="type-card" data-type="package" id="type_package"><span class="type-ico" aria-hidden="true">✨</span><span class="type-tx"><b>렌탈+납품 패키지</b><small>정기 렌탈과 소모품을 한 번에</small></span><span class="type-radio" aria-hidden="true"></span></button>
+      <button type="button" class="type-card" data-type="reorder" id="type_reorder"><span class="type-ico" aria-hidden="true">🔁</span><span class="type-tx"><b>기존 거래처 재주문</b><small>이전에 이용하신 매장의 빠른 재주문</small></span><span class="type-radio" aria-hidden="true"></span></button>
+    </div>
+    <p class="hint-line" id="typeHint"></p>
+  </section>
+
+  <!-- ============ STEP 03 · 정기 렌탈 서비스 ============ -->
+  <section class="section" id="rentalSec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 03 · 정기 렌탈 서비스</span>
+      <h2>정기 렌탈 6종 — 수량 · 교체 주기</h2>
+      <p>교체 주기(주 1회 / 격주 / 월 1회)에 따라 <b>월 렌탈료</b>가 달라집니다. 금액은 모두 시연용 예시입니다.</p>
+    </div>
+    <div class="card" id="rentalCard">
+      <div id="rentalList"></div>
+      <p class="hint-line" id="rentalHint">교체 주기 버튼을 누르면 수량 1개부터 바로 추가됩니다. 수량은 − / + 로 조절하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 04 · 소모품 납품 서비스 ============ -->
+  <section class="section" id="supplySec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 04 · 소모품 납품 서비스</span>
+      <h2>소모품 납품 5종 — 박스 단위 수량</h2>
+      <p>소모품은 <b>월 1회 납품 · 박스 단위</b> 기준으로 합계에 반영됩니다. 금액은 시연용 예시입니다.</p>
+    </div>
+    <div class="card" id="supplyCard">
+      <div id="supplyList"></div>
+      <p class="hint-line" id="supplyHint">박스 수량을 ＋ 로 올리면 아래 예상 월 합계에 바로 반영됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 05 · 매장 정보 ============ -->
+  <section class="section" id="storeSec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 05 · 매장 정보 · 희망 방문/배송 조건</span>
+      <h2>매장 정보를 적어 주세요</h2>
+      <p>적어 주신 내용은 문자(SMS)와 견적서에 그대로 담깁니다. (선택 입력)</p>
+    </div>
+    <div class="card">
+      <div class="field-grid">
+        <label class="field"><span class="field-label">상호 / 매장명</span><input type="text" id="storeName" maxlength="30" placeholder="예) 유일식당" autocomplete="off"></label>
+        <label class="field"><span class="field-label">업종</span><input type="text" id="storeIndustry" maxlength="30" placeholder="예) 식당/주점" autocomplete="off"></label>
+      </div>
+      <label class="field"><span class="field-label">지역 / 주소</span><input type="text" id="storeAddr" maxlength="60" placeholder="예) 서울 강남구 테헤란로 123" autocomplete="off"></label>
+      <label class="field"><span class="field-label">희망 교체·배송 요일</span>
+        <select id="wantDay">
+          <option value="협의 후 결정">협의 후 결정</option>
+          <option value="월요일">월요일</option>
+          <option value="화요일">화요일</option>
+          <option value="수요일">수요일</option>
+          <option value="목요일">목요일</option>
+          <option value="금요일">금요일</option>
+          <option value="토요일">토요일</option>
+        </select>
+      </label>
+      <label class="field"><span class="field-label">요청 사항</span><textarea id="storeMemo" rows="2" maxlength="160" placeholder="예) 오전 방문 희망 · 로고매트에 매장 로고 인쇄"></textarea></label>
+    </div>
+
+    <!-- ============ 재주문 빠른 안내 ============ -->
+    <div class="reorder-card" id="reorderSec">
+      <h3>🔁 기존 거래처 재주문 빠른 안내</h3>
+      <p>이전에 유일을 이용하신 매장은 상호와 품목·수량만 보내주시면 빠르게 재주문을 처리해 드립니다.</p>
+      <ul>
+        <li>위에서 지난번과 같은 품목·수량을 고르고 아래 <b>문자(SMS)</b> 버튼을 누르면 바로 주문 문자 문구가 만들어집니다.</li>
+        <li>상담 유형을 <b>기존 거래처 재주문</b>으로 바꾸면 문자 제목도 재주문으로 전달됩니다.</li>
+      </ul>
+      <button type="button" class="btn btn-lav btn-block" id="reorderBtn">기존 거래처 재주문으로 선택</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 06 · 실시간 월 예상 합계 카드 ============ -->
+  <section class="section" id="resultSec">
+    <div class="section-head">
+      <span class="eyebrow">STEP 06 · 실시간 월 예상 합계</span>
+      <h2>예상 월 견적</h2>
+      <p>품목을 바꾸면 합계가 바로 다시 계산됩니다. 부가세 10%는 별도로 안내합니다.</p>
+    </div>
+    <div class="result-card" id="resultCard">
+      <div class="result-top">
+        <span class="result-eyebrow">MONTHLY ESTIMATE · 시연용</span>
+        <div class="result-cond" id="resultCond">정기 렌탈 신규 · 품목을 선택해 주세요</div>
+      </div>
+      <div class="quote-items" id="quoteItems"></div>
+      <div class="sub-rows">
+        <div class="sub-row"><span>월 정기 렌탈 소계</span><b id="rentalSubtotal">0원</b></div>
+        <div class="sub-row"><span>소모품 납품(1회/월) 소계</span><b id="supplySubtotal">0원</b></div>
+      </div>
+      <div class="grand-row">
+        <div><span class="grand-k">예상 월 합계</span><small id="grandSub">부가세 별도 · 월 예상 기준</small></div>
+        <b class="grand" id="grandTotal">0원</b>
+      </div>
+      <div class="vat-row">
+        <div class="vat-item"><span>부가세 10% 별도</span><b id="vatAmt">0원</b></div>
+        <div class="vat-item"><span>부가세 포함 예상 월 합계</span><b id="vatTotal">0원</b></div>
+      </div>
+      <div class="total-note" id="totalNote">부가세 10% 별도 · 소모품은 월 1회 납품 기준 · 초도 설치·방문 조건은 상담 후 확정</div>
+      <div class="result-actions">
+        <a class="btn btn-primary btn-block" id="smsBtn" role="button">💬 문자(SMS)로 견적·주문 보내기</a>
+        <div class="result-sub-actions">
+          <button type="button" class="btn btn-steel" id="copySummaryBtn">📋 카톡 복사</button>
+          <button type="button" class="btn btn-steel" id="printBtn">🖨️ A4 인쇄/PDF</button>
+        </div>
+      </div>
+      <details class="preview-wrap">
+        <summary>문자로 보낼 내용 미리보기</summary>
+        <pre class="quote-preview" id="quotePreview"></pre>
+      </details>
+      <p class="result-notice" id="resultNotice">본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)</p>
+    </div>
+    <p class="fine" id="resultNote">문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.</p>
+  </section>
+
+  <!-- ============ 업체 안내 ============ -->
+  <section class="notice">
+    <h3>유일 서비스 안내 <span class="notice-demo">시연용 샘플</span></h3>
+    <p id="guideText">유일(YUIL Hygienic Service)은 로고매트·웰컴매트·방향제·거품비누기/손소독기·자동분사식 변기세정기·기름걸레 세탁서비스 정기 렌탈과 점보화장지·핸드타올·종이컵·냅킨·칵테일냅킨 소모품 납품을 전문으로 합니다. 완벽한 서비스 · 완벽한 청결솔루션.</p>
+    <ul>
+      <li><b>렌탈 서비스:</b> 로고매트 · 웰컴매트(일반 매트) · 방향제 · 거품비누기/손소독기 · 자동분사식 변기세정기(변기세정액 포함) · 기름걸레 세탁서비스</li>
+      <li><b>납품 서비스:</b> 점보화장지(점보롤) · 핸드타올(페이퍼타올) · 종이컵 · 냅킨 · 칵테일냅킨</li>
+      <li><b>포함 기준:</b> <span id="inclText">정기 렌탈(월 단위) · 소모품 납품(월 1회 · 박스 단위) 기준 (예시)</span></li>
+      <li><b>별도 항목:</b> <span id="exclText">부가세 10% 별도 · 초도 설치·방문 조건·지역에 따른 배송비는 현장 확인 후 안내 (예시)</span></li>
+      <li><b>담당자:</b> <span id="noticeManager">정상윤</span> · <span id="noticeMobile">010-3652-2132</span></li>
+      <li><b>안내:</b> 이 페이지의 렌탈료·납품 단가는 <b>시연용 예시</b>이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다. (제작: 비즈비서)</li>
+    </ul>
+  </section>
+
+  <footer>
+    <button type="button" class="promo-banner" id="bizPromo" aria-label="비즈비서 전자명함 안내">
+      <span class="promo-q">이런 전자명함이 필요하신가요?</span>
+      <span class="promo-cta">Powered by 비즈비서 · 업종별 자동견적 전자명함</span>
+    </button>
+    <span class="disclaim">시연용 예시 단가 · 실제 견적은 현장 확인 후 확정 · 제작: 비즈비서</span>
+    <a class="admin-link" id="adminLink" href="?admin">사장님 관리(?admin)</a>
+  </footer>
+</div>
+
+<!-- ============ 모바일 하단 고정 바 ============ -->
+<nav class="bottom-bar" id="bottomBar" aria-label="전화 · 문자 · 견적 확인">
+  <div class="bb-inner">
+    <a class="bb-btn" id="bbCall" href="tel:01036522132">📞 전화</a>
+    <a class="bb-btn" id="bbSms" href="sms:01036522132">💬 문자</a>
+    <button type="button" class="bb-btn primary" id="bbResult">견적 확인 →</button>
+  </div>
+</nav>
+
+<!-- ============ 카카오톡 인앱 브라우저 인쇄 안내 모달 ============ -->
+<div class="modal-backdrop" id="kakaoPrintModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="kakaoPrintTitle" aria-describedby="kakaoPrintDesc">
+    <button type="button" class="modal-close" id="kakaoPrintClose" aria-label="인쇄 안내 닫기">×</button>
+    <span class="modal-badge">견적서 인쇄 / PDF</span>
+    <h3 id="kakaoPrintTitle">카카오톡 안에서는 인쇄 창이 열리지 않을 수 있어요</h3>
+    <p class="modal-desc" id="kakaoPrintDesc">카카오톡 안에서는 인쇄/PDF 창이 열리지 않을 수 있어요. 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 여시면 인쇄·PDF 저장이 바로 됩니다!</p>
+    <div class="kakao-steps" aria-label="다른 브라우저로 여는 방법">
+      <span><b class="no">1</b> 오른쪽 아래 <b>⋮</b> 누르기</span>
+      <span><b class="no">2</b> <b>다른 브라우저로 열기</b> 선택</span>
+      <span><b class="no">3</b> 인쇄 · PDF 저장</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="kakaoOpenExternal" href="#">📱 다른 브라우저로 열기</a>
+    <button type="button" class="btn btn-dark btn-block" id="kakaoCopySummary">📋 상담 내용 복사하기</button>
+    <p class="kakao-compact">선택한 품목·수량·교체 주기·매장 정보는 그대로 유지돼요. 복사한 상담 내용은 카카오톡·문자·메일에 붙여넣어 보내도 돼요.</p>
+  </section>
+</div>
+
+<!-- ============ 비즈비서 문의·소개 모달 ============ -->
+<div class="modal-backdrop" id="bizModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-describedby="bizModalDesc">
+    <button type="button" class="modal-close" id="bizModalClose" aria-label="문의 안내 닫기">×</button>
+    <span class="modal-badge">비즈비서 · 업종별 자동견적 전자명함</span>
+    <h3 id="bizModalTitle">소개·문의 연락처</h3>
+    <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br><b>메일(kyotei22@gmail.com)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, 사용설명서를 이메일로 보내드리고 추가 문의는 담당자가 안내해 드립니다.</b></p>
+    <div class="modal-mail-row">
+      <span class="modal-mail-k">비즈비서 공식 이메일</span>
+      <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com?subject=%5B%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%5D%20%EC%9C%84%EC%83%9D%EC%9A%A9%ED%92%88%20%EB%A0%8C%ED%83%88%C2%B7%EB%82%A9%ED%92%88%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%97%85%EC%A2%85%3A%20%EC%9C%84%EC%83%9D%EC%9A%A9%ED%92%88%20%EB%A0%8C%ED%83%88%C2%B7%EB%82%A9%ED%92%88%0A%EC%83%81%ED%98%B8%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%C2%B7%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%28%EC%84%A0%ED%83%9D%29%3A%20%0A%0A%EC%9C%84%20%EB%82%B4%EC%9A%A9%EC%9C%BC%EB%A1%9C%20%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">이메일로 보내기</a>
+    <button type="button" class="btn btn-dark btn-block" id="bizModalCopy">이메일 주소 복사</button>
+    <ul class="modal-notes">
+      <li><b>업종·상호만 적어 주시면</b> 샘플 링크를 보내 드려요.</li>
+      <li>원하실 때만 <b>연락처·편한 시간</b>을 남겨 주세요. (전화번호·집주소는 꼭 적지 않으셔도 돼요)</li>
+      <li>앱 설치·회원가입 없이 링크 하나로 시작해요.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="print-sheet" id="printSheet"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 공개 정보 ================= */
+  var BIZ_EMAIL = 'kyotei22@gmail.com';
+  var LIVE_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/yuil/';
+  var CONFIG_KEY = 'biz_yuil_config_v1';
+  var REQUIRED_SAFETY = '본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)';
+  var MAX_RENT = 9, MAX_SUPPLY = 30;
+  var PRICE_MAX = 1000000;
+
+  /* ================= 기준 데이터 ================= */
+  var DEFAULT_BIZ = {
+    name: '유일',
+    nameEn: 'YUIL Hygienic Service',
+    slogan: '완벽한 서비스 · 완벽한 청결솔루션',
+    sloganEn: 'Customer Satisfaction',
+    tagline: '위생용품 B2B 정기 렌탈 · 소모품 납품 전문',
+    managerName: '정상윤',
+    mobile: '010-3652-2132'
+  };
+
+  var CYCLES = [
+    { id: 'weekly',   name: '주 1회', short: '주 1회' },
+    { id: 'biweekly', name: '격주',   short: '격주' },
+    { id: 'monthly',  name: '월 1회', short: '월 1회' }
+  ];
+  var CYCLE_MAP = {};
+  CYCLES.forEach(function(c){ CYCLE_MAP[c.id] = c; });
+
+  var RENTALS = [
+    { id: 'logomat',    name: '로고매트', note: '맞춤 제작', unit: '장', ico: '🟪', defaultCycle: 'biweekly',
+      sub: '매장 로고를 넣은 맞춤 매트 · 교체 시 세탁 후 새 매트로' },
+    { id: 'welcomemat', name: '웰컴매트', note: '일반 매트', unit: '장', ico: '🚪', defaultCycle: 'biweekly',
+      sub: '일반 매트 · 출입구 먼지·오염 방지' },
+    { id: 'freshener',  name: '자동 방향제', note: '', unit: '대', ico: '🌿', defaultCycle: 'monthly',
+      sub: '향료 리필 포함 · 자동 분사' },
+    { id: 'soap',       name: '거품비누기 / 손소독기', note: '', unit: '대', ico: '🧼', defaultCycle: 'monthly',
+      sub: '거품비누·손소독제 리필 포함' },
+    { id: 'toilet',     name: '자동분사식 변기세정기', note: '세정액 포함', unit: '대', ico: '🚽', defaultCycle: 'monthly',
+      sub: '변기세정액 포함 · 자동 분사' },
+    { id: 'mop',        name: '기름걸레 세탁서비스', note: '', unit: '개', ico: '🧹', defaultCycle: 'weekly',
+      sub: '기름걸레·밀대 교체 및 세탁 서비스' }
+  ];
+  var RENT_MAP = {};
+  RENTALS.forEach(function(r){ RENT_MAP[r.id] = r; });
+
+  var SUPPLIES = [
+    { id: 'jumbo',     name: '점보화장지(점보롤)', unit: '박스', ico: '🧻', sub: '점보롤 12롤 / 박스' },
+    { id: 'handtowel', name: '핸드타올(페이퍼타올)', unit: '박스', ico: '📄', sub: '페이퍼타올 20팩 / 박스' },
+    { id: 'cup',       name: '종이컵', unit: '박스', ico: '🥤', sub: '종이컵 1,000개 / 박스' },
+    { id: 'napkin',    name: '냅킨', unit: '박스', ico: '🍽️', sub: '냅킨 1,000매 / 박스' },
+    { id: 'cocktail',  name: '칵테일냅킨', unit: '박스', ico: '🍸', sub: '칵테일냅킨 1,000매 / 박스' }
+  ];
+  var SUP_MAP = {};
+  SUPPLIES.forEach(function(s){ SUP_MAP[s.id] = s; });
+
+  var TYPES = [
+    { id: 'rental',  name: '정기 렌탈 신규', short: '정기 렌탈 신규', ico: '🔄',
+      hint: '정기 렌탈 품목을 고르고 교체 주기를 선택하세요. 소모품도 함께 필요하면 아래에서 추가할 수 있어요.' },
+    { id: 'supply',  name: '소모품 납품', short: '소모품 납품', ico: '📦',
+      hint: '소모품 박스 수량을 고르세요. 렌탈도 함께 필요하면 위 정기 렌탈에서 추가할 수 있어요.' },
+    { id: 'package', name: '렌탈+납품 패키지', short: '렌탈+납품 패키지', ico: '✨',
+      hint: '정기 렌탈과 소모품을 한 번에 골라 하나의 문자·견적서로 받아 보세요.' },
+    { id: 'reorder', name: '기존 거래처 재주문', short: '기존 거래처 재주문', ico: '🔁',
+      hint: '지난번과 같은 품목·수량을 고른 뒤 문자(SMS) 버튼을 누르면 재주문 문구가 만들어집니다.' }
+  ];
+  var TYPE_MAP = {};
+  TYPES.forEach(function(t){ TYPE_MAP[t.id] = t; });
+
+  var PRESETS = [
+    { id: 'restaurant', name: '식당/주점', ico: '🍚', industry: '식당/주점',
+      rentals: { logomat: { cycle: 'biweekly', qty: 1 }, welcomemat: { cycle: 'biweekly', qty: 1 }, freshener: { cycle: 'monthly', qty: 1 }, toilet: { cycle: 'monthly', qty: 1 }, mop: { cycle: 'weekly', qty: 1 } },
+      supplies: { jumbo: 1, handtowel: 1, napkin: 1, cocktail: 1 } },
+    { id: 'cafe', name: '카페', ico: '☕', industry: '카페',
+      rentals: { logomat: { cycle: 'biweekly', qty: 1 }, welcomemat: { cycle: 'biweekly', qty: 1 }, soap: { cycle: 'monthly', qty: 1 }, mop: { cycle: 'weekly', qty: 1 } },
+      supplies: { handtowel: 1, cup: 1, napkin: 1, cocktail: 1 } },
+    { id: 'office', name: '사무실/오피스', ico: '🏢', industry: '사무실/오피스',
+      rentals: { logomat: { cycle: 'biweekly', qty: 1 }, freshener: { cycle: 'monthly', qty: 1 }, soap: { cycle: 'monthly', qty: 2 }, toilet: { cycle: 'monthly', qty: 2 } },
+      supplies: { jumbo: 1, handtowel: 1, cup: 1 } },
+    { id: 'hospital', name: '병원/약국', ico: '🏥', industry: '병원/약국',
+      rentals: { logomat: { cycle: 'weekly', qty: 1 }, welcomemat: { cycle: 'biweekly', qty: 1 }, freshener: { cycle: 'monthly', qty: 1 }, soap: { cycle: 'weekly', qty: 1 }, toilet: { cycle: 'monthly', qty: 1 } },
+      supplies: { jumbo: 1, handtowel: 1, cup: 1, napkin: 1 } },
+    { id: 'building', name: '빌딩/상가', ico: '🏬', industry: '빌딩/상가',
+      rentals: { logomat: { cycle: 'biweekly', qty: 2 }, welcomemat: { cycle: 'biweekly', qty: 1 }, freshener: { cycle: 'monthly', qty: 2 }, toilet: { cycle: 'monthly', qty: 3 } },
+      supplies: { jumbo: 2, handtowel: 2, cup: 1, napkin: 1 } }
+  ];
+  var PRESET_MAP = {};
+  PRESETS.forEach(function(p){ PRESET_MAP[p.id] = p; });
+
+  var DAYS = ['협의 후 결정', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+  var DEFAULT_TEXTS = {
+    noticeTop: '월 예상 견적은 시연용 예시 단가로 계산되며, 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다.',
+    includeText: '정기 렌탈(월 단위) · 소모품 납품(월 1회 · 박스 단위) 기준 (예시)',
+    excludeText: '부가세 10% 별도 · 초도 설치·방문 조건·지역에 따른 배송비는 현장 확인 후 안내 (예시)',
+    guideText: '유일(YUIL Hygienic Service)은 로고매트·웰컴매트·방향제·거품비누기/손소독기·자동분사식 변기세정기·기름걸레 세탁서비스 정기 렌탈과 점보화장지·핸드타올·종이컵·냅킨·칵테일냅킨 소모품 납품을 전문으로 합니다. 완벽한 서비스 · 완벽한 청결솔루션.',
+    resultNote: '문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.'
+  };
+
+  function cloneDefaults(){
+    return {
+      biz: JSON.parse(JSON.stringify(DEFAULT_BIZ)),
+      rent: {
+        logomat:    { weekly: 28000, biweekly: 18000, monthly: 12000 },
+        welcomemat: { weekly: 16000, biweekly: 12000, monthly: 8000 },
+        freshener:  { weekly: 24000, biweekly: 20000, monthly: 16000 },
+        soap:       { weekly: 15000, biweekly: 12000, monthly: 9000 },
+        toilet:     { weekly: 24000, biweekly: 19000, monthly: 15000 },
+        mop:        { weekly: 18000, biweekly: 15000, monthly: 12000 }
+      },
+      supply: { jumbo: 38000, handtowel: 42000, cup: 12000, napkin: 18000, cocktail: 9000 },
+      texts: JSON.parse(JSON.stringify(DEFAULT_TEXTS))
+    };
+  }
+
+  /* ================= 상태 ================= */
+  var state = {
+    type: 'rental',
+    preset: '',
+    rent: {},
+    sup: {}
+  };
+  RENTALS.forEach(function(r){ state.rent[r.id] = { cycle: r.defaultCycle, qty: 0 }; });
+  SUPPLIES.forEach(function(s){ state.sup[s.id] = 0; });
+
+  var currentConfig = cloneDefaults();
+  var toastTimer = null;
+
+  /* ================= 유틸 ================= */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function fmtWon(n){ return fmt(Math.round(Number(n) || 0)) + '원'; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cleanLine(s, max){
+    var v = String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return v.slice(0, max || 80);
+  }
+  function cleanText(s, max){
+    var v = String(s == null ? '' : s).replace(/[\r\t]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+    return v.slice(0, max || 300);
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function digits(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function clampInt(v, min, max, fb){
+    var n = Number(v);
+    if (!isFinite(n)) return fb;
+    n = Math.round(n);
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+  function isAdminMode(){
+    try { if (new URLSearchParams(location.search).has('admin')) return true; } catch (e) {}
+    return /[?&]admin(=|&|$)/.test(location.search);
+  }
+  function toast(msg, ms){
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, ms || 2600);
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function scrollToTarget(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  function quoteNo(){
+    var d = new Date();
+    return 'YL-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+
+  /* ================= 설정 저장 (localStorage · 체험용) ================= */
+  function toIntIn(v, min, max, fb){
+    var n = Number(v);
+    if (!isFinite(n)) return fb;
+    n = Math.round(n);
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+  function normalizeConfig(raw){
+    var def = cloneDefaults();
+    if (!raw || typeof raw !== 'object') return def;
+    var out = cloneDefaults();
+    var b = (raw.biz && typeof raw.biz === 'object') ? raw.biz : {};
+    out.biz.name = cleanLine(b.name, 30) || def.biz.name;
+    out.biz.nameEn = cleanLine(b.nameEn, 40) || def.biz.nameEn;
+    out.biz.slogan = cleanLine(b.slogan, 60) || def.biz.slogan;
+    out.biz.sloganEn = cleanLine(b.sloganEn, 40) || def.biz.sloganEn;
+    out.biz.tagline = cleanLine(b.tagline, 60) || def.biz.tagline;
+    out.biz.managerName = cleanLine(b.managerName, 20) || def.biz.managerName;
+    out.biz.mobile = cleanLine(b.mobile, 20) || def.biz.mobile;
+    RENTALS.forEach(function(r){
+      CYCLES.forEach(function(c){
+        var src = (raw.rent && typeof raw.rent === 'object' && raw.rent[r.id]) ? raw.rent[r.id] : null;
+        out.rent[r.id][c.id] = src ? toIntIn(src[c.id], 0, PRICE_MAX, def.rent[r.id][c.id]) : def.rent[r.id][c.id];
+      });
+    });
+    SUPPLIES.forEach(function(s){
+      var src = (raw.supply && typeof raw.supply === 'object') ? raw.supply : null;
+      out.supply[s.id] = src ? toIntIn(src[s.id], 0, PRICE_MAX, def.supply[s.id]) : def.supply[s.id];
+    });
+    var t = (raw.texts && typeof raw.texts === 'object') ? raw.texts : {};
+    ['noticeTop', 'includeText', 'excludeText', 'guideText', 'resultNote'].forEach(function(k){
+      out.texts[k] = typeof t[k] === 'string' && cleanText(t[k], 300) ? cleanText(t[k], 300) : def.texts[k];
+    });
+    return out;
+  }
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      return raw ? normalizeConfig(JSON.parse(raw)) : cloneDefaults();
+    } catch (e) { return cloneDefaults(); }
+  }
+  function saveConfig(cfg){
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); return true; } catch (e) { return false; }
+  }
+  function clearSavedConfig(){
+    try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
+  }
+
+  /* ================= 계산 ================= */
+  function rentUnit(id, cycle){
+    var tbl = currentConfig.rent[id];
+    if (!tbl) return 0;
+    var v = Number(tbl[cycle]);
+    return isFinite(v) ? v : 0;
+  }
+  function supplyUnit(id){
+    var v = Number(currentConfig.supply[id]);
+    return isFinite(v) ? v : 0;
+  }
+  function computeQuote(){
+    var rentLines = [], supLines = [];
+    var rentSub = 0, supSub = 0;
+    RENTALS.forEach(function(r){
+      var st = state.rent[r.id];
+      if (st && st.qty > 0) {
+        var cyc = CYCLE_MAP[st.cycle] || CYCLE_MAP[r.defaultCycle] || CYCLES[0];
+        var unit = rentUnit(r.id, cyc.id);
+        var amt = unit * st.qty;
+        rentLines.push({ id: r.id, name: r.name, unitName: r.unit, cycle: cyc, qty: st.qty, unit: unit, amount: amt });
+        rentSub += amt;
+      }
+    });
+    SUPPLIES.forEach(function(s){
+      var n = state.sup[s.id] || 0;
+      if (n > 0) {
+        var unit = supplyUnit(s.id);
+        var amt = unit * n;
+        supLines.push({ id: s.id, name: s.name, qty: n, unit: unit, amount: amt });
+        supSub += amt;
+      }
+    });
+    var subtotal = rentSub + supSub;
+    var vat = Math.round(subtotal * 0.1);
+    return {
+      type: TYPE_MAP[state.type] || TYPES[0],
+      rentLines: rentLines, supLines: supLines,
+      rentSub: rentSub, supSub: supSub, subtotal: subtotal, vat: vat, totalWithVat: subtotal + vat,
+      rentCount: rentLines.length, supCount: supLines.length
+    };
+  }
+
+  /* ================= 주문 문자 문구 ================= */
+  function storeInfo(){
+    return {
+      name: cleanLine($('storeName').value, 30),
+      industry: cleanLine($('storeIndustry').value, 30),
+      addr: cleanLine($('storeAddr').value, 60),
+      day: $('wantDay').value || DAYS[0],
+      memo: cleanLine($('storeMemo').value, 160)
+    };
+  }
+  function buildQuoteText(q){
+    var st = storeInfo();
+    var L = [];
+    L.push('[유일 위생용품 ' + q.type.name + ' 상담]');
+    L.push('■ 상담 유형');
+    L.push(q.type.name);
+    L.push('■ 매장 정보');
+    L.push('· 상호: ' + (st.name || '미입력'));
+    L.push('· 업종: ' + (st.industry || '미입력'));
+    L.push('· 지역/주소: ' + (st.addr || '미입력'));
+    L.push('· 희망 교체·배송 요일: ' + st.day);
+    L.push('■ 정기 렌탈 (월)');
+    if (q.rentLines.length) {
+      q.rentLines.forEach(function(l){
+        L.push('· ' + l.name + ' × ' + l.qty + l.unitName + ' · ' + l.cycle.name + ' 교체 — ' + fmtWon(l.amount));
+      });
+    } else {
+      L.push('· 선택 없음');
+    }
+    L.push('월 정기 렌탈 소계 ' + fmtWon(q.rentSub));
+    L.push('■ 소모품 납품 (월 1회 · 박스)');
+    if (q.supLines.length) {
+      q.supLines.forEach(function(l){
+        L.push('· ' + l.name + ' × ' + l.qty + '박스 — ' + fmtWon(l.amount));
+      });
+    } else {
+      L.push('· 선택 없음');
+    }
+    L.push('소모품 납품 소계 ' + fmtWon(q.supSub));
+    L.push('■ 예상 월 합계');
+    L.push(fmtWon(q.subtotal) + ' (부가세 별도)');
+    L.push('■ 부가세 10% 별도');
+    L.push(fmtWon(q.vat) + ' · 부가세 포함 ' + fmtWon(q.totalWithVat));
+    if (st.memo) { L.push('■ 요청 사항'); L.push(st.memo); }
+    L.push('※ 시연용 예시 단가 기준이며 실제 월 계약 견적은 현장 확인·상담 후 확정됩니다.');
+    return L.join('\n');
+  }
+
+  /* ================= 렌더 ================= */
+  function setTextAll(sel, txt){
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) list[i].textContent = txt;
+  }
+  function applyBizInfo(){
+    var b = currentConfig.biz, t = currentConfig.texts;
+    document.title = b.name + ' | ' + b.tagline + ' · 월 예상 견적 전자명함';
+    setTextAll('.brand-name', b.name);
+    setTextAll('.brand-name-en', b.nameEn);
+    setTextAll('.brand-slogan', b.slogan);
+    $('heroSloganEn').textContent = b.sloganEn;
+    $('heroManager').textContent = b.managerName;
+    $('noticeManager').textContent = b.managerName;
+    $('noticeTop').textContent = t.noticeTop;
+    $('inclText').textContent = t.includeText;
+    $('exclText').textContent = t.excludeText;
+    $('guideText').textContent = t.guideText;
+    $('resultNote').textContent = t.resultNote;
+    $('safetyBanner').textContent = REQUIRED_SAFETY;
+    $('resultNotice').textContent = REQUIRED_SAFETY;
+  }
+
+  function renderPresets(){
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-preset') === state.preset;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function renderTypes(){
+    var cards = document.querySelectorAll('.type-card');
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].getAttribute('data-type') === state.type;
+      cards[i].classList.toggle('on', on);
+      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var tp = TYPE_MAP[state.type] || TYPES[0];
+    $('typeHint').textContent = tp.hint;
+  }
+
+  function rentalCardHTML(r){
+    var st = state.rent[r.id];
+    var on = st.qty > 0;
+    var cyc = CYCLE_MAP[st.cycle] || CYCLES[0];
+    var unit = rentUnit(r.id, st.cycle);
+    var h = '<div class="rent-card' + (on ? ' on' : '') + '" id="rc_' + r.id + '" data-rent="' + r.id + '">';
+    h += '<div class="rent-head">';
+    h += '<span class="rent-ico" aria-hidden="true">' + r.ico + '</span>';
+    h += '<div class="rent-tx"><b id="rn_' + r.id + '">' + esc(r.name) + (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</b><span>' + esc(r.sub) + '</span></div>';
+    h += '<div class="rent-qty"><div class="stepper sm" role="group" aria-label="' + esc(r.name) + ' 수량">';
+    h += '<button type="button" class="step-btn" id="rminus_' + r.id + '" data-act="minus" data-id="' + r.id + '" aria-label="' + esc(r.name) + ' 수량 줄이기"' + (st.qty <= 0 ? ' disabled' : '') + '>−</button>';
+    h += '<span class="qty-val" id="rqty_' + r.id + '" aria-live="polite">' + st.qty + '</span>';
+    h += '<button type="button" class="step-btn" id="rplus_' + r.id + '" data-act="plus" data-id="' + r.id + '" aria-label="' + esc(r.name) + ' 수량 늘리기"' + (st.qty >= MAX_RENT ? ' disabled' : '') + '>+</button>';
+    h += '</div></div></div>';
+    h += '<div class="cycle-row" role="group" aria-label="' + esc(r.name) + ' 교체 주기">';
+    CYCLES.forEach(function(c){
+      var p = rentUnit(r.id, c.id);
+      h += '<button type="button" class="cycle-chip' + (st.cycle === c.id ? ' on' : '') + '" id="cyc_' + r.id + '_' + c.id + '" data-act="cycle" data-id="' + r.id + '" data-cycle="' + c.id + '" aria-pressed="' + (st.cycle === c.id ? 'true' : 'false') + '">' +
+           '<span>' + c.name + '</span><em>' + fmtWon(p) + '</em></button>';
+    });
+    h += '</div>';
+    h += '<div class="rent-line"><span id="rinfo_' + r.id + '">' + (on ? (cyc.name + ' 교체 · ' + st.qty + r.unit) : '교체 주기를 누르면 바로 추가됩니다') + '</span>' +
+         '<b id="ramt_' + r.id + '">' + (on ? fmtWon(unit * st.qty) + '/월' : '월 ' + fmtWon(unit)) + '</b></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderRentals(){
+    var html = '';
+    RENTALS.forEach(function(r){ html += rentalCardHTML(r); });
+    $('rentalList').innerHTML = html;
+  }
+
+  function supplyCardHTML(s){
+    var q = state.sup[s.id] || 0;
+    var unit = supplyUnit(s.id);
+    var on = q > 0;
+    var h = '<div class="sup-card' + (on ? ' on' : '') + '" id="sc_' + s.id + '" data-supply="' + s.id + '">';
+    h += '<div class="sup-head">';
+    h += '<span class="rent-ico" aria-hidden="true">' + s.ico + '</span>';
+    h += '<div class="rent-tx"><b id="sn_' + s.id + '">' + esc(s.name) + '</b><span>' + esc(s.sub) + '</span></div>';
+    h += '<div class="stepper sm" role="group" aria-label="' + esc(s.name) + ' 박스 수량">';
+    h += '<button type="button" class="step-btn" id="sminus_' + s.id + '" data-act="minus" data-id="' + s.id + '" aria-label="' + esc(s.name) + ' 수량 줄이기"' + (q <= 0 ? ' disabled' : '') + '>−</button>';
+    h += '<span class="qty-val" id="sqty_' + s.id + '" aria-live="polite">' + q + '</span>';
+    h += '<button type="button" class="step-btn" id="splus_' + s.id + '" data-act="plus" data-id="' + s.id + '" aria-label="' + esc(s.name) + ' 수량 늘리기"' + (q >= MAX_SUPPLY ? ' disabled' : '') + '>+</button>';
+    h += '</div></div>';
+    h += '<div class="sup-line"><span id="sinfo_' + s.id + '">' + (on ? q + '박스 납품' : '박스 수량을 ＋ 로 올려 주세요') + '</span>' +
+         '<b id="samt_' + s.id + '">' + (on ? fmtWon(unit * q) + '/월' : '1박스 ' + fmtWon(unit)) + '</b></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderSupplies(){
+    var html = '';
+    SUPPLIES.forEach(function(s){ html += supplyCardHTML(s); });
+    $('supplyList').innerHTML = html;
+  }
+
+  function renderResult(q){
+    q = q || computeQuote();
+    var cond = q.type.name + ((q.rentCount || q.supCount)
+      ? (' · 정기 렌탈 ' + q.rentCount + '종 · 소모품 납품 ' + q.supCount + '종')
+      : ' · 품목을 선택해 주세요');
+    $('resultCond').textContent = cond;
+
+    var html = '';
+    if (!q.rentLines.length && !q.supLines.length) {
+      html = '<div class="q-empty" id="qEmpty">아직 선택한 품목이 없어요.<br>위에서 업종 프리셋을 누르거나 품목 수량을 올려 보세요.</div>';
+    } else {
+      if (q.rentLines.length) {
+        html += '<div class="q-group"><span class="q-group-k">정기 렌탈 · 월 단위</span></div>';
+        q.rentLines.forEach(function(l){
+          html += '<div class="q-item" data-line="rent_' + l.id + '"><div class="q-item-tx"><b>' + esc(l.name) + '</b><span>' + esc(l.cycle.name) + ' 교체 · ' + l.qty + l.unitName + ' × ' + fmtWon(l.unit) + '</span></div>' +
+                  '<em id="amt_rent_' + l.id + '">' + fmtWon(l.amount) + '</em></div>';
+        });
+      }
+      if (q.supLines.length) {
+        html += '<div class="q-group"><span class="q-group-k">소모품 납품 · 월 1회 · 박스</span></div>';
+        q.supLines.forEach(function(l){
+          html += '<div class="q-item" data-line="sup_' + l.id + '"><div class="q-item-tx"><b>' + esc(l.name) + '</b><span>' + l.qty + '박스 × ' + fmtWon(l.unit) + '</span></div>' +
+                  '<em id="amt_sup_' + l.id + '">' + fmtWon(l.amount) + '</em></div>';
+        });
+      }
+    }
+    $('quoteItems').innerHTML = html;
+    $('rentalSubtotal').textContent = fmtWon(q.rentSub);
+    $('supplySubtotal').textContent = fmtWon(q.supSub);
+    $('grandTotal').textContent = fmtWon(q.subtotal);
+    $('vatAmt').textContent = fmtWon(q.vat);
+    $('vatTotal').textContent = fmtWon(q.totalWithVat);
+    $('grandSub').textContent = '부가세 별도 · 월 예상 기준';
+    $('totalNote').textContent = '부가세 10% 별도 ' + fmtWon(q.vat) + ' · 부가세 포함 예상 월 합계 ' + fmtWon(q.totalWithVat) + ' · 초도 설치·방문 조건은 상담 후 확정';
+    $('quotePreview').textContent = buildQuoteText(q);
+    return q;
+  }
+
+  function updateContactLinks(q){
+    q = q || computeQuote();
+    var mob = digits(currentConfig.biz.mobile);
+    $('heroMobile').textContent = currentConfig.biz.mobile;
+    $('heroMobile').setAttribute('aria-label', '연락처 ' + currentConfig.biz.mobile);
+    ['actCall', 'bbCall', 'heroMobile'].forEach(function(id){ $(id).setAttribute('href', 'tel:' + mob); });
+    ['actSms', 'bbSms'].forEach(function(id){ $(id).setAttribute('href', 'sms:' + mob); });
+    $('smsBtn').setAttribute('href', 'sms:' + mob + '?body=' + encodeURIComponent(buildQuoteText(q)));
+    $('noticeMobile').textContent = currentConfig.biz.mobile;
+  }
+
+  function refreshResult(){
+    var q = computeQuote();
+    renderResult(q);
+    updateContactLinks(q);
+    buildPrintSheet(q);
+  }
+
+  function renderAll(){
+    renderPresets();
+    renderTypes();
+    renderRentals();
+    renderSupplies();
+    refreshResult();
+  }
+
+  /* ================= 인쇄용 견적서 ================= */
+  function buildPrintSheet(q){
+    var el = $('printSheet');
+    if (!q) { el.innerHTML = ''; return; }
+    var b = currentConfig.biz, c = currentConfig;
+    var d = new Date();
+    var date = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+    var st = storeInfo();
+    function row(k, v){ return '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>'; }
+
+    var condRows = row('상담 유형', q.type.name) +
+      row('상호 / 매장명', st.name || '—') +
+      row('업종', st.industry || '—') +
+      row('지역 / 주소', st.addr || '미입력') +
+      row('희망 교체·배송 요일', st.day) +
+      row('요청 사항', st.memo || '없음');
+
+    var rentRows = '';
+    if (q.rentLines.length) {
+      rentRows = '<table class="ps-table ps-items"><thead><tr><th>품목</th><th>교체 주기</th><th class="ps-r">수량</th><th class="ps-r">월 단가</th><th class="ps-r">월 금액</th></tr></thead><tbody>';
+      q.rentLines.forEach(function(l){
+        rentRows += '<tr><td>' + esc(l.name) + '</td><td>' + esc(l.cycle.name) + '</td><td class="ps-r">' + l.qty + l.unitName + '</td><td class="ps-r">' + fmtWon(l.unit) + '</td><td class="ps-r">' + fmtWon(l.amount) + '</td></tr>';
+      });
+      rentRows += '<tr class="ps-total"><td colspan="4">월 정기 렌탈 소계</td><td class="ps-r">' + fmtWon(q.rentSub) + '</td></tr></tbody></table>';
+    } else {
+      rentRows = '<div class="ps-none">선택한 정기 렌탈 품목이 없습니다.</div>';
+    }
+
+    var supRows = '';
+    if (q.supLines.length) {
+      supRows = '<table class="ps-table ps-items"><thead><tr><th>품목</th><th class="ps-r">수량</th><th class="ps-r">박스 단가</th><th class="ps-r">월 금액</th></tr></thead><tbody>';
+      q.supLines.forEach(function(l){
+        supRows += '<tr><td>' + esc(l.name) + '</td><td class="ps-r">' + l.qty + '박스</td><td class="ps-r">' + fmtWon(l.unit) + '</td><td class="ps-r">' + fmtWon(l.amount) + '</td></tr>';
+      });
+      supRows += '<tr class="ps-total"><td colspan="3">소모품 납품 소계 (월 1회 기준)</td><td class="ps-r">' + fmtWon(q.supSub) + '</td></tr></tbody></table>';
+    } else {
+      supRows = '<div class="ps-none">선택한 소모품 납품 품목이 없습니다.</div>';
+    }
+
+    var costRows = row('월 정기 렌탈 소계', fmtWon(q.rentSub)) +
+      row('소모품 납품(1회/월) 소계', fmtWon(q.supSub)) +
+      row('예상 월 합계 (부가세 별도)', fmtWon(q.subtotal)) +
+      row('부가세 10% 별도', fmtWon(q.vat)) +
+      row('부가세 포함 예상 월 합계', fmtWon(q.totalWithVat)) +
+      row('포함 기준', c.texts.includeText) +
+      row('별도 항목', c.texts.excludeText);
+
+    var contactRows = row('상호', b.name + ' · ' + b.nameEn) +
+      row('슬로건', b.slogan + ' · ' + b.sloganEn) +
+      row('담당자', b.managerName) +
+      row('휴대폰', b.mobile);
+
+    el.innerHTML =
+      '<div class="ps-head"><div class="ps-brand">' + esc(b.name) + '<small>' + esc(b.nameEn) + ' · ' + esc(b.slogan) + '</small></div>' +
+      '<div class="ps-date">' + date + '<small>견적번호 ' + esc(quoteNo()) + '</small></div></div>' +
+      '<h1 class="ps-title">위생용품 정기 렌탈 · 소모품 납품 월 예상 견적서 (시연용)</h1>' +
+      '<h2 class="ps-sub">1. 상담 조건</h2><table class="ps-table"><tbody>' + condRows + '</tbody></table>' +
+      '<h2 class="ps-sub">2. 정기 렌탈 (월 단위)</h2>' + rentRows +
+      '<h2 class="ps-sub">3. 소모품 납품 (월 1회 · 박스 단위)</h2>' + supRows +
+      '<h2 class="ps-sub">4. 합계 · 안내</h2><table class="ps-table"><tbody>' + costRows + '</tbody></table>' +
+      '<div class="ps-notice">※ ' + esc(REQUIRED_SAFETY) + '</div>' +
+      '<h2 class="ps-sub">5. 담당자 명함 정보</h2><table class="ps-table"><tbody>' + contactRows + '</tbody></table>' +
+      '<div class="ps-contact">' + esc(b.name) + ' · ' + esc(b.nameEn) + ' · ' + esc(b.slogan) + ' · ' + esc(b.sloganEn) + '</div>' +
+      '<div class="ps-foot">제작: 비즈비서 · ' + BIZ_EMAIL + ' · ' + LIVE_URL + '</div>';
+  }
+
+  /* ================= 카카오톡 인앱 브라우저 감지 · 인계 ================= */
+  function isKakaoInapp(){
+    var ua = String(navigator.userAgent || '');
+    return /KAKAOTALK/i.test(ua) || /(?:^|[;\s(])inapp(?:$|[;\s)/])/i.test(ua);
+  }
+  function printPageBaseUrl(){
+    var u = String(location.href || '').split('#')[0];
+    try {
+      var url = new URL(u);
+      url.searchParams.delete('admin');
+      return url.toString();
+    } catch (e) { return u.replace(/[?&]admin(=|&|$)/, ''); }
+  }
+  function encodeStateForPrint(){
+    var st = storeInfo();
+    var p = {
+      v: 1, pr: 1, ty: state.type, ps: state.preset || '',
+      rt: [], sp: [],
+      sn: st.name, si: st.industry, sa: st.addr, wd: st.day, mm: st.memo
+    };
+    RENTALS.forEach(function(r){
+      var s = state.rent[r.id];
+      if (s && s.qty > 0) p.rt.push([r.id, s.cycle, s.qty]);
+    });
+    SUPPLIES.forEach(function(s){
+      var n = state.sup[s.id] || 0;
+      if (n > 0) p.sp.push([s.id, n]);
+    });
+    try { return encodeURIComponent(JSON.stringify(p)); } catch (e) { return ''; }
+  }
+  function buildPrintHandoffUrl(){
+    var enc = encodeStateForPrint();
+    return printPageBaseUrl() + (enc ? '#print=' + enc : '');
+  }
+  function buildKakaoOpenExternalUrl(){
+    return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(buildPrintHandoffUrl());
+  }
+  function readPrintHandoffFromHash(){
+    var h = String(location.hash || '');
+    if (h.indexOf('print=') < 0) return null;
+    var raw = h.slice(h.indexOf('print=') + 6);
+    var cut = raw.indexOf('&');
+    if (cut >= 0) raw = raw.slice(0, cut);
+    try {
+      var p = JSON.parse(decodeURIComponent(raw));
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function applyPrintHandoff(p){
+    if (!p || typeof p !== 'object') return false;
+    state.type = TYPE_MAP[String(p.ty)] ? String(p.ty) : 'rental';
+    state.preset = PRESET_MAP[String(p.ps)] ? String(p.ps) : '';
+    RENTALS.forEach(function(r){ state.rent[r.id] = { cycle: r.defaultCycle, qty: 0 }; });
+    SUPPLIES.forEach(function(s){ state.sup[s.id] = 0; });
+    if (Array.isArray(p.rt)) {
+      p.rt.slice(0, 12).forEach(function(it){
+        if (!Array.isArray(it)) return;
+        var id = String(it[0]);
+        if (!state.rent[id]) return;
+        var cyc = CYCLE_MAP[String(it[1])] ? String(it[1]) : state.rent[id].cycle;
+        state.rent[id] = { cycle: cyc, qty: clampInt(it[2], 0, MAX_RENT, 0) };
+      });
+    }
+    if (Array.isArray(p.sp)) {
+      p.sp.slice(0, 12).forEach(function(it){
+        if (!Array.isArray(it)) return;
+        var id = String(it[0]);
+        if (state.sup[id] === undefined) return;
+        state.sup[id] = clampInt(it[1], 0, MAX_SUPPLY, 0);
+      });
+    }
+    $('storeName').value = cleanLine(p.sn, 30);
+    $('storeIndustry').value = cleanLine(p.si, 30);
+    $('storeAddr').value = cleanLine(p.sa, 60);
+    var wd = String(p.wd || '');
+    $('wantDay').value = DAYS.indexOf(wd) >= 0 ? wd : DAYS[0];
+    $('storeMemo').value = cleanLine(p.mm, 160);
+    renderAll();
+    return true;
+  }
+
+  /* ================= 모달 ================= */
+  var kakaoPrintLastFocus = null;
+  function openKakaoPrintModal(){
+    kakaoPrintLastFocus = document.activeElement;
+    var link = $('kakaoOpenExternal');
+    if (link) link.setAttribute('href', buildKakaoOpenExternalUrl());
+    $('kakaoPrintModal').removeAttribute('hidden');
+    try { $('kakaoOpenExternal').focus(); } catch (e) {}
+  }
+  function closeKakaoPrintModal(){
+    var m = $('kakaoPrintModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (kakaoPrintLastFocus && kakaoPrintLastFocus.focus) { try { kakaoPrintLastFocus.focus(); } catch (e) {} }
+  }
+  var bizLastFocus = null;
+  function openBizModal(){
+    bizLastFocus = document.activeElement;
+    $('bizModal').removeAttribute('hidden');
+    try { $('bizModalClose').focus(); } catch (e) {}
+  }
+  function closeBizModal(){
+    var m = $('bizModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (bizLastFocus && bizLastFocus.focus) { try { bizLastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ================= 문자 · 복사 · 인쇄 ================= */
+  function selectionGate(){
+    var q = computeQuote();
+    if (q.rentLines.length || q.supLines.length) return true;
+    toast('품목을 하나 이상 선택해 주세요. 업종 프리셋을 눌러도 바로 채워져요.');
+    scrollToTarget($('presetSec'), 'center');
+    return false;
+  }
+  function onSmsClick(e){
+    if (e) e.preventDefault();
+    if (!selectionGate()) return;
+    var q = computeQuote();
+    location.href = 'sms:' + digits(currentConfig.biz.mobile) + '?body=' + encodeURIComponent(buildQuoteText(q));
+  }
+  function doCopy(){
+    if (!selectionGate()) return;
+    copyText(buildQuoteText(computeQuote())).then(function(ok){
+      if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
+      else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요.');
+    });
+  }
+  function doPrint(){
+    var q = computeQuote();
+    buildPrintSheet(q);
+    if (isKakaoInapp()) { openKakaoPrintModal(); return; }
+    window.print();
+  }
+
+  /* ================= 관리자 (체험 모드) ================= */
+  function buildAdminPriceRows(){
+    var rhtml = '';
+    RENTALS.forEach(function(r){
+      rhtml += '<div class="adm-rent-block"><b>' + esc(r.name) + (r.note ? ' (' + esc(r.note) + ')' : '') + '</b><div class="adm-tri">';
+      CYCLES.forEach(function(c){
+        rhtml += '<label>' + c.name + ' <input type="number" id="cfgR_' + r.id + '_' + c.id + '" min="0" max="' + PRICE_MAX + '" step="1000" inputmode="numeric" aria-label="' + esc(r.name) + ' ' + c.name + ' 월 렌탈료"></label>';
+      });
+      rhtml += '</div></div>';
+    });
+    $('admRentRows').innerHTML = rhtml;
+
+    var shtml = '';
+    SUPPLIES.forEach(function(s){
+      shtml += '<div class="adm-row"><span class="rate-name">' + esc(s.name) + ' · 1박스</span><span class="unit-input"><input type="number" id="cfgS_' + s.id + '" min="0" max="' + PRICE_MAX + '" step="1000" inputmode="numeric" aria-label="' + esc(s.name) + ' 1박스 단가"><span>원</span></span></div>';
+    });
+    $('admSupplyRows').innerHTML = shtml;
+  }
+
+  function adminErr(el, msg){
+    if (el) { el.classList.add('invalid'); try { el.focus(); } catch (e) {} }
+    toast(msg);
+  }
+  function readTextField(el, label, max, required){
+    var v = cleanLine(el.value, max);
+    if (required && !v) { adminErr(el, label + ' 항목은 비워 둘 수 없어요.'); return null; }
+    el.classList.remove('invalid');
+    return v;
+  }
+  function readNumField(el, label, min, max){
+    var raw = String(el.value == null ? '' : el.value).trim().replace(/,/g, '');
+    if (raw === '' || !isFinite(Number(raw))) { adminErr(el, label + ' 금액을 숫자로 입력해 주세요.'); return null; }
+    var n = Math.round(Number(raw));
+    if (n < min || n > max) { adminErr(el, label + ' 금액은 ' + fmt(min) + ' ~ ' + fmt(max) + '원 사이로 입력해 주세요.'); return null; }
+    el.classList.remove('invalid');
+    return n;
+  }
+  function readTextArea(id, max){
+    var el = $(id);
+    var v = cleanText(el.value, max);
+    el.classList.remove('invalid');
+    return v;
+  }
+  function fillAdminForm(cfg){
+    var b = cfg.biz, t = cfg.texts;
+    $('cfgBizName').value = b.name;
+    $('cfgBizNameEn').value = b.nameEn;
+    $('cfgSlogan').value = b.slogan;
+    $('cfgSloganEn').value = b.sloganEn;
+    $('cfgTagline').value = b.tagline;
+    $('cfgManagerName').value = b.managerName;
+    $('cfgMobile').value = b.mobile;
+    RENTALS.forEach(function(r){
+      CYCLES.forEach(function(c){
+        var el = $('cfgR_' + r.id + '_' + c.id);
+        if (el) el.value = cfg.rent[r.id][c.id];
+      });
+    });
+    SUPPLIES.forEach(function(s){
+      var el = $('cfgS_' + s.id);
+      if (el) el.value = cfg.supply[s.id];
+    });
+    $('cfgNoticeTop').value = t.noticeTop;
+    $('cfgIncludeText').value = t.includeText;
+    $('cfgExcludeText').value = t.excludeText;
+    $('cfgGuideText').value = t.guideText;
+    $('cfgResultNote').value = t.resultNote;
+  }
+  function readAdminForm(){
+    var cfg = cloneDefaults();
+    var b = cfg.biz, v;
+    v = readTextField($('cfgBizName'), '상호', 30, true); if (v === null) return null; b.name = v;
+    v = readTextField($('cfgBizNameEn'), '영문 표기', 40, false); if (v === null) return null; b.nameEn = v || DEFAULT_BIZ.nameEn;
+    v = readTextField($('cfgSlogan'), '슬로건', 60, false); if (v === null) return null; b.slogan = v || DEFAULT_BIZ.slogan;
+    v = readTextField($('cfgSloganEn'), '영문 슬로건', 40, false); if (v === null) return null; b.sloganEn = v || DEFAULT_BIZ.sloganEn;
+    v = readTextField($('cfgTagline'), '업종 문구', 60, false); if (v === null) return null; b.tagline = v || DEFAULT_BIZ.tagline;
+    v = readTextField($('cfgManagerName'), '담당자 이름', 20, true); if (v === null) return null; b.managerName = v;
+    v = readTextField($('cfgMobile'), '휴대폰 번호', 20, true); if (v === null) return null;
+    var dg = digits(v);
+    if (dg.length < 10 || dg.length > 11) { adminErr($('cfgMobile'), '휴대폰 번호는 숫자 10~11자리로 입력해 주세요.'); return null; }
+    b.mobile = v;
+
+    var failed = null;
+    RENTALS.forEach(function(r){
+      CYCLES.forEach(function(c){
+        if (failed) return;
+        var n = readNumField($('cfgR_' + r.id + '_' + c.id), r.name + ' ' + c.name + ' 월 렌탈료', 0, PRICE_MAX);
+        if (n === null) { failed = true; return; }
+        cfg.rent[r.id][c.id] = n;
+      });
+    });
+    if (failed) return null;
+    SUPPLIES.forEach(function(s){
+      if (failed) return;
+      var n = readNumField($('cfgS_' + s.id), s.name + ' 1박스 단가', 0, PRICE_MAX);
+      if (n === null) { failed = true; return; }
+      cfg.supply[s.id] = n;
+    });
+    if (failed) return null;
+
+    cfg.texts.noticeTop = readTextArea('cfgNoticeTop', 300) || DEFAULT_TEXTS.noticeTop;
+    cfg.texts.includeText = readTextArea('cfgIncludeText', 300) || DEFAULT_TEXTS.includeText;
+    cfg.texts.excludeText = readTextArea('cfgExcludeText', 300) || DEFAULT_TEXTS.excludeText;
+    cfg.texts.guideText = readTextArea('cfgGuideText', 300) || DEFAULT_TEXTS.guideText;
+    cfg.texts.resultNote = readTextArea('cfgResultNote', 300) || DEFAULT_TEXTS.resultNote;
+    return cfg;
+  }
+  function enterAdminUI(){
+    if (document.body.classList.contains('admin-mode')) return;
+    document.body.classList.add('admin-mode');
+    $('adminPanel').removeAttribute('hidden');
+    fillAdminForm(currentConfig);
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('admin');
+      u.hash = '';
+      $('adminBackLink').setAttribute('href', u.toString());
+    } catch (e) { $('adminBackLink').setAttribute('href', location.pathname); }
+    applyConfig();
+  }
+  function initAdmin(){
+    if (isAdminMode()) enterAdminUI();
+    $('adminForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var c = readAdminForm();
+      if (!c) return;
+      currentConfig = c;
+      var saved = saveConfig(c);
+      applyConfig();
+      toast(saved
+        ? '저장했어요. 아래 미리보기에 바로 반영됐어요. (이 기기 브라우저에만 임시 저장)'
+        : '이 브라우저에서는 저장이 막혀 있어 화면에만 반영했어요.', 3600);
+      scrollToTarget($('resultSec'), 'start');
+    });
+    $('adminResetBtn').addEventListener('click', function(){
+      clearSavedConfig();
+      currentConfig = cloneDefaults();
+      applyConfig();
+      fillAdminForm(currentConfig);
+      toast('기본값으로 복구했어요.');
+    });
+  }
+  function applyConfig(){
+    applyBizInfo();
+    renderAll();
+  }
+
+  /* ================= 프리셋 · 초기화 ================= */
+  function clearSelections(){
+    RENTALS.forEach(function(r){ state.rent[r.id] = { cycle: r.defaultCycle, qty: 0 }; });
+    SUPPLIES.forEach(function(s){ state.sup[s.id] = 0; });
+  }
+  function applyPreset(id){
+    var p = PRESET_MAP[id];
+    if (!p) return;
+    clearSelections();
+    Object.keys(p.rentals).forEach(function(k){
+      if (state.rent[k]) state.rent[k] = { cycle: p.rentals[k].cycle, qty: p.rentals[k].qty };
+    });
+    Object.keys(p.supplies).forEach(function(k){
+      if (state.sup[k] !== undefined) state.sup[k] = p.supplies[k];
+    });
+    state.type = 'package';
+    state.preset = p.id;
+    $('storeIndustry').value = p.industry;
+    renderAll();
+    toast(p.name + ' 추천 조합을 불러왔어요. (시연용 예시)');
+    scrollToTarget($('typeSec'), 'start');
+  }
+  function resetAll(){
+    clearSelections();
+    state.type = 'rental';
+    state.preset = '';
+    $('storeName').value = '';
+    $('storeIndustry').value = '';
+    $('storeAddr').value = '';
+    $('wantDay').value = DAYS[0];
+    $('storeMemo').value = '';
+    renderAll();
+    toast('입력한 조건을 초기화했어요.');
+    scrollToTarget($('presetSec'), 'start');
+  }
+
+  /* ================= 이벤트 바인딩 ================= */
+  function bindEvents(){
+    var hchips = document.querySelectorAll('.hero-chip');
+    for (var h = 0; h < hchips.length; h++) {
+      hchips[h].addEventListener('click', function(){
+        scrollToTarget($(this.getAttribute('data-goto')), 'start');
+      });
+    }
+    $('actCopyMobile').addEventListener('click', function(){
+      copyText(currentConfig.biz.mobile).then(function(ok){
+        if (ok === false) toast('복사가 막혀 있으면 번호를 길게 눌러 직접 복사해 주세요.');
+        else toast('번호를 복사했어요: ' + currentConfig.biz.mobile);
+      });
+    });
+
+    // 업종 프리셋
+    var pbtns = document.querySelectorAll('.preset-btn');
+    for (var p = 0; p < pbtns.length; p++) {
+      pbtns[p].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+    }
+    $('presetResetBtn').addEventListener('click', resetAll);
+
+    // 상담 유형
+    var tcards = document.querySelectorAll('.type-card');
+    for (var t = 0; t < tcards.length; t++) {
+      tcards[t].addEventListener('click', function(){
+        state.type = this.getAttribute('data-type');
+        renderAll();
+      });
+    }
+
+    // 정기 렌탈 (이벤트 위임)
+    $('rentalList').addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id'), act = btn.getAttribute('data-act');
+      var st = state.rent[id];
+      if (!st) return;
+      if (act === 'plus') st.qty = Math.min(MAX_RENT, st.qty + 1);
+      else if (act === 'minus') st.qty = Math.max(0, st.qty - 1);
+      else if (act === 'cycle') {
+        st.cycle = btn.getAttribute('data-cycle');
+        if (st.qty === 0) st.qty = 1;
+      } else return;
+      state.preset = '';
+      renderAll();
+    });
+
+    // 소모품 납품 (이벤트 위임)
+    $('supplyList').addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id'), act = btn.getAttribute('data-act');
+      if (state.sup[id] === undefined) return;
+      if (act === 'plus') state.sup[id] = Math.min(MAX_SUPPLY, state.sup[id] + 1);
+      else if (act === 'minus') state.sup[id] = Math.max(0, state.sup[id] - 1);
+      else return;
+      state.preset = '';
+      renderAll();
+    });
+
+    $('reorderBtn').addEventListener('click', function(){
+      state.type = 'reorder';
+      renderAll();
+      toast('기존 거래처 재주문 상담으로 선택했어요.');
+      scrollToTarget($('typeSec'), 'start');
+    });
+
+    // 매장 정보
+    ['storeName', 'storeIndustry', 'storeAddr', 'storeMemo'].forEach(function(id){
+      $(id).addEventListener('input', function(){ refreshResult(); });
+    });
+    $('wantDay').addEventListener('change', function(){ refreshResult(); });
+
+    // 문자 · 복사 · 인쇄
+    $('smsBtn').addEventListener('click', onSmsClick);
+    $('copySummaryBtn').addEventListener('click', doCopy);
+    $('printBtn').addEventListener('click', doPrint);
+    window.addEventListener('beforeprint', function(){ buildPrintSheet(computeQuote()); });
+    $('bbResult').addEventListener('click', function(){ scrollToTarget($('resultSec'), 'start'); });
+
+    // 카카오 인쇄 모달
+    $('kakaoPrintClose').addEventListener('click', closeKakaoPrintModal);
+    $('kakaoPrintModal').addEventListener('click', function(e){ if (e.target === $('kakaoPrintModal')) closeKakaoPrintModal(); });
+    $('kakaoCopySummary').addEventListener('click', function(){
+      copyText(buildQuoteText(computeQuote())).then(function(ok){
+        if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
+        else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요.');
+      });
+    });
+
+    // 비즈비서 모달
+    $('bizPromo').addEventListener('click', openBizModal);
+    $('bizModalClose').addEventListener('click', closeBizModal);
+    $('bizModal').addEventListener('click', function(e){ if (e.target === $('bizModal')) closeBizModal(); });
+    $('bizModalCopy').addEventListener('click', function(){
+      copyText(BIZ_EMAIL).then(function(ok){
+        if (ok === false) toast('복사가 막혀 있으면 주소를 길게 눌러 직접 복사해 주세요.');
+        else toast('이메일 주소를 복사했어요: ' + BIZ_EMAIL);
+      });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' || e.key === 'Esc') { closeKakaoPrintModal(); closeBizModal(); }
+    });
+  }
+
+  /* ================= 초기화 ================= */
+  function init(){
+    buildAdminPriceRows();
+    currentConfig = loadConfig();
+    applyConfig();
+    bindEvents();
+    var admin = isAdminMode();
+    var handoff = admin ? null : readPrintHandoffFromHash();
+    var handoffApplied = !!(handoff && applyPrintHandoff(handoff));
+    if (!handoffApplied) renderAll();
+    initAdmin();
+    if (handoffApplied) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      scrollToTarget($('resultSec'), 'start');
+      if (handoff.pr) {
+        setTimeout(function(){
+          buildPrintSheet(computeQuote());
+          try { window.print(); } catch (e) {}
+        }, 450);
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
