@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3E6B4F">
+<title>초록담 공방 | 나만의 작은 숲, 원데이 클래스 &amp; 자격증 (샘플 데모)</title>
+<meta name="description" content="가상 미니 테라리움 공방 초록담 공방의 샘플 데모 전자명함. 원데이 클래스 · 단체 출강 · 자격증 과정 · 완제품 선물 주문의 예상 참가비 범위를 4단계로 확인하고 메일로 문의하세요. 샘플 데모 · 가상 가격.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233E6B4F'/%3E%3Cpath d='M20 14h24v6H20z' fill='%23E8D2AA'/%3E%3Cpath d='M17 22c-3 3-4 8-4 12v14c0 5 4 8 9 8h20c5 0 9-3 9-8V34c0-4-1-9-4-12z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M32 46c0-8 0-12 5-17 4 5 3 12-5 17zm0 0c-2-6-7-8-11-9 1 5 5 8 11 9z' fill='none' stroke='%239DF0BE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --forest:#3E6B4F;
+    --forest-deep:#2F5640;
+    --forest-dark:#223F2E;
+    --moss:#6E9C7A;
+    --sage:#A9C3AE;
+    --mint:#E8F2EA;
+    --mint-2:#F3F8F1;
+    --ivory:#FBF8EF;
+    --ivory-2:#F4EDDC;
+    --line:#DCE7DA;
+    --line-strong:#C6DBC8;
+    --ink:#26382C;
+    --ink-2:#4C5F50;
+    --muted:#7C8E7E;
+    --terra:#B98052;
+    --terra-bg:#FBF1E5;
+    --terra-line:#EED9BF;
+    --amber-bg:#FFF8E8;
+    --amber-line:#F0DFB8;
+    --amber-ink:#7A4B00;
+    --card:#ffffff;
+    --radius:20px;
+    --shadow:0 10px 28px rgba(62,107,79,.10);
+    --shadow-sm:0 3px 10px rgba(62,107,79,.07);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -160px, #e3f0e0 0%, rgba(227,240,224,0) 70%),
+      linear-gradient(180deg,#f6f4e8 0%, #eef3e6 42%, #f4f6ee 100%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    padding-bottom:88px;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  button{cursor:pointer;}
+  .page{max-width:460px;margin:0 auto;padding:12px 14px 30px;}
+  @media (min-width:560px){ .page{padding-top:28px;} }
+
+  /* ===== Hero / Digital Business Card ===== */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;
+    padding:18px 18px 19px;color:var(--ink);
+    background:
+      radial-gradient(240px 200px at 100% 0%, rgba(169,195,174,.38) 0%, rgba(169,195,174,0) 70%),
+      radial-gradient(220px 190px at 0% 100%, rgba(232,210,170,.42) 0%, rgba(232,210,170,0) 70%),
+      linear-gradient(155deg,#FDFBF1 0%, #EEF4E7 58%, #DDEBDD 100%);
+    border:1px solid #d6e4d0;
+    box-shadow:0 14px 36px rgba(62,107,79,.17);
+  }
+  .hero-leaf{position:absolute;right:-10px;top:-8px;width:130px;height:130px;color:#7fa886;opacity:.20;pointer-events:none;}
+  .hero-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .badge-hero{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:700;letter-spacing:-.1px;
+    color:var(--forest-deep);background:rgba(255,255,255,.78);
+    border:1px solid #c9dcc9;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .badge-hero .dot{width:6px;height:6px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px rgba(110,156,122,.20);}
+  .badge-soft{font-size:10.5px;font-weight:700;color:var(--forest);letter-spacing:-.1px;white-space:nowrap;}
+  .brand-row{position:relative;display:flex;align-items:center;gap:13px;}
+  .brand-logo{
+    flex:none;width:60px;height:60px;border-radius:19px;
+    background:#fff;border:1px solid #d3e3d2;color:var(--forest);
+    display:grid;place-items:center;box-shadow:0 6px 16px rgba(62,107,79,.13);
+  }
+  .brand-logo svg{width:40px;height:40px;display:block;}
+  .brand-text{min-width:0;}
+  .brand-name{margin:0;font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.2;color:var(--forest-dark);}
+  .brand-slogan{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--forest-deep);letter-spacing:-.15px;line-height:1.4;}
+  .hero-chips{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;}
+  .hero-chip{
+    appearance:none;-webkit-appearance:none;margin:0;
+    font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.15px;line-height:1.35;
+    padding:8px 8px;border-radius:12px;text-align:center;white-space:nowrap;
+    background:#fff;border:1.5px solid #c8dcc9;color:var(--forest-deep);cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,transform .12s ease,box-shadow .15s ease,color .15s ease;
+  }
+  .hero-chip:hover{background:#eef6ec;border-color:var(--forest);}
+  .hero-chip:active{transform:scale(.96);}
+  .hero-chip:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .hero-chip.on{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 4px 12px rgba(47,86,64,.24);}
+  .hero-points{position:relative;display:flex;flex-direction:column;gap:4px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(62,107,79,.16);font-size:11.5px;color:var(--ink-2);line-height:1.45;letter-spacing:-.1px;}
+  .demo-note{
+    position:relative;margin:12px 0 0;padding:9px 11px;border-radius:12px;
+    background:rgba(255,255,255,.78);border:1px dashed #bfd7c1;
+    font-size:11px;font-weight:700;color:var(--forest-deep);line-height:1.5;letter-spacing:-.15px;
+  }
+
+  /* ===== Banner ===== */
+  .ref-banner{
+    margin:14px 2px 0;padding:13px 15px;border-radius:18px;
+    background:var(--amber-bg);border:1px solid var(--amber-line);
+  }
+  .badge-ref{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.05px;
+    color:#7A4B00;background:#FBEBC6;border:1px solid #EFD9A3;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .ref-banner p{margin:7px 0 0;font-size:12.5px;color:#5E4412;line-height:1.55;letter-spacing:-.15px;}
+
+  /* ===== Sections ===== */
+  .section{margin-top:22px;}
+  .section-head{padding:0 4px;margin-bottom:10px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--forest-deep);
+    background:#dcefe0;border-radius:999px;padding:3px 9px;margin-bottom:6px;
+  }
+  .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;color:var(--forest-dark);}
+  .section-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:-.1px;}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    border:1px solid rgba(62,107,79,.10);
+    box-shadow:var(--shadow);padding:16px;
+  }
+  .step-card{margin-top:11px;scroll-margin-top:12px;}
+  .step-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .step-no{
+    flex:none;width:26px;height:26px;border-radius:9px;background:var(--forest);color:#fff;
+    font-size:13px;font-weight:800;display:grid;place-items:center;
+  }
+  .step-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.3;color:var(--forest-dark);}
+  .step-head h3 .step-opt{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.1px;}
+  .step-hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.1px;line-height:1.45;}
+  .step-hint[hidden]{display:none;}
+  .sub-cap{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--forest-deep);letter-spacing:-.15px;}
+  .sub-cap span{font-weight:600;color:var(--muted);font-size:11px;}
+
+  /* Step 1 type */
+  .type-grid{display:grid;gap:8px;}
+  .type-btn{
+    display:flex;align-items:center;gap:11px;width:100%;
+    padding:11px 12px;min-height:60px;text-align:left;
+    background:#fbfdf9;border:1.5px solid var(--line);border-radius:15px;font:inherit;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .type-btn .type-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:19px;}
+  .type-btn .type-tx{min-width:0;flex:1;}
+  .type-btn b{display:block;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.3;}
+  .type-btn small{display:block;font-size:11px;color:var(--muted);margin-top:1px;letter-spacing:-.1px;line-height:1.35;}
+  .type-btn .type-arrow{flex:none;font-size:20px;color:#a9c3ae;line-height:1;}
+  .type-btn.on{border-color:var(--forest);background:#eaf4ea;box-shadow:0 4px 14px rgba(62,107,79,.13);}
+  .type-btn.on .type-arrow{color:var(--forest);}
+  .type-btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+
+  /* Step 2 works */
+  .works-grid{display:grid;gap:8px;}
+  .work-btn{
+    position:relative;display:flex;align-items:center;gap:10px;width:100%;
+    padding:10px 11px;text-align:left;font:inherit;
+    background:#fbfdf9;border:1.5px solid var(--line);border-radius:15px;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .work-btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .work-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--ivory);border:1px solid #eadfc6;display:grid;place-items:center;font-size:19px;}
+  .work-tx{min-width:0;flex:1;}
+  .work-tx b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.3;}
+  .work-tx .work-price{
+    display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;
+    background:#e6f1e5;color:var(--forest-deep);font-size:10.5px;font-weight:800;letter-spacing:-.1px;line-height:1.5;
+  }
+  .work-tx small{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);letter-spacing:-.1px;line-height:1.35;}
+  .work-check{
+    flex:none;width:20px;height:20px;border-radius:7px;border:2px solid #bfd6c2;background:#fff;
+    background-repeat:no-repeat;background-position:center;background-size:13px 13px;
+    transition:border-color .12s ease, background-color .12s ease;
+  }
+  .work-btn.on{border-color:var(--forest);background:#e8f3e8;box-shadow:0 4px 14px rgba(62,107,79,.12);}
+  .work-btn.on .work-check{
+    border-color:var(--forest);background-color:var(--forest);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+  .cert-card{
+    margin-top:10px;padding:11px 13px;border-radius:14px;
+    background:var(--ivory);border:1.5px dashed #d9c9a4;
+  }
+  .cert-card[hidden]{display:none;}
+  .cert-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+  .cert-head .cert-ic{font-size:16px;}
+  .cert-head b{font-size:12.5px;font-weight:800;color:#6b5220;letter-spacing:-.15px;}
+  .cert-card p{margin:0;font-size:12px;font-weight:700;color:#5a4a24;line-height:1.5;letter-spacing:-.15px;}
+  .cert-card small{display:block;margin-top:4px;font-size:10.5px;color:#8b7a56;line-height:1.45;letter-spacing:-.1px;}
+
+  /* Step 3 people */
+  .chip-grid{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip-btn{
+    border:1.5px solid var(--line);background:#fbfdf9;color:var(--ink-2);
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;padding:9px 11px;border-radius:12px;
+    min-height:40px;transition:all .12s ease;
+  }
+  .chip-btn:active{transform:scale(.97);}
+  .chip-btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .chip-btn.on{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 4px 12px rgba(62,107,79,.22);}
+  .direct-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:11px;border-top:1px dashed #e0ecdf;}
+  .direct-row label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.1px;}
+  .unit-input{position:relative;flex:none;width:132px;}
+  .unit-input input{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fbfdf9;
+    padding:9px 34px 9px 10px;font-size:14px;font-weight:700;color:var(--ink);outline:none;min-height:42px;
+    text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+  }
+  .unit-input input::-webkit-outer-spin-button,.unit-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .unit-input input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(62,107,79,.14);background:#fff;}
+  .unit-input input.invalid{border-color:#d07a3a;box-shadow:0 0 0 3px rgba(208,122,58,.14);}
+  .unit-input span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--muted);pointer-events:none;}
+  .group-hint{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:var(--terra-bg);border:1px solid var(--terra-line);font-size:11px;color:#7a5a36;line-height:1.5;letter-spacing:-.1px;}
+  .group-hint[hidden]{display:none;}
+  .group-hint b{color:#6b4a24;}
+
+  /* Step 3 options */
+  .opt-section{margin-top:14px;padding-top:12px;border-top:1px dashed #e0ecdf;}
+  .opt-grid{display:grid;gap:7px;}
+  .opt-btn{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    padding:9px 11px;min-height:46px;font:inherit;
+    background:#fbfdf9;border:1.5px solid var(--line);border-radius:13px;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .opt-btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .opt-check{
+    flex:none;width:18px;height:18px;border-radius:6px;border:2px solid #bfd6c2;background:#fff;
+    background-repeat:no-repeat;background-position:center;background-size:12px 12px;
+    transition:border-color .12s ease, background-color .12s ease;
+  }
+  .opt-name{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.3;}
+  .opt-price{flex:none;font-size:11px;font-weight:800;color:var(--forest-deep);letter-spacing:-.1px;white-space:nowrap;}
+  .opt-price.is-sep{color:var(--terra);}
+  .opt-btn.on{border-color:var(--forest);background:#e8f3e8;box-shadow:0 2px 8px rgba(62,107,79,.10);}
+  .opt-btn.on .opt-check{
+    border-color:var(--forest);background-color:var(--forest);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+
+  /* Step 4 fields */
+  .field{margin-top:11px;}
+  .field:first-of-type{margin-top:0;}
+  .field-label{display:block;margin:0 0 5px;font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.15px;}
+  .field-label span{font-weight:600;color:var(--muted);font-size:11px;}
+  .field input[type="text"],.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fbfdf9;
+    padding:10px 11px;font-size:13.5px;font-weight:600;color:var(--ink);outline:none;
+    text-align:left;line-height:1.45;
+  }
+  .field textarea{resize:vertical;min-height:56px;}
+  .field input[type="text"]:focus,.field textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(62,107,79,.14);background:#fff;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip-row .chip-btn{min-height:36px;padding:7px 12px;font-size:12px;border-radius:999px;}
+  .chip-btn.sm{min-height:34px;padding:6px 11px;font-size:11.5px;}
+
+  /* ===== Result card ===== */
+  .result-card{margin-top:16px;border:1.5px solid #b6d5bb;box-shadow:0 14px 34px rgba(47,86,64,.14);}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .result-cond{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.1px;}
+  .range-empty{margin-top:12px;padding:18px 12px;border-radius:14px;border:1.5px dashed #cfe2d1;background:var(--mint-2);text-align:center;font-size:12.5px;color:var(--muted);line-height:1.5;}
+  .range-empty[hidden]{display:none;}
+  .range-box{margin-top:11px;border-radius:16px;overflow:hidden;border:1px solid #bfdcc2;background:#f8fcf7;}
+  .range-box[hidden]{display:none;}
+  .range-unit{padding:10px 13px 9px;background:#eef6ec;border-bottom:1px dashed #cfe6d2;}
+  .range-label{padding:0;font-size:11px;font-weight:800;color:var(--forest);letter-spacing:-.05px;}
+  .range-unit-main{padding:2px 0 0;font-size:19px;font-weight:800;letter-spacing:-.5px;color:var(--forest-deep);line-height:1.25;font-variant-numeric:tabular-nums;}
+  .range-total{padding:9px 13px 9px;}
+  .range-main{
+    padding:0;font-size:23px;font-weight:800;letter-spacing:-.7px;color:var(--forest-dark);line-height:1.25;
+    font-variant-numeric:tabular-nums;
+  }
+  .range-sub{padding:3px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.5;letter-spacing:-.1px;}
+  .range-break{border-top:1px dashed #cfe6d2;padding:9px 13px 11px;display:grid;gap:5px;background:#fff;}
+  .rb-row{display:flex;gap:8px;font-size:11px;line-height:1.45;letter-spacing:-.1px;}
+  .rb-row .rb-k{flex:none;min-width:64px;max-width:42%;font-weight:800;color:var(--forest-deep);}
+  .rb-row .rb-v{color:var(--ink-2);min-width:0;}
+
+  .incl-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .incl-row{display:flex;gap:9px;padding:9px 11px;background:#fbfdf9;font-size:11.5px;line-height:1.5;letter-spacing:-.1px;}
+  .incl-row + .incl-row{border-top:1px dashed var(--line);}
+  .incl-k{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--forest);border-radius:7px;padding:2px 7px;height:fit-content;margin-top:1px;}
+  .incl-row.excl .incl-k{background:var(--terra);}
+  .incl-row p{margin:0;color:var(--ink-2);min-width:0;}
+
+  .fine{margin:9px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+
+  .confirm-box{
+    display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;
+    border:1.5px solid var(--line-strong);border-radius:14px;background:var(--ivory);cursor:pointer;
+    transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .confirm-box input{position:absolute;opacity:0;width:1px;height:1px;}
+  .cbx{
+    flex:none;width:20px;height:20px;border-radius:7px;border:2px solid #bfd6c2;background:#fff;margin-top:1px;
+    background-repeat:no-repeat;background-position:center;background-size:13px 13px;
+  }
+  .confirm-box input:checked + .cbx{
+    border-color:var(--forest);background-color:var(--forest);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+  .confirm-txt{min-width:0;display:block;line-height:1.35;}
+  .confirm-txt b{display:block;font-size:12px;font-weight:800;color:var(--forest-deep);letter-spacing:-.2px;}
+  .confirm-txt small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:-.1px;}
+  .confirm-box input:focus-visible + .cbx{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .confirm-box.warn{animation:cbWarn .7s ease;border-color:#e0914a;box-shadow:0 0 0 4px rgba(224,145,74,.18);}
+  @keyframes cbWarn{0%,100%{transform:translateX(0);}20%{transform:translateX(-4px);}40%{transform:translateX(4px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;min-height:48px;padding:12px 14px;margin-top:9px;
+    border-radius:14px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+    text-align:center;text-decoration:none;cursor:pointer;line-height:1.3;
+    transition:transform .12s ease, background .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .btn-primary{background:var(--forest);border:1.5px solid var(--forest);color:#fff;box-shadow:0 6px 16px rgba(47,86,64,.22);}
+  .btn-primary:hover{background:var(--forest-deep);border-color:var(--forest-deep);}
+  .btn-secondary{background:#fff;border:1.5px solid #c8dcc9;color:var(--forest-deep);}
+  .btn-secondary:hover{background:#eff6ed;border-color:var(--forest);}
+  .btn-reset{background:#fff;border:1.5px solid #e2c6a0;color:#8a5a24;}
+  .btn-block{display:flex;}
+
+  /* ===== Notice ===== */
+  .notice{
+    margin-top:16px;padding:15px 16px;border-radius:18px;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .notice h3{margin:0 0 7px;font-size:13.5px;font-weight:800;color:var(--forest-dark);letter-spacing:-.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .notice-demo{font-size:9.5px;font-weight:800;color:#7A4B00;background:#FBEBC6;border:1px solid #EFD9A3;border-radius:999px;padding:1px 7px;}
+  .notice-guide{margin:0 0 8px;font-size:12px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .notice ul{margin:0;padding-left:16px;display:grid;gap:5px;}
+  .notice li{font-size:11.5px;color:var(--ink-2);line-height:1.5;letter-spacing:-.1px;}
+  .notice li b{color:var(--forest-deep);}
+
+  /* ===== Footer ===== */
+  footer{margin-top:18px;padding:0 4px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+  .promo-banner{
+    display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+    padding:12px 14px;border-radius:16px;text-decoration:none;
+    background:linear-gradient(140deg,#FBF8EF 0%, #EAF3E7 100%);
+    border:1.5px solid #c9dcc9;color:var(--forest-deep);
+    transition:border-color .12s ease, box-shadow .12s ease, transform .12s ease;
+  }
+  .promo-banner:hover{border-color:var(--forest);box-shadow:0 6px 16px rgba(47,86,64,.12);}
+  .promo-banner:active{transform:scale(.985);}
+  .promo-banner:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+  .promo-q{font-size:12.5px;font-weight:800;letter-spacing:-.15px;}
+  .promo-cta{font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;}
+  .disclaim{font-size:10px;color:var(--muted);line-height:1.45;letter-spacing:-.05px;}
+  .admin-link{font-size:10px;color:#9db3a1;text-decoration:none;letter-spacing:-.05px;padding:2px 4px;cursor:pointer;}
+  .admin-link:hover{text-decoration:underline;}
+  body.admin-mode .admin-link{display:none;}
+  body.admin-mode{padding-bottom:30px;}
+  body.admin-mode .bottom-bar{display:none;}
+
+  /* ===== Bottom bar ===== */
+  .bottom-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+    background:rgba(251,248,239,.94);border-top:1px solid #d6e4d2;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .bb-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:7px;}
+  .bb-btn{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    min-height:44px;padding:8px 6px;border-radius:13px;
+    border:1.5px solid #c8dcc9;background:#fff;color:var(--forest-deep);
+    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.15px;text-decoration:none;cursor:pointer;
+    white-space:nowrap;transition:transform .12s ease, background .12s ease;
+  }
+  .bb-btn:active{transform:scale(.97);}
+  .bb-btn.primary{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 4px 12px rgba(47,86,64,.22);}
+  .bb-btn:focus-visible{outline:3px solid rgba(62,107,79,.40);outline-offset:2px;}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:78px;transform:translate(-50%,14px);
+    z-index:90;max-width:min(360px,calc(100vw - 32px));
+    padding:11px 16px;border-radius:14px;
+    background:rgba(34,63,46,.96);color:#fff;
+    font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.15px;text-align:center;
+    box-shadow:0 10px 26px rgba(34,63,46,.30);
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== Modal ===== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(25,44,32,.52);
+  }
+  .modal-backdrop[hidden]{display:none;}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;max-height:88vh;overflow:auto;
+    background:#fff;border-radius:22px;padding:20px 18px 18px;
+    box-shadow:0 20px 50px rgba(25,44,32,.30);
+  }
+  .modal-close{
+    position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;
+    border:none;background:var(--mint);color:var(--forest-deep);font-size:19px;line-height:1;font-weight:700;
+  }
+  .modal-badge{
+    display:inline-block;font-size:10.5px;font-weight:800;color:var(--forest-deep);
+    background:#e0f0e2;border:1px solid #c9dfcb;border-radius:999px;padding:3px 9px;letter-spacing:-.05px;
+  }
+  .modal-card h3{margin:9px 0 0;font-size:17px;font-weight:800;color:var(--forest-dark);letter-spacing:-.4px;line-height:1.35;}
+  .modal-desc{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.15px;}
+  .modal-desc b{color:var(--forest-deep);}
+  .kakao-steps{display:grid;gap:6px;margin:12px 0 4px;}
+  .kakao-steps span{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:var(--mint-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);letter-spacing:-.1px;}
+  .kakao-steps .no{flex:none;width:20px;height:20px;border-radius:50%;background:var(--forest);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;}
+  .kakao-compact{margin:10px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+
+  /* ===== Print sheet ===== */
+  .print-sheet{display:none;}
+  .print-sheet .ps-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:8px;border-bottom:2px solid #3E6B4F;}
+  .print-sheet .ps-brand{font-size:19px;font-weight:800;color:#223F2E;letter-spacing:-.4px;line-height:1.2;}
+  .print-sheet .ps-brand small{display:block;font-size:9.5px;font-weight:600;color:#5c7263;margin-top:2px;letter-spacing:-.1px;}
+  .print-sheet .ps-date{font-size:11px;font-weight:700;color:#3E6B4F;text-align:right;white-space:nowrap;}
+  .print-sheet .ps-date small{display:block;font-size:8.5px;font-weight:600;color:#8a6a32;}
+  .print-sheet .ps-title{margin:11px 0 7px;font-size:15px;font-weight:800;color:#223F2E;letter-spacing:-.3px;}
+  .print-sheet table.ps-table{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.5;}
+  .print-sheet table.ps-table th,.print-sheet table.ps-table td{border:1px solid #cfdfd2;padding:5px 8px;text-align:left;vertical-align:top;letter-spacing:-.1px;}
+  .print-sheet table.ps-table th{width:96px;background:#EDF5EC;color:#2F5640;font-weight:800;white-space:nowrap;}
+  .print-sheet .ps-range{font-size:12px;font-weight:800;color:#223F2E;}
+  .print-sheet .ps-notice{margin-top:10px;padding:8px 10px;border:1px dashed #e2c98f;background:#FFF8E8;border-radius:8px;font-size:10.5px;color:#6b4e12;line-height:1.55;}
+  .print-sheet .ps-contact{margin-top:12px;padding-top:8px;border-top:1px solid #cfdfd4;font-size:11px;font-weight:700;color:#2F5640;line-height:1.6;}
+  .print-sheet .ps-foot{margin-top:9px;font-size:9.5px;color:#7C8E7E;line-height:1.5;}
+
+  @media print{
+    @page{size:A4;margin:12mm;}
+    html,body{background:#fff !important;}
+    body{padding:0 !important;font-size:11.5px;}
+    body > *{display:none !important;}
+    body > .print-sheet{display:block !important;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;animation:none!important;}
+  }
+
+  /* ===== Admin (only ?admin) ===== */
+  .admin-panel{
+    background:#fff;border-radius:22px;padding:16px 15px 18px;margin-bottom:14px;
+    border:1.5px solid #c8dcc9;box-shadow:var(--shadow);
+  }
+  .admin-panel[hidden]{display:none;}
+  .admin-head .admin-badge{
+    display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--forest);
+    border-radius:999px;padding:3px 9px;letter-spacing:-.05px;
+  }
+  .admin-head h2{margin:8px 0 0;font-size:19px;font-weight:800;letter-spacing:-.45px;line-height:1.3;color:var(--forest-dark);}
+  .admin-head p{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+  .admin-storage-note{
+    margin-top:8px !important;padding:8px 10px;border-radius:10px;
+    background:var(--amber-bg);border:1px solid var(--amber-line);color:#6b4e12 !important;
+  }
+  .admin-back{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--forest-deep);text-decoration:underline;}
+  .admin-group{margin-top:14px;padding-top:13px;border-top:1px solid #eaf3e8;}
+  .admin-group h3{margin:0 0 5px;font-size:12.5px;font-weight:800;color:var(--forest-deep);letter-spacing:-.15px;}
+  .admin-group .g-note{margin:0 0 8px;font-size:10.5px;color:var(--muted);line-height:1.45;}
+  .rate-row{display:grid;grid-template-columns:108px 1fr 14px 1fr;align-items:center;gap:6px;margin-bottom:7px;}
+  .rate-row .rate-name{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.3;}
+  .rate-row .tilde{text-align:center;color:var(--muted);font-size:12px;}
+  .rate-row input,.admin-group textarea{
+    width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;background:#fbfdf9;
+    padding:8px 9px;font-size:12.5px;font-weight:700;color:var(--ink);outline:none;
+  }
+  .rate-row input{text-align:right;-moz-appearance:textfield;}
+  .rate-row input::-webkit-outer-spin-button,.rate-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .rate-row input:focus,.admin-group textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(62,107,79,.12);background:#fff;}
+  .rate-row input.invalid,.admin-group textarea.invalid{border-color:#d07a3a;box-shadow:0 0 0 3px rgba(208,122,58,.12);}
+  .admin-group .field{margin-top:0;}
+  .admin-group .field + .field{margin-top:9px;}
+  .admin-group textarea{text-align:left;font-weight:500;min-height:52px;line-height:1.5;resize:vertical;}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ 공방 관리 모드 (?admin 전용) ============ -->
+  <section class="admin-panel" id="adminPanel" hidden aria-label="공방 관리 모드 - 작품 단가·공방 안내문 수정">
+    <div class="admin-head">
+      <span class="admin-badge">공방 관리 모드 · ?admin</span>
+      <h2>작품 단가 · 공방 안내문 수정</h2>
+      <p>값을 바꾸고 저장하면 아래 미리보기와 고객 화면에 바로 반영됩니다.</p>
+      <p class="admin-storage-note">※ 이 설정은 지금 쓰는 기기의 브라우저(localStorage)에만 임시 저장되는 체험용 데모입니다. 다른 기기·다른 방문자에게는 적용되지 않아요. (실제 서비스에서는 모든 기기에 똑같이 적용됩니다.)</p>
+      <a class="admin-back" id="adminBackLink" href="#">← 고객 화면으로 보기 (?admin 빼고 열기)</a>
+    </div>
+    <form id="adminForm" novalidate autocomplete="off">
+      <div class="admin-group">
+        <h3>작품별 1인 기준 단가 (만원)</h3>
+        <p class="g-note">최소~최대를 입력하세요. 단위는 만원이며 소수 한 자리까지 입력할 수 있어요. (예: 4.5 = 45,000원)</p>
+        <div id="adminWorkRows"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>공방 안내문</h3>
+        <div class="field">
+          <label class="field-label" for="cfgNoticeText">예상 참가비 안내 문구 (상단·결과 카드에 표시)</label>
+          <textarea id="cfgNoticeText" rows="2" maxlength="140"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgIncludeText">포함 기준</label>
+          <textarea id="cfgIncludeText" rows="2" maxlength="160"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgExcludeText">별도 항목</label>
+          <textarea id="cfgExcludeText" rows="2" maxlength="160"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgGuideText">공방 소개 문구 (하단 안내에 표시)</label>
+          <textarea id="cfgGuideText" rows="2" maxlength="220"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">저장하고 미리보기 반영</button>
+      <button type="button" class="btn btn-reset btn-block" id="adminResetBtn">기본값으로 복구</button>
+      <p class="fine">※ 저장은 이 기기 브라우저에만 됩니다. 실제 서비스에서는 사장님 계정에 저장되어 모든 기기에 똑같이 보여요.</p>
+    </form>
+  </section>
+
+  <!-- ============ Hero : 초록담 공방 전자명함 (가상 공방) ============ -->
+  <header class="hero" id="card">
+    <svg class="hero-leaf" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M104 8 C78 20 58 42 44 74"/>
+      <path d="M78 24 C90 18 102 20 110 26 C100 36 88 36 78 24 Z"/>
+      <path d="M64 42 C76 38 88 42 94 50 C82 58 70 54 64 42 Z"/>
+      <path d="M52 62 C62 58 74 62 80 70 C68 78 58 74 52 62 Z"/>
+      <path d="M42 84 C34 76 24 74 14 76 C20 86 30 90 42 84 Z"/>
+    </svg>
+    <div class="hero-top">
+      <span class="badge-hero"><span class="dot"></span>초록담 공방 전자명함</span>
+      <span class="badge-soft">가상 공방 · 샘플 데모</span>
+    </div>
+    <div class="brand-row">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="21" y="10" width="22" height="7" rx="2" fill="#E8D2AA" stroke="#B98052"/>
+          <path d="M17 19 C13 23 13 29 13 33 V48 C13 53 17 56 22 56 H42 C47 56 51 53 51 48 V33 C51 29 51 23 47 19 Z"/>
+          <path d="M22 56 C24 47 27 44 32 41 C37 44 40 47 42 56"/>
+          <path d="M32 42 C32 34 32 30 36 25 C40 30 40 36 32 42 Z" fill="#E8F2EA"/>
+          <path d="M32 42 C30 36 25 34 21 33 C22 38 26 41 32 42 Z" fill="#E8F2EA"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-name">초록담 공방</h1>
+        <p class="brand-slogan">나만의 작은 숲, 원데이 클래스 &amp; 자격증</p>
+      </div>
+    </div>
+    <div class="hero-chips" id="heroChips" role="group" aria-label="수업·주문 형태 빠른 선택">
+      <button type="button" class="hero-chip" data-type="one" aria-pressed="false">원데이 클래스</button>
+      <button type="button" class="hero-chip" data-type="group" aria-pressed="false">단체 출강</button>
+      <button type="button" class="hero-chip" data-type="cert" aria-pressed="false">자격증 과정</button>
+      <button type="button" class="hero-chip" data-type="gift" aria-pressed="false">완제품 선물</button>
+    </div>
+    <div class="hero-points">
+      <span>🪴 작품 재료·기본 도구 포함 · 4가지 작품 유형</span>
+      <span>🚌 단체 출강(학교·기업·모임) · 출강 지역·교통비 별도</span>
+    </div>
+    <p class="demo-note" id="heroDemoNote">샘플 데모 · 가상 가격 (실제 공방 단가·사진·연락처로 맞춤 제작)</p>
+  </header>
+
+  <!-- ============ 샘플 데모 안내 배지 ============ -->
+  <section class="ref-banner" id="refBanner" aria-label="예상 참가비 안내">
+    <span class="badge-ref">데모용 가상 공방 · 샘플 가격 · 확정 아님</span>
+    <p id="noticeTop">예상 참가비는 샘플 데모용 가상 가격이며, 재료·일정 확인 후 확정됩니다.</p>
+  </section>
+
+  <!-- ============ 4단계 선택형 예상 참가비 ============ -->
+  <section class="section" id="filter">
+    <div class="section-head">
+      <span class="eyebrow">4단계 자동 참가비 안내</span>
+      <h2>내 클래스 예상 참가비 확인</h2>
+      <p>1~4단계만 고르면 예상 참가비 범위를 바로 보여드려요. (샘플 데모 · 가상 가격)</p>
+    </div>
+
+    <!-- Step 1 · 수업/주문 형태 -->
+    <div class="card step-card" id="step1">
+      <div class="step-head"><span class="step-no">1</span><h3>수업/주문 형태를 선택해 주세요</h3></div>
+      <div class="type-grid" id="typeGrid" role="group" aria-label="수업/주문 형태 선택">
+        <button type="button" class="type-btn" data-type="one" aria-pressed="false">
+          <span class="type-ic">🪴</span>
+          <span class="type-tx"><b>원데이 클래스</b><small>1~2시간 완성 · 성인·커플·친구</small></span>
+          <span class="type-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="type-btn" data-type="group" aria-pressed="false">
+          <span class="type-ic">🚌</span>
+          <span class="type-tx"><b>단체 출강 (학교·기업·모임)</b><small>6명 이상 · 원하는 곳으로 방문 수업</small></span>
+          <span class="type-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="type-btn" data-type="cert" aria-pressed="false">
+          <span class="type-ic">🎓</span>
+          <span class="type-tx"><b>자격증 과정</b><small>기초·응용 이론 + 실습 작품 + 수료/자격 안내</small></span>
+          <span class="type-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="type-btn" data-type="gift" aria-pressed="false">
+          <span class="type-ic">🎁</span>
+          <span class="type-tx"><b>완제품 선물 주문</b><small>완성된 테라리움 · 선물용 포장 가능</small></span>
+          <span class="type-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2 · 작품 유형 -->
+    <div class="card step-card" id="step2">
+      <div class="step-head"><span class="step-no">2</span><h3>작품 유형을 선택해 주세요 (복수 선택 가능)</h3></div>
+      <div class="works-grid" id="worksGrid" role="group" aria-label="작품 유형 선택 (복수 선택)">
+        <button type="button" class="work-btn" data-work="jar" aria-pressed="false">
+          <span class="work-ic">🫙</span>
+          <span class="work-tx">
+            <b>유리병 (코르크)</b>
+            <span class="work-price" id="workPrice_jar">샘플 4.5만~5.5만 원</span>
+            <small>클래식 유리병 · 코르크 마감</small>
+          </span>
+          <span class="work-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="work-btn" data-work="square" aria-pressed="false">
+          <span class="work-ic">🪴</span>
+          <span class="work-tx">
+            <b>사각 미니어처</b>
+            <span class="work-price" id="workPrice_square">샘플 5.5만~7.0만 원</span>
+            <small>유리 사각 케이스 · 미니 정원</small>
+          </span>
+          <span class="work-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="work-btn" data-work="mood" aria-pressed="false">
+          <span class="work-ic">💡</span>
+          <span class="work-tx">
+            <b>무드등 테라리움</b>
+            <span class="work-price" id="workPrice_mood">샘플 7.0만~8.5만 원</span>
+            <small>LED 조명 내장 · 감성 무드등</small>
+          </span>
+          <span class="work-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="work-btn" data-work="ocean" aria-pressed="false">
+          <span class="work-ic">🌿</span>
+          <span class="work-tx">
+            <b>오션 / 에어플랜트</b>
+            <span class="work-price" id="workPrice_ocean">샘플 5.0만~6.5만 원</span>
+            <small>바다 풍경 또는 공중식물</small>
+          </span>
+          <span class="work-check" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="cert-card" id="certCard" hidden>
+        <div class="cert-head"><span class="cert-ic">🎓</span><b>자격증 과정 커리큘럼 안내</b></div>
+        <p>기초·응용 이론 + 실습 작품 + 수료/자격 안내 · 상담 후 확정</p>
+        <small>※ 커리큘럼·일정·자격 발급 조건은 상담 후 확정됩니다. (샘플 데모)</small>
+      </div>
+      <p class="step-hint">여러 작품을 고르면 1인 기준 참가비가 합산돼요.</p>
+    </div>
+
+    <!-- Step 3 · 인원 · 추가 옵션 -->
+    <div class="card step-card" id="step3">
+      <div class="step-head"><span class="step-no">3</span><h3 id="step3Title">인원 · 추가 옵션을 선택해 주세요</h3></div>
+      <div class="sub-cap" id="peopleCap">인원</div>
+      <div class="chip-grid" id="peopleChips" role="group" aria-label="인원 선택"></div>
+      <div class="direct-row">
+        <label for="peopleInput" id="peopleDirectLabel">직접 입력 (명)</label>
+        <div class="unit-input">
+          <input type="number" id="peopleInput" inputmode="numeric" min="1" max="200" step="1" placeholder="예: 4" aria-label="인원 직접 입력">
+          <span id="peopleUnit">명</span>
+        </div>
+      </div>
+      <p class="step-hint" id="peopleHint">11명 이상(단체)은 직접 입력하면 정확한 범위로 계산돼요.</p>
+      <p class="group-hint" id="groupHint" hidden>🚌 단체 출강은 아래 <b>출강 방문</b> 옵션과 함께 지역·교통비를 별도로 안내해 드려요.</p>
+
+      <div class="opt-section">
+        <div class="sub-cap">추가 옵션 <span>(복수 선택)</span></div>
+        <div class="opt-grid" id="optionChips" role="group" aria-label="추가 옵션 선택"></div>
+        <p class="step-hint" id="optHint">옵션 비용은 1인 기준으로 적용돼요.</p>
+      </div>
+    </div>
+
+    <!-- Step 4 · 선택 입력 -->
+    <div class="card step-card" id="step4">
+      <div class="step-head"><span class="step-no">4</span><h3>선택 입력 <span class="step-opt">(모두 선택 · 비워도 됩니다)</span></h3></div>
+      <div class="field">
+        <label class="field-label" for="dateInput">희망 날짜·시간</label>
+        <input type="text" id="dateInput" maxlength="60" placeholder="예) 1월 10일(토) 오후 2시">
+      </div>
+      <div class="field">
+        <label class="field-label" for="regionInput">지역(출강 시)</label>
+        <input type="text" id="regionInput" maxlength="60" placeholder="예) 서울 마포구 ○○초등학교">
+      </div>
+      <div class="field">
+        <span class="field-label" id="ageLabel">연령대(성인/아동/가족)</span>
+        <div class="chip-row" id="ageChips" role="group" aria-labelledby="ageLabel"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="memoInput">요청 메모</label>
+        <textarea id="memoInput" rows="2" maxlength="200" placeholder="예) 식물 키우기가 처음이에요 · 선물용으로 포장해 주세요"></textarea>
+      </div>
+      <p class="fine">※ 선택 입력은 비워 두어도 예상 참가비 확인·복사·메일 문의가 그대로 가능합니다.</p>
+    </div>
+
+    <!-- 결과 카드 -->
+    <div class="card result-card" id="result" aria-label="예상 참가비 결과">
+      <div class="result-head">
+        <span class="badge-ref">예상 참가비 범위 · 샘플 데모</span>
+        <span class="result-cond" id="resultCond">1~4단계 선택 전</span>
+      </div>
+      <div class="range-empty" id="rangeEmpty">위 1~4단계를 선택하면 예상 참가비 범위가 여기에 표시됩니다.</div>
+      <div class="range-box" id="rangeBox" hidden>
+        <div class="range-unit">
+          <div class="range-label" id="unitRangeLabel">1인 기준 예상 참가비 (재료비 포함)</div>
+          <div class="range-unit-main" id="perPersonMain" aria-live="polite">0원</div>
+        </div>
+        <div class="range-total">
+          <div class="range-label">총액 예상 범위</div>
+          <div class="range-main" id="rangeMain">0원</div>
+          <div class="range-sub" id="rangeSub"></div>
+        </div>
+        <div class="range-break" id="rangeBreak"></div>
+      </div>
+
+      <div class="incl-box">
+        <div class="incl-row"><span class="incl-k">포함</span><p id="inclText"></p></div>
+        <div class="incl-row excl"><span class="incl-k">별도</span><p id="exclText"></p></div>
+      </div>
+      <p class="fine" id="resultNotice"></p>
+
+      <label class="confirm-box" id="confirmBox" for="confirmRange">
+        <input type="checkbox" id="confirmRange">
+        <span class="cbx" aria-hidden="true"></span>
+        <span class="confirm-txt"><b>※ 예상 참가비이며 재료·일정 확인 후 확정됨</b><small>샘플 데모 · 가상 가격임을 확인했습니다.</small></span>
+      </label>
+
+      <button type="button" class="btn btn-primary btn-block" id="copySummaryBtn">📋 신청 내용 복사하기</button>
+      <a class="btn btn-secondary btn-block" id="mailBtn" href="mailto:kyotei22@gmail.com">✉️ 메일로 문의하기</a>
+      <button type="button" class="btn btn-secondary btn-block" id="printBtn">🖨️ 클래스 요약 인쇄 / PDF</button>
+      <p class="fine">메일 버튼을 누르면 위 내용이 메일 앱에 자동으로 채워집니다. 보내기 전에 내용을 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 공방 안내 (가상 공방) ============ -->
+  <section class="notice">
+    <h3>초록담 공방 안내 <span class="notice-demo">가상 공방 · 샘플 데모</span></h3>
+    <p class="notice-guide" id="guideText"></p>
+    <ul>
+      <li><b>프로그램:</b> 원데이 클래스 · 단체 출강(학교·기업·모임) · 자격증 과정 · 완제품 선물 주문</li>
+      <li><b>작품:</b> 유리병 (코르크) · 사각 미니어처 · 무드등 테라리움 · 오션 / 에어플랜트</li>
+      <li><b>재료비:</b> 작품 재료·기본 도구 포함 · 출강 방문 지역·교통비 별도</li>
+      <li><b>문의:</b> kyotei22@gmail.com (공개 문의 이메일)</li>
+      <li><b>안내:</b> 이 페이지는 <b>샘플 데모</b>이며 상호·가격은 모두 가상입니다. 실제 공방 단가·사진·연락처로 맞춤 제작됩니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a class="promo-banner" id="bizPromo" href="../order/" aria-label="비즈비서 전자명함 신청 안내">
+      <span class="promo-q">Powered by 비즈비서</span>
+      <span class="promo-cta">이런 공방 전용 전자명함이 필요하신가요? →</span>
+    </a>
+    <span class="disclaim">데모용 가상 공방 · 샘플 가격 (실제 공방·단가와 무관)</span>
+    <a class="admin-link" id="adminLink" href="?admin">사장님 관리(?admin)</a>
+  </footer>
+</div>
+
+<!-- ============ 모바일 하단 고정 바 (가짜 전화번호 없음) ============ -->
+<nav class="bottom-bar" id="bottomBar" aria-label="복사 · 메일 · 참가비 확인">
+  <div class="bb-inner">
+    <button type="button" class="bb-btn" id="bbCopy">📋 복사</button>
+    <a class="bb-btn" id="bbMail" href="mailto:kyotei22@gmail.com">✉️ 메일</a>
+    <button type="button" class="bb-btn primary" id="bbResult">참가비 확인 →</button>
+  </div>
+</nav>
+
+<!-- ============ 카카오톡 인앱 브라우저 인쇄 안내 모달 ============ -->
+<div class="modal-backdrop" id="kakaoPrintModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="kakaoPrintTitle" aria-describedby="kakaoPrintDesc">
+    <button type="button" class="modal-close" id="kakaoPrintClose" aria-label="인쇄 안내 닫기">×</button>
+    <span class="modal-badge">클래스 요약 인쇄 / PDF</span>
+    <h3 id="kakaoPrintTitle">카카오톡 안에서는 인쇄 창이 열리지 않을 수 있어요</h3>
+    <p class="modal-desc" id="kakaoPrintDesc">카카오톡 안에서는 인쇄/PDF 창이 열리지 않을 수 있어요. 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 여시면 인쇄·PDF 저장이 바로 됩니다!</p>
+    <div class="kakao-steps" aria-label="다른 브라우저로 여는 방법">
+      <span><b class="no">1</b> 오른쪽 아래 <b>⋮</b> 누르기</span>
+      <span><b class="no">2</b> <b>다른 브라우저로 열기</b> 선택</span>
+      <span><b class="no">3</b> 인쇄 · PDF 저장</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="kakaoOpenExternal" href="#">📱 다른 브라우저로 열기</a>
+    <button type="button" class="btn btn-secondary btn-block" id="kakaoCopySummary">📋 신청 내용 복사하기</button>
+    <p class="kakao-compact">선택한 1~4단계는 그대로 유지돼요. 복사한 신청 내용은 카카오톡·메시지·메일에 붙여넣어 보내도 돼요.</p>
+  </section>
+</div>
+
+<!-- ============ 브라우저 인쇄/PDF 전용 요약 ============ -->
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 공개 정보 (가상 공방 · 데모) ================= */
+  var BIZ_EMAIL = 'kyotei22@gmail.com';
+  var BIZ_NAME = '초록담 공방';
+  var LIVE_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/terrarium/';
+  var CONFIG_KEY = 'biz_terrarium_config_v1';
+  var PEOPLE_MAX = 200;
+  var RULES = { workWonMin: 5000, workWonMax: 1000000 };
+
+  /* ================= 기준 데이터 ================= */
+  var TYPES = {
+    one:   { name: '원데이 클래스',              label: '원데이 클래스' },
+    group: { name: '단체 출강 (학교·기업·모임)', label: '단체 출강' },
+    cert:  { name: '자격증 과정',                label: '자격증 과정' },
+    gift:  { name: '완제품 선물 주문',            label: '완제품 선물 주문' }
+  };
+  var TYPE_ORDER = ['one', 'group', 'cert', 'gift'];
+
+  /* 작품 유형 (샘플 단가 · ?admin에서 수정) */
+  var WORKS = [
+    { id: 'jar',    name: '유리병 (코르크)',   icon: '🫙', min: 45000, max: 55000, sub: '클래식 유리병 · 코르크 마감' },
+    { id: 'square', name: '사각 미니어처',     icon: '🪴', min: 55000, max: 70000, sub: '유리 사각 케이스 · 미니 정원' },
+    { id: 'mood',   name: '무드등 테라리움',   icon: '💡', min: 70000, max: 85000, sub: 'LED 조명 내장 · 감성 무드등' },
+    { id: 'ocean',  name: '오션 / 에어플랜트', icon: '🌿', min: 50000, max: 65000, sub: '바다 풍경 또는 공중식물' }
+  ];
+  var WORK_MAP = {};
+  WORKS.forEach(function(w){ WORK_MAP[w.id] = w; });
+
+  var PEOPLE_CHIPS = [
+    { id: '1',    label: '1명',             min: 1,  max: 1 },
+    { id: '2',    label: '2명(커플·친구)',   min: 2,  max: 2 },
+    { id: '3-5',  label: '3~5명',           min: 3,  max: 5 },
+    { id: '6-10', label: '6~10명',          min: 6,  max: 10 },
+    { id: '11+',  label: '11명 이상(단체)',  min: 11, max: 11 }
+  ];
+
+  /* 추가 옵션 (1인 기준 고정가 · 출강 방문은 별도) */
+  var OPTIONS = [
+    { id: 'wrap',   name: '선물용 고급 포장',     add: 5000,  price: '+5,000원' },
+    { id: 'led',    name: 'LED 조명 받침',       add: 12000, price: '+12,000원' },
+    { id: 'figure', name: '미니어처 피규어 추가', add: 6000,  price: '+6,000원' },
+    { id: 'visit',  name: '출강 방문',            add: 0,     price: '지역·교통비 별도' }
+  ];
+  var OPTION_MAP = {};
+  OPTIONS.forEach(function(o){ OPTION_MAP[o.id] = o; });
+
+  var AGES = ['성인', '아동', '가족'];
+
+  var DEFAULT_TEXTS = {
+    noticeText: '예상 참가비는 샘플 데모용 가상 가격이며, 재료·일정 확인 후 확정됩니다.',
+    includeText: '작품 재료비 · 기본 도구 · 이끌어드림(진행) 포함',
+    excludeText: '출강 방문 지역·교통비, 주차비, 고급 포장 등 추가 옵션은 별도',
+    guideText: '초록담 공방은 작은 숲을 직접 만드는 원데이 클래스 · 단체 출강 · 자격증 과정 · 완제품 선물을 운영하는 가상의 테라리움 공방입니다. (샘플 데모)'
+  };
+
+  function defaultWorkRates(){
+    var o = {};
+    WORKS.forEach(function(w){ o[w.id] = { min: w.min, max: w.max }; });
+    return o;
+  }
+  function cloneDefaults(){
+    return {
+      workRates: defaultWorkRates(),
+      noticeText: DEFAULT_TEXTS.noticeText,
+      includeText: DEFAULT_TEXTS.includeText,
+      excludeText: DEFAULT_TEXTS.excludeText,
+      guideText: DEFAULT_TEXTS.guideText
+    };
+  }
+
+  /* ================= 상태 ================= */
+  var state = {
+    type: '',
+    works: {},
+    peopleChip: '',
+    options: {},
+    age: '',
+    confirmed: false
+  };
+  WORKS.forEach(function(w){ state.works[w.id] = false; });
+  OPTIONS.forEach(function(o){ state.options[o.id] = false; });
+
+  var currentConfig = cloneDefaults();
+  var toastTimer = null;
+
+  /* ================= 유틸 ================= */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function strOr(v, fb, max){
+    var s = (typeof v === 'string') ? v.trim() : '';
+    return s ? s.slice(0, max) : fb;
+  }
+  function cleanLine(s, max){
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function isAdminMode(){
+    try { if (new URLSearchParams(location.search).has('admin')) return true; } catch (e) {}
+    return /[?&]admin(=|&|$)/.test(location.search);
+  }
+  function rangeText(min, max){
+    return (min === max) ? fmt(min) + '원' : fmt(min) + ' ~ ' + fmt(max) + '원';
+  }
+  function manText(won){ return (Math.round(won / 500) * 500 / 10000).toFixed(1); }
+  function samplePriceText(rate){ return '샘플 ' + manText(rate.min) + '만~' + manText(rate.max) + '만 원'; }
+
+  function toast(msg, ms){
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, ms || 2600);
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function scrollToTarget(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+
+  /* ================= 설정 저장 (localStorage · 체험용) ================= */
+  function normalizeConfig(raw){
+    var c = cloneDefaults();
+    if (!raw || typeof raw !== 'object') return c;
+    if (raw.workRates && typeof raw.workRates === 'object') {
+      WORKS.forEach(function(w){
+        var r = raw.workRates[w.id];
+        if (r && typeof r === 'object') {
+          var mn = Number(r.min), mx = Number(r.max);
+          if (isFinite(mn) && isFinite(mx) && mn >= RULES.workWonMin && mx <= RULES.workWonMax && mn <= mx) {
+            c.workRates[w.id] = { min: Math.round(mn / 500) * 500, max: Math.round(mx / 500) * 500 };
+          }
+        }
+      });
+    }
+    c.noticeText = strOr(raw.noticeText, c.noticeText, 140);
+    c.includeText = strOr(raw.includeText, c.includeText, 160);
+    c.excludeText = strOr(raw.excludeText, c.excludeText, 160);
+    c.guideText = strOr(raw.guideText, c.guideText, 220);
+    return c;
+  }
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      if (!raw) return cloneDefaults();
+      return normalizeConfig(JSON.parse(raw));
+    } catch (e) { return cloneDefaults(); }
+  }
+  function saveConfig(cfg){
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); return true; } catch (e) { return false; }
+  }
+  function clearSavedConfig(){
+    try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
+  }
+
+  /* ================= 선택 상태 helpers ================= */
+  function chipById(id){
+    for (var i = 0; i < PEOPLE_CHIPS.length; i++) if (PEOPLE_CHIPS[i].id === id) return PEOPLE_CHIPS[i];
+    return null;
+  }
+  function matchingChip(n){
+    if (n >= 11) return '11+';
+    if (n >= 6) return '6-10';
+    if (n >= 3) return '3-5';
+    if (n === 2) return '2';
+    if (n === 1) return '1';
+    return '';
+  }
+  function parseDirectPeople(){
+    var el = $('peopleInput');
+    var raw = String(el.value == null ? '' : el.value).trim();
+    if (raw === '') return { empty: true };
+    var n = Number(raw);
+    if (!isFinite(n) || n < 1 || n > PEOPLE_MAX || Math.floor(n) !== n) return { invalid: true };
+    return { n: n };
+  }
+  function unitWord(){ return state.type === 'gift' ? '개' : '명'; }
+  function unitBasis(){ return state.type === 'gift' ? '1개 기준' : '1인 기준'; }
+  function isGift(){ return state.type === 'gift'; }
+
+  function peopleRange(){
+    var d = parseDirectPeople();
+    if (d.invalid) return null;
+    if (d.n) {
+      return {
+        min: d.n, max: d.n, direct: true, chipId: matchingChip(d.n),
+        label: d.n + unitWord()
+      };
+    }
+    if (!state.peopleChip) return null;
+    var c = chipById(state.peopleChip);
+    if (!c) return null;
+    var label;
+    if (isGift()) {
+      label = (c.min === c.max) ? (c.min + '개') : (c.min + '~' + c.max + '개');
+      if (c.id === '11+') label = '11개 이상';
+    } else {
+      label = c.label;
+    }
+    return { min: c.min, max: c.max, direct: false, chipId: c.id, label: label };
+  }
+
+  function selectedWorkIds(){
+    var out = [];
+    WORKS.forEach(function(w){ if (state.works[w.id]) out.push(w.id); });
+    return out;
+  }
+  function selectedOptionIds(){
+    var out = [];
+    OPTIONS.forEach(function(o){ if (state.options[o.id]) out.push(o.id); });
+    return out;
+  }
+
+  /* ================= 예상 참가비 계산 ================= */
+  function computeEstimate(){
+    if (!TYPES[state.type]) return { incomplete: true, reason: 'type' };
+    var workIds = selectedWorkIds();
+    if (!workIds.length) return { incomplete: true, reason: 'works' };
+    var pr = peopleRange();
+    if (!pr) return { incomplete: true, reason: 'people' };
+
+    var workMin = 0, workMax = 0, workNames = [];
+    workIds.forEach(function(id){
+      var rate = currentConfig.workRates[id];
+      workMin += rate.min;
+      workMax += rate.max;
+      workNames.push(WORK_MAP[id].name);
+    });
+
+    var optIds = selectedOptionIds();
+    var optAdd = 0, optLabels = [];
+    optIds.forEach(function(id){
+      var o = OPTION_MAP[id];
+      optAdd += o.add;
+      optLabels.push(o.add > 0 ? (o.name + ' (+' + fmt(o.add) + '원)') : (o.name + ' (지역·교통비 별도)'));
+    });
+    var visit = !!state.options.visit;
+
+    var perMin = workMin + optAdd;
+    var perMax = workMax + optAdd;
+    var totalMin = perMin * pr.min;
+    var totalMax = perMax * pr.max;
+
+    return {
+      incomplete: false,
+      reason: '',
+      workIds: workIds,
+      workNames: workNames,
+      workMin: workMin,
+      workMax: workMax,
+      people: pr,
+      peopleLabel: pr.label,
+      optIds: optIds,
+      optLabels: optLabels,
+      optAdd: optAdd,
+      visit: visit,
+      perMin: perMin,
+      perMax: perMax,
+      totalMin: totalMin,
+      totalMax: totalMax
+    };
+  }
+
+  /* ================= 문구 만들기 ================= */
+  function buildSummaryText(est){
+    var L = [];
+    L.push('[초록담 공방] 클래스 예상 참가비 신청 (샘플 데모 · 가상 가격)');
+    L.push('');
+    L.push('· 수업/주문 형태: ' + TYPES[state.type].name);
+    L.push('· 작품 유형: ' + est.workNames.join(', '));
+    L.push('· ' + (isGift() ? '수량' : '인원') + ': ' + est.peopleLabel);
+    L.push('· 추가 옵션: ' + (est.optLabels.length ? est.optLabels.join(', ') : '없음'));
+    L.push('· ' + unitBasis() + ' 예상 참가비: ' + rangeText(est.perMin, est.perMax) + ' (재료비 포함)');
+    L.push('· 총액 예상 범위: ' + rangeText(est.totalMin, est.totalMax));
+    L.push('· 희망 날짜·시간: ' + (cleanLine($('dateInput').value, 60) || '미정'));
+    L.push('· 지역(출강 시): ' + (cleanLine($('regionInput').value, 60) || '미정'));
+    L.push('· 연령대: ' + (state.age || '미정'));
+    L.push('· 요청 메모: ' + (cleanLine($('memoInput').value, 200) || '없음'));
+    L.push('');
+    L.push('※ 예상 참가비이며 재료·일정 확인 후 확정됩니다.');
+    L.push('문의: ' + BIZ_EMAIL + ' · ' + LIVE_URL);
+    return L.join('\n');
+  }
+  function buildGenericBody(){
+    return '[초록담 공방] 클래스 문의드립니다.\n\n' +
+      '· 수업/주문 형태: \n· 작품 유형: \n· 인원: \n· 희망 날짜·시간: \n· 요청 메모: \n\n' +
+      '감사합니다.';
+  }
+  function buildMailtoHref(est){
+    var subj = '[초록담 공방] 클래스 문의';
+    if (TYPES[state.type]) {
+      subj += ' - ' + TYPES[state.type].label + (est ? ' · ' + est.workNames.join(', ') : '');
+    }
+    var body = est ? buildSummaryText(est) : buildGenericBody();
+    return 'mailto:' + BIZ_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ================= 렌더 ================= */
+  function renderTypeButtons(){
+    var btns = document.querySelectorAll('.type-btn, .hero-chip');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-type') === state.type;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('certCard').hidden = (state.type !== 'cert');
+    $('groupHint').hidden = (state.type !== 'group');
+
+    $('step3Title').textContent = isGift() ? '수량 · 추가 옵션을 선택해 주세요' : '인원 · 추가 옵션을 선택해 주세요';
+    $('peopleCap').textContent = isGift() ? '수량' : '인원';
+    $('peopleDirectLabel').textContent = isGift() ? '직접 입력 (개)' : '직접 입력 (명)';
+    $('peopleUnit').textContent = unitWord();
+    $('peopleInput').setAttribute('aria-label', isGift() ? '수량 직접 입력' : '인원 직접 입력');
+    $('peopleHint').textContent = isGift()
+      ? '수량이 많으면 직접 입력하면 정확한 범위로 계산돼요.'
+      : '11명 이상(단체)은 직접 입력하면 정확한 범위로 계산돼요.';
+    $('optHint').textContent = isGift()
+      ? '옵션 비용은 1개(작품) 기준으로 적용돼요.'
+      : '옵션 비용은 1인 기준으로 적용돼요.';
+  }
+
+  function renderWorkPrices(){
+    WORKS.forEach(function(w){
+      var el = $('workPrice_' + w.id);
+      if (el) el.textContent = samplePriceText(currentConfig.workRates[w.id]);
+    });
+  }
+  function renderWorks(){
+    renderWorkPrices();
+    var btns = document.querySelectorAll('.work-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var id = btns[i].getAttribute('data-work');
+      var on = !!state.works[id];
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function buildPeopleChips(){
+    var box = $('peopleChips');
+    box.textContent = '';
+    PEOPLE_CHIPS.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn';
+      b.setAttribute('data-people', c.id);
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = c.label;
+      b.addEventListener('click', function(){
+        state.peopleChip = c.id;
+        $('peopleInput').value = '';
+        $('peopleInput').classList.remove('invalid');
+        renderAll();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderPeople(){
+    var d = parseDirectPeople();
+    $('peopleInput').classList.toggle('invalid', !!d.invalid);
+    var activeChip = d.n ? matchingChip(d.n) : state.peopleChip;
+    var btns = $('peopleChips').querySelectorAll('.chip-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-people') === activeChip;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function buildOptionChips(){
+    var box = $('optionChips');
+    box.textContent = '';
+    OPTIONS.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn';
+      b.setAttribute('data-opt', o.id);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="opt-check" aria-hidden="true"></span>' +
+        '<span class="opt-name">' + esc(o.name) + '</span>' +
+        '<span class="opt-price' + (o.add === 0 ? ' is-sep' : '') + '">' + esc(o.price) + '</span>';
+      b.addEventListener('click', function(){
+        state.options[o.id] = !state.options[o.id];
+        renderAll();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderOptions(){
+    var btns = $('optionChips').querySelectorAll('.opt-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var id = btns[i].getAttribute('data-opt');
+      var on = !!state.options[id];
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function buildAgeChips(){
+    var box = $('ageChips');
+    box.textContent = '';
+    AGES.forEach(function(age){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn sm';
+      b.setAttribute('data-age', age);
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = age;
+      b.addEventListener('click', function(){
+        state.age = (state.age === age) ? '' : age;
+        renderAge();
+        refreshOutputs();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderAge(){
+    var btns = $('ageChips').querySelectorAll('.chip-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-age') === state.age;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function condText(est){
+    if (!est.incomplete) return '4단계는 선택 입력 · 예상 참가비 자동 계산';
+    if (est.reason === 'type') return '1~4단계 선택 전';
+    if (est.reason === 'works') return '2단계 작품 유형 선택 필요';
+    if (est.reason === 'people') return '3단계 ' + (isGift() ? '수량' : '인원') + ' 선택 필요';
+    return '1~4단계 선택 전';
+  }
+
+  function renderResult(){
+    var est = computeEstimate();
+    var unitLabel = $('unitRangeLabel');
+    var rangeEmpty = $('rangeEmpty');
+    var rangeBox = $('rangeBox');
+    $('resultCond').textContent = condText(est);
+
+    if (est.incomplete) {
+      rangeEmpty.hidden = false;
+      rangeBox.hidden = true;
+      $('perPersonMain').textContent = '0원';
+      $('rangeMain').textContent = '0원';
+      $('rangeSub').textContent = '';
+      $('rangeBreak').textContent = '';
+      return;
+    }
+
+    rangeEmpty.hidden = true;
+    rangeBox.hidden = false;
+
+    unitLabel.textContent = unitBasis() + ' 예상 참가비 (재료비 포함)';
+    $('perPersonMain').textContent = rangeText(est.perMin, est.perMax);
+    $('rangeMain').textContent = rangeText(est.totalMin, est.totalMax);
+
+    var pr = est.people;
+    var sub = '';
+    if (pr.min !== pr.max) {
+      sub = est.peopleLabel + ' 기준 · ' + (isGift() ? '수량' : '인원') + ' 확정 시 정확히 안내해 드려요.';
+    } else if (state.peopleChip === '11+' && !pr.direct) {
+      sub = est.peopleLabel + ' 기준 · 더 많은 인원은 직접 입력해 주세요.';
+    } else {
+      sub = pr.label + ' 기준 · 재료비·기본 도구 포함';
+    }
+    $('rangeSub').textContent = sub;
+
+    var rows = [];
+    rows.push(['수업/주문 형태', TYPES[state.type].name]);
+    rows.push(['작품 유형', est.workNames.join(', ')]);
+    rows.push([isGift() ? '수량' : '인원', est.peopleLabel]);
+    rows.push(['추가 옵션', est.optLabels.length ? est.optLabels.join(', ') : '없음']);
+    var perDetail = rangeText(est.workMin, est.workMax) + (est.optAdd > 0 ? ' + 옵션 ' + fmt(est.optAdd) + '원' : '') + (est.visit ? ' + 출강 별도' : '');
+    rows.push([unitBasis() + ' 구성', perDetail]);
+    rows.push(['총액 예상', rangeText(est.totalMin, est.totalMax)]);
+
+    var html = '';
+    rows.forEach(function(r){
+      html += '<div class="rb-row"><span class="rb-k">' + esc(r[0]) + '</span><span class="rb-v">' + esc(r[1]) + '</span></div>';
+    });
+    $('rangeBreak').innerHTML = html;
+  }
+
+  function applyConfig(){
+    $('noticeTop').textContent = currentConfig.noticeText;
+    $('inclText').textContent = currentConfig.includeText;
+    $('exclText').textContent = currentConfig.excludeText;
+    $('resultNotice').textContent = '※ ' + currentConfig.noticeText;
+    $('guideText').textContent = currentConfig.guideText;
+    renderWorkPrices();
+  }
+
+  function setMailHrefs(est){
+    var href = buildMailtoHref(est);
+    $('mailBtn').setAttribute('href', href);
+    $('bbMail').setAttribute('href', href);
+  }
+
+  /* ================= 인쇄용 요약 ================= */
+  function buildPrintSheet(est){
+    var el = $('printSheet');
+    if (!est || est.incomplete) { el.innerHTML = ''; return; }
+    var d = new Date();
+    var date = d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+    var dateText = cleanLine($('dateInput').value, 60);
+    var region = cleanLine($('regionInput').value, 60);
+    var memo = cleanLine($('memoInput').value, 200);
+
+    function row(k, v){ return '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>'; }
+    function rangeRow(k, v){ return '<tr><th>' + esc(k) + '</th><td><span class="ps-range">' + esc(v) + '</span></td></tr>'; }
+
+    var rowsHtml = row('수업/주문 형태', TYPES[state.type].name) +
+      row('작품 유형', est.workNames.join(', ')) +
+      row(isGift() ? '수량' : '인원', est.peopleLabel) +
+      row('추가 옵션', est.optLabels.length ? est.optLabels.join(', ') : '없음') +
+      rangeRow(unitBasis() + ' 예상 참가비', rangeText(est.perMin, est.perMax)) +
+      rangeRow('총액 예상 범위', rangeText(est.totalMin, est.totalMax)) +
+      row('재료비 포함', currentConfig.includeText) +
+      row('별도 항목', currentConfig.excludeText) +
+      row('희망 날짜·시간', dateText || '미정') +
+      row('지역(출강 시)', region || '미정') +
+      row('연령대', state.age || '미정') +
+      row('요청 메모', memo || '없음') +
+      row('예상 참가비 확인', state.confirmed ? '확인함' : '미확인');
+
+    el.innerHTML =
+      '<div class="ps-head"><div class="ps-brand">' + BIZ_NAME + '<small>나만의 작은 숲, 원데이 클래스 &amp; 자격증 · 샘플 데모 · 가상 가격</small></div>' +
+      '<div class="ps-date">' + date + '<small>샘플 데모 · 가상 가격</small></div></div>' +
+      '<h1 class="ps-title">클래스 예상 참가비 · 신청 요약</h1>' +
+      '<table class="ps-table"><tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="ps-notice">※ ' + esc(currentConfig.noticeText) + '</div>' +
+      '<div class="ps-contact">' + BIZ_NAME + ' (가상 공방 · 샘플 데모) · 문의 ' + BIZ_EMAIL + '<br>' + LIVE_URL + '</div>' +
+      '<div class="ps-foot">샘플 데모 · 가상 공방·가상 가격입니다. 실제 공방 단가·사진·연락처로 맞춤 제작됩니다.</div>';
+  }
+
+  /* ================= 카카오톡 인앱 브라우저 감지 · 인계 ================= */
+  function isKakaoInapp(){
+    var ua = String(navigator.userAgent || '');
+    return /KAKAOTALK/i.test(ua) || /(?:^|[;\s(])inapp(?:$|[;\s)/])/i.test(ua);
+  }
+  function printPageBaseUrl(){
+    var u = String(location.href || '').split('#')[0];
+    try {
+      var url = new URL(u);
+      url.searchParams.delete('admin');
+      return url.toString();
+    } catch (e) { return u.replace(/[?&]admin(=|&|$)/, ''); }
+  }
+  function encodeStateForPrint(){
+    var d = parseDirectPeople();
+    var payload = {
+      v: 1, pr: 1,
+      t: state.type || '',
+      w: selectedWorkIds(),
+      pc: state.peopleChip || '',
+      pn: (d.n || 0),
+      op: selectedOptionIds(),
+      ag: state.age || '',
+      dt: cleanLine($('dateInput').value, 60),
+      rg: cleanLine($('regionInput').value, 60),
+      mm: cleanLine($('memoInput').value, 200),
+      cf: state.confirmed ? 1 : 0
+    };
+    try { return encodeURIComponent(JSON.stringify(payload)); } catch (e) { return ''; }
+  }
+  function buildPrintHandoffUrl(){
+    var enc = encodeStateForPrint();
+    return printPageBaseUrl() + (enc ? '#print=' + enc : '');
+  }
+  function buildKakaoOpenExternalUrl(){
+    return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(buildPrintHandoffUrl());
+  }
+  function readPrintHandoffFromHash(){
+    var h = String(location.hash || '');
+    if (h.indexOf('print=') < 0) return null;
+    var raw = h.slice(h.indexOf('print=') + 6);
+    var cut = raw.indexOf('&');
+    if (cut >= 0) raw = raw.slice(0, cut);
+    try {
+      var p = JSON.parse(decodeURIComponent(raw));
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function applyPrintHandoff(p){
+    if (!p || !TYPES[p.t]) return false;
+    state.type = p.t;
+    state.works = {};
+    WORKS.forEach(function(w){ state.works[w.id] = false; });
+    var onWorks = Array.isArray(p.w) ? p.w : [];
+    var anyWork = false;
+    WORKS.forEach(function(w){
+      if (onWorks.indexOf(w.id) >= 0) { state.works[w.id] = true; anyWork = true; }
+    });
+    if (!anyWork) return false;
+
+    state.options = {};
+    OPTIONS.forEach(function(o){ state.options[o.id] = false; });
+    var onOpts = Array.isArray(p.op) ? p.op : [];
+    OPTIONS.forEach(function(o){ if (onOpts.indexOf(o.id) >= 0) state.options[o.id] = true; });
+
+    state.peopleChip = chipById(p.pc) ? p.pc : '';
+    var pn = Math.floor(Number(p.pn));
+    $('peopleInput').value = (isFinite(pn) && pn >= 1 && pn <= PEOPLE_MAX) ? pn : '';
+    if (!state.peopleChip && !$('peopleInput').value) return false;
+
+    state.age = (AGES.indexOf(p.ag) >= 0) ? p.ag : '';
+    $('dateInput').value = cleanLine(p.dt, 60);
+    $('regionInput').value = cleanLine(p.rg, 60);
+    $('memoInput').value = cleanLine(p.mm, 200);
+    state.confirmed = !!p.cf;
+    $('confirmRange').checked = state.confirmed;
+
+    renderAll();
+    return true;
+  }
+
+  /* ================= 카카오톡 인앱 인쇄 안내 모달 ================= */
+  var kakaoPrintLastFocus = null;
+  function openKakaoPrintModal(){
+    kakaoPrintLastFocus = document.activeElement;
+    var link = $('kakaoOpenExternal');
+    if (link) link.setAttribute('href', buildKakaoOpenExternalUrl());
+    $('kakaoPrintModal').removeAttribute('hidden');
+    try { $('kakaoOpenExternal').focus(); } catch (e) {}
+  }
+  function closeKakaoPrintModal(){
+    var m = $('kakaoPrintModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (kakaoPrintLastFocus && kakaoPrintLastFocus.focus) { try { kakaoPrintLastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ================= 신청 준비 확인 · 복사 · 메일 · 인쇄 ================= */
+  function requireReady(){
+    var est = computeEstimate();
+    if (est.incomplete) {
+      toast('1~3단계를 먼저 선택해 주세요.');
+      scrollToTarget($('filter'), 'start');
+      return null;
+    }
+    if (!state.confirmed) {
+      toast('※ 예상 참가비이며 재료·일정 확인 후 확정됨 체크박스에 체크해 주세요.');
+      var cb = $('confirmBox');
+      cb.classList.remove('warn');
+      void cb.offsetWidth;
+      cb.classList.add('warn');
+      try { cb.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { cb.scrollIntoView(); } catch (e2) {} }
+      try { $('confirmRange').focus(); } catch (e3) {}
+      setTimeout(function(){ cb.classList.remove('warn'); }, 800);
+      return null;
+    }
+    return est;
+  }
+
+  function doCopy(){
+    var est = requireReady();
+    if (!est) return;
+    copyText(buildSummaryText(est)).then(function(ok){
+      if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
+      else toast('신청 내용을 복사했어요. 카카오톡·메일에 붙여넣어 보내 주세요.');
+    });
+  }
+
+  function bindMailGate(el){
+    el.addEventListener('click', function(e){
+      var est = computeEstimate();
+      if (est.incomplete || !state.confirmed) {
+        e.preventDefault();
+        requireReady();
+        return;
+      }
+      this.setAttribute('href', buildMailtoHref(est));
+    });
+  }
+
+  function refreshOutputs(){
+    var est = computeEstimate();
+    if (est && !est.incomplete) buildPrintSheet(est);
+    else $('printSheet').innerHTML = '';
+    setMailHrefs(est && !est.incomplete ? est : null);
+  }
+
+  function renderAll(){
+    renderTypeButtons();
+    renderWorks();
+    renderPeople();
+    renderOptions();
+    renderAge();
+    renderResult();
+    refreshOutputs();
+  }
+
+  /* ================= 바인딩 ================= */
+  function bindEvents(){
+    // Step 1 + hero chips
+    var typeBtns = document.querySelectorAll('.type-btn');
+    for (var i = 0; i < typeBtns.length; i++) {
+      typeBtns[i].addEventListener('click', function(){
+        state.type = this.getAttribute('data-type');
+        renderAll();
+        scrollToTarget($('step2'), 'start');
+      });
+    }
+    var heroChips = document.querySelectorAll('.hero-chip');
+    for (var h = 0; h < heroChips.length; h++) {
+      heroChips[h].addEventListener('click', function(){
+        state.type = this.getAttribute('data-type');
+        renderAll();
+        scrollToTarget($('step2'), 'start');
+      });
+    }
+
+    // Step 2 works
+    var workBtns = document.querySelectorAll('.work-btn');
+    for (var w = 0; w < workBtns.length; w++) {
+      workBtns[w].addEventListener('click', function(){
+        var id = this.getAttribute('data-work');
+        state.works[id] = !state.works[id];
+        renderAll();
+      });
+    }
+
+    // Step 3 people direct input
+    $('peopleInput').addEventListener('input', function(){
+      renderAll();
+    });
+
+    // Step 4 inputs
+    ['dateInput', 'regionInput', 'memoInput'].forEach(function(id){
+      $(id).addEventListener('input', function(){ refreshOutputs(); });
+    });
+
+    // confirm checkbox
+    $('confirmRange').addEventListener('change', function(){
+      state.confirmed = !!this.checked;
+      refreshOutputs();
+    });
+
+    // copy / mail / print
+    $('copySummaryBtn').addEventListener('click', doCopy);
+    $('bbCopy').addEventListener('click', doCopy);
+    bindMailGate($('mailBtn'));
+    bindMailGate($('bbMail'));
+    $('bbResult').addEventListener('click', function(){ scrollToTarget($('result'), 'start'); });
+
+    $('printBtn').addEventListener('click', function(){
+      var est = computeEstimate();
+      if (est.incomplete) {
+        toast('1~3단계를 먼저 선택하면 요약을 인쇄하거나 PDF로 저장할 수 있어요.');
+        scrollToTarget($('filter'), 'start');
+        return;
+      }
+      buildPrintSheet(est);
+      if (!$('printSheet').innerHTML.trim()) {
+        toast('요약을 만들지 못했어요. 1~3단계 선택을 확인해 주세요.');
+        return;
+      }
+      if (isKakaoInapp()) { openKakaoPrintModal(); return; }
+      window.print();
+    });
+    window.addEventListener('beforeprint', function(){
+      var est = computeEstimate();
+      if (!est.incomplete) buildPrintSheet(est);
+    });
+
+    // kakao modal
+    $('kakaoPrintClose').addEventListener('click', closeKakaoPrintModal);
+    $('kakaoPrintModal').addEventListener('click', function(e){ if (e.target === $('kakaoPrintModal')) closeKakaoPrintModal(); });
+    $('kakaoCopySummary').addEventListener('click', function(){
+      var est = computeEstimate();
+      if (est.incomplete || !state.confirmed) {
+        closeKakaoPrintModal();
+        requireReady();
+        return;
+      }
+      copyText(buildSummaryText(est)).then(function(ok){
+        if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
+        else toast('신청 내용을 복사했어요. 카카오톡·메시지·메일에 붙여넣어 보내 주세요.');
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeKakaoPrintModal();
+    });
+  }
+
+  /* ================= 관리 모드 (?admin 체험용) ================= */
+  function adminErr(el, msg){
+    toast(msg, 3200);
+    if (el) {
+      el.classList.add('invalid');
+      try { el.focus(); } catch (e) {}
+      var clear = function(){ el.classList.remove('invalid'); el.removeEventListener('input', clear); };
+      el.addEventListener('input', clear);
+    }
+    return null;
+  }
+  function readWonMan(el, label){
+    var raw = String(el.value || '').replace(/,/g, '').trim();
+    var n = Number(raw);
+    if (raw === '' || !isFinite(n)) {
+      return adminErr(el, label + ' 값을 숫자로 입력해 주세요. (만원, 예: 4.5)');
+    }
+    var won = Math.round(n * 10000 / 500) * 500;
+    if (won < RULES.workWonMin || won > RULES.workWonMax) {
+      return adminErr(el, label + ' 값은 0.5만~100만 원 사이로 입력해 주세요.');
+    }
+    return won;
+  }
+  function readTextArea(id, label, max){
+    var el = $(id);
+    var v = String(el.value || '').trim();
+    if (!v) return adminErr(el, label + '을(를) 입력해 주세요.');
+    return v.slice(0, max);
+  }
+  function wonToManInput(won){ return String(Math.round(won / 500) / 2); }
+
+  function buildAdminWorkRows(){
+    var box = $('adminWorkRows');
+    box.textContent = '';
+    WORKS.forEach(function(w){
+      var row = document.createElement('div');
+      row.className = 'rate-row';
+      row.setAttribute('data-work-row', w.id);
+      var nm = document.createElement('span');
+      nm.className = 'rate-name';
+      nm.textContent = w.icon + ' ' + w.name;
+      var mn = document.createElement('input');
+      mn.type = 'number'; mn.id = 'cfgWork_' + w.id + '_min'; mn.step = '0.5'; mn.min = '0.5'; mn.max = '100'; mn.inputMode = 'decimal';
+      mn.setAttribute('aria-label', w.name + ' 최소 (만원)');
+      var tilde = document.createElement('span');
+      tilde.className = 'tilde'; tilde.textContent = '~';
+      var mx = document.createElement('input');
+      mx.type = 'number'; mx.id = 'cfgWork_' + w.id + '_max'; mx.step = '0.5'; mx.min = '0.5'; mx.max = '100'; mx.inputMode = 'decimal';
+      mx.setAttribute('aria-label', w.name + ' 최대 (만원)');
+      row.appendChild(nm); row.appendChild(mn); row.appendChild(tilde); row.appendChild(mx);
+      box.appendChild(row);
+    });
+  }
+  function fillAdminForm(cfg){
+    WORKS.forEach(function(w){
+      $('cfgWork_' + w.id + '_min').value = wonToManInput(cfg.workRates[w.id].min);
+      $('cfgWork_' + w.id + '_max').value = wonToManInput(cfg.workRates[w.id].max);
+    });
+    $('cfgNoticeText').value = cfg.noticeText;
+    $('cfgIncludeText').value = cfg.includeText;
+    $('cfgExcludeText').value = cfg.excludeText;
+    $('cfgGuideText').value = cfg.guideText;
+  }
+  function readAdminForm(){
+    var c = cloneDefaults();
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      var mnEl = $('cfgWork_' + w.id + '_min');
+      var mxEl = $('cfgWork_' + w.id + '_max');
+      var mn = readWonMan(mnEl, w.name + ' 최소'); if (mn === null) return null;
+      var mx = readWonMan(mxEl, w.name + ' 최대'); if (mx === null) return null;
+      if (mx < mn) return adminErr(mxEl, w.name + ' 최대는 최소(' + manText(mn) + '만)보다 크거나 같게 입력해 주세요.');
+      c.workRates[w.id] = { min: mn, max: mx };
+    }
+    var v = readTextArea('cfgNoticeText', '예상 참가비 안내 문구', 140); if (v === null) return null;
+    c.noticeText = v;
+    v = readTextArea('cfgIncludeText', '포함 기준', 160); if (v === null) return null;
+    c.includeText = v;
+    v = readTextArea('cfgExcludeText', '별도 항목', 160); if (v === null) return null;
+    c.excludeText = v;
+    v = readTextArea('cfgGuideText', '공방 소개 문구', 220); if (v === null) return null;
+    c.guideText = v;
+    return c;
+  }
+
+  function enterAdminUI(){
+    if (document.body.classList.contains('admin-mode')) return;
+    document.body.classList.add('admin-mode');
+    $('adminPanel').removeAttribute('hidden');
+    fillAdminForm(currentConfig);
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('admin');
+      u.hash = '';
+      $('adminBackLink').setAttribute('href', u.toString());
+    } catch (e) {
+      $('adminBackLink').setAttribute('href', location.pathname);
+    }
+    // 미리보기용 기본 시나리오 (아직 선택 전이면 원데이 클래스 · 유리병 · 1명)
+    if (!state.type) {
+      state.type = 'one';
+      state.works.jar = true;
+      state.peopleChip = '1';
+      renderAll();
+    }
+  }
+
+  function initAdmin(){
+    buildAdminWorkRows();
+    if (isAdminMode()) enterAdminUI();
+    $('adminForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var c = readAdminForm();
+      if (!c) return;
+      currentConfig = c;
+      var saved = saveConfig(c);
+      applyConfig();
+      renderAll();
+      toast(saved
+        ? '저장했어요. 아래 미리보기에 바로 반영됐어요. (이 기기 브라우저에만 임시 저장)'
+        : '이 브라우저에서는 저장이 막혀 있어 화면에만 반영했어요.', 3600);
+      scrollToTarget($('result'), 'start');
+    });
+    $('adminResetBtn').addEventListener('click', function(){
+      clearSavedConfig();
+      currentConfig = cloneDefaults();
+      applyConfig();
+      fillAdminForm(currentConfig);
+      renderAll();
+      toast('기본값으로 복구했어요.');
+    });
+  }
+
+  /* ================= 초기화 ================= */
+  function init(){
+    currentConfig = loadConfig();
+    buildPeopleChips();
+    buildOptionChips();
+    buildAgeChips();
+    applyConfig();
+    bindEvents();
+
+    var admin = isAdminMode();
+    var handoff = admin ? null : readPrintHandoffFromHash();
+    var handoffApplied = !!(handoff && applyPrintHandoff(handoff));
+    if (!handoffApplied) renderAll();
+
+    initAdmin();
+    if (handoffApplied) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      scrollToTarget($('result'), 'start');
+      if (handoff.pr) {
+        setTimeout(function(){
+          var est = computeEstimate();
+          if (est.incomplete) return;
+          buildPrintSheet(est);
+          try { window.print(); } catch (e) {}
+        }, 450);
+      }
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
