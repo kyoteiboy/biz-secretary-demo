@@ -575,7 +575,24 @@
   .damage-box .chip-row{margin-top:7px;}
   .dmg-chip{min-height:36px;padding:6px 10px;font-size:11px;border-radius:999px;}
   .dmg-chip.on{border-color:var(--red);background:var(--red-soft);color:#8E2318;}
+  /* V1.2.1① 피해 상태 2그룹 (현재 누수 상태 단일 선택 · 추가 피해 상황 복수 선택) */
+  .damage-group{margin-top:9px;}
+  .damage-group + .damage-group{margin-top:10px;padding-top:9px;border-top:1px dotted var(--line-strong);}
+  .damage-sub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .damage-sub b{font-size:11px;font-weight:800;color:var(--navy-2);letter-spacing:-.1px;line-height:1.3;}
+  .damage-sub small{padding:1px 6px;border-radius:999px;background:var(--cyan-soft);border:1px solid var(--cyan-line);color:#1B4A66;font-size:9px;font-weight:800;letter-spacing:-.05px;line-height:1.4;}
+  .damage-group[data-dmg-group="current"] .damage-sub small{background:var(--red-soft);border-color:#E9A8A0;color:#8E2318;}
   .urgent-notice{margin-top:8px;padding:9px 10px;border-radius:11px;background:#FDECEC;border:1.5px solid #E9A8A0;color:#8E2318;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.05px;word-break:keep-all;}
+
+  /* ===== V1.2.1② 복수 작업(막힘+고압세척/내시경) 중복 가능성 강조 ===== */
+  .dup-alert{margin:11px 0 0;padding:11px 12px;border-radius:13px;background:#FFF7E0;border:2px solid #E0A800;box-shadow:0 0 0 3px rgba(224,168,0,.14);}
+  .dup-alert-title{display:block;font-size:12.5px;font-weight:800;color:#7A4C00;letter-spacing:-.2px;line-height:1.3;}
+  .dup-alert-msg{margin:5px 0 0;font-size:11px;font-weight:700;color:#6B4A12;line-height:1.5;letter-spacing:-.1px;word-break:keep-all;}
+  .dup-alert-cap{margin:8px 0 0;font-size:10px;font-weight:800;color:#8A6700;letter-spacing:-.05px;line-height:1.4;}
+  .dup-alert-items{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;}
+  .dup-alert-items li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:9px;background:#fff;border:1px solid #F0D98A;font-size:11px;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.1px;}
+  .dup-alert-items li b{flex:none;color:#7A4C00;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .dup-alert-foot{margin:8px 0 0;padding-top:7px;border-top:1px dashed #E0C060;font-size:10px;font-weight:800;color:#8E2318;line-height:1.45;letter-spacing:-.05px;word-break:keep-all;}
 
   /* ===== V1.2③ 입금 계좌 기본 접기 ===== */
   .acc-fold{margin-top:8px;border-radius:13px;}
@@ -820,20 +837,28 @@
           <button type="button" class="svc-card" data-urg="night" role="radio" aria-checked="false" aria-pressed="false"><span class="svc-ico">🌙</span><span class="svc-tx"><b>야간·휴일 긴급(할증 별도 상담)</b><small>야간·주말·공휴일 긴급 방문 · 할증은 현장 확인 후 안내</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         </div>
         <p class="hint-line" id="urgHint">일반 예약은 추가 할증이 없습니다. 실제 출동 가능 시간은 전화 상담으로 확인해 주세요.</p>
-        <!-- V1.2② 현재 피해 상태 (당일 출동·야간·휴일 긴급 선택 시 노출) -->
+        <!-- V1.2② 현재 피해 상태 (당일 출동·야간·휴일 긴급 선택 시 노출) · V1.2.1① 2그룹 분리 -->
         <div class="damage-box" id="damageBox" hidden>
           <div class="damage-head">
-            <b>현재 피해 상태 (여러 개 선택 가능)</b>
+            <b>현재 피해 상태</b>
             <span>지금 상황을 알려 주시면 출동 우선순위를 정하는 데 도움이 됩니다.</span>
           </div>
-          <div class="chip-row" id="damageChips" role="group" aria-label="현재 피해 상태 선택">
-            <button type="button" class="chip dmg-chip" data-damage="지금도 계속 샘" aria-pressed="false">지금도 계속 샘</button>
-            <button type="button" class="chip dmg-chip" data-damage="간헐적으로 샘" aria-pressed="false">간헐적으로 샘</button>
-            <button type="button" class="chip dmg-chip" data-damage="현재 멈춤" aria-pressed="false">현재 멈춤</button>
-            <button type="button" class="chip dmg-chip" data-damage="아랫집 피해" aria-pressed="false">아랫집 피해</button>
-            <button type="button" class="chip dmg-chip" data-damage="하수 역류" aria-pressed="false">하수 역류</button>
-            <button type="button" class="chip dmg-chip" data-damage="영업 지장" aria-pressed="false">영업 지장</button>
-            <button type="button" class="chip dmg-chip" data-damage="정확히 모름" aria-pressed="false">정확히 모름</button>
+          <div class="damage-group" id="damageCurrentGroup" data-dmg-group="current">
+            <div class="damage-sub"><b>현재 누수 상태</b><small>1가지만 선택</small></div>
+            <div class="chip-row" id="damageChips" role="radiogroup" aria-label="현재 누수 상태 (1가지만 선택)">
+              <button type="button" class="chip dmg-chip" data-damage="지금도 계속 샘" data-dmg-group="current" role="radio" aria-checked="false" aria-pressed="false">지금도 계속 샘</button>
+              <button type="button" class="chip dmg-chip" data-damage="간헐적으로 샘" data-dmg-group="current" role="radio" aria-checked="false" aria-pressed="false">간헐적으로 샘</button>
+              <button type="button" class="chip dmg-chip" data-damage="현재 멈춤" data-dmg-group="current" role="radio" aria-checked="false" aria-pressed="false">현재 멈춤</button>
+              <button type="button" class="chip dmg-chip" data-damage="정확히 모름" data-dmg-group="current" role="radio" aria-checked="false" aria-pressed="false">정확히 모름</button>
+            </div>
+          </div>
+          <div class="damage-group" id="damageExtraGroup" data-dmg-group="extra">
+            <div class="damage-sub"><b>추가 피해 상황</b><small>복수 선택 가능</small></div>
+            <div class="chip-row" id="damageChipsExtra" role="group" aria-label="추가 피해 상황 (복수 선택 가능)">
+              <button type="button" class="chip dmg-chip" data-damage="아랫집 피해" data-dmg-group="extra" role="checkbox" aria-checked="false" aria-pressed="false">아랫집 피해</button>
+              <button type="button" class="chip dmg-chip" data-damage="하수 역류" data-dmg-group="extra" role="checkbox" aria-checked="false" aria-pressed="false">하수 역류</button>
+              <button type="button" class="chip dmg-chip" data-damage="영업 지장" data-dmg-group="extra" role="checkbox" aria-checked="false" aria-pressed="false">영업 지장</button>
+            </div>
           </div>
           <p class="urgent-notice" id="urgentNoticeInline">※ 출동 요청은 확정이 아니며, 대표님 확인 통화 후 방문 시간이 확정됩니다.</p>
         </div>
@@ -960,6 +985,7 @@
           <div class="result-cond" id="resultCond">작업을 선택해 주세요</div>
         </div>
         <p class="note-line sym-note" id="symptomNoteBox" hidden></p>
+        <p class="note-line sym-note" id="damageNoteBox" hidden></p>
         <div class="empty-box" id="emptyBox">아직 선택한 작업이 없습니다. 위 Step 01에서 필요한 작업을 선택해 주세요.</div>
         <div class="quote-items" id="quoteItems"></div>
         <div class="consult-base" id="consultOnlyBox" hidden>
@@ -969,6 +995,14 @@
         <div class="vat-block" id="vatBlock" hidden>
           <div class="vat-line"><span>공급가액</span><b id="vatSupply">—</b></div>
           <div class="vat-line"><span>부가세 10%</span><b id="vatAmount">—</b></div>
+          <!-- V1.2.1② 복수 작업 중복 가능성 강조 — 총액 바로 위 -->
+          <div class="dup-alert" id="dupAlertBox" hidden>
+            <b class="dup-alert-title">⚠️ 복수 작업 확인 필요</b>
+            <p class="dup-alert-msg" id="dupAlertMsg">선택하신 증상은 동일한 배관 문제로 발생했을 수 있습니다.</p>
+            <p class="dup-alert-cap" id="dupAlertCap">작업별 금액 (부가세 포함)</p>
+            <ul class="dup-alert-items" id="dupAlertItems"></ul>
+            <p class="dup-alert-foot" id="dupAlertFoot">실제 필요한 작업과 중복 비용 적용 여부는 상담 후 확정됩니다.</p>
+          </div>
           <div class="grand-row" id="grandRow">
             <div><span class="grand-k" id="grandLabel">부가세 포함 예상 결제금액</span><small id="grandSub">—</small></div>
             <b class="grand" id="grandTotal">—</b>
@@ -1121,6 +1155,13 @@
   var DISPATCH_WARN = '⚠️ 위 금액은 당일 출동 할증만 포함합니다. 실제 공사비와 자재비는 현장 확인 후 안내드립니다.';
   var LEAK_NOTE = '※ 누수탐지 비용은 원인·위치 진단 기준이며, 수리·철거·배관 교체·복구 비용은 현장 확인 후 별도 안내됩니다.';
   var DUP_NOTE = '※ 기본 막힘 작업·고압세척·내시경의 포함/별도 여부는 현장 확인 후 확정됩니다.';
+  /* V1.2.1② 복수 작업(기본 막힘 + 고압세척/내시경) 중복 가능성 강조 */
+  var OVERLAP_TITLE = '복수 작업 확인 필요';
+  var OVERLAP_MSG = '선택하신 증상은 동일한 배관 문제로 발생했을 수 있습니다.';
+  var OVERLAP_ITEMS_LABEL = '작업별 금액 (부가세 포함)';
+  var OVERLAP_FOOT = '실제 필요한 작업과 중복 비용 적용 여부는 상담 후 확정됩니다.';
+  var OVERLAP_CLOG_IDS = ['toilet', 'basin', 'sink'];
+  var OVERLAP_JET_IDS = ['jetting', 'endoscope'];
   var EMPTY_QUOTE_MSG = '작업을 1개 이상 선택하면 상담 문자 문구가 자동으로 만들어집니다.';
   var SELECT_FIRST_TOAST = '어떤 작업이 필요하신지 1개 이상 선택해 주세요.';
   var EXAMPLE_BANNER_TEXT = "현재 예시 견적을 체험 중입니다. 실제 상담 시 수정하거나 '초기화' 후 입력해 주세요.";
@@ -1210,8 +1251,11 @@
   ];
   var SYM_MAP = {};
   SYMPTOMS.forEach(function(s){ SYM_MAP[s.id] = s; });
-  /* V1.2② 현재 피해 상태 7종 (당일 출동·야간·휴일 긴급 선택 시 노출) */
-  var DAMAGES = ['지금도 계속 샘', '간헐적으로 샘', '현재 멈춤', '아랫집 피해', '하수 역류', '영업 지장', '정확히 모름'];
+  /* V1.2② 현재 피해 상태 7종 (당일 출동·야간·휴일 긴급 선택 시 노출)
+     V1.2.1① 2그룹 분리: 현재 누수 상태(단일 선택 · radio) / 추가 피해 상황(복수 선택 · checkbox) */
+  var DAMAGE_CURRENT = ['지금도 계속 샘', '간헐적으로 샘', '현재 멈춤', '정확히 모름'];
+  var DAMAGE_EXTRA = ['아랫집 피해', '하수 역류', '영업 지장'];
+  var DAMAGES = DAMAGE_CURRENT.concat(DAMAGE_EXTRA);
   /* V1.2④ 제출 서류 요청 6종 */
   var DOCS = [
     { id: 'estimate',    label: '견적서' },
@@ -1415,11 +1459,28 @@
     /* V1.1⑥: 막힘(변기·욕실 하수구·싱크대) + 고압세척 또는 내시경 동시 선택 */
     var hasClog = !!(state.sel.toilet || state.sel.basin || state.sel.sink);
     var hasClogOverlap = hasClog && !!(state.sel.jetting || state.sel.endoscope);
+    /* V1.2.1②: 중복 가능성 있는 작업별 부가세 포함 금액 (막힘 작업 먼저 → 고압세척/내시경 순) */
+    var overlapItems = [];
+    if (hasClogOverlap) {
+      OVERLAP_CLOG_IDS.concat(OVERLAP_JET_IDS).forEach(function(id){
+        if (!state.sel[id]) return;
+        var o = OPT_MAP[id];
+        if (!o || o.consult) return;
+        var amt = Math.round(Number(c.prices[o.priceKey]) || 0);
+        overlapItems.push({
+          id: o.id,
+          label: OVERLAP_CLOG_IDS.indexOf(o.id) >= 0 ? (o.name + ' 작업') : o.name,
+          amount: amt,
+          incl: amt + Math.round(amt * 0.1)
+        });
+      });
+    }
     var urg = URG_MAP[state.urgency] || URGENCIES[0];
     return {
       lines: lines, supply: supply, vat: vat, grand: grand,
       selectedCount: selectedCount, pricedCount: pricedCount, samedaySur: samedaySur,
       dispatchOnly: dispatchOnly, hasLeakFind: hasLeakFind, hasClogOverlap: hasClogOverlap,
+      overlapItems: overlapItems,
       selectedNames: selectedNames, consultNames: consultNames,
       hasConsult: hasConsult, hasPriced: hasPriced, urg: urg, urgency: state.urgency
     };
@@ -1471,9 +1532,40 @@
     SYMPTOMS.forEach(function(s){ if (state.sym[s.id]) out.push(s.label); });
     return out;
   }
+  function selectedCurrentDamage(){
+    for (var i = 0; i < DAMAGE_CURRENT.length; i++) { if (state.damage[DAMAGE_CURRENT[i]]) return DAMAGE_CURRENT[i]; }
+    return '';
+  }
+  function selectedExtraDamages(){
+    var out = [];
+    DAMAGE_EXTRA.forEach(function(d){ if (state.damage[d]) out.push(d); });
+    return out;
+  }
   function selectedDamageLabels(){
     var out = [];
-    DAMAGES.forEach(function(d){ if (state.damage[d]) out.push(d); });
+    var cur = selectedCurrentDamage();
+    if (cur) out.push(cur);
+    return out.concat(selectedExtraDamages());
+  }
+  /* V1.2.1① 표시 형식: '지금도 계속 샘 · 아랫집 피해, 하수 역류' (현재 누수 상태 · 추가 피해 상황) */
+  function damageDisplayText(){
+    var cur = selectedCurrentDamage();
+    var ex = selectedExtraDamages();
+    if (cur && ex.length) return cur + ' · ' + ex.join(', ');
+    return cur || ex.join(', ');
+  }
+  /* V1.2.1① #print= 인계 호환 — 구버전 배열(dm)도 현재 누수 상태 1개 + 추가 피해 상황 복수로 자동 분리 */
+  function normalizeDamageLabels(labels){
+    var out = {};
+    var curSet = false;
+    (Array.isArray(labels) ? labels : []).forEach(function(l){
+      l = String(l);
+      if (DAMAGE_CURRENT.indexOf(l) >= 0) {
+        if (!curSet) { out[l] = true; curSet = true; }
+      } else if (DAMAGE_EXTRA.indexOf(l) >= 0) {
+        out[l] = true;
+      }
+    });
     return out;
   }
   function selectedDocLabels(){
@@ -1490,7 +1582,7 @@
     if (!q || q.selectedCount === 0) return EMPTY_QUOTE_MSG;
     var c = currentConfig, b = c.biz;
     var syms = selectedSymptomLabels();
-    var dmg = isUrgent() ? selectedDamageLabels() : [];
+    var dmgText = isUrgent() ? damageDisplayText() : '';
     var docs = selectedDocLabels();
     var L = [];
     L.push('[' + b.name + ' 누수탐지·고압세척 상담 신청]');
@@ -1502,7 +1594,7 @@
     });
     L.push('■ 긴급도');
     L.push(urgencyLabelText());
-    if (dmg.length) { L.push('■ 현재 피해 상태'); L.push(dmg.join(' · ')); }
+    if (dmgText) { L.push('■ 현재 피해 상태'); L.push(dmgText); }
     if (isUrgent()) L.push(URGENT_NOTICE);
     L.push('■ 작업 지역');
     L.push(workRegionText());
@@ -1517,6 +1609,14 @@
       });
       L.push('공급가액 ' + fmtWon(q.supply));
       L.push('부가세 10% ' + fmtWon(q.vat));
+      /* V1.2.1② 총액 바로 앞 복수 작업 확인 필요 + 작업별 금액 구분 */
+      if (q.hasClogOverlap) {
+        L.push('■ ' + OVERLAP_TITLE);
+        L.push(OVERLAP_MSG);
+        L.push(OVERLAP_ITEMS_LABEL);
+        q.overlapItems.forEach(function(it){ L.push('· ' + it.label + ' ' + fmtWon(it.incl)); });
+        L.push(OVERLAP_FOOT);
+      }
       if (q.dispatchOnly) {
         L.push(DISPATCH_LABEL + ' ' + fmtWon(q.grand) + ' (부가세 포함)');
         L.push(DISPATCH_WARN);
@@ -1659,7 +1759,7 @@
       }
     }
   }
-  /* V1.2② 현재 피해 상태 칩 렌더 (긴급 시 놀출) */
+  /* V1.2② 현재 피해 상태 칩 렌더 (긴급 시 놀출) · V1.2.1① 2그룹(단일/복수) */
   function renderDamage(){
     var box = $('damageBox');
     if (box) box.hidden = !isUrgent();
@@ -1668,6 +1768,7 @@
       var on = !!state.damage[chips[i].getAttribute('data-damage')];
       chips[i].classList.toggle('on', on);
       chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      chips[i].setAttribute('aria-checked', on ? 'true' : 'false');
     }
   }
   /* V1.2④ 제출 서류 체크박스 렌더 */
@@ -1755,12 +1856,23 @@
     $('dispatchWarnBox').hidden = !q.dispatchOnly;
     $('leakNoteBox').hidden = !q.hasLeakFind;
     $('dupNoteBox').hidden = !q.hasClogOverlap;
+    /* V1.2.1② 복수 작업 확인 필요 — 총액 바로 위 강조 박스 + 작업별 금액 */
+    $('dupAlertBox').hidden = !q.hasClogOverlap;
+    var dupItemsHtml = '';
+    if (q.hasClogOverlap) {
+      q.overlapItems.forEach(function(it){
+        dupItemsHtml += '<li><span>' + esc(it.label) + '</span><b>' + esc(fmtWon(it.incl)) + '</b></li>';
+      });
+    }
+    $('dupAlertItems').innerHTML = dupItemsHtml;
     /* V1.2 4종 결과 카드 표시 */
     var syms = selectedSymptomLabels();
-    var dmg = isUrgent() ? selectedDamageLabels() : [];
+    var dmgText = isUrgent() ? damageDisplayText() : '';
     var docs = selectedDocLabels();
     $('symptomNoteBox').hidden = syms.length === 0;
     $('symptomNoteBox').textContent = syms.length ? ('증상: ' + syms.join(' · ')) : '';
+    $('damageNoteBox').hidden = !dmgText;
+    $('damageNoteBox').textContent = dmgText ? ('현재 피해 상태: ' + dmgText) : '';
     $('urgentNoticeBox').hidden = !isUrgent();
     $('urgentNoticeBox').textContent = isUrgent() ? URGENT_NOTICE : '';
     $('docNoteBox').hidden = docs.length === 0;
@@ -1821,12 +1933,12 @@
     function row(k, v){ return '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>'; }
 
     var syms = selectedSymptomLabels();
-    var dmg = isUrgent() ? selectedDamageLabels() : [];
+    var dmgText = isUrgent() ? damageDisplayText() : '';
     var docs = selectedDocLabels();
     var condRows = (syms.length ? row('증상', syms.join(' · ')) : '') +
       row('선택한 작업', q.selectedCount ? q.selectedNames.join(' · ') : '없음 (선택한 작업 없음)') +
       row('긴급도', urgencyLabelText()) +
-      (dmg.length ? row('현재 피해 상태', dmg.join(' · ')) : '') +
+      (dmgText ? row('현재 피해 상태', dmgText) : '') +
       (isUrgent() ? row('출동 요청 안내', URGENT_NOTICE) : '') +
       row('작업 지역', workRegionText()) +
       row('현장 정보', envText()) +
@@ -1852,6 +1964,12 @@
     } else if (q.supply > 0) {
       costRows += row('공급가액', fmtWon(q.supply)) +
         row('부가세 10%', fmtWon(q.vat));
+      /* V1.2.1② 총액 바로 앞 복수 작업 확인 필요 + 작업별 금액 구분 */
+      if (q.hasClogOverlap) {
+        costRows += row(OVERLAP_TITLE, OVERLAP_MSG) +
+          row(OVERLAP_ITEMS_LABEL, q.overlapItems.map(function(it){ return it.label + ' ' + fmtWon(it.incl); }).join(' · ')) +
+          row('중복 비용 안내', OVERLAP_FOOT);
+      }
       if (q.dispatchOnly) {
         costRows += row(DISPATCH_LABEL, fmtWon(q.grand) + ' (부가세 포함)') +
           row('안내', DISPATCH_WARN);
@@ -1952,8 +2070,7 @@
     state.autoSel = {};
     state.sym = {};
     if (Array.isArray(p.sy)) p.sy.forEach(function(id){ if (SYM_MAP[String(id)]) state.sym[String(id)] = true; });
-    state.damage = {};
-    if (Array.isArray(p.dm)) p.dm.forEach(function(l){ if (DAMAGES.indexOf(String(l)) >= 0) state.damage[String(l)] = true; });
+    state.damage = normalizeDamageLabels(p.dm);
     state.docs = {};
     if (Array.isArray(p.dc)) p.dc.forEach(function(id){ if (DOC_MAP[String(id)]) state.docs[String(id)] = true; });
     state.urgency = URG_MAP[String(p.urg)] ? String(p.urg) : 'normal';
@@ -2325,13 +2442,22 @@
       });
     }
 
-    // V1.2② 현재 피해 상태 칩 (긴급 시 다중 선택)
+    // V1.2.1① 현재 피해 상태 칩 — 현재 누수 상태(단일 선택 · radio) / 추가 피해 상황(복수 선택 · checkbox)
     var dchips = document.querySelectorAll('.dmg-chip');
     for (var d = 0; d < dchips.length; d++) {
       dchips[d].addEventListener('click', function(){
         var lab = this.getAttribute('data-damage');
         if (DAMAGES.indexOf(lab) < 0) return;
-        if (state.damage[lab]) delete state.damage[lab]; else state.damage[lab] = true;
+        if (DAMAGE_CURRENT.indexOf(lab) >= 0) {
+          if (state.damage[lab]) {
+            delete state.damage[lab];
+          } else {
+            DAMAGE_CURRENT.forEach(function(c){ delete state.damage[c]; });
+            state.damage[lab] = true;
+          }
+        } else {
+          if (state.damage[lab]) delete state.damage[lab]; else state.damage[lab] = true;
+        }
         renderAll();
       });
     }
