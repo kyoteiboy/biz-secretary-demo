@@ -311,6 +311,8 @@
   .last-order .btn-primary{min-height:50px;font-size:14px;}
   .last-order .btn-del{min-height:38px;margin-top:6px;font-size:11.5px;background:#FFF3EE;box-shadow:none;}
   .last-order .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  /* V1.4.1: 복원 버튼 라벨에 저장된 매장명 표시 — 매장명이 길어도 버튼이 깨지지 않게 줄바꿈 허용 */
+  #loadOnceOnlyBtn,#loadSupplyAllBtn,#loadAllOrderBtn{white-space:normal;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;}
   /* V1.3: 이번만 추가 주문(주력) / 소모품 전체 · 전체 구성(보조) / 전체 지우기(옵션) */
   .last-order .btn-sub{min-height:38px;margin-top:6px;font-size:11.5px;white-space:normal;line-height:1.35;}
   .last-order-mode-note{margin:5px 0 0;font-size:9px;font-weight:700;color:var(--steel);line-height:1.5;letter-spacing:-.05px;}
@@ -1310,8 +1312,8 @@
     L.push('');
     L.push('희망 배송 | ' + st.day);
     if (st.memo) {
-      var memo = st.memo.length > 60 ? (st.memo.slice(0, 60) + '…') : st.memo;
-      L.push('요청 | ' + memo);
+      /* V1.4.1: 간편 주문서에서도 고객이 입력한 요청 사항(최대 160자)을 자르지 않고 전체 그대로 포함 */
+      L.push('요청 | ' + st.memo);
     }
     L.push('');
     L.push('기존 정기계약 변경 없이 이번만 추가 주문합니다.');
@@ -2009,11 +2011,35 @@
     refreshResult();
     toast('지난 요청 메모를 불러왔어요. 이번 주문 내용에 맞는지 꼭 확인해 주세요.', 3200);
   }
+  /* V1.4.1: 복원 버튼 3개에 저장된 매장명 표시 (다지점 혼동 방지)
+     · ➕ {추가주문 매장명} 추가 주문 불러오기 — last_once 매장명, 없으면 base 매장명, 둘 다 없으면 기존 라벨
+     · 🧴 {정기 매장명} 소모품 불러오기 · 📦 {정기 매장명} 전체 구성 불러오기 — base 매장명, 없으면 기존 라벨
+     · 매장명이 길면 12자까지만 표시하고 말줄임(…) — 버튼 CSS 줄바꿈 허용과 함께 적용 */
+  var BTN_ONCE_DEFAULT = '➕ 이번만 추가 주문';
+  var BTN_SUPPLY_DEFAULT = '🧴 소모품 전체 불러오기';
+  var BTN_ALL_DEFAULT = '📦 전체 구성 불러오기';
+  function savedStoreName(o){
+    return (o && o.store && typeof o.store === 'object') ? cleanLine(o.store.name, 30) : '';
+  }
+  function shortStoreName(name){
+    var n = cleanLine(name, 30);
+    return n.length > 12 ? (n.slice(0, 12) + '…') : n;
+  }
+  function updateRestoreBtnLabels(){
+    var btnOnce = $('loadOnceOnlyBtn'), btnSupplyAll = $('loadSupplyAllBtn'), btnAll = $('loadAllOrderBtn');
+    var base = readBasePlan(), once = readLastOnce();
+    var baseName = shortStoreName(savedStoreName(base));
+    var onceName = shortStoreName(savedStoreName(once)) || baseName;
+    if (btnOnce) btnOnce.textContent = onceName ? ('➕ ' + onceName + ' 추가 주문 불러오기') : BTN_ONCE_DEFAULT;
+    if (btnSupplyAll) btnSupplyAll.textContent = baseName ? ('🧴 ' + baseName + ' 소모품 불러오기') : BTN_SUPPLY_DEFAULT;
+    if (btnAll) btnAll.textContent = baseName ? ('📦 ' + baseName + ' 전체 구성 불러오기') : BTN_ALL_DEFAULT;
+  }
   function updateLastOrderBox(){
     var info = $('lastOrderInfo'), tag = $('lastOrderTag');
     var btnOnce = $('loadOnceOnlyBtn'), btnSupplyAll = $('loadSupplyAllBtn'), btnAll = $('loadAllOrderBtn'), btnDel = $('deleteLastOrderBtn');
     var honest = $('lastOrderHonest'), diff = $('lastOrderDiff');
     if (!info || !tag) return;
+    updateRestoreBtnLabels();
     updateSavedMemoBtn();
     updateClearAllBtn();
     var o = readLatestOrder();
