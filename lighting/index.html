@@ -283,6 +283,18 @@
   .qty-val{min-width:40px;text-align:center;font-size:16px;font-weight:800;color:#FBF6EA;font-variant-numeric:tabular-nums;}
   .item-line{font-size:14px;font-weight:800;color:var(--gold-2);letter-spacing:-.2px;font-variant-numeric:tabular-nums;text-align:right;}
   .item-line.zero{color:#6C685F;font-weight:700;}
+  .item-idx .item-sku{color:var(--gold-2);letter-spacing:.02em;font-weight:700;}
+  .item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;}
+  .meta-chip{display:inline-flex;align-items:baseline;gap:4px;padding:4px 7px;border-radius:8px;background:#101014;border:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:-.05px;line-height:1.3;}
+  .meta-chip b{font-size:10.5px;font-weight:800;color:#E6E0D0;letter-spacing:-.05px;}
+  .meta-chip.meta-spec{flex:1 1 100%;}
+  .meta-chip.meta-spec b{font-weight:700;color:#D4CEBE;}
+  .stock-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.05px;border:1px solid;white-space:nowrap;margin-left:auto;}
+  .stock-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;}
+  .stock-badge.stock-in{color:#8FC7A4;border-color:rgba(143,199,164,.4);background:rgba(143,199,164,.1);}
+  .stock-badge.stock-make{color:#F1DDB0;border-color:rgba(216,182,117,.45);background:rgba(216,182,117,.12);}
+  .stock-badge.stock-out{color:#E0866B;border-color:rgba(224,134,107,.45);background:rgba(224,134,107,.1);}
+  .tier-note{margin:8px 0 0;padding-top:8px;border-top:1px dashed rgba(216,182,117,.22);font-size:10.5px;color:#C9B990;line-height:1.5;letter-spacing:-.05px;}
 
   /* ===== Labor conditions ===== */
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
@@ -591,6 +603,20 @@
   .adm-mini.danger{color:#F0B39E;border-color:rgba(224,134,107,.45);background:rgba(224,134,107,.1);}
   #adminSaveBtn{margin-top:16px;}
   #adminResetBtn{margin-top:8px;}
+  .adm-item-card{padding:9px 0 10px;border-top:1px solid rgba(255,255,255,.06);}
+  .adm-item-card:first-child{border-top:0;padding-top:2px;}
+  .adm-item-title{font-size:11.5px;font-weight:800;color:#E7E0D0;letter-spacing:-.05px;margin-bottom:5px;}
+  .adm-item-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;}
+  .adm-item-grid.cols3{grid-template-columns:1fr 1fr 1fr;}
+  .adm-item-field{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .adm-item-field span{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:-.05px;}
+  .adm-item-field input,.adm-item-field select{width:100%;min-width:0;min-height:34px;padding:6px 7px;font-size:11.5px;border-radius:9px;border:1.5px solid var(--line-strong);background:#0D0D11;color:var(--ink);outline:none;}
+  .adm-item-field input.cfgItemPrice,.adm-item-field input.cfgItemInstall,.adm-item-field input.cfgItemWatt,.adm-item-field input.cfgItemLumen{text-align:right;font-variant-numeric:tabular-nums;}
+  .adm-item-field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23D8B675' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:9px 6px;padding-right:22px;}
+  .adm-item-field input:focus,.adm-item-field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,182,117,.13);}
+  .adm-item-field input.invalid{border-color:#D08762;box-shadow:0 0 0 3px rgba(208,135,98,.16);}
+  .disc-warn{margin-top:9px;padding:10px 11px;border-radius:12px;background:rgba(224,134,107,.12);border:1.5px solid rgba(224,134,107,.55);color:#FFD9C9;font-size:11px;font-weight:700;line-height:1.55;letter-spacing:-.1px;}
+  .disc-warn-line + .disc-warn-line{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(224,134,107,.35);}
 </style>
 </head>
 <body>
@@ -626,8 +652,8 @@
       </div>
 
       <div class="admin-group">
-        <h3>2. 품목별 자재 단가 · 시공 단가 <span class="g-note-inline">(원 · 예시 단가)</span></h3>
-        <p class="g-note">품목 이름은 고정이고 단가만 바꿀 수 있어요. 저장하면 품목 카드·결과·복사·인쇄·#print=에 모두 바로 반영됩니다.</p>
+        <h3>2. 품목별 단가 · 품번 · 규격 · 재고 <span class="g-note-inline">(원 · 예시 단가)</span></h3>
+        <p class="g-note">품목 이름은 고정이고 단가·품번·소비전력·규격·광속·재고 상태를 바꿀 수 있어요. 저장하면 품목 카드·결과·복사·인쇄·#print=에 모두 바로 반영됩니다. (품번·규격·재고는 시연용 예시 표기)</p>
         <div id="adminItemRows"></div>
       </div>
 
@@ -636,6 +662,9 @@
         <div class="rate-row"><span class="rate-name">10 ~ 29개 수량 할인</span><div class="unit-input"><input type="number" id="cfgDisc1" min="0" max="50" step="0.5" inputmode="decimal" aria-label="10~29개 할인율 (%)"><span>%</span></div></div>
         <div class="rate-row"><span class="rate-name">30 ~ 99개 수량 할인</span><div class="unit-input"><input type="number" id="cfgDisc2" min="0" max="50" step="0.5" inputmode="decimal" aria-label="30~99개 할인율 (%)"><span>%</span></div></div>
         <div class="rate-row"><span class="rate-name">100개 이상 수량 할인</span><div class="unit-input"><input type="number" id="cfgDisc3" min="0" max="50" step="0.5" inputmode="decimal" aria-label="100개 이상 할인율 (%)"><span>%</span></div></div>
+        <p class="g-note" style="margin-top:2px;">※ 수량 할인은 일반 공개용 예시 기준이며 실제 거래처별 전용 단가는 별도 협의입니다.</p>
+        <div class="disc-warn" id="discWarnBanner" role="alert" hidden></div>
+        <p class="g-note" id="discWarnNote">※ 구간 경계(9→10개 · 29→30개 · 99→100개)에서 뒤 구간 자재비 총액이 앞 구간 총액보다 낮아지면 저장 전에 바로 경고합니다. 기준 품목: 매입 다운라이트(첫 품목) 단가.</p>
         <div class="rate-row"><span class="rate-name">복층 · 고천고 시공 가산</span><div class="unit-input"><input type="number" id="cfgCeilingPct" min="0" max="200" step="1" inputmode="decimal" aria-label="복층·고천고 가산율 (%)"><span>%</span></div></div>
         <div class="fee-grid">
           <div class="field"><label class="field-label" for="cfgFeeSeongnam">출장비 · 성남 (원)</label><input type="number" id="cfgFeeSeongnam" min="0" max="1000000" step="1000" inputmode="numeric"></div>
@@ -795,6 +824,7 @@
       <div class="tier-row" id="tier1"><b>10 ~ 29개</b><span><em id="tierPct1">5%</em> 할인</span></div>
       <div class="tier-row" id="tier2"><b>30 ~ 99개</b><span><em id="tierPct2">10%</em> 할인</span></div>
       <div class="tier-row" id="tier3"><b>100개 이상</b><span><em id="tierPct3">15%</em> 할인</span></div>
+      <p class="tier-note" id="tierNote">※ 수량 할인은 일반 공개용 예시 기준이며 실제 거래처별 전용 단가는 별도 협의입니다.</p>
     </div>
   </section>
 
@@ -824,7 +854,7 @@
         <button type="button" class="tool-btn ghost" id="resetCalcBtn">전체 초기화</button>
       </div>
       <div class="item-list" id="itemList"></div>
-      <p class="mini" style="margin:9px 4px 0;">※ 표시된 단가는 시연용 예시이며 실제 브랜드·사양·수량·현장 조건에 따라 달라집니다.</p>
+      <p class="mini" style="margin:9px 4px 0;">※ 표시된 단가·품번·소비전력·규격·광속·재고 상태는 시연용 예시 표기이며 실제 브랜드·사양·수량·현장 조건에 따라 달라집니다.</p>
     </div>
   </section>
 
@@ -914,7 +944,7 @@
     <div class="section-head">
       <span class="eyebrow">Step 05 · 납품·시공 문의</span>
       <h2>대량 납품 · 시공 문의 신청</h2>
-      <p>업체명과 연락처, 납기·시공 희망일을 남기면 문의 카드가 만들어져요. (실제 전송 없는 시연용 데모)</p>
+      <p>업체명과 연락처, 납기·시공 희망일을 남기면 문의 카드가 만들어져요. 실제 담당자 자동 전송 전의 기기 내 체험 기능이며, 사진·도면은 파일명만 표시됩니다. 문자(SMS)·메일 버튼은 보내기 앱에 내용만 미리 채웁니다(자동 발신 없음).</p>
     </div>
 
     <div class="card" id="inqFormCard">
@@ -942,7 +972,7 @@
         <span class="field-label">도면 · 현장 사진 첨부 <em>선택</em></span>
         <div class="file-box">
           <input type="file" id="inqFiles" accept="image/*,.pdf" multiple aria-label="도면·현장 사진 선택 첨부">
-          <p class="file-note" id="inqFileNote">도면·현장 사진은 선택만 해 주세요. 시연 데모에서는 서버로 전송되지 않고 파일명만 문의 카드에 표시됩니다.</p>
+          <p class="file-note" id="inqFileNote">도면·현장 사진은 선택만 해 주세요. 실제 담당자 자동 전송 전의 기기 내 체험 기능이며, 사진·도면은 파일명만 표시됩니다. (서버 전송 없음)</p>
         </div>
       </div>
       <div class="field">
@@ -950,7 +980,7 @@
         <textarea id="inqMemo" rows="2" maxlength="160" placeholder="예) 매장 30평, 매입등 30개 포함 시공 견적 원해요"></textarea>
       </div>
       <button type="button" class="btn btn-gold btn-block" id="inqSubmitBtn" style="margin-top:12px;">📨 문의 카드 만들기</button>
-      <p class="fine">※ 실제 서버 전송은 없어요. 이 기기 브라우저(localStorage['biz_lighting_inquiries_v1'])에만 저장되는 체험용 데모이며, 실제 서비스에서는 담당자에게 바로 알림이 가요.</p>
+      <p class="fine">※ 실제 담당자 자동 전송 전의 기기 내 체험 기능이며, 사진·도면은 파일명만 표시됩니다. 입력 내용은 이 기기 브라우저(localStorage['biz_lighting_inquiries_v1'])에만 저장되고, 문자·메일 버튼은 보내기 앱에 내용만 채웁니다(자동 발신 없음).</p>
     </div>
     <div class="inq-list" id="inqList" aria-live="polite"></div>
   </section>
@@ -962,7 +992,8 @@
     <ul>
       <li><b>취급 품목:</b> 매입 다운라이트(3~4인치) · 간접등/T5 바 · 레일조명 세트 · LED 방등/거실등 · 라인조명/펜던트 · 실외·방수등/공장등 · 스위치·안정기·배선 부자재</li>
       <li><b>색온도 선택:</b> 주광색 6500K · 주백색 4000K · 전구색 3000K</li>
-      <li><b>도매·현장 대량 납품:</b> 전체 수량 10~29개 5% · 30~99개 10% · 100개 이상 15% 수량 할인 (시연용 예시 구간)</li>
+      <li><b>도매·현장 대량 납품:</b> 전체 수량 10~29개 5% · 30~99개 10% · 100개 이상 15% 수량 할인 (일반 공개용 예시 기준이며 실제 거래처별 전용 단가는 별도 협의)</li>
+      <li><b>품목 정보:</b> 품목 7종의 품번·소비전력·규격·광속·재고 상태는 시연용 예시 표기이며 견적서·복사·인쇄에 함께 표시됩니다.</li>
       <li><b>담당자:</b> 오창영 영업부장 · 대표전화 031-755-3817 · 휴대폰 010-2666-3817 · 팩스 031-755-3819</li>
       <li><b>이메일·주소:</b> yocy22@naver.com · 경기도 성남시 복정로 118번길 17, 102, 3호 (복정동) · <a href="https://pointled.modoo.at" target="_blank" rel="noopener">pointled.modoo.at</a></li>
       <li><b>안내:</b> 이 페이지의 조명 단가·시공비는 <b>시연용 예시</b>이며 실제 현장·수량 조건에 따라 달라집니다. (제작: 비즈비서)</li>
@@ -1079,14 +1110,22 @@
   TEMPS.forEach(function(t){ TEMP_MAP[t.id] = t; });
 
   var DEFAULT_ITEMS = [
-    { id: 'down',    name: '매입 다운라이트',          sub: '3~4인치 · 6~12W',              price: 18000, install: 12000 },
-    { id: 't5',      name: '간접등 / T5 바',           sub: '커버등 · 600~1200mm',          price: 15000, install: 9000 },
-    { id: 'rail',    name: '레일조명 세트',            sub: '2m 기준 · 레일 + 조명 3구',     price: 65000, install: 25000 },
-    { id: 'room',    name: 'LED 방등 / 거실등',        sub: '거실 · 방 · 주방 메인등',       price: 78000, install: 45000 },
-    { id: 'line',    name: '라인조명 / 펜던트',        sub: '포인트 라인 · 식탁 펜던트',     price: 55000, install: 35000 },
-    { id: 'outdoor', name: '실외·방수등 / 공장등',     sub: 'IP65 방수 · 고천장 공장등',     price: 42000, install: 38000 },
-    { id: 'parts',   name: '스위치·안정기·배선 부자재', sub: '스위치 · 컨버터 · 배선 자재',   price: 12000, install: 5000 }
+    { id: 'down',    name: '매입 다운라이트',          sub: '3~4인치 · 6~12W',              price: 18000, install: 12000,
+      sku: 'PL-DL-001', watt: '10W',       spec: 'Ø150mm · 외경 Ø170mm · 매입 깊이 65mm', lumen: '1,050lm', stock: '보유' },
+    { id: 't5',      name: '간접등 / T5 바',           sub: '커버등 · 600~1200mm',          price: 15000, install: 9000,
+      sku: 'PL-T5-002', watt: '18W',       spec: '600mm · T5 바 · 커버형',                lumen: '1,800lm', stock: '보유' },
+    { id: 'rail',    name: '레일조명 세트',            sub: '2m 기준 · 레일 + 조명 3구',     price: 65000, install: 25000,
+      sku: 'PL-RL-003', watt: '7W × 3구',  spec: '2m 레일 · 3구 헤드',                     lumen: '2,100lm', stock: '보유' },
+    { id: 'room',    name: 'LED 방등 / 거실등',        sub: '거실 · 방 · 주방 메인등',       price: 78000, install: 45000,
+      sku: 'PL-RM-004', watt: '50W',       spec: '600 × 600mm · 1등 실링',                lumen: '5,000lm', stock: '주문 제작' },
+    { id: 'line',    name: '라인조명 / 펜던트',        sub: '포인트 라인 · 식탁 펜던트',     price: 55000, install: 35000,
+      sku: 'PL-LN-005', watt: '24W',       spec: '1,000mm · 서스펜션 0.8m',               lumen: '2,400lm', stock: '주문 제작' },
+    { id: 'outdoor', name: '실외·방수등 / 공장등',     sub: 'IP65 방수 · 고천장 공장등',     price: 42000, install: 38000,
+      sku: 'PL-OD-006', watt: '80W',       spec: 'Ø300mm · IP65 방수등',                   lumen: '8,800lm', stock: '품절' },
+    { id: 'parts',   name: '스위치·안정기·배선 부자재', sub: '스위치 · 컨버터 · 배선 자재',   price: 12000, install: 5000,
+      sku: 'PL-PT-007', watt: '—',         spec: '스위치 · 컨버터 · 배선 세트',             lumen: '—',       stock: '보유' }
   ];
+  var STOCK_STATES = ['보유', '주문 제작', '품절'];
   var ITEM_MAP = {};
   DEFAULT_ITEMS.forEach(function(it){ ITEM_MAP[it.id] = it; });
 
@@ -1120,7 +1159,7 @@
   function cloneDefaults(){
     return {
       biz: JSON.parse(JSON.stringify(DEFAULT_BIZ)),
-      items: DEFAULT_ITEMS.map(function(it){ return { id: it.id, price: it.price, install: it.install }; }),
+      items: DEFAULT_ITEMS.map(function(it){ return { id: it.id, price: it.price, install: it.install, sku: it.sku, watt: it.watt, spec: it.spec, lumen: it.lumen, stock: it.stock }; }),
       discounts: [5, 10, 15],
       ceilingPct: 25,
       regionFees: REGIONS.map(function(r){ return r.fee; }),
@@ -1284,6 +1323,11 @@
         if (src) {
           out.items[idx].price = toIntIn(src.price, 0, 50000000, def.items[idx].price);
           out.items[idx].install = toIntIn(src.install, 0, 50000000, def.items[idx].install);
+          out.items[idx].sku = cleanLine(src.sku, 24) || def.items[idx].sku;
+          out.items[idx].watt = cleanLine(src.watt, 16) || def.items[idx].watt;
+          out.items[idx].spec = cleanLine(src.spec, 60) || def.items[idx].spec;
+          out.items[idx].lumen = cleanLine(src.lumen, 16) || def.items[idx].lumen;
+          out.items[idx].stock = STOCK_STATES.indexOf(src.stock) >= 0 ? src.stock : def.items[idx].stock;
         }
       });
     }
@@ -1320,12 +1364,14 @@
     DEFAULT_ITEMS.forEach(function(def){
       var st = state.items[def.id];
       if (!st || !st.q) return;
-      var ci = findCfgItem(def.id) || { price: def.price, install: def.install };
+      var ci = findCfgItem(def.id) || def;
       var line = ci.price * st.q;
       material += line;
       totalQty += st.q;
       lines.push({
         id: def.id, name: def.name, sub: def.sub,
+        sku: ci.sku || def.sku, watt: ci.watt || def.watt, spec: ci.spec || def.spec,
+        lumen: ci.lumen || def.lumen, stock: ci.stock || def.stock,
         qty: st.q, temp: st.temp, price: ci.price, install: ci.install,
         line: line, installLine: ci.install * st.q
       });
@@ -1352,6 +1398,17 @@
   }
 
   /* ================= 문구 만들기 ================= */
+  function itemMetaLabel(l, withDetail){
+    var spec = cleanLine(l.spec, 80);
+    var parts = [];
+    if (spec) parts.push(spec);
+    if (withDetail) {
+      if (l.watt) parts.push(l.watt);
+      if (l.lumen) parts.push(l.lumen);
+    }
+    parts.push(tempLabel(l.temp));
+    return '[' + (l.sku || '') + '] ' + l.name + ' (' + parts.join(' · ') + ')';
+  }
   function buildSummaryText(q){
     var b = currentConfig.biz;
     var L = [];
@@ -1364,7 +1421,7 @@
     L.push('');
     L.push('[선택 품목]');
     q.lines.forEach(function(l, i){
-      L.push((i + 1) + '. ' + l.name + ' · ' + tempLabel(l.temp) + ' · ' + fmt(l.qty) + '개 × ' + fmtWon(l.price) + ' = ' + fmtWon(l.line));
+      L.push((i + 1) + '. ' + itemMetaLabel(l) + ' · ' + fmt(l.qty) + '개 × ' + fmtWon(l.price) + ' = ' + fmtWon(l.line));
     });
     L.push('');
     L.push('· 예상 자재비: ' + fmtWon(q.material));
@@ -1459,9 +1516,15 @@
         t += '<button type="button" class="temp-chip" data-item="' + it.id + '" data-temp="' + tp.id + '" aria-pressed="false" aria-label="' + esc(it.name) + ' ' + tp.name + ' ' + tp.k + '">' + tp.name + '<small>' + tp.k + '</small></button>';
       });
       html += '<article class="item-card" data-item="' + it.id + '">' +
-        '<div class="item-top"><div><div class="item-idx">' + pad2(idx + 1) + '</div>' +
+        '<div class="item-top"><div><div class="item-idx">' + pad2(idx + 1) + ' · <span class="item-sku" id="sku_' + it.id + '">[' + esc(it.sku) + ']</span></div>' +
         '<h3 class="item-name">' + esc(it.name) + '</h3><div class="item-sub">' + esc(it.sub) + '</div></div>' +
         '<div class="item-price"><b id="unit_' + it.id + '">0원</b><small>/ 개 · 예시</small></div></div>' +
+        '<div class="item-meta">' +
+          '<span class="meta-chip meta-spec">규격 <b id="spec_' + it.id + '">' + esc(it.spec) + '</b></span>' +
+          '<span class="meta-chip">소비전력 <b id="watt_' + it.id + '">' + esc(it.watt) + '</b></span>' +
+          '<span class="meta-chip">광속 <b id="lumen_' + it.id + '">' + esc(it.lumen) + '</b></span>' +
+          '<span class="stock-badge stock-in" id="stock_' + it.id + '" data-stock="' + esc(it.stock) + '">' + esc(it.stock) + '</span>' +
+        '</div>' +
         '<div class="temp-row"><span class="mini-label">색온도</span>' + t + '</div>' +
         '<div class="qty-row"><div class="stepper">' +
           '<button type="button" class="step-btn qty-minus" data-item="' + it.id + '" aria-label="' + esc(it.name) + ' 수량 줄이기">−</button>' +
@@ -1477,8 +1540,17 @@
   function renderItems(){
     DEFAULT_ITEMS.forEach(function(it){
       var st = state.items[it.id];
-      var ci = findCfgItem(it.id) || { price: it.price, install: it.install };
+      var ci = findCfgItem(it.id) || it;
       $('unit_' + it.id).textContent = fmtWon(ci.price);
+      $('sku_' + it.id).textContent = '[' + (ci.sku || it.sku) + ']';
+      $('spec_' + it.id).textContent = ci.spec || it.spec;
+      $('watt_' + it.id).textContent = ci.watt || it.watt;
+      $('lumen_' + it.id).textContent = ci.lumen || it.lumen;
+      var stk = STOCK_STATES.indexOf(ci.stock) >= 0 ? ci.stock : it.stock;
+      var sb = $('stock_' + it.id);
+      sb.textContent = stk;
+      sb.setAttribute('data-stock', stk);
+      sb.className = 'stock-badge ' + (stk === '품절' ? 'stock-out' : (stk === '주문 제작' ? 'stock-make' : 'stock-in'));
       $('qty_' + it.id).textContent = String(st.q);
       var lineEl = $('line_' + it.id);
       lineEl.textContent = fmtWon(ci.price * st.q);
@@ -1562,7 +1634,12 @@
 
     var ih = '';
     q.lines.forEach(function(l){
-      ih += '<div class="q-item"><div class="q-item-tx"><b>' + esc(l.name) + '</b><span>' + esc(tempLabel(l.temp)) + ' · ' + fmt(l.qty) + '개 × ' + fmtWon(l.price) + '</span></div><em>' + fmtWon(l.line) + '</em></div>';
+      var meta = [];
+      if (l.spec) meta.push(l.spec);
+      if (l.watt) meta.push(l.watt);
+      if (l.lumen) meta.push(l.lumen);
+      meta.push(tempLabel(l.temp));
+      ih += '<div class="q-item"><div class="q-item-tx"><b>' + esc('[' + l.sku + '] ' + l.name) + '</b><span>' + esc(meta.join(' · ')) + ' · ' + fmt(l.qty) + '개 × ' + fmtWon(l.price) + '</span></div><em>' + fmtWon(l.line) + '</em></div>';
     });
     $('quoteItems').innerHTML = ih;
 
@@ -1618,11 +1695,12 @@
       row('천고 / 층고', ceilingName(state.ceiling) + (state.ceiling === 'high' ? ' (' + trimNum(c.ceilingPct) + '% 가산)' : ' · 2.8m 이하')) +
       row('출장 지역', regionName(state.region) + (state.install ? ' (출장비 ' + fmtWon(q.regionFee) + ')' : ''));
 
-    var itemRows = '<table class="ps-table ps-items"><thead><tr><th>품목</th><th>색온도</th><th class="ps-c">수량</th><th class="ps-r">단가</th><th class="ps-r">금액</th></tr></thead><tbody>';
+    var itemRows = '<table class="ps-table ps-items"><thead><tr><th>품목 (품번 · 규격 · 색온도)</th><th class="ps-c">수량</th><th class="ps-r">단가</th><th class="ps-r">금액</th></tr></thead><tbody>';
     q.lines.forEach(function(l){
-      itemRows += '<tr><td>' + esc(l.name) + '</td><td>' + esc(tempLabel(l.temp)) + '</td><td class="ps-c">' + fmt(l.qty) + '개</td><td class="ps-r">' + esc(fmtWon(l.price)) + '</td><td class="ps-r">' + esc(fmtWon(l.line)) + '</td></tr>';
+      itemRows += '<tr><td>' + esc(itemMetaLabel(l, true)) + '</td><td class="ps-c">' + fmt(l.qty) + '개</td><td class="ps-r">' + esc(fmtWon(l.price)) + '</td><td class="ps-r">' + esc(fmtWon(l.line)) + '</td></tr>';
     });
     itemRows += '</tbody></table>';
+    var itemNote = '<p class="ps-foot">※ 품번·소비전력·규격·광속·재고 상태는 시연용 예시 표기입니다.</p>';
 
     var costRows = money('예상 자재비', fmtWon(q.material)) +
       money(q.discount > 0 ? ('수량 할인 (도매 ' + trimNum(q.discountPct) + '% · ' + fmt(q.totalQty) + '개)') : '수량 할인', q.discount > 0 ? ('−' + fmtWon(q.discount)) : '0원') +
@@ -1653,7 +1731,7 @@
       '<div class="ps-date">' + date + '<small>견적번호 ' + esc(quoteNo()) + '</small></div></div>' +
       '<h1 class="ps-title">LED 조명 예상 견적서</h1>' +
       '<h2 class="ps-sub">1. 견적 조건</h2><table class="ps-table"><tbody>' + condRows + '</tbody></table>' +
-      '<h2 class="ps-sub">2. 선택 품목</h2>' + itemRows +
+      '<h2 class="ps-sub">2. 선택 품목</h2>' + itemRows + itemNote +
       '<h2 class="ps-sub">3. 비용 내역 (예상)</h2><table class="ps-table"><tbody>' + costRows + '</tbody></table>' +
       '<h2 class="ps-sub">4. 납품 · 시공 문의</h2><table class="ps-table"><tbody>' + inqRows + '</tbody></table>' +
       '<div class="ps-notice">※ ' + esc(REQUIRED_SAFETY) + '<br>· 포함: ' + esc(c.texts.includeText) + '<br>· 별도: ' + esc(c.texts.excludeText) + '</div>' +
@@ -1826,9 +1904,9 @@
     var n = $('inqFileNote');
     if (!n) return;
     if (!state.files.length) {
-      n.textContent = '도면·현장 사진은 선택만 해 주세요. 시연 데모에서는 서버로 전송되지 않고 파일명만 문의 카드에 표시됩니다.';
+      n.textContent = '도면·현장 사진은 선택만 해 주세요. 실제 담당자 자동 전송 전의 기기 내 체험 기능이며, 사진·도면은 파일명만 표시됩니다. (서버 전송 없음)';
     } else {
-      n.textContent = '선택한 파일: ' + state.files.join(', ') + ' (서버 전송 없음 · 파일명만 문의 카드에 표시)';
+      n.textContent = '선택한 파일: ' + state.files.join(', ') + ' (서버 전송 없음 · 실제 담당자 자동 전송 전의 기기 내 체험 기능이며, 사진·도면은 파일명만 표시됩니다)';
     }
   }
   function loadInquiries(){
@@ -1842,6 +1920,20 @@
     try { localStorage.setItem(INQ_KEY, JSON.stringify(arr.slice(0, 20))); return true; }
     catch (e) { return false; }
   }
+  function inqItemsText(inq){
+    var out = [];
+    if (Array.isArray(inq.items)) {
+      inq.items.forEach(function(it, i){
+        var parts = [];
+        if (it.spec) parts.push(it.spec);
+        if (it.watt) parts.push(it.watt);
+        if (it.lumen) parts.push(it.lumen);
+        parts.push(tempLabel(it.temp));
+        out.push((i + 1) + '. [' + it.sku + '] ' + it.name + ' (' + parts.join(' · ') + ') × ' + fmt(it.qty) + '개');
+      });
+    }
+    return out;
+  }
   function buildInquiryText(inq){
     var b = currentConfig.biz;
     var L = [];
@@ -1854,29 +1946,54 @@
     L.push('· 첨부 파일명: ' + (inq.files.length ? inq.files.join(', ') + ' (파일 전송 없음)' : '없음'));
     L.push('· 요청 메모: ' + (inq.memo || '없음'));
     L.push('· 예상 견적: ' + (inq.total > 0 ? ('최종 ' + fmtWon(inq.total) + ' (품목 ' + inq.count + '종 · ' + fmt(inq.qty) + '개 · 부가세 포함 예상)') : '아직 선택 전'));
+    var its = inqItemsText(inq);
+    if (its.length) {
+      L.push('· 선택 품목:');
+      its.forEach(function(line){ L.push('  ' + line); });
+    }
     L.push('· 접수: ' + inq.at + ' (이 기기 브라우저에만 저장)');
     L.push('');
     L.push('문의: ' + b.email + ' · ' + b.mobile + ' · ' + LIVE_URL);
     return L.join('\n');
   }
+  function buildSmsText(inq){
+    var b = currentConfig.biz;
+    var L = [];
+    L.push('[' + b.name + '] 대량 납품·시공 문의');
+    L.push('· ' + inq.name + ' · ' + inq.phone);
+    L.push('· ' + inq.tradeName + ' · ' + inq.space + ' · 희망일 ' + (inq.date || '미정'));
+    if (inq.total > 0) L.push('· 예상 견적: 최종 ' + fmtWon(inq.total) + ' (품목 ' + inq.count + '종 · ' + fmt(inq.qty) + '개 · 부가세 포함 예상)');
+    if (Array.isArray(inq.items) && inq.items.length) {
+      L.push('· 선택 품목:');
+      inq.items.forEach(function(it, i){
+        L.push((i + 1) + '. [' + it.sku + '] ' + it.name + ' · ' + tempLabel(it.temp) + ' × ' + fmt(it.qty) + '개');
+      });
+    }
+    if (inq.memo && inq.memo !== '없음') L.push('· 메모: ' + inq.memo);
+    if (inq.files && inq.files.length) L.push('· 첨부 파일명: ' + inq.files.join(', '));
+    return L.join('\n');
+  }
   function inqCardHtml(inq, withDelete){
     var b = currentConfig.biz;
     var mailHref = 'mailto:' + b.email + '?subject=' + encodeURIComponent('[' + b.name + '] 대량 납품·시공 문의 - ' + inq.name) + '&body=' + encodeURIComponent(inq.text);
-    var smsHref = 'sms:' + digits(b.mobile) + '?body=' + encodeURIComponent(inq.text);
+    var smsBody = inq.sms || inq.text;
+    var smsHref = 'sms:' + digits(b.mobile) + '?body=' + encodeURIComponent(smsBody);
+    var its = inqItemsText(inq);
     var rows = '<div><span>거래 유형</span><b>' + esc(inq.tradeName) + ' · ' + esc(inq.space) + '</b></div>' +
       '<div><span>희망일</span><b>' + esc(inq.date || '미정') + '</b></div>' +
       '<div><span>첨부 파일</span><b>' + esc(inq.files.length ? inq.files.join(', ') : '없음') + '</b></div>' +
       '<div><span>요청 메모</span><b>' + esc(inq.memo || '없음') + '</b></div>' +
+      (its.length ? '<div><span>선택 품목</span><b>' + esc(its.join(' / ')) + '</b></div>' : '') +
       '<div><span>예상 견적</span><b>' + (inq.total > 0 ? ('최종 ' + esc(fmtWon(inq.total)) + ' (품목 ' + esc(inq.count) + '종 · ' + esc(fmt(inq.qty)) + '개)') : '아직 선택 전') + '</b></div>';
-    return '<div class="inq-head"><span class="inq-badge">✓ 접수 완료 · 이 기기 저장</span><span class="inq-at">' + esc(inq.at) + '</span></div>' +
+    return '<div class="inq-head"><span class="inq-badge">✓ 문의 카드 생성 · 이 기기 저장 (전송 전)</span><span class="inq-at">' + esc(inq.at) + '</span></div>' +
       '<b class="inq-name">' + esc(inq.name) + '<span>' + esc(inq.phone) + '</span></b>' +
       '<div class="inq-rows">' + rows + '</div>' +
       (withDelete
         ? '<div class="inq-actions"><button type="button" class="btn btn-dark adm-inq-del" data-inq-del="' + esc(inq.id) + '">삭제</button></div>'
         : '<div class="inq-actions">' +
-            '<button type="button" class="btn btn-gold inq-copy" data-inq-copy="' + esc(inq.id) + '">📋 문의 내용 복사</button>' +
+            '<a class="btn btn-gold inq-sms-btn" href="' + esc(smsHref) + '">💬 문자(SMS)로 견적·문의 보내기</a>' +
+            '<button type="button" class="btn btn-dark inq-copy" data-inq-copy="' + esc(inq.id) + '">📋 문의 내용 복사</button>' +
             '<a class="btn btn-dark" href="' + esc(mailHref) + '">✉️ 메일로 보내기</a>' +
-            '<a class="btn btn-dark" href="' + esc(smsHref) + '">💬 문자로 보내기</a>' +
           '</div>');
   }
   function renderInquiries(){
@@ -1940,9 +2057,13 @@
       total: q.incomplete ? 0 : q.grand,
       supply: q.incomplete ? 0 : q.supply,
       count: q.incomplete ? 0 : q.count,
-      qty: q.incomplete ? 0 : q.totalQty
+      qty: q.incomplete ? 0 : q.totalQty,
+      items: q.incomplete ? [] : q.lines.map(function(l){
+        return { sku: l.sku, name: l.name, spec: l.spec, watt: l.watt, lumen: l.lumen, temp: l.temp, qty: l.qty };
+      })
     };
     inq.text = buildInquiryText(inq);
+    inq.sms = buildSmsText(inq);
     var arr = loadInquiries();
     arr.unshift(inq);
     var ok = saveInquiries(arr);
@@ -1979,15 +2100,27 @@
     return cleanText(el.value, max);
   }
   function buildAdminItemRows(){
-    var head = '<div class="adm-item-head"><span>품목</span><span>자재 단가 (원)</span><span>시공 단가 (원)</span></div>';
-    var rows = '';
-    DEFAULT_ITEMS.forEach(function(it){
-      rows += '<div class="adm-item-row"><span class="adm-item-name">' + esc(it.name) + '</span>' +
-        '<input type="number" class="cfgItemPrice" data-item="' + it.id + '" min="0" max="50000000" step="100" inputmode="numeric" aria-label="' + esc(it.name) + ' 자재 단가 (원)">' +
-        '<input type="number" class="cfgItemInstall" data-item="' + it.id + '" min="0" max="50000000" step="100" inputmode="numeric" aria-label="' + esc(it.name) + ' 시공 단가 (원)">' +
-        '</div>';
+    var html = '';
+    DEFAULT_ITEMS.forEach(function(it, idx){
+      var opt = STOCK_STATES.map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+      html += '<div class="adm-item-card" data-item="' + it.id + '">' +
+        '<div class="adm-item-title">' + pad2(idx + 1) + ' · ' + esc(it.name) + '</div>' +
+        '<div class="adm-item-grid">' +
+          '<label class="adm-item-field"><span>자재 단가 (원)</span><input type="number" class="cfgItemPrice" data-item="' + it.id + '" min="0" max="50000000" step="100" inputmode="numeric" aria-label="' + esc(it.name) + ' 자재 단가 (원)"></label>' +
+          '<label class="adm-item-field"><span>시공 단가 (원)</span><input type="number" class="cfgItemInstall" data-item="' + it.id + '" min="0" max="50000000" step="100" inputmode="numeric" aria-label="' + esc(it.name) + ' 시공 단가 (원)"></label>' +
+        '</div>' +
+        '<div class="adm-item-grid cols3">' +
+          '<label class="adm-item-field"><span>품번</span><input type="text" class="cfgItemSku" data-item="' + it.id + '" maxlength="24" aria-label="' + esc(it.name) + ' 품번"></label>' +
+          '<label class="adm-item-field"><span>소비전력</span><input type="text" class="cfgItemWatt" data-item="' + it.id + '" maxlength="16" aria-label="' + esc(it.name) + ' 소비전력"></label>' +
+          '<label class="adm-item-field"><span>광속</span><input type="text" class="cfgItemLumen" data-item="' + it.id + '" maxlength="16" aria-label="' + esc(it.name) + ' 광속"></label>' +
+        '</div>' +
+        '<div class="adm-item-grid">' +
+          '<label class="adm-item-field"><span>규격 (타공/외경 등)</span><input type="text" class="cfgItemSpec" data-item="' + it.id + '" maxlength="60" aria-label="' + esc(it.name) + ' 규격"></label>' +
+          '<label class="adm-item-field"><span>재고 상태</span><select class="cfgItemStock" data-item="' + it.id + '" aria-label="' + esc(it.name) + ' 재고 상태">' + opt + '</select></label>' +
+        '</div>' +
+      '</div>';
     });
-    $('adminItemRows').innerHTML = head + rows;
+    $('adminItemRows').innerHTML = html;
   }
   function fillAdminForm(cfg){
     var b = cfg.biz, t = cfg.texts;
@@ -2002,16 +2135,17 @@
     $('cfgEmail').value = b.email;
     $('cfgAddress').value = b.address;
     $('cfgLink').value = b.link;
-    var priceInputs = document.querySelectorAll('.cfgItemPrice');
-    for (var i = 0; i < priceInputs.length; i++) {
-      var ci = findCfgItemIn(cfg, priceInputs[i].getAttribute('data-item'));
-      priceInputs[i].value = ci ? ci.price : 0;
-    }
-    var instInputs = document.querySelectorAll('.cfgItemInstall');
-    for (var j = 0; j < instInputs.length; j++) {
-      var cj = findCfgItemIn(cfg, instInputs[j].getAttribute('data-item'));
-      instInputs[j].value = cj ? cj.install : 0;
-    }
+    DEFAULT_ITEMS.forEach(function(it){
+      var ci = findCfgItemIn(cfg, it.id) || it;
+      var q = function(cls){ return document.querySelector('.' + cls + '[data-item="' + it.id + '"]'); };
+      var pe = q('cfgItemPrice'); if (pe) pe.value = ci.price;
+      var ie = q('cfgItemInstall'); if (ie) ie.value = ci.install;
+      var se = q('cfgItemSku'); if (se) se.value = ci.sku || it.sku;
+      var we = q('cfgItemWatt'); if (we) we.value = ci.watt || it.watt;
+      var le = q('cfgItemLumen'); if (le) le.value = ci.lumen || it.lumen;
+      var spe = q('cfgItemSpec'); if (spe) spe.value = ci.spec || it.spec;
+      var ste = q('cfgItemStock'); if (ste) ste.value = STOCK_STATES.indexOf(ci.stock) >= 0 ? ci.stock : it.stock;
+    });
     $('cfgDisc1').value = cfg.discounts[0];
     $('cfgDisc2').value = cfg.discounts[1];
     $('cfgDisc3').value = cfg.discounts[2];
@@ -2053,11 +2187,24 @@
 
     for (var i = 0; i < cfg.items.length; i++) {
       var it = cfg.items[i];
+      var nm = itemNameOf(it.id);
       var pe = document.querySelector('.cfgItemPrice[data-item="' + it.id + '"]');
       var ie = document.querySelector('.cfgItemInstall[data-item="' + it.id + '"]');
-      var pv = readNumField(pe, itemNameOf(it.id) + ' 자재 단가', 0, 50000000, true); if (pv === null) return null;
-      var iv = readNumField(ie, itemNameOf(it.id) + ' 시공 단가', 0, 50000000, true); if (iv === null) return null;
+      var pv = readNumField(pe, nm + ' 자재 단가', 0, 50000000, true); if (pv === null) return null;
+      var iv = readNumField(ie, nm + ' 시공 단가', 0, 50000000, true); if (iv === null) return null;
       it.price = pv; it.install = iv;
+      var skEl = document.querySelector('.cfgItemSku[data-item="' + it.id + '"]');
+      var spEl = document.querySelector('.cfgItemSpec[data-item="' + it.id + '"]');
+      var wtEl = document.querySelector('.cfgItemWatt[data-item="' + it.id + '"]');
+      var lmEl = document.querySelector('.cfgItemLumen[data-item="' + it.id + '"]');
+      var stEl = document.querySelector('.cfgItemStock[data-item="' + it.id + '"]');
+      var skv = readTextField(skEl, nm + ' 품번', 24, true); if (skv === null) return null;
+      var spv = readTextField(spEl, nm + ' 규격', 60, true); if (spv === null) return null;
+      var wtv = readTextField(wtEl, nm + ' 소비전력', 16, false); if (wtv === null) return null;
+      var lmv = readTextField(lmEl, nm + ' 광속', 16, false); if (lmv === null) return null;
+      it.sku = skv; it.spec = spv;
+      it.watt = wtv || '—'; it.lumen = lmv || '—';
+      it.stock = (stEl && STOCK_STATES.indexOf(stEl.value) >= 0) ? stEl.value : '보유';
     }
     var d1 = readNumField($('cfgDisc1'), '10~29개 할인율', 0, 50, false); if (d1 === null) return null;
     var d2 = readNumField($('cfgDisc2'), '30~99개 할인율', 0, 50, false); if (d2 === null) return null;
@@ -2082,12 +2229,72 @@
   function regionsNameAt(i){ return REGIONS[i] ? REGIONS[i].name : ''; }
   function itemNameOf(id){ return ITEM_MAP[id] ? ITEM_MAP[id].name : id; }
 
+  /* ---- 수량 할인 구간 역전 경고 (관리 모드 전용) ---- */
+  function tierPctForQty(qty, discounts){
+    var idx = tierIndex(qty);
+    return idx ? (Number(discounts[idx - 1]) || 0) : 0;
+  }
+  function computeDiscountWarnings(discounts, basePrice){
+    var price = Number(basePrice) || 0;
+    var out = [];
+    DISCOUNT_THRESHOLDS.forEach(function(th){
+      var beforeQty = th - 1, afterQty = th;
+      var matBefore = price * beforeQty;
+      var matAfter = price * afterQty;
+      var totalBefore = matBefore - Math.round(matBefore * tierPctForQty(beforeQty, discounts) / 100);
+      var totalAfter = matAfter - Math.round(matAfter * tierPctForQty(afterQty, discounts) / 100);
+      var diff = totalAfter - totalBefore;
+      if (diff < 0) {
+        out.push({
+          before: beforeQty, after: afterQty, diff: diff,
+          text: '⚠️ 현재 할인율에서는 ' + afterQty + '개 주문 금액이 ' + beforeQty + '개 주문 금액보다 낮습니다(예시 차액 ' + fmt(diff) + '원). 할인 정책을 확인해 주세요.'
+        });
+      }
+    });
+    return out;
+  }
+  function adminWarnInputs(){
+    function num(id, fb){
+      var el = $(id);
+      var raw = el ? String(el.value).trim() : '';
+      var v = Number(raw);
+      return (raw !== '' && isFinite(v)) ? v : fb;
+    }
+    var discounts = [
+      num('cfgDisc1', currentConfig.discounts[0]),
+      num('cfgDisc2', currentConfig.discounts[1]),
+      num('cfgDisc3', currentConfig.discounts[2])
+    ];
+    var baseEl = document.querySelector('.cfgItemPrice[data-item="' + DEFAULT_ITEMS[0].id + '"]');
+    var baseRaw = baseEl ? String(baseEl.value).trim() : '';
+    var basePrice = (baseRaw !== '' && isFinite(Number(baseRaw))) ? Number(baseRaw) : currentConfig.items[0].price;
+    return { discounts: discounts, basePrice: basePrice };
+  }
+  function updateDiscountWarnings(){
+    var banner = $('discWarnBanner');
+    if (!banner) return;
+    var inp = adminWarnInputs();
+    var list = computeDiscountWarnings(inp.discounts, inp.basePrice);
+    if (!list.length) {
+      banner.setAttribute('hidden', '');
+      banner.innerHTML = '';
+      banner.setAttribute('data-count', '0');
+      banner.setAttribute('data-diff', '');
+      return;
+    }
+    banner.removeAttribute('hidden');
+    banner.innerHTML = list.map(function(w){ return '<div class="disc-warn-line">' + esc(w.text) + '</div>'; }).join('');
+    banner.setAttribute('data-count', String(list.length));
+    banner.setAttribute('data-diff', list.map(function(w){ return String(w.diff); }).join(','));
+  }
+
   function enterAdminUI(){
     if (document.body.classList.contains('admin-mode')) return;
     document.body.classList.add('admin-mode');
     $('adminPanel').removeAttribute('hidden');
     buildAdminItemRows();
     fillAdminForm(currentConfig);
+    updateDiscountWarnings();
     try {
       var u = new URL(location.href);
       u.searchParams.delete('admin');
@@ -2101,6 +2308,7 @@
   function initAdmin(){
     if (isAdminMode()) enterAdminUI();
 
+    $('adminForm').addEventListener('input', function(){ updateDiscountWarnings(); });
     $('adminForm').addEventListener('submit', function(e){
       e.preventDefault();
       var c = readAdminForm();
@@ -2109,6 +2317,7 @@
       var saved = saveConfig(c);
       applyConfig();
       renderInquiries();
+      updateDiscountWarnings();
       toast(saved
         ? '저장했어요. 아래 미리보기에 바로 반영됐어요. (이 기기 브라우저에만 임시 저장)'
         : '이 브라우저에서는 저장이 막혀 있어 화면에만 반영했어요.', 3600);
@@ -2119,6 +2328,7 @@
       currentConfig = cloneDefaults();
       applyConfig();
       fillAdminForm(currentConfig);
+      updateDiscountWarnings();
       renderInquiries();
       toast('기본값으로 복구했어요.');
     });
