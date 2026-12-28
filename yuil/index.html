@@ -957,6 +957,9 @@
   var ZERO_NEXT_SUB = '기존 렌탈·정기 납품 계약은 그대로 유지됩니다.';
   /* V1.4.2: 문자 전송 vs 실제 접수 차이 안내 (문자 앱에서 전송해야 전달 · 담당자 확인 후 확정) */
   var SEND_CONFIRM_NOTICE = '문자 앱에서 전송 버튼을 눌러야 주문 요청이 전달됩니다. 담당자 확인 후 주문이 확정됩니다.';
+  /* V1.4.3: 문자(SMS) 주문 · 카카오톡 복사 전송 안내 분리 — 카톡 복사 안내에는 '문자 앱에서' 문구를 넣지 않음 */
+  var SMS_SEND_TOAST = '문자 앱에서 전송을 눌러주세요. 담당자 확인 후 주문이 확정됩니다.';
+  var KAKAO_COPY_TOAST = '주문 내용이 복사되었습니다. 카카오톡 대화창에 붙여넣고 전송해 주세요. 담당자 확인 후 주문이 확정됩니다.';
   var REQUIRED_SAFETY = '본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)';
   var MAX_RENT = 9, MAX_SUPPLY = 30;
   var PRICE_MAX = 1000000;
@@ -1595,6 +1598,7 @@
     renderRentals();
     renderSupplies();
     refreshResult();
+    updateSavedMemoBtn(); /* V1.4.3: 매장명·저장 기록 변경 시 지난 메모 버튼 갱신 */
   }
 
   /* ================= 인쇄용 견적서 ================= */
@@ -1981,12 +1985,19 @@
     SUPPLIES.forEach(function(s){ var st = supState(s.id); if (st.qty > 0) any = true; });
     return any;
   }
+  /* V1.4.3: 타 매장 요청사항 불러오기 차단 — 현재 입력된 매장명(#storeName)과 저장 기록의 매장명이 정확히 일치(trim 비교)하는 기록의 메모만 반환.
+     다른 매장의 메모로 절대 fallback하지 않음. 매장명이 비었거나 일치하는 저장 메모가 없으면 빈 문자열(버튼 숨김). */
   function latestSavedMemo(){
-    var m = savedMemoOf(readLatestOrder());
-    if (m) return m;
-    m = savedMemoOf(readBasePlan());
-    if (m) return m;
-    return savedMemoOf(readLastOnce());
+    var cur = cleanLine($('storeName').value, 30);
+    if (!cur) return '';
+    var list = [readBasePlan(), readLastOnce(), readLegacyOrder()].filter(Boolean);
+    list.sort(function(a, b){ return String(b.savedAt).localeCompare(String(a.savedAt)); });
+    for (var i = 0; i < list.length; i++) {
+      if (cleanLine(savedStoreName(list[i]), 30) !== cur) continue;
+      var m = savedMemoOf(list[i]);
+      if (m) return m;
+    }
+    return '';
   }
   function updateClearAllBtn(){
     var b = $('deleteAllOrderBtn');
@@ -1995,21 +2006,30 @@
   function updateSavedMemoBtn(){
     var btn = $('loadSavedMemoBtn'), hint = $('savedMemoHint');
     if (!btn) return;
+    var cur = cleanLine($('storeName').value, 30);
     var memo = latestSavedMemo();
     if (memo) {
+      /* V1.4.3: 일치하는 매장 메모가 있을 때만 표시 · 버튼 라벨에 매장명 표시 */
+      btn.textContent = '⏮️ ' + shortStoreName(cur) + ' 지난 메모 불러오기';
       btn.removeAttribute('hidden');
       if (hint) {
         hint.textContent = '지난 작성 요청 메모(자동 복원 안 함): "' + memo + '" — 필요할 때만 "지난 메모 불러오기"를 누르세요.';
         hint.removeAttribute('hidden');
       }
     } else {
+      btn.textContent = '⏮️ 지난 메모 불러오기';
       btn.setAttribute('hidden', '');
       if (hint) { hint.setAttribute('hidden', ''); hint.textContent = ''; }
     }
   }
   function loadSavedMemo(){
+    var cur = cleanLine($('storeName').value, 30);
     var memo = latestSavedMemo();
-    if (!memo) { toast('저장된 지난 요청 메모가 없어요.'); return; }
+    if (!memo) {
+      updateSavedMemoBtn();
+      toast((shortStoreName(cur) ? shortStoreName(cur) + '에 ' : '') + '저장된 지난 요청 메모가 없어요.');
+      return;
+    }
     $('storeMemo').value = memo;
     $('storeMemo').classList.remove('invalid');
     refreshResult();
@@ -2331,8 +2351,8 @@
     if (!orderGate(true)) return;
     saveLastOrder();
     var q = computeQuote();
-    /* V1.4.2: 문자 작성과 실제 접수의 차이 명확 안내 (문자 앱에서 전송해야 전달 · 담당자 확인 후 확정) */
-    toast(SEND_CONFIRM_NOTICE, 5200);
+    /* V1.4.3: 문자(SMS) 전용 전송 안내 (카카오톡 복사 안내와 분리 · 문자 앱에서 전송해야 전달 · 담당자 확인 후 확정) */
+    toast(SMS_SEND_TOAST, 5200);
     location.href = 'sms:' + digits(currentConfig.biz.mobile) + '?body=' + encodeURIComponent(buildQuoteText(q));
   }
   function doCopy(){
@@ -2340,7 +2360,7 @@
     saveLastOrder();
     copyText(buildQuoteText(computeQuote())).then(function(ok){
       if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
-      else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요. ' + SEND_CONFIRM_NOTICE, 4600);
+      else toast(KAKAO_COPY_TOAST, 4600); /* V1.4.3: 카톡 복사 전용 안내 ('문자 앱에서' 문구 없음) */
     });
   }
   function doPrint(){
@@ -2618,6 +2638,7 @@
     ['storeName', 'storeIndustry', 'storeAddr', 'storeMemo'].forEach(function(id){
       $(id).addEventListener('input', function(){
         this.classList.remove('invalid');
+        if (id === 'storeName') updateSavedMemoBtn(); /* V1.4.3: 매장명이 바뀔 때마다 일치하는 저장 메모 버튼 갱신 */
         refreshResult();
       });
     });
@@ -2638,7 +2659,7 @@
       saveLastOrder();
       copyText(buildQuoteText(computeQuote())).then(function(ok){
         if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
-        else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요. ' + SEND_CONFIRM_NOTICE, 4600);
+        else toast(KAKAO_COPY_TOAST, 4600); /* V1.4.3: 카톡 복사 전용 안내 ('문자 앱에서' 문구 없음) */
       });
     });
 
