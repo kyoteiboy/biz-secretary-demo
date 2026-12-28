@@ -283,6 +283,33 @@
   .floor-box span{flex:none;font-size:11.5px;font-weight:800;color:var(--steel);}
   .floor-box:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,196,236,.14);}
 
+  /* ===== V1.4 원탭 사진 상담 버튼 ===== */
+  .photo-help-btn{
+    appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    margin:0 0 11px;padding:12px 12px;border-radius:15px;border:1.5px solid #7FCBEA;
+    background:linear-gradient(135deg,#EAF8FF 0%, #D3EEFB 55%, #C2E8FA 100%);color:#0B3B57;
+    box-shadow:0 5px 14px rgba(10,147,190,.16);
+  }
+  .photo-help-btn:active{transform:scale(.99);}
+  .photo-help-btn .phb-ico{flex:none;width:32px;height:32px;border-radius:11px;background:#0A93BE;display:grid;place-items:center;font-size:15px;line-height:1;}
+  .photo-help-btn .phb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .photo-help-btn .phb-tx b{font-size:13px;font-weight:800;letter-spacing:-.25px;line-height:1.3;color:#08334D;}
+  .photo-help-btn .phb-tx small{font-size:9.5px;font-weight:700;color:#2D6785;letter-spacing:-.05px;line-height:1.4;}
+  .photo-help-btn .phb-arrow{flex:none;font-size:15px;font-weight:800;color:#0A93BE;}
+
+  /* ===== V1.4 현장 블록 (철거 현장 · 설치 현장 · 운반) ===== */
+  .env-block{margin-top:10px;padding:11px 11px 12px;border-radius:15px;background:var(--card-2);border:1px solid var(--line);}
+  .env-block.from-env{background:#F1F7FD;border-color:var(--line-strong);}
+  .env-block-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px;}
+  .eb-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--navy-2);color:#EAF6FD;font-size:10.5px;font-weight:800;letter-spacing:-.1px;}
+  .from-env .eb-badge{background:var(--steel);}
+  .eb-sub{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.05px;}
+  .chip small{display:inline-block;margin-left:3px;font-size:8.5px;font-weight:800;color:var(--cyan);letter-spacing:-.05px;}
+  .carry-chip{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left;line-height:1.25;}
+  .carry-chip small{margin-left:0;}
+  .carry-chip[data-carry="driver"] small{color:var(--gold-deep);}
+  .field-check .fc-item{display:block;}
+
   /* ===== Step 03 · 현장 사진 상담 ===== */
   .photo-card{margin-top:10px;padding:13px 13px 14px;border-radius:var(--radius);background:linear-gradient(165deg,#F4FBFF 0%, #EAF5FC 100%);border:1.5px solid var(--cyan-line);}
   .photo-card h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--navy-2);}
@@ -712,6 +739,12 @@
       <p id="optIntro">필요한 항목만 숫자를 올려 주세요. 초기값은 0원이고, 기본 포함 범위(배관 5m · 타공 1회)를 넘는 만큼만 추가됩니다. 서비스에 따라 적용되지 않는 항목은 자동으로 숨겨지고 합계에서도 빠집니다.</p>
     </div>
     <div class="card">
+      <!-- V1.4 원탭: 잘 모르겠어요. 사진으로 상담할게요 -->
+      <button type="button" class="photo-help-btn" id="photoHelpBtn">
+        <span class="phb-ico" aria-hidden="true">📷</span>
+        <span class="phb-tx"><b>잘 모르겠어요. 사진으로 상담할게요</b><small>배관·앵글·배수펌프·세척을 한 번에 현장 확인으로 넘기고 사진 체크리스트로 이동</small></span>
+        <span class="phb-arrow" aria-hidden="true">→</span>
+      </button>
       <div class="pipe-wrap" id="pipeBlock">
         <div class="field">
           <span class="field-label" id="pipeKnowLabel">배관 길이를 아시나요? <em id="pipeBaseEm">기본 배관 5m 포함</em></span>
@@ -786,43 +819,105 @@
   <section class="section" id="envSec">
     <div class="section-head">
       <span class="eyebrow">Step 03 · 현장 환경 &amp; 사진 상담</span>
-      <h2>설치 환경과 현장 사진</h2>
-      <p>지역·건물·엘리베이터·희망 설치일을 남겨 주세요. 상담 문자를 보낼 때는 작업 지역이 꼭 필요하고, 건물 유형·엘리베이터는 모르시면 비워 두셔도 됩니다(현장 확인 필요로 안내). 사진은 아래 6가지 항목을 참고해 촬영해 주시면 상담이 빨라집니다.</p>
+      <h2>현장 환경과 현장 사진</h2>
+      <p>지역·건물 유형·층수·엘리베이터·주차 여부·희망 일자를 남겨 주세요. 이전 설치는 철거 현장과 설치 현장을 나눠서 입력하고 운반 방법도 함께 골라 주세요. 상담 문자를 보낼 때는 작업 지역이 꼭 필요하고, 건물 유형·엘리베이터·주차는 모르시면 비워 두셔도 됩니다(현장 확인 필요로 안내). 사진은 아래 6가지 항목을 참고해 촬영해 주시면 상담이 빨라집니다.</p>
     </div>
     <div class="card">
-      <div class="field" id="fromRegionField" hidden>
-        <label class="field-label" for="fromRegion" id="fromRegionLabel">철거 지역</label>
-        <input type="text" id="fromRegion" maxlength="40" placeholder="예) 서울 강동구" autocomplete="off">
-      </div>
-      <div class="field" id="toRegionField">
-        <label class="field-label" for="toRegion" id="toRegionLabel">설치 지역</label>
-        <input type="text" id="toRegion" maxlength="40" placeholder="예) 경기 하남시 미사동" autocomplete="off">
-      </div>
-      <p class="subhint" id="regionHint">상담 문자(SMS·카톡 복사)를 보낼 때는 설치 지역이 꼭 필요합니다.</p>
-      <p class="subhint note-warn" id="regionChangeNote" hidden role="status"></p>
-      <div class="field" style="margin-top:10px;">
-        <span class="field-label">설치 환경 <em>건물 유형</em></span>
-        <div class="chip-row" id="buildingChips">
-          <button type="button" class="chip building-chip on" data-building="" aria-pressed="true">선택해 주세요</button>
-          <button type="button" class="chip building-chip" data-building="아파트" aria-pressed="false">아파트</button>
-          <button type="button" class="chip building-chip" data-building="주택·빌라" aria-pressed="false">주택·빌라</button>
-          <button type="button" class="chip building-chip" data-building="상가·사무실" aria-pressed="false">상가·사무실</button>
+      <!-- V1.4 이전설치: 철거 현장 (지역·건물·층수·엘리베이터·주차) -->
+      <div class="env-block from-env" id="fromEnvBlock" hidden>
+        <div class="env-block-head"><span class="eb-badge">철거 현장</span><span class="eb-sub">옮겨 오는 에어컨이 있던 곳</span></div>
+        <div class="field" id="fromRegionField">
+          <label class="field-label" for="fromRegion" id="fromRegionLabel">철거 지역</label>
+          <input type="text" id="fromRegion" maxlength="40" placeholder="예) 서울 강동구" autocomplete="off">
         </div>
-      </div>
-      <div class="floor-grid">
-        <div class="field">
-          <label class="field-label" for="floorNo">층수</label>
-          <div class="floor-box"><input type="number" id="floorNo" min="1" max="99" inputmode="numeric" placeholder="예) 12" autocomplete="off"><span>층</span></div>
+        <div class="field" style="margin-top:10px;">
+          <span class="field-label">건물 유형 <em>철거 현장</em></span>
+          <div class="chip-row" id="fromBuildingChips">
+            <button type="button" class="chip from-building-chip on" data-fbuilding="" aria-pressed="true">선택해 주세요</button>
+            <button type="button" class="chip from-building-chip" data-fbuilding="아파트" aria-pressed="false">아파트</button>
+            <button type="button" class="chip from-building-chip" data-fbuilding="주택·빌라" aria-pressed="false">주택·빌라</button>
+            <button type="button" class="chip from-building-chip" data-fbuilding="상가·사무실" aria-pressed="false">상가·사무실</button>
+          </div>
         </div>
-        <div class="field">
-          <span class="field-label">엘리베이터</span>
-          <div class="chip-row" id="elevatorChips">
-            <button type="button" class="chip elevator-chip on" data-elevator="unknown" aria-pressed="true">미확인</button>
-            <button type="button" class="chip elevator-chip" data-elevator="yes" aria-pressed="false">있음</button>
-            <button type="button" class="chip elevator-chip" data-elevator="no" aria-pressed="false">없음</button>
+        <div class="floor-grid">
+          <div class="field">
+            <label class="field-label" for="fromFloorNo">층수</label>
+            <div class="floor-box"><input type="number" id="fromFloorNo" min="1" max="99" inputmode="numeric" placeholder="예) 12" autocomplete="off"><span>층</span></div>
+          </div>
+          <div class="field">
+            <span class="field-label">엘리베이터</span>
+            <div class="chip-row" id="fromElevatorChips">
+              <button type="button" class="chip from-elevator-chip on" data-felevator="unknown" aria-pressed="true">미확인</button>
+              <button type="button" class="chip from-elevator-chip" data-felevator="yes" aria-pressed="false">있음</button>
+              <button type="button" class="chip from-elevator-chip" data-felevator="no" aria-pressed="false">없음</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <span class="field-label">주차 · 계단 여부</span>
+          <div class="chip-row" id="fromParkingChips">
+            <button type="button" class="chip from-parking-chip on" data-fparking="unknown" aria-pressed="true">미확인</button>
+            <button type="button" class="chip from-parking-chip" data-fparking="ok" aria-pressed="false">주차 가능</button>
+            <button type="button" class="chip from-parking-chip" data-fparking="hard" aria-pressed="false">주차 어려움</button>
           </div>
         </div>
       </div>
+
+      <!-- V1.4 설치 현장 (단일 서비스에서는 현장 환경) -->
+      <div class="env-block" id="toEnvBlock">
+        <div class="env-block-head"><span class="eb-badge" id="toEnvBadge">설치 환경</span><span class="eb-sub" id="toEnvSub">건물 유형 · 층수 · 엘리베이터 · 주차</span></div>
+        <div class="field" id="toRegionField">
+          <label class="field-label" for="toRegion" id="toRegionLabel">설치 지역</label>
+          <input type="text" id="toRegion" maxlength="40" placeholder="예) 경기 하남시 미사동" autocomplete="off">
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <span class="field-label" id="toBuildingLabel">건물 유형</span>
+          <div class="chip-row" id="buildingChips">
+            <button type="button" class="chip building-chip on" data-building="" aria-pressed="true">선택해 주세요</button>
+            <button type="button" class="chip building-chip" data-building="아파트" aria-pressed="false">아파트</button>
+            <button type="button" class="chip building-chip" data-building="주택·빌라" aria-pressed="false">주택·빌라</button>
+            <button type="button" class="chip building-chip" data-building="상가·사무실" aria-pressed="false">상가·사무실</button>
+          </div>
+        </div>
+        <div class="floor-grid">
+          <div class="field">
+            <label class="field-label" for="floorNo">층수</label>
+            <div class="floor-box"><input type="number" id="floorNo" min="1" max="99" inputmode="numeric" placeholder="예) 12" autocomplete="off"><span>층</span></div>
+          </div>
+          <div class="field">
+            <span class="field-label">엘리베이터</span>
+            <div class="chip-row" id="elevatorChips">
+              <button type="button" class="chip elevator-chip on" data-elevator="unknown" aria-pressed="true">미확인</button>
+              <button type="button" class="chip elevator-chip" data-elevator="yes" aria-pressed="false">있음</button>
+              <button type="button" class="chip elevator-chip" data-elevator="no" aria-pressed="false">없음</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <span class="field-label">주차 · 계단 여부</span>
+          <div class="chip-row" id="parkingChips">
+            <button type="button" class="chip parking-chip on" data-parking="unknown" aria-pressed="true">미확인</button>
+            <button type="button" class="chip parking-chip" data-parking="ok" aria-pressed="false">주차 가능</button>
+            <button type="button" class="chip parking-chip" data-parking="hard" aria-pressed="false">주차 어려움</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="subhint" id="regionHint">상담 문자(SMS·카톡 복사)를 보낼 때는 설치 지역이 꼭 필요합니다.</p>
+      <p class="subhint note-warn" id="regionChangeNote" hidden role="status"></p>
+
+      <!-- V1.4 이전설치: 운반 방법 · 운반비 -->
+      <div class="env-block" id="carryBlock" hidden>
+        <div class="env-block-head"><span class="eb-badge">운반 방법</span><span class="eb-sub">에어컨을 옮기는 방법을 골라 주세요</span></div>
+        <div class="chip-row" id="carryChips">
+          <button type="button" class="chip carry-chip on" data-carry="" aria-pressed="true">선택해 주세요</button>
+          <button type="button" class="chip carry-chip" data-carry="self" aria-pressed="false">고객 직접 운반<small>0원</small></button>
+          <button type="button" class="chip carry-chip" data-carry="mover" aria-pressed="false">이사업체 담당<small>0원</small></button>
+          <button type="button" class="chip carry-chip" data-carry="driver" aria-pressed="false">기사 운반 요청<small>별도 상담</small></button>
+        </div>
+        <p class="subhint" id="carryNote">고객 직접 운반·이사업체 담당은 운반비 0원, 기사 운반 요청은 별도 상담(현장 확인 필요)입니다.</p>
+      </div>
+
       <div class="field-grid" style="margin-top:10px;">
         <div class="field">
           <label class="field-label" for="wantDate" id="wantDateLabel">희망 설치일</label>
@@ -905,7 +1000,6 @@
           <b class="grand" id="grandTotal">110,000원</b>
         </div>
       </div>
-      <div class="pipe-warn" id="pipeWarnBox" hidden>⚠️ 추가 확인이 필요한 항목: 추가 배관 길이 · 배관 추가 비용 (현장 확인 후 추가될 수 있습니다.)</div>
       <div class="field-check" id="fieldCheckBox" hidden><b>현장 확인이 필요한 항목</b><span id="fieldCheckList"></span><small class="fc-note">현장 확인 후 필요 여부·비용이 정해집니다.</small></div>
       <div class="total-note" id="totalNote">무료 출장 지역: 서울 · 경기 · 인천 수도권 · 무상 AS 12개월 · 부가세 포함 예상 금액</div>
       <div class="result-actions">
@@ -1031,15 +1125,24 @@
   var MAX_QTY = 4;
   var MAX_PIPE = 30, MAX_HOLE = 5, MAX_BRACKET = 4, MAX_PUMP = 4, MAX_OLD = 4, MAX_FLUSH = 2;
   var PIPE_KNOWS = ['unknown', 'within', 'extra'];
-  var PIPE_WARN_TEXT = '⚠️ 추가 확인이 필요한 항목: 추가 배관 길이 · 배관 추가 비용 (현장 확인 후 추가될 수 있습니다.)';
-  /* V1.2 서비스별 지역·날짜 라벨 (화면·문자·인쇄 정확 일치) */
+  /* V1.4 미확정 항목은 전부 '■ 현장 확인 필요' 한 곳에 모은다 */
+  var PIPE_FIELD_ITEM = '추가 배관 길이 · 배관 추가 비용 (현장 확인 후 추가될 수 있습니다.)';
+  /* V1.4 서비스별 지역·날짜·현장 라벨 (화면·문자·인쇄 정확 일치) */
   var SERVICE_LABELS = {
-    new:         { region: '설치 지역', date: '희망 설치일' },
-    move:        { regionFrom: '철거 지역', regionTo: '설치 지역', region: '철거 지역 · 설치 지역', date: '희망 이전일' },
-    remove:      { region: '철거 지역', date: '희망 철거일' },
-    outdoor:     { region: '작업 지역', date: '희망 작업일' },
-    refrigerant: { region: '방문 지역', date: '희망 방문일' }
+    new:         { region: '설치 지역', date: '희망 설치일', env: '설치 환경' },
+    move:        { regionFrom: '철거 지역', regionTo: '설치 지역', region: '철거 지역 · 설치 지역', date: '희망 이전일', envFrom: '철거 현장', envTo: '설치 현장' },
+    remove:      { region: '철거 지역', date: '희망 철거일', env: '철거 환경' },
+    outdoor:     { region: '작업 지역', date: '희망 작업일', env: '작업 환경' },
+    refrigerant: { region: '방문 지역', date: '희망 방문일', env: '방문 환경' }
   };
+  /* V1.4 현장 주차·계단 여부 / 운반 방법 */
+  var PARKING_TXT = { ok: '주차 가능', hard: '주차 어려움', unknown: '주차 미확인' };
+  var CARRY_NAMES = { self: '고객 직접 운반', mover: '이사업체 담당', driver: '기사 운반 요청' };
+  var CARRY_VALUES = ['', 'self', 'mover', 'driver'];
+  var CARRY_UNSELECTED_MSG = '운반 방법 미선택 (고객 직접 / 이사업체 / 기사 운반)';
+  var CARRY_DRIVER_MSG = '운반비 (기사 운반 요청 · 별도 상담)';
+  var PHOTO_HELP_LABEL = '잘 모르겠어요. 사진으로 상담할게요';
+  var PHOTO_HELP_TOAST = '모르는 항목은 현장 확인으로 묶어 두었어요. 아래 체크리스트를 참고해 문자에 사진을 첨부해 주세요.';
   /* V1.2 보너스: 주요 기술 옵션 '잘 모르겠습니다 (현장 확인)' → ■ 현장 확인 필요 모음 */
   var UNK_OPT_DEFS = [
     { key: 'bracket', chip: 'bracketUnk', label: '실외기 앵글 필요 여부' },
@@ -1139,7 +1242,10 @@
     extraPipe: 0, extraHoles: 0, bracket: 0, pump: 0, oldRemove: 0, flush: 0,
     unk: { bracket: false, pump: false, flush: false },
     consult: { refrigerant: false, high: false, ladder: false },
-    building: '', elevator: 'unknown',
+    building: '', elevator: 'unknown', parking: 'unknown',
+    /* V1.4 이전설치: 철거 현장 환경 · 운반 방법 */
+    fromEnv: { building: '', elevator: 'unknown', parking: 'unknown' },
+    carry: '',
     files: [],
     noteWarn: false, example: false
   };
@@ -1148,6 +1254,10 @@
   var toastTimer = null;
   /* V1.3 ① 서비스 전환 시 철거 · 설치 지역을 각각 보관 (잘못된 주소 덮어쓰기 방지) */
   var regionMem = { demolish: '', install: '' };
+  /* V1.4 서비스 전환 시 철거 현장 · 설치 현장 환경을 각각 보관 (신규/철거/실외기/냉매는 단일 현장 환경) */
+  var envMem = { demolish: null, install: null };
+  function emptyEnv(){ return { building: '', floor: '', elevator: 'unknown', parking: 'unknown' }; }
+  function copyEnv(e){ return { building: e.building || '', floor: e.floor || '', elevator: e.elevator || 'unknown', parking: e.parking || 'unknown' }; }
 
   /* ================= 유틸 ================= */
   function $(id){ return document.getElementById(id); }
@@ -1322,6 +1432,46 @@
   function resetRegionMem(){
     regionMem.demolish = ''; regionMem.install = '';
   }
+  /* V1.4 현장 환경 슬롯 (철거 현장 / 설치 현장) */
+  function readMainEnv(){
+    return { building: state.building, floor: cleanLine($('floorNo').value, 3), elevator: state.elevator, parking: state.parking };
+  }
+  function readFromEnv(){
+    return { building: state.fromEnv.building, floor: cleanLine($('fromFloorNo').value, 3), elevator: state.fromEnv.elevator, parking: state.fromEnv.parking };
+  }
+  function writeMainEnv(e){
+    e = e || emptyEnv();
+    state.building = e.building || ''; state.elevator = e.elevator || 'unknown'; state.parking = e.parking || 'unknown';
+    $('floorNo').value = e.floor || '';
+  }
+  function writeFromEnv(e){
+    e = e || emptyEnv();
+    state.fromEnv.building = e.building || ''; state.fromEnv.elevator = e.elevator || 'unknown'; state.fromEnv.parking = e.parking || 'unknown';
+    $('fromFloorNo').value = e.floor || '';
+  }
+  function captureEnvSlots(){
+    if (state.service === 'move') {
+      envMem.demolish = readFromEnv();
+      envMem.install = readMainEnv();
+    } else if (state.service === 'remove') {
+      envMem.demolish = readMainEnv();
+    } else {
+      envMem.install = readMainEnv();
+    }
+  }
+  function applyEnvSlots(svc){
+    if (svc === 'move') {
+      writeFromEnv(envMem.demolish);
+      writeMainEnv(envMem.install);
+    } else if (svc === 'remove') {
+      writeMainEnv(envMem.demolish);
+    } else {
+      writeMainEnv(envMem.install);
+    }
+  }
+  function resetEnvMem(){
+    envMem.demolish = null; envMem.install = null;
+  }
   function setRegionNote(msg){
     var el = $('regionChangeNote');
     if (!el) return;
@@ -1369,6 +1519,8 @@
     if (prev !== id) {
       captureRegionSlots();
       applyRegionSlots(id);
+      captureEnvSlots();
+      applyEnvSlots(id);
       state.service = id;
       if (id === 'move' && prev !== 'move') state.oldRemove = 0; /* 이전설치 전환 시 '다른 기존 에어컨 추가 철거'는 기본 미체크 */
       sanitizeForService();
@@ -1437,35 +1589,37 @@
       lines.push({ key: 'flush', label: '매립배관 세척', detail: state.flush + '회 × ' + fmtWon(c.opt.flush), amount: state.flush * c.opt.flush });
     }
     var consultNames = [];
-    if (state.consult.refrigerant && state.service !== 'refrigerant') {
-      lines.push({ key: 'consult_refrigerant', label: '냉매 관련 작업', detail: '누설 점검 · 가스 충전 상담', amount: null, statusText: '현장 확인' });
-      consultNames.push('냉매 관련 작업 (현장 확인)');
-    }
-    if (state.consult.high) {
-      lines.push({ key: 'consult_high', label: '고층·특수작업', detail: '고층·특수 현장 조건', amount: null, statusText: '별도 상담' });
-      consultNames.push('고층·특수작업 (별도 상담)');
-    }
-    if (state.consult.ladder) {
-      lines.push({ key: 'consult_ladder', label: '사다리차', detail: '사다리차 장비 사용', amount: null, statusText: '별도 상담' });
-      consultNames.push('사다리차 (별도 상담)');
-    }
+    if (state.consult.refrigerant && state.service !== 'refrigerant') consultNames.push('냉매 관련 작업 (현장 확인)');
+    if (state.consult.high) consultNames.push('고층·특수작업 (별도 상담)');
+    if (state.consult.ladder) consultNames.push('사다리차 (별도 상담)');
+    var carryDriver = (state.service === 'move' && state.carry === 'driver');
     var supply = 0, addOnSupply = 0, hasConsult = false;
     lines.forEach(function(l){
       if (l.amount === null) { hasConsult = true; }
       else { supply += l.amount; if (l.key !== 'base') addOnSupply += l.amount; }
     });
+    if (consultNames.length || carryDriver) hasConsult = true;
     var consultBase = (baseAmount === null);
     var vat = Math.round(supply * 0.1);
     var grand = supply + vat;
     var optCount = (allow.pipe && state.pipeKnown === 'extra' && state.extraPipe > 0 ? 1 : 0) + (allow.hole && state.extraHoles > 0 ? 1 : 0)
       + (allow.bracket && state.bracket > 0 ? 1 : 0) + (allow.pump && state.pump > 0 ? 1 : 0)
       + (oldN > 0 ? 1 : 0) + (allow.flush && state.flush > 0 ? 1 : 0) + consultNames.length;
-    /* V1.2 ①: 배관 길이 미확정(잘 모름 · 추가 배관 필요인데 0m)이면 확정 금액이 아닌 '현재 확인된 예상 비용' */
+    /* V1.2 ① · V1.4 ③: 배관 길이 미확정(잘 모름 · 추가 배관 필요인데 0m)이면 미확정 항목에 포함 */
     var pipeUncertain = !!allow.pipe && (state.pipeKnown === 'unknown' || (state.pipeKnown === 'extra' && state.extraPipe === 0));
-    var unknownOpts = [];
-    if (allow.bracket && state.unk.bracket) unknownOpts.push('실외기 앵글 필요 여부');
-    if (allow.pump && state.unk.pump) unknownOpts.push('배수펌프 필요 여부');
-    if (allow.flush && state.unk.flush) unknownOpts.push('매립배관 세척 필요 여부');
+    /* V1.4 ④: 미확정 항목 전부를 '■ 현장 확인 필요' 한 곳에 모은다 */
+    var fieldChecks = [];
+    if (pipeUncertain) fieldChecks.push(PIPE_FIELD_ITEM);
+    if (allow.bracket && state.unk.bracket) fieldChecks.push('실외기 앵글 필요 여부');
+    if (allow.pump && state.unk.pump) fieldChecks.push('배수펌프 필요 여부');
+    if (allow.flush && state.unk.flush) fieldChecks.push('매립배관 세척 필요 여부');
+    if (state.service === 'move') {
+      if (state.carry === '') fieldChecks.push(CARRY_UNSELECTED_MSG);
+      else if (state.carry === 'driver') fieldChecks.push(CARRY_DRIVER_MSG);
+    }
+    consultNames.forEach(function(cn){ fieldChecks.push(cn); });
+    /* V1.4 미확정 비용 표시 통일: 미확정 항목이 하나라도 있으면 '현재 확인된 예상 비용' */
+    var uncertain = pipeUncertain || fieldChecks.length > 0;
     return {
       svc: svc, mdl: mdl, qty: qty, lines: lines, supply: supply, vat: vat, grand: grand,
       consultBase: consultBase, addOnSupply: addOnSupply, hasConsult: hasConsult,
@@ -1473,7 +1627,8 @@
       extraPipe: allow.pipe ? state.extraPipe : 0, extraHoles: allow.hole ? state.extraHoles : 0,
       bracketN: allow.bracket ? state.bracket : 0, pumpN: allow.pump ? state.pump : 0,
       oldN: oldN, flushN: allow.flush ? state.flush : 0, pipeKnown: allow.pipe ? state.pipeKnown : 'unknown',
-      pipeUncertain: pipeUncertain, unknownOpts: unknownOpts
+      pipeUncertain: pipeUncertain, unknownOpts: fieldChecks, fieldChecks: fieldChecks, uncertain: uncertain,
+      carry: state.service === 'move' ? state.carry : ''
     };
   }
 
@@ -1493,16 +1648,29 @@
     d.setDate(d.getDate() + days);
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
-  function envText(){
-    var fl = digits($('floorNo').value).slice(0, 2);
+  /* V1.4 현장 환경 문구: 건물 유형 · 층수 / 엘리베이터 / 주차·계단 여부 */
+  function envTextOf(building, elevator, floorRaw, parking){
+    var fl = digits(floorRaw).slice(0, 2);
     var flNum = (fl && Number(fl) > 0) ? Number(fl) : 0;
-    var b = state.building, e = state.elevator;
+    var b = building, e = elevator, p = parking || 'unknown';
     /* V1.2 ③: 아무것도 고르지 않았으면 '아파트 / 있음'을 지어내지 않고 정직하게 표시 */
-    if (!b && e === 'unknown' && !flNum) return '건물/엘리베이터: 현장 확인 필요 (미선택)';
+    if (!b && e === 'unknown' && !flNum && p === 'unknown') return '건물/엘리베이터/주차: 현장 확인 필요 (미선택)';
     var eTxt = e === 'yes' ? '엘리베이터 있음' : (e === 'no' ? '엘리베이터 없음' : '엘리베이터 미확인');
+    var pTxt = PARKING_TXT[p] || PARKING_TXT.unknown;
     /* V1.3 ④: 건물 유형을 고르지 않아도 입력한 층수는 독립 항목으로 그대로 표시 */
-    if (!b) return '건물 유형 미확인' + (flNum ? ' / ' + flNum + '층' : '') + ' / ' + eTxt;
-    return b + (flNum ? ' ' + flNum + '층' : '') + ' / ' + eTxt;
+    if (!b) return '건물 유형 미확인' + (flNum ? ' / ' + flNum + '층' : '') + ' / ' + eTxt + ' / ' + pTxt;
+    return b + (flNum ? ' ' + flNum + '층' : '') + ' / ' + eTxt + ' / ' + pTxt;
+  }
+  function envText(){
+    return envTextOf(state.building, state.elevator, $('floorNo').value, state.parking);
+  }
+  function fromEnvText(){
+    return envTextOf(state.fromEnv.building, state.fromEnv.elevator, $('fromFloorNo').value, state.fromEnv.parking);
+  }
+  function carryText(){
+    if (state.carry === 'self' || state.carry === 'mover') return CARRY_NAMES[state.carry];
+    if (state.carry === 'driver') return '기사 운반 요청 (별도 상담)';
+    return '미선택 (상담 시 확인)';
   }
   function regionValueText(){
     if (state.service === 'move') {
@@ -1519,6 +1687,7 @@
     if (q.pipeKnown === 'within') return '기본 포함 ' + pol.basePipeM + 'm 이내 (추가 없음)';
     return '정확한 길이 모름 (사진·현장 확인 요청)';
   }
+  /* V1.4 ④: 추가 옵션은 금액이 계산된 유료 옵션만. 상담·현장 확인 항목은 '■ 현장 확인 필요'에 모은다 */
   function optionsText(q){
     var arr = [], allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
     if (allow.hole && q.extraHoles > 0) arr.push('추가 타공 ' + q.extraHoles + '회');
@@ -1526,9 +1695,6 @@
     if (allow.pump && q.pumpN > 0) arr.push('배수펌프 ' + q.pumpN + '개');
     if (q.oldN > 0) arr.push((state.service === 'move' ? '다른 기존 에어컨 추가 철거 ' : '기존 제품 철거 ') + q.oldN + q.mdl.unit);
     if (allow.flush && q.flushN > 0) arr.push('매립배관 세척 ' + q.flushN + '회');
-    if (state.consult.refrigerant && state.service !== 'refrigerant') arr.push('냉매 관련 작업 (현장 확인)');
-    if (state.consult.high) arr.push('고층·특수작업 (별도 상담)');
-    if (state.consult.ladder) arr.push('사다리차 (별도 상담)');
     return arr.length ? arr.join(', ') : '없음';
   }
   function wantDateText(){
@@ -1546,10 +1712,21 @@
     L.push(q.mdl.name + ' ' + q.qty + q.mdl.unit);
     var note = cleanLine($('productNote').value, 30);
     if (note) { L.push('■ 입력 제품명(참고)'); L.push(note); }
-    L.push('■ ' + lb.region);
-    L.push(regionValueText());
-    L.push('■ 설치 환경');
-    L.push(envText());
+    if (state.service === 'move') {
+      /* V1.4 ①: 이전설치 — 철거 현장 / 설치 현장을 나눠 표시 */
+      L.push('■ ' + lb.envFrom);
+      L.push((cleanLine($('fromRegion').value, 40) || '미입력') + ' · ' + fromEnvText());
+      L.push('■ ' + lb.envTo);
+      L.push((cleanLine($('toRegion').value, 40) || '미입력') + ' · ' + envText());
+      /* V1.4 ②: 운반 방법 */
+      L.push('■ 운반');
+      L.push(carryText());
+    } else {
+      L.push('■ ' + lb.region);
+      L.push(regionValueText());
+      L.push('■ ' + lb.env);
+      L.push(envText());
+    }
     if (allow.pipe) {
       L.push('■ 추가 배관');
       L.push(pipeText(q));
@@ -1560,7 +1737,7 @@
     q.lines.forEach(function(l){
       L.push(l.amount === null ? (l.label + ' — ' + l.statusText) : (l.label + ' ' + fmtWon(l.amount)));
     });
-    var grandLabel = q.pipeUncertain ? '현재 확인된 예상 비용' : '부가세 포함 예상 결제금액';
+    var grandLabel = q.uncertain ? '현재 확인된 예상 비용' : '부가세 포함 예상 결제금액';
     if (q.consultBase) {
       L.push(CONSULT_BASE_MSG);
       if (q.addOnSupply > 0) {
@@ -1574,19 +1751,20 @@
       L.push('부가세 10% ' + fmtWon(q.vat));
       L.push(grandLabel + ' ' + fmtWon(q.grand));
     }
-    if (q.pipeUncertain) L.push(PIPE_WARN_TEXT);
     if (q.hasConsult && !q.consultBase) L.push('※ 별도 상담·현장 확인 항목 제외');
-    if (q.unknownOpts.length) {
+    /* V1.4 ④: 미확정 항목 전부를 '■ 현장 확인 필요' 한 곳에 정리 */
+    if (q.fieldChecks.length) {
       L.push('■ 현장 확인 필요');
-      for (var uo = 0; uo < q.unknownOpts.length; uo++) L.push('· ' + q.unknownOpts[uo]);
+      for (var uo = 0; uo < q.fieldChecks.length; uo++) L.push('· ' + q.fieldChecks[uo]);
     }
     var memo = cleanLine($('inqMemo').value, 160);
     if (memo) { L.push('■ 요청 메모'); L.push(memo); }
     L.push('■ ' + lb.date);
     L.push(wantDateText());
+    /* V1.4 ④: 현장 사진은 파일명이 아니라 선택한 사진 수 기준 */
     if (state.files.length) {
-      L.push('■ 현장 사진');
-      L.push(state.files.join(', '));
+      L.push('■ 사진 첨부 예정');
+      L.push(state.files.length + '장 (' + state.files.join(', ') + ')');
       L.push(PHOTO_SMS_NOTE);
     }
     var nm = cleanLine($('inqName').value, 20), ph = cleanLine($('inqPhone').value, 20);
@@ -1668,10 +1846,13 @@
 
   function renderLabels(){
     var lb = serviceLabels();
+    var isMove = state.service === 'move';
     $('fromRegionLabel').textContent = lb.regionFrom || '철거 지역';
-    $('toRegionLabel').textContent = (state.service === 'move') ? lb.regionTo : lb.region;
+    $('toRegionLabel').textContent = isMove ? lb.regionTo : lb.region;
     $('wantDateLabel').textContent = lb.date;
-    $('regionHint').textContent = (state.service === 'move')
+    $('toEnvBadge').textContent = isMove ? lb.envTo : lb.env;
+    $('toEnvSub').textContent = isMove ? '재설치할 곳 · 건물 유형·층수·엘리베이터·주차' : '건물 유형 · 층수 · 엘리베이터 · 주차';
+    $('regionHint').textContent = isMove
       ? '상담 문자(SMS·카톡 복사)를 보낼 때는 철거 지역 · 설치 지역이 모두 필요합니다.'
       : '상담 문자(SMS·카톡 복사)를 보낼 때는 ' + lb.region + '이 꼭 필요합니다.';
   }
@@ -1684,7 +1865,13 @@
       cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     $('svcHint').textContent = svcHintText();
-    $('fromRegionField').hidden = state.service !== 'move';
+    var isMove = state.service === 'move';
+    /* V1.4 ①: 이전설치일 때만 철거 현장 · 운반 방법 블록 표시 */
+    $('fromEnvBlock').hidden = !isMove;
+    $('fromRegionField').hidden = !isMove;
+    $('carryBlock').hidden = !isMove;
+    var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+    $('photoHelpBtn').hidden = !(allow.pipe || allow.bracket || allow.pump || allow.flush);
     renderLabels();
   }
 
@@ -1810,6 +1997,38 @@
       echips[j].classList.toggle('on', eon);
       echips[j].setAttribute('aria-pressed', eon ? 'true' : 'false');
     }
+    var pchips = document.querySelectorAll('.parking-chip');
+    for (var k = 0; k < pchips.length; k++) {
+      var pon = pchips[k].getAttribute('data-parking') === state.parking;
+      pchips[k].classList.toggle('on', pon);
+      pchips[k].setAttribute('aria-pressed', pon ? 'true' : 'false');
+    }
+    /* V1.4 철거 현장 환경 칩 */
+    var fbchips = document.querySelectorAll('.from-building-chip');
+    for (var fi = 0; fi < fbchips.length; fi++) {
+      var fbon = fbchips[fi].getAttribute('data-fbuilding') === state.fromEnv.building;
+      fbchips[fi].classList.toggle('on', fbon);
+      fbchips[fi].setAttribute('aria-pressed', fbon ? 'true' : 'false');
+    }
+    var fechips = document.querySelectorAll('.from-elevator-chip');
+    for (var fj = 0; fj < fechips.length; fj++) {
+      var feon = fechips[fj].getAttribute('data-felevator') === state.fromEnv.elevator;
+      fechips[fj].classList.toggle('on', feon);
+      fechips[fj].setAttribute('aria-pressed', feon ? 'true' : 'false');
+    }
+    var fpchips = document.querySelectorAll('.from-parking-chip');
+    for (var fk = 0; fk < fpchips.length; fk++) {
+      var fpon = fpchips[fk].getAttribute('data-fparking') === state.fromEnv.parking;
+      fpchips[fk].classList.toggle('on', fpon);
+      fpchips[fk].setAttribute('aria-pressed', fpon ? 'true' : 'false');
+    }
+    /* V1.4 운반 방법 칩 */
+    var cchips = document.querySelectorAll('.carry-chip');
+    for (var ci = 0; ci < cchips.length; ci++) {
+      var con = cchips[ci].getAttribute('data-carry') === state.carry;
+      cchips[ci].classList.toggle('on', con);
+      cchips[ci].setAttribute('aria-pressed', con ? 'true' : 'false');
+    }
     var agree = $('agreeChk').checked;
     $('agreeRow').classList.toggle('on', agree);
   }
@@ -1843,23 +2062,24 @@
     $('vatSupply').textContent = fmtWon(q.supply);
     $('vatAmount').textContent = fmtWon(q.vat);
     $('grandTotal').textContent = fmtWon(q.grand);
+    /* V1.4 미확정 비용 표시 통일: 미확정 항목이 있으면 '현재 확인된 예상 비용' */
+    var uncTxt = q.pipeUncertain ? '추가 배관 비용 별도' : '현장 확인 항목 별도';
     if (q.consultBase) {
-      $('grandLabel').textContent = q.pipeUncertain ? '현재 확인된 예상 비용' : '추가 작업 부가세 포함 예상 결제금액';
-      $('grandSub').textContent = q.pipeUncertain ? '※ 기본 설치비 미포함 · 추가 배관 비용 별도' : '※ 기본 설치비 미포함';
-    } else if (q.pipeUncertain) {
+      $('grandLabel').textContent = q.uncertain ? '현재 확인된 예상 비용' : '추가 작업 부가세 포함 예상 결제금액';
+      $('grandSub').textContent = q.uncertain ? ('※ 기본 설치비 미포함 · ' + uncTxt) : '※ 기본 설치비 미포함';
+    } else if (q.uncertain) {
       $('grandLabel').textContent = '현재 확인된 예상 비용';
-      $('grandSub').textContent = '공급가액 ' + fmtWon(q.supply) + ' + 부가세 ' + fmtWon(q.vat) + ' · 추가 배관 비용 별도';
+      $('grandSub').textContent = '공급가액 ' + fmtWon(q.supply) + ' + 부가세 ' + fmtWon(q.vat) + ' · ' + uncTxt;
     } else {
       $('grandLabel').textContent = '부가세 포함 예상 결제금액';
       $('grandSub').textContent = '공급가액 ' + fmtWon(q.supply) + ' + 부가세 ' + fmtWon(q.vat);
     }
-    $('pipeWarnBox').hidden = !q.pipeUncertain;
-    if (q.pipeUncertain) $('pipeWarnBox').textContent = PIPE_WARN_TEXT;
     $('totalNote').textContent = '무료 출장 지역: ' + currentConfig.policy.freeArea + ' · 무상 AS ' + currentConfig.policy.asMonths + '개월 · '
-      + (q.pipeUncertain ? '현재 확인된 예상 금액 (추가 배관 비용 별도)' : '부가세 포함 예상 금액');
-    var hasUnk = q.unknownOpts.length > 0;
+      + (q.uncertain ? ('현재 확인된 예상 금액 (' + uncTxt + ')') : '부가세 포함 예상 금액');
+    /* V1.4 미확정 항목은 전부 현장 확인 박스 한 곳에 */
+    var hasUnk = q.fieldChecks.length > 0;
     $('fieldCheckBox').hidden = !hasUnk;
-    $('fieldCheckList').textContent = hasUnk ? q.unknownOpts.join(' · ') : '';
+    $('fieldCheckList').innerHTML = hasUnk ? q.fieldChecks.map(function(t){ return '<span class="fc-item">· ' + esc(t) + '</span>'; }).join('') : '';
     $('quotePreview').textContent = buildQuoteText(q);
   }
 
@@ -1922,17 +2142,23 @@
 
     var lb = serviceLabels();
     var pNote = cleanLine($('productNote').value, 30);
+    var isMove = state.service === 'move';
+    /* V1.4 ①·②: 이전설치 인쇄 시트는 철거 현장 / 설치 현장 / 운반을 나눠 기록 */
+    var siteRows = isMove
+      ? row(lb.envFrom, (cleanLine($('fromRegion').value, 40) || '미입력') + ' · ' + fromEnvText()) +
+        row(lb.envTo, (cleanLine($('toRegion').value, 40) || '미입력') + ' · ' + envText()) +
+        row('운반', carryText())
+      : row(lb.region, regionValueText()) + row(lb.env, envText());
     var condRows = row('서비스', q.svc.name) +
       row('선택 기종', q.mdl.name + ' ' + q.qty + q.mdl.unit) +
       (pNote ? row('입력 제품명(참고)', pNote) : '') +
-      row(lb.region, regionValueText()) +
-      row('설치 환경', envText()) +
+      siteRows +
       (allow.pipe ? row('추가 배관', pipeText(q)) : '') +
-      (q.unknownOpts.length ? row('현장 확인 필요', q.unknownOpts.join(' · ')) : '') +
+      (q.fieldChecks.length ? row('현장 확인 필요', q.fieldChecks.join(' · ')) : '') +
       row(lb.date, wantDateText()) +
       row('성함 / 연락처', (cleanLine($('inqName').value, 20) || '—') + ' / ' + (cleanLine($('inqPhone').value, 20) || '—')) +
       row('요청 메모', cleanLine($('inqMemo').value, 160) || '없음') +
-      row('현장 사진', state.files.length ? (state.files.join(', ') + ' (파일명만 표시 · 문자 앱에서 사진 첨부 필요)') : '없음');
+      row('현장 사진', state.files.length ? (state.files.length + '장 (' + state.files.join(', ') + ') (파일명만 표시 · 문자 앱에서 사진 첨부 필요)') : '없음');
 
     var itemRows = '<table class="ps-table ps-items"><thead><tr><th>항목</th><th>상세</th><th class="ps-r">금액</th></tr></thead><tbody>';
     q.lines.forEach(function(l){
@@ -1940,7 +2166,7 @@
     });
     itemRows += '</tbody></table>';
 
-    var grandKey = q.pipeUncertain ? '현재 확인된 예상 비용' : '부가세 포함 예상 결제금액';
+    var grandKey = q.uncertain ? '현재 확인된 예상 비용' : '부가세 포함 예상 결제금액';
     var costRows;
     if (q.consultBase) {
       costRows = row('기본 설치비', CONSULT_BASE_MSG);
@@ -1955,7 +2181,6 @@
         row('부가세 10%', fmtWon(q.vat)) +
         row(grandKey, fmtWon(q.grand));
     }
-    if (q.pipeUncertain) costRows += row('⚠️ 추가 확인이 필요한 항목', '추가 배관 길이 · 배관 추가 비용 (현장 확인 후 추가될 수 있습니다.)');
     if (q.hasConsult) costRows += row('별도 상담·현장 확인', '별도 상담·현장 확인 항목은 위 금액에 포함되지 않았습니다.');
     costRows += row('무료 출장 지역', pol.freeArea) +
       row('무상 AS', pol.asMonths + '개월') +
@@ -2005,6 +2230,10 @@
       uk: [state.unk.bracket ? 1 : 0, state.unk.pump ? 1 : 0, state.unk.flush ? 1 : 0],
       bd: state.building, el: state.elevator,
       fn: cleanLine($('floorNo').value, 3),
+      prk: state.parking,
+      fbd: state.fromEnv.building, fel: state.fromEnv.elevator,
+      ffn: cleanLine($('fromFloorNo').value, 3), fpr: state.fromEnv.parking,
+      cy: state.carry,
       fr: cleanLine($('fromRegion').value, 40), to: cleanLine($('toRegion').value, 40),
       wd: cleanLine($('wantDate').value, 20), wt: $('wantTime').value,
       pn: cleanLine($('productNote').value, 30),
@@ -2054,14 +2283,27 @@
     if (state.unk.flush) state.flush = 0;
     state.building = BUILDINGS.indexOf(String(p.bd)) >= 0 ? String(p.bd) : '';
     state.elevator = (String(p.el) === 'yes' || String(p.el) === 'no') ? String(p.el) : 'unknown';
+    state.parking = (String(p.prk) === 'ok' || String(p.prk) === 'hard') ? String(p.prk) : 'unknown';
     var fn = String(p.fn == null ? '' : p.fn).replace(/[^0-9]/g, '');
     $('floorNo').value = (fn && Number(fn) > 0) ? String(Number(fn)) : '';
+    /* V1.4 철거 현장 환경 · 운반 방법 (구버전 payload에는 없으면 기본값) */
+    state.fromEnv = {
+      building: BUILDINGS.indexOf(String(p.fbd)) >= 0 ? String(p.fbd) : '',
+      elevator: (String(p.fel) === 'yes' || String(p.fel) === 'no') ? String(p.fel) : 'unknown',
+      parking: (String(p.fpr) === 'ok' || String(p.fpr) === 'hard') ? String(p.fpr) : 'unknown'
+    };
+    var ffn = String(p.ffn == null ? '' : p.ffn).replace(/[^0-9]/g, '');
+    $('fromFloorNo').value = (ffn && Number(ffn) > 0) ? String(Number(ffn)) : '';
+    state.carry = CARRY_VALUES.indexOf(String(p.cy == null ? '' : p.cy)) >= 0 ? String(p.cy == null ? '' : p.cy) : '';
     $('fromRegion').value = cleanLine(p.fr, 40);
     $('toRegion').value = cleanLine(p.to, 40);
     /* V1.3 ①: 인계 상태에서도 서비스별 지역 보관값 동기화 */
     if (state.service === 'move') { regionMem.demolish = cleanLine(p.fr, 40); regionMem.install = cleanLine(p.to, 40); }
     else if (state.service === 'remove') { regionMem.demolish = cleanLine(p.to, 40); regionMem.install = ''; }
     else { regionMem.demolish = ''; regionMem.install = cleanLine(p.to, 40); }
+    /* V1.4: 인계 상태에서도 서비스별 현장 환경 보관값 동기화 */
+    envMem = { demolish: null, install: null };
+    captureEnvSlots();
     state.example = false; state.noteWarn = false;
     setRegionNote('');
     clearRegionInvalid();
@@ -2458,14 +2700,24 @@
       state.pipeKnown = 'extra'; state.extraPipe = 3; state.extraHoles = 0; state.bracket = 1; state.pump = 0; state.oldRemove = 0; state.flush = 0;
       state.unk = { bracket: false, pump: false, flush: false };
       state.consult = { refrigerant: false, high: false, ladder: false };
-      state.building = '아파트'; state.elevator = 'yes'; state.files = [];
+      /* V1.4 예시: 철거 현장(서울 강동구 · 아파트 12층 · 엘리베이터 있음 · 주차 가능) /
+         설치 현장(경기 하남시 미사동 · 아파트 12층 · 엘리베이터 있음 · 주차 어려움) / 고객 직접 운반 */
+      state.fromEnv = { building: '아파트', elevator: 'yes', parking: 'ok' };
+      state.building = '아파트'; state.elevator = 'yes'; state.parking = 'hard';
+      state.carry = 'self';
+      state.files = [];
       state.noteWarn = false; state.example = true;
       regionMem.demolish = '서울 강동구'; regionMem.install = '경기 하남시 미사동';
+      envMem = {
+        demolish: { building: '아파트', floor: '12', elevator: 'yes', parking: 'ok' },
+        install: { building: '아파트', floor: '12', elevator: 'yes', parking: 'hard' }
+      };
       setRegionNote(''); clearRegionInvalid();
       $('productNote').value = '삼성 무풍 투인원';
       $('fromRegion').value = '서울 강동구';
       $('toRegion').value = '경기 하남시 미사동';
       $('floorNo').value = '12';
+      $('fromFloorNo').value = '12';
       /* V1.3 ⑤: 예시 날짜는 고정 날짜 대신 오늘 + 7일로 동적 계산 */
       $('wantDate').value = ymdAfterDays(7);
       $('wantTime').value = '오전';
@@ -2475,7 +2727,7 @@
       $('agreeChk').checked = false;
       renderFileNote();
       renderAll();
-      toast('이전 설치 예시 견적을 불러왔어요. (투인원 · 추가 배관 3m · 실외기 앵글 1개)');
+      toast('이전 설치 예시 견적을 불러왔어요. (투인원 · 추가 배관 3m · 실외기 앵글 1개 · 고객 직접 운반)');
       scrollToTarget($('resultSec'), 'start');
     });
     function resetCalc(){
@@ -2483,11 +2735,15 @@
       state.pipeKnown = 'unknown'; state.extraPipe = 0; state.extraHoles = 0; state.bracket = 0; state.pump = 0; state.oldRemove = 0; state.flush = 0;
       state.unk = { bracket: false, pump: false, flush: false };
       state.consult = { refrigerant: false, high: false, ladder: false };
-      state.building = ''; state.elevator = 'unknown'; state.files = [];
+      state.building = ''; state.elevator = 'unknown'; state.parking = 'unknown';
+      state.fromEnv = { building: '', elevator: 'unknown', parking: 'unknown' };
+      state.carry = '';
+      state.files = [];
       state.noteWarn = false; state.example = false;
       resetRegionMem(); setRegionNote('');
+      resetEnvMem();
       clearRegionInvalid();
-      $('productNote').value = ''; $('fromRegion').value = ''; $('toRegion').value = ''; $('floorNo').value = '';
+      $('productNote').value = ''; $('fromRegion').value = ''; $('toRegion').value = ''; $('floorNo').value = ''; $('fromFloorNo').value = '';
       $('wantDate').value = ''; $('wantTime').value = '오전';
       $('inqName').value = ''; $('inqPhone').value = ''; $('inqMemo').value = '';
       $('photoFiles').value = ''; $('agreeChk').checked = false;
@@ -2499,7 +2755,7 @@
     $('resetCalcBtn').addEventListener('click', resetCalc);
     $('exampleResetBtn').addEventListener('click', resetCalc);
 
-    // 현장 환경
+    // 현장 환경 (V1.4: 설치 현장 · 철거 현장 · 주차 · 운반)
     var bchips = document.querySelectorAll('.building-chip');
     for (var b = 0; b < bchips.length; b++) {
       bchips[b].addEventListener('click', function(){ state.building = this.getAttribute('data-building'); renderAll(); });
@@ -2508,7 +2764,47 @@
     for (var e = 0; e < echips.length; e++) {
       echips[e].addEventListener('click', function(){ state.elevator = this.getAttribute('data-elevator'); renderAll(); });
     }
-    ['fromRegion', 'toRegion', 'floorNo', 'wantDate', 'wantTime', 'productNote', 'inqName', 'inqPhone', 'inqMemo'].forEach(function(id){
+    var pchipsEnv = document.querySelectorAll('.parking-chip');
+    for (var pk2 = 0; pk2 < pchipsEnv.length; pk2++) {
+      pchipsEnv[pk2].addEventListener('click', function(){ state.parking = this.getAttribute('data-parking'); renderAll(); });
+    }
+    var fbchips = document.querySelectorAll('.from-building-chip');
+    for (var fb = 0; fb < fbchips.length; fb++) {
+      fbchips[fb].addEventListener('click', function(){ state.fromEnv.building = this.getAttribute('data-fbuilding'); renderAll(); });
+    }
+    var fechips = document.querySelectorAll('.from-elevator-chip');
+    for (var fe = 0; fe < fechips.length; fe++) {
+      fechips[fe].addEventListener('click', function(){ state.fromEnv.elevator = this.getAttribute('data-felevator'); renderAll(); });
+    }
+    var fpchips = document.querySelectorAll('.from-parking-chip');
+    for (var fp = 0; fp < fpchips.length; fp++) {
+      fpchips[fp].addEventListener('click', function(){ state.fromEnv.parking = this.getAttribute('data-fparking'); renderAll(); });
+    }
+    var cchips = document.querySelectorAll('.carry-chip');
+    for (var cc = 0; cc < cchips.length; cc++) {
+      cchips[cc].addEventListener('click', function(){
+        var v = this.getAttribute('data-carry');
+        if (v !== state.carry) { state.carry = v; uncheckAgree(); }
+        renderAll();
+      });
+    }
+    // V1.4 원탭: 잘 모르겠어요. 사진으로 상담할게요
+    $('photoHelpBtn').addEventListener('click', function(){
+      var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+      var changed = false;
+      if (allow.pipe) {
+        if (state.pipeKnown !== 'unknown' || state.extraPipe !== 0) changed = true;
+        state.pipeKnown = 'unknown'; state.extraPipe = 0;
+      }
+      if (allow.bracket) { if (!state.unk.bracket || state.bracket !== 0) changed = true; state.unk.bracket = true; state.bracket = 0; }
+      if (allow.pump) { if (!state.unk.pump || state.pump !== 0) changed = true; state.unk.pump = true; state.pump = 0; }
+      if (allow.flush) { if (!state.unk.flush || state.flush !== 0) changed = true; state.unk.flush = true; state.flush = 0; }
+      if (changed) uncheckAgree();
+      renderAll();
+      scrollToTarget($('photoCard'), 'start');
+      toast(PHOTO_HELP_TOAST, 4200);
+    });
+    ['fromRegion', 'toRegion', 'floorNo', 'fromFloorNo', 'wantDate', 'wantTime', 'productNote', 'inqName', 'inqPhone', 'inqMemo'].forEach(function(id){
       $(id).addEventListener('input', function(){
         if (id === 'fromRegion') { this.classList.remove('invalid'); regionMem.demolish = cleanLine(this.value, 40); setRegionNote(''); }
         if (id === 'toRegion') {
