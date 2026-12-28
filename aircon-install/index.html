@@ -688,7 +688,7 @@
     <div class="card">
       <div class="svc-list" id="svcList">
         <button type="button" class="svc-card on" data-svc="new" aria-pressed="true"><span class="svc-ico">🛠️</span><span class="svc-tx"><b>신규 설치</b><small id="svcDesc_new">신규 에어컨 설치 · 기본 배관 5m 포함</small></span><span class="svc-radio" aria-hidden="true"></span></button>
-        <button type="button" class="svc-card" data-svc="move" aria-pressed="false"><span class="svc-ico">🔁</span><span class="svc-tx"><b>이전 설치</b><small id="svcDesc_move">철거 + 이동 + 재설치</small></span><span class="svc-radio" aria-hidden="true"></span></button>
+        <button type="button" class="svc-card" data-svc="move" aria-pressed="false"><span class="svc-ico">🔁</span><span class="svc-tx"><b>이전 설치</b><small id="svcDesc_move">철거 + 재설치 기준 · 운반 방법에 따라 운반비 별도</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         <button type="button" class="svc-card" data-svc="remove" aria-pressed="false"><span class="svc-ico">🗑️</span><span class="svc-tx"><b>철거 및 수거</b><small id="svcDesc_remove">기존 에어컨 철거 + 수거 (50,000원/대 기준)</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         <button type="button" class="svc-card" data-svc="outdoor" aria-pressed="false"><span class="svc-ico">🌀</span><span class="svc-tx"><b>실외기 이전</b><small>실외기 위치 이동 설치 · 별도 상담</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         <button type="button" class="svc-card" data-svc="refrigerant" aria-pressed="false"><span class="svc-ico">❄️</span><span class="svc-tx"><b>냉매 관련 상담</b><small>냉매 누설 점검 · 가스 충전 상담 · 현장 확인</small></span><span class="svc-radio" aria-hidden="true"></span></button>
@@ -1103,6 +1103,18 @@
   </section>
 </div>
 
+<!-- ============ V1.4.1 사진 간편 상담 · 기존 선택 유지 확인 모달 ============ -->
+<div class="modal-backdrop" id="photoKeepModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="photoKeepTitle" aria-describedby="photoKeepDesc">
+    <button type="button" class="modal-close" id="photoKeepClose" aria-label="사진 상담 확인 닫기">×</button>
+    <span class="modal-badge">📷 사진으로 간편 상담</span>
+    <h3 id="photoKeepTitle">이미 선택한 추가 작업이 있습니다. 사진 상담 시 기존 선택을 유지하시겠습니까?</h3>
+    <p class="modal-desc" id="photoKeepDesc"><b>기존 선택 유지</b>를 누르면 입력한 추가 작업 수량·옵션을 그대로 두고 사진 체크리스트로 안내해 드려요. <b>전체 현장 확인으로 변경</b>을 누르면 배관·실외기 앵글·배수펌프·매립배관 세척을 모두 <b>현장 확인</b>으로 바꿉니다.</p>
+    <button type="button" class="btn btn-cyan btn-block" id="photoKeepBtn">기존 선택 유지</button>
+    <button type="button" class="btn btn-dark btn-block" id="photoKeepResetBtn">전체 현장 확인으로 변경</button>
+  </section>
+</div>
+
 <!-- ============ 브라우저 인쇄/PDF 전용 견적서 ============ -->
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 
@@ -1143,6 +1155,12 @@
   var CARRY_DRIVER_MSG = '운반비 (기사 운반 요청 · 별도 상담)';
   var PHOTO_HELP_LABEL = '잘 모르겠어요. 사진으로 상담할게요';
   var PHOTO_HELP_TOAST = '모르는 항목은 현장 확인으로 묶어 두었어요. 아래 체크리스트를 참고해 문자에 사진을 첨부해 주세요.';
+  /* V1.4.1 이전설치 설명 문구 — 철거비 포함 여부에 따라 운반비 별도 명확화 */
+  var MOVE_DESC_INCLUDED = '철거 + 재설치 기준 · 운반 방법에 따라 운반비 별도';
+  var MOVE_DESC_EXCLUDED = '재설치 기준 · 철거비 및 운반비 별도';
+  /* V1.4.1 사진 간편 상담 — 기존 선택 유지 확인 모달 */
+  var PHOTO_KEEP_TITLE = '이미 선택한 추가 작업이 있습니다. 사진 상담 시 기존 선택을 유지하시겠습니까?';
+  var PHOTO_KEEP_TOAST = '기존 선택을 그대로 유지했어요. 모르는 항목만 사진으로 상담해 보세요. 아래 체크리스트를 참고해 문자에 사진을 첨부해 주세요.';
   /* V1.2 보너스: 주요 기술 옵션 '잘 모르겠습니다 (현장 확인)' → ■ 현장 확인 필요 모음 */
   var UNK_OPT_DEFS = [
     { key: 'bracket', chip: 'bracketUnk', label: '실외기 앵글 필요 여부' },
@@ -1822,7 +1840,7 @@
     $('basePipeLabel').textContent = pol.basePipeM + 'm';
     $('baseHoleLabel').textContent = pol.baseHoleCount + '회';
     $('svcDesc_new').textContent = '신규 에어컨 설치 · 기본 배관 ' + pol.basePipeM + 'm 포함';
-    $('svcDesc_move').textContent = pol.moveIncludesRemove ? '철거 + 이동 + 재설치' : '이동 + 재설치 (철거비 별도)';
+    $('svcDesc_move').textContent = pol.moveIncludesRemove ? MOVE_DESC_INCLUDED : MOVE_DESC_EXCLUDED;
     $('svcDesc_remove').textContent = '기존 에어컨 철거 + 수거 (' + fmtWon(c.opt.oldRemove) + '/대 기준)';
     $('unit_pipe').textContent = fmtWon(c.opt.pipe);
     $('unit_hole').textContent = fmtWon(c.opt.hole);
@@ -1837,8 +1855,8 @@
     var c = currentConfig, pol = c.policy;
     if (state.service === 'new') return '신규 설치는 기종별 기본 설치비가 적용됩니다. (기본 배관 ' + pol.basePipeM + 'm · 타공 ' + pol.baseHoleCount + '회 포함) 상담 문자에는 설치 지역이 필요합니다.';
     if (state.service === 'move') return (pol.moveIncludesRemove
-      ? '이전 설치는 철거 + 이동 + 재설치 기준이며, 이전설치 대상 제품의 철거비가 포함되어 있습니다.'
-      : '이전 설치는 이동 + 재설치 기준이며, 이전설치 대상 제품의 철거비는 별도로 계산됩니다.') + ' 철거 지역 · 설치 지역을 각각 입력해 주세요.';
+      ? '이전 설치는 ' + MOVE_DESC_INCLUDED + '이며, 이전설치 대상 제품의 철거비가 포함되어 있습니다.'
+      : '이전 설치는 ' + MOVE_DESC_EXCLUDED + '이며, 이전설치 대상 제품의 철거비는 별도로 계산됩니다.') + ' 철거 지역 · 설치 지역을 각각 입력해 주세요.';
     if (state.service === 'remove') return '철거 및 수거는 기존 제품 철거 ' + fmtWon(c.opt.oldRemove) + '/대 기준입니다. 배관·타공·앵글 등 설치 옵션은 적용되지 않습니다. 상담 문자에는 철거 지역이 필요합니다.';
     if (state.service === 'outdoor') return '실외기 이전은 현장 조건 확인 후 별도 안내드립니다. 배관·타공·앵글·배수펌프 추가 항목만 합계에 반영됩니다. 상담 문자에는 작업 지역이 필요합니다.';
     return '냉매 관련 작업은 현장 확인 후 비용을 안내드립니다. 추가 설치 옵션은 적용되지 않습니다. 상담 문자에는 방문 지역이 필요합니다.';
@@ -1894,7 +1912,7 @@
     var pol = currentConfig.policy;
     var hint = '';
     if (state.service === 'new') hint = '신규 설치는 기종별 기본 설치비가 적용됩니다 (기본 배관 ' + pol.basePipeM + 'm 포함).';
-    else if (state.service === 'move') hint = pol.moveIncludesRemove ? '이전 설치는 철거 + 이동 + 재설치 기준 단가입니다.' : '이전 설치는 이동 + 재설치 기준 단가이며, 철거비는 별도로 계산됩니다.';
+    else if (state.service === 'move') hint = pol.moveIncludesRemove ? '이전 설치 기본 단가는 ' + MOVE_DESC_INCLUDED + '입니다.' : '이전 설치 기본 단가는 ' + MOVE_DESC_EXCLUDED + '입니다.';
     else if (state.service === 'remove') hint = '철거 및 수거는 기존 제품 철거 ' + fmtWon(currentConfig.opt.oldRemove) + '/대 기준입니다.';
     else if (state.service === 'outdoor') hint = '실외기 이전은 기종과 무관하게 현장 확인 후 별도 안내드립니다.';
     else hint = '냉매 관련 작업은 기종과 무관하게 현장 확인 후 비용을 안내드립니다.';
@@ -2367,6 +2385,19 @@
     m.setAttribute('hidden', '');
     if (demoLastFocus && demoLastFocus.focus) { try { demoLastFocus.focus(); } catch (e) {} }
   }
+  /* V1.4.1 사진 간편 상담 · 기존 선택 유지 확인 모달 */
+  var photoKeepLastFocus = null;
+  function openPhotoKeepModal(){
+    photoKeepLastFocus = document.activeElement;
+    $('photoKeepModal').removeAttribute('hidden');
+    try { $('photoKeepBtn').focus(); } catch (e) {}
+  }
+  function closePhotoKeepModal(skipFocus){
+    var m = $('photoKeepModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (!skipFocus && photoKeepLastFocus && photoKeepLastFocus.focus) { try { photoKeepLastFocus.focus(); } catch (e) {} }
+  }
 
   /* ================= 문자 · 복사 · 인쇄 ================= */
   function agreeGate(){
@@ -2788,8 +2819,13 @@
         renderAll();
       });
     }
-    // V1.4 원탭: 잘 모르겠어요. 사진으로 상담할게요
-    $('photoHelpBtn').addEventListener('click', function(){
+    // V1.4.1 원탭: 잘 모르겠어요. 사진으로 상담할게요 — 기존 선택(수량 >0)이 있으면 유지/전체 현장 확인 확인 모달
+    function photoHelpHasSelection(){
+      var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+      return !!((allow.pipe && state.extraPipe > 0) || (allow.bracket && state.bracket > 0)
+        || (allow.pump && state.pump > 0) || (allow.flush && state.flush > 0));
+    }
+    function applyPhotoHelpAll(){
       var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
       var changed = false;
       if (allow.pipe) {
@@ -2803,6 +2839,21 @@
       renderAll();
       scrollToTarget($('photoCard'), 'start');
       toast(PHOTO_HELP_TOAST, 4200);
+    }
+    $('photoHelpBtn').addEventListener('click', function(){
+      if (photoHelpHasSelection()) { openPhotoKeepModal(); return; }
+      applyPhotoHelpAll();
+    });
+    $('photoKeepClose').addEventListener('click', function(){ closePhotoKeepModal(); });
+    $('photoKeepModal').addEventListener('click', function(e){ if (e.target === $('photoKeepModal')) closePhotoKeepModal(); });
+    $('photoKeepBtn').addEventListener('click', function(){
+      closePhotoKeepModal(true);
+      scrollToTarget($('photoCard'), 'start');
+      toast(PHOTO_KEEP_TOAST, 4200);
+    });
+    $('photoKeepResetBtn').addEventListener('click', function(){
+      closePhotoKeepModal(true);
+      applyPhotoHelpAll();
     });
     ['fromRegion', 'toRegion', 'floorNo', 'fromFloorNo', 'wantDate', 'wantTime', 'productNote', 'inqName', 'inqPhone', 'inqMemo'].forEach(function(id){
       $(id).addEventListener('input', function(){
@@ -2869,7 +2920,7 @@
     });
 
     document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' || e.key === 'Esc') { closeKakaoPrintModal(); closeBizModal(); closeDemoModal(); }
+      if (e.key === 'Escape' || e.key === 'Esc') { closeKakaoPrintModal(); closeBizModal(); closeDemoModal(); closePhotoKeepModal(); }
     });
   }
 
