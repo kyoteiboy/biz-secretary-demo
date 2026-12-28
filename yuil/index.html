@@ -799,6 +799,7 @@
         <button type="button" class="btn btn-steel btn-block" id="loadSupplyAllBtn" disabled>🧴 소모품 전체 불러오기</button>
         <button type="button" class="btn btn-steel btn-block" id="loadAllOrderBtn" disabled>📦 전체 구성 불러오기</button>
         <p class="last-order-mode-note">🧴 소모품 전체 불러오기 = 렌탈 0 · 소모품 주기 그대로 복원 / 📦 전체 구성 불러오기 = 렌탈+소모품+주기 전부 복원. 세 버튼 모두 상담 유형은 "기존 거래처 재주문"으로 바뀌고, 요청 사항 메모는 비워 둡니다(지난 메모는 요청 사항 옆 "지난 메모 불러오기"로).</p>
+        <p class="last-order-mode-note" id="lastOrderSplitNote">💾 정기 이용 구성(정기 렌탈·정기 납품 포함)과 최근 일회성 추가 주문은 따로 저장돼요. 일회성 추가 주문을 보내도 정기 이용 구성은 덮어쓰지 않습니다.</p>
         <button type="button" class="btn btn-del btn-block" id="deleteLastOrderBtn" disabled>🗑️ 저장 내용 삭제</button>
         <button type="button" class="btn btn-steel btn-block btn-sub" id="deleteAllOrderBtn" disabled>🧹 전체 지우기 (저장 기록 + 현재 입력)</button>
       </div>
@@ -839,7 +840,7 @@
           <p class="brk-main-note" id="firstMonthNote">※ 정기 금액은 <b>한 달 정상 이용 기준</b>입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.</p>
         </div>
         <div class="brk-row brk-next" id="brk_next">
-          <div class="brk-tx"><span class="brk-k">다음 달부터 정기 비용</span><small>월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 별도 <b id="nextMonthEx">0원</b> · 부가세 포함 <span id="nextMonthVatIncl">0원</span></small></div>
+          <div class="brk-tx"><span class="brk-k" id="nextMonthLabel">다음 달부터 정기 비용</span><small id="nextMonthSub">월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 별도 <b id="nextMonthEx">0원</b> · 부가세 포함 <span id="nextMonthVatIncl">0원</span></small><small id="nextMonthZeroSub" hidden>기존 렌탈·정기 납품 계약은 그대로 유지됩니다.</small></div>
           <div class="brk-amt"><b id="nextMonthSubtotal">0원</b></div>
         </div>
       </div>
@@ -944,7 +945,12 @@
   var BIZ_EMAIL = 'kyotei22@gmail.com';
   var LIVE_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/yuil/';
   var CONFIG_KEY = 'biz_yuil_config_v1';
+  /* V1.4: 저장 키 분리 — ① 정기 이용 구성(정기 렌탈·정기 소모품 1개 이상 포함) ② 가장 최근 일회성 추가 주문 ③ (구) 단일 키: 자동 마이그레이션·호환용 */
+  var BASE_PLAN_KEY = 'biz_yuil_base_plan_v1';
+  var LAST_ONCE_KEY = 'biz_yuil_last_once_v1';
   var LAST_ORDER_KEY = 'biz_yuil_last_order_v1';
+  var ZERO_NEXT_LABEL = '추가되는 월 정기 비용 없음';
+  var ZERO_NEXT_SUB = '기존 렌탈·정기 납품 계약은 그대로 유지됩니다.';
   var REQUIRED_SAFETY = '본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)';
   var MAX_RENT = 9, MAX_SUPPLY = 30;
   var PRICE_MAX = 1000000;
@@ -1267,6 +1273,15 @@
     };
   }
 
+  /* V1.4: 정기 렌탈 0 + 정기 소모품 0 + 일회성 소모품 > 0 — '추가되는 월 정기 비용 없음' 대상 */
+  function isOnceOnlyQuote(q){
+    return !!(q && q.rentSub === 0 && q.regSupSub === 0 && q.onceSupSub > 0);
+  }
+  /* V1.4: 이번만 추가 주문(일회성) + 기존 거래처 재주문 → 문자·카톡 복사 본문을 간편 주문서로 초단축 */
+  function isSimpleReorderSms(q){
+    return !!(q && q.type && q.type.id === 'reorder' && isOnceOnlyQuote(q));
+  }
+
   /* ================= 주문 문자 문구 ================= */
   function storeInfo(){
     return {
@@ -1277,8 +1292,35 @@
       memo: cleanLine($('storeMemo').value, 160)
     };
   }
+  /* V1.4: 일회성 재주문 초단축 간편 주문서 (연간 환산 공식·정기 소계 0원·월 중간 계약 안내는 웹 화면/PDF에만 유지) */
+  function buildSimpleOrderText(q, st){
+    var L = [];
+    var vat = Math.round(q.onceSupSub * 0.1);
+    L.push('[유일 소모품 추가 주문]');
+    L.push('매장명 | ' + (st.name || '미입력'));
+    L.push('지역 | ' + (st.addr || '기존과 동일'));
+    L.push('');
+    q.supLines.forEach(function(l){
+      L.push(l.name + ' ' + l.qty + '박스');
+    });
+    L.push('');
+    L.push('공급가액 ' + fmtWon(q.onceSupSub));
+    L.push('부가세 10% ' + fmtWon(vat));
+    L.push('예상 합계 ' + fmtWon(q.onceSupSub + vat));
+    L.push('');
+    L.push('희망 배송 | ' + st.day);
+    if (st.memo) {
+      var memo = st.memo.length > 60 ? (st.memo.slice(0, 60) + '…') : st.memo;
+      L.push('요청 | ' + memo);
+    }
+    L.push('');
+    L.push('기존 정기계약 변경 없이 이번만 추가 주문합니다.');
+    return L.join('\n');
+  }
   function buildQuoteText(q){
     var st = storeInfo();
+    if (isSimpleReorderSms(q)) return buildSimpleOrderText(q, st);
+    var onceOnly = isOnceOnlyQuote(q);
     var L = [];
     L.push('[유일 위생용품 ' + q.type.name + ' 상담]');
     L.push('■ 상담 유형');
@@ -1314,8 +1356,13 @@
     L.push('· 월 정기 소모품 납품: ' + fmtWon(q.regSupSub) + ' / ' + fmtWon(q.regTotal));
     L.push('· 이번만 추가 주문: ' + fmtWon(q.onceSupSub) + ' / ' + fmtWon(q.onceTotal));
     L.push('· 이번 달 예상 합계: ' + fmtWon(q.subtotal) + ' / ' + fmtWon(q.totalWithVat));
-    L.push('· 다음 달부터 정기 비용: ' + fmtWon(q.nextSub) + ' / ' + fmtWon(q.nextTotal));
-    L.push('※ 이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도');
+    if (onceOnly) {
+      L.push('· ' + ZERO_NEXT_LABEL + ' (' + ZERO_NEXT_SUB + ')');
+      L.push('※ 이번 달 예상 합계 = 이번만 추가 주문 금액 · ' + ZERO_NEXT_LABEL + ' · ' + ZERO_NEXT_SUB + ' · 부가세 10% 별도');
+    } else {
+      L.push('· 다음 달부터 정기 비용: ' + fmtWon(q.nextSub) + ' / ' + fmtWon(q.nextTotal));
+      L.push('※ 이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도');
+    }
     L.push('※ 정기 소모품 월 환산 = 1박스 단가 × 월 납품 횟수 (매주 정기 = 월 4회 · 격주 정기 = 월 2회 · 매월 정기 = 월 1회 고정 환산)');
     L.push('※ 매주 정기(월 4회 환산) · 격주 정기(월 2회 환산)는 월 고정 환산 기준이며, 실제 주 1회 방문(연 52회) · 격주 방문(연 26회) 정산은 계약 조건에 따라 달라집니다.');
     L.push('※ 정기 금액은 한 달 정상 이용 기준입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.');
@@ -1497,7 +1544,21 @@
     $('nextMonthSubtotal').textContent = fmtWon(q.nextSub);
     $('nextMonthEx').textContent = fmtWon(q.nextSub);
     $('nextMonthVatIncl').textContent = fmtWon(q.nextTotal);
-    $('totalNote').textContent = '이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도 · 초도 설치·방문 조건은 상담 후 확정';
+    /* V1.4: 일회성 추가 주문(정기 렌탈 0 + 정기 소모품 0)에는 '다음 달 정기 비용 0원' 대신 기존 계약 유지 안내 */
+    var onceOnlyNow = isOnceOnlyQuote(q);
+    $('nextMonthLabel').textContent = onceOnlyNow ? ZERO_NEXT_LABEL : '다음 달부터 정기 비용';
+    if (onceOnlyNow) {
+      $('nextMonthSub').setAttribute('hidden', '');
+      $('nextMonthSubtotal').setAttribute('hidden', '');
+      $('nextMonthZeroSub').removeAttribute('hidden');
+    } else {
+      $('nextMonthSub').removeAttribute('hidden');
+      $('nextMonthSubtotal').removeAttribute('hidden');
+      $('nextMonthZeroSub').setAttribute('hidden', '');
+    }
+    $('totalNote').textContent = onceOnlyNow
+      ? ('이번 달 예상 합계 = 이번만 추가 주문 금액 · ' + ZERO_NEXT_LABEL + ' · ' + ZERO_NEXT_SUB + ' · 부가세 10% 별도 · 초도 설치·방문 조건은 상담 후 확정')
+      : '이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도 · 초도 설치·방문 조건은 상담 후 확정';
     $('quotePreview').textContent = buildQuoteText(q);
     return q;
   }
@@ -1582,8 +1643,10 @@
       row('이번 달 예상 합계 (부가세 별도)', fmtWon(q.subtotal)) +
       row('이번 달 부가세 10%', fmtWon(q.vat)) +
       row('이번 달 예상 합계 (부가세 포함)', fmtWon(q.totalWithVat)) +
-      row('다음 달부터 정기 비용 (부가세 별도)', fmtWon(q.nextSub)) +
-      row('다음 달부터 정기 비용 (부가세 포함)', fmtWon(q.nextTotal)) +
+      (isOnceOnlyQuote(q)
+        ? row('추가되는 월 정기 비용', '없음 · ' + ZERO_NEXT_SUB)
+        : (row('다음 달부터 정기 비용 (부가세 별도)', fmtWon(q.nextSub)) +
+           row('다음 달부터 정기 비용 (부가세 포함)', fmtWon(q.nextTotal)))) +
       row('첫 달 실제 청구 안내', '정기 금액은 한 달 정상 이용 기준입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.') +
       row('정기 소모품 월 환산 기준', '매주 정기 = 월 4회 · 격주 정기 = 월 2회 · 매월 정기 = 월 1회 고정 환산 · 실제 주 1회(연 52회)·격주(연 26회) 정산은 계약 조건에 따라 달라집니다.') +
       row('포함 기준', c.texts.includeText) +
@@ -1754,14 +1817,78 @@
     });
     return o;
   }
-  function readLastOrder(){
+  /* ================= V1.4 저장 키 분리 =================
+     · BASE_PLAN_KEY(biz_yuil_base_plan_v1): 정기 렌탈·정기 소모품이 1개 이상 포함된 구성만 저장 (전체 구성·소모품 전체 불러오기가 읽음, 일회성 추가 주문은 절대 덮어쓰지 않음)
+     · LAST_ONCE_KEY(biz_yuil_last_once_v1): 가장 최근 일회성 추가 주문
+     · LAST_ORDER_KEY(biz_yuil_last_order_v1): V1.4 이전 단일 키 — 자동 마이그레이션 후 정리 */
+  function readOrderKey(key){
     try {
-      var raw = localStorage.getItem(LAST_ORDER_KEY);
+      var raw = localStorage.getItem(key);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object' || typeof o.savedAt !== 'string') return null;
       return o;
     } catch (e) { return null; }
+  }
+  function orderHasRegular(o){
+    if (!o || typeof o !== 'object') return false;
+    var any = false;
+    RENTALS.forEach(function(r){
+      var it = o.rent && typeof o.rent === 'object' ? o.rent[r.id] : null;
+      if (it && Number(it.qty) > 0) any = true;
+    });
+    SUPPLIES.forEach(function(s){
+      var it = o.sup && typeof o.sup === 'object' ? o.sup[s.id] : null;
+      if (it && Number(it.qty) > 0) {
+        var scyc = SUP_CYCLE_MAP[String(it.cycle)] || SUP_CYCLE_MAP.once;
+        if (scyc.regular) any = true;
+      }
+    });
+    return any;
+  }
+  function orderHasOnce(o){
+    if (!o || typeof o !== 'object') return false;
+    var any = false;
+    SUPPLIES.forEach(function(s){
+      var it = o.sup && typeof o.sup === 'object' ? o.sup[s.id] : null;
+      if (it && Number(it.qty) > 0) {
+        var scyc = SUP_CYCLE_MAP[String(it.cycle)] || SUP_CYCLE_MAP.once;
+        if (!scyc.regular) any = true;
+      }
+    });
+    return any;
+  }
+  function recordKind(o){
+    if (orderHasRegular(o)) return 'base';
+    if (orderHasOnce(o)) return 'once';
+    return '';
+  }
+  function readBasePlan(){ return readOrderKey(BASE_PLAN_KEY); }
+  function readLastOnce(){ return readOrderKey(LAST_ONCE_KEY); }
+  function readLegacyOrder(){ return readOrderKey(LAST_ORDER_KEY); }
+  /* V1.4 이전 단일 키(biz_yuil_last_order_v1) 호환: 정기 구성이면 기본 이용 구성으로, 일회성만 있으면 최근 추가 주문으로 자동 이전 */
+  function migrateLegacyOrder(){
+    var legacy = readLegacyOrder();
+    if (!legacy) return;
+    try {
+      if (orderHasRegular(legacy)) {
+        if (!readBasePlan()) localStorage.setItem(BASE_PLAN_KEY, JSON.stringify(legacy));
+      } else if (orderHasOnce(legacy)) {
+        if (!readLastOnce()) localStorage.setItem(LAST_ONCE_KEY, JSON.stringify(legacy));
+      }
+      localStorage.removeItem(LAST_ORDER_KEY);
+    } catch (e) {}
+  }
+  function readLatestOrder(){
+    var list = [readBasePlan(), readLastOnce(), readLegacyOrder()].filter(Boolean);
+    if (!list.length) return null;
+    list.sort(function(a, b){ return String(b.savedAt).localeCompare(String(a.savedAt)); });
+    return list[0];
+  }
+  function removeAllOrderKeys(){
+    [BASE_PLAN_KEY, LAST_ONCE_KEY, LAST_ORDER_KEY].forEach(function(k){
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
   }
   function fmtSavedAt(iso){
     var d = new Date(iso);
@@ -1848,14 +1975,21 @@
     SUPPLIES.forEach(function(s){ var st = supState(s.id); if (st.qty > 0) any = true; });
     return any;
   }
+  function latestSavedMemo(){
+    var m = savedMemoOf(readLatestOrder());
+    if (m) return m;
+    m = savedMemoOf(readBasePlan());
+    if (m) return m;
+    return savedMemoOf(readLastOnce());
+  }
   function updateClearAllBtn(){
     var b = $('deleteAllOrderBtn');
-    if (b) b.disabled = !(readLastOrder() || hasCurrentInput());
+    if (b) b.disabled = !(readLatestOrder() || hasCurrentInput());
   }
   function updateSavedMemoBtn(){
     var btn = $('loadSavedMemoBtn'), hint = $('savedMemoHint');
     if (!btn) return;
-    var memo = savedMemoOf(readLastOrder());
+    var memo = latestSavedMemo();
     if (memo) {
       btn.removeAttribute('hidden');
       if (hint) {
@@ -1868,7 +2002,7 @@
     }
   }
   function loadSavedMemo(){
-    var memo = savedMemoOf(readLastOrder());
+    var memo = latestSavedMemo();
     if (!memo) { toast('저장된 지난 요청 메모가 없어요.'); return; }
     $('storeMemo').value = memo;
     $('storeMemo').classList.remove('invalid');
@@ -1882,7 +2016,7 @@
     if (!info || !tag) return;
     updateSavedMemoBtn();
     updateClearAllBtn();
-    var o = readLastOrder();
+    var o = readLatestOrder();
     if (!o) {
       tag.textContent = '저장 기록 없음';
       tag.className = 'last-order-tag none';
@@ -1894,23 +2028,33 @@
     }
     var sq = savedQuote(o);
     var when = fmtSavedAt(o.savedAt);
-    tag.textContent = '최근 작성' + (when ? ' · ' + when : '');
+    var hasBase = !!readBasePlan(), hasOnce = !!readLastOnce();
+    var kind = recordKind(o);
+    var kindLabel = kind === 'once' ? '일회성 추가 주문' : '정기 이용 구성';
+    tag.textContent = '최근 작성 · ' + kindLabel + (when ? ' · ' + when : '');
     tag.className = 'last-order-tag';
     var savedMonth = hasSavedSnapshot(o) ? o.savedMonthTotal : sq.thisSub;
     var savedNext = hasSavedSnapshot(o) ? o.savedNextTotal : sq.nextSub;
     var savedMonthVat = savedMonth + Math.round(savedMonth * 0.1);
+    var zeroNext = (sq.rentCount === 0 && sq.regSupSub === 0 && savedNext === 0);
     info.innerHTML = '<b>' + esc(sq.storeName) + '</b> · ' + esc(sq.typeName) + ' · 정기 렌탈 ' + sq.rentCount + '종 · 소모품 납품 ' + sq.supCount + '종<br>' +
-      '작성 당시 이번 달 예상 합계 <b>' + fmtWon(savedMonth) + '</b> (부가세 포함 ' + fmtWon(savedMonthVat) + ') · 다음 달부터 정기 비용 <b>' + fmtWon(savedNext) + '</b>';
+      '작성 당시 이번 달 예상 합계 <b>' + fmtWon(savedMonth) + '</b> (부가세 포함 ' + fmtWon(savedMonthVat) + ') · ' +
+      (zeroNext ? ZERO_NEXT_LABEL : ('다음 달부터 정기 비용 <b>' + fmtWon(savedNext) + '</b>')) +
+      ((hasBase && hasOnce) ? '<br>저장됨: 정기 이용 구성 · 최근 일회성 추가 주문' : '');
     if (honest) honest.removeAttribute('hidden');
     var pc = priceChangeInfo(o);
     if (diff) {
       if (!pc) {
         diff.className = 'last-order-diff same';
-        diff.innerHTML = '현재 단가 기준 다시 계산한 금액: 이번 달 <b>' + fmtWon(sq.thisSub) + '</b> · 다음 달 <b>' + fmtWon(sq.nextSub) + '</b> (작성 당시 단가 정보가 없어 현재 기준만 표시)';
+        diff.innerHTML = '현재 단가 기준 다시 계산한 금액: 이번 달 <b>' + fmtWon(sq.thisSub) + '</b> · ' +
+          (zeroNext ? ZERO_NEXT_LABEL : ('다음 달 <b>' + fmtWon(sq.nextSub) + '</b>')) +
+          ' (작성 당시 단가 정보가 없어 현재 기준만 표시)';
         diff.removeAttribute('hidden');
       } else if (!pc.changed) {
         diff.className = 'last-order-diff same';
-        diff.innerHTML = '현재 단가 기준 금액: 이번 달 <b>' + fmtWon(pc.curMonth) + '</b> · 다음 달 <b>' + fmtWon(pc.curNext) + '</b> (작성 당시와 동일 · 변동 없음)';
+        diff.innerHTML = '현재 단가 기준 금액: 이번 달 <b>' + fmtWon(pc.curMonth) + '</b> · ' +
+          (zeroNext ? ZERO_NEXT_LABEL : ('다음 달 <b>' + fmtWon(pc.curNext) + '</b>')) +
+          ' (작성 당시와 동일 · 변동 없음)';
         diff.removeAttribute('hidden');
       } else {
         diff.className = 'last-order-diff';
@@ -1918,6 +2062,7 @@
         if (pc.monthChanged) h.push('이번 달: 작성 당시 <b>' + fmtWon(pc.savedMonth) + '</b> → 현재 기준 <b>' + fmtWon(pc.curMonth) + '</b> (변동 있음)');
         else h.push('이번 달: <b>' + fmtWon(pc.curMonth) + '</b> (변동 없음)');
         if (pc.nextChanged) h.push('다음 달: 작성 당시 <b>' + fmtWon(pc.savedNext) + '</b> → 현재 기준 <b>' + fmtWon(pc.curNext) + '</b> (변동 있음)');
+        else if (zeroNext) h.push(ZERO_NEXT_LABEL);
         else h.push('다음 달: <b>' + fmtWon(pc.curNext) + '</b> (변동 없음)');
         var dh = '작성 당시 단가와 현재 단가가 달라 현재 기준 금액을 함께 표시합니다.<br>' + h.join('<br>');
         pc.items.forEach(function(it){
@@ -1934,7 +2079,15 @@
   }
   function saveLastOrder(){
     var o = snapshotOrder();
-    try { localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(o)); } catch (e) {}
+    /* V1.4: 정기 렌탈·정기 소모품이 1개 이상 포함된 구성은 기본 이용 구성으로, 일회성만 있는 주문은 최근 추가 주문으로 분리 저장 */
+    if (orderHasRegular(o)) {
+      o.kind = 'base';
+      try { localStorage.setItem(BASE_PLAN_KEY, JSON.stringify(o)); } catch (e) {}
+    } else if (orderHasOnce(o)) {
+      o.kind = 'once';
+      try { localStorage.setItem(LAST_ONCE_KEY, JSON.stringify(o)); } catch (e) {}
+    }
+    try { localStorage.removeItem(LAST_ORDER_KEY); } catch (e) {}
     lastRestore = null;
     updateLastOrderBox();
     renderPriceCompare();
@@ -1955,6 +2108,7 @@
       if (pc.monthChanged) html += '<div class="pc-row changed" id="pcMonthRow">이번 달 예상 합계: 작성 당시 <b>' + fmtWon(pc.savedMonth) + '</b> → 현재 기준 <b>' + fmtWon(pc.curMonth) + '</b> (변동 있음)</div>';
       else html += '<div class="pc-row" id="pcMonthRow">이번 달 예상 합계: <b>' + fmtWon(pc.curMonth) + '</b> (작성 당시와 동일)</div>';
       if (pc.nextChanged) html += '<div class="pc-row changed" id="pcNextRow">다음 달부터 정기 비용: 작성 당시 <b>' + fmtWon(pc.savedNext) + '</b> → 현재 기준 <b>' + fmtWon(pc.curNext) + '</b> (변동 있음)</div>';
+      else if (pc.savedNext === 0 && pc.curNext === 0) html += '<div class="pc-row" id="pcNextRow">' + ZERO_NEXT_LABEL + ' · ' + ZERO_NEXT_SUB + '</div>';
       else html += '<div class="pc-row" id="pcNextRow">다음 달부터 정기 비용: <b>' + fmtWon(pc.curNext) + '</b> (작성 당시와 동일)</div>';
       if (pc.items.length) {
         html += '<div class="pc-items" id="pcItems">단가 변동: ' + pc.items.map(function(it){ return esc(it.name) + ' ' + fmtWon(it.before) + ' → ' + fmtWon(it.after); }).join(' · ') + '</div>';
@@ -1981,15 +2135,18 @@
     return n;
   }
   function applyLastOrder(mode){
-    var o = readLastOrder();
+    /* V1.4 키 분리: 전체 구성·소모품 전체 = 기본 이용 구성(biz_yuil_base_plan_v1) · 이번만 추가 주문 = 최근 일회성 추가 주문(biz_yuil_last_once_v1) 우선, 없으면 기본 구성에서 일회성으로 */
+    var base = readBasePlan(), once = readLastOnce(), legacy = readLegacyOrder();
+    var o = (mode === 'once') ? (once || base || legacy) : (base || once || legacy);
     if (!o) {
       toast('저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기나 카톡 복사를 먼저 해 주세요.');
       updateLastOrderBox();
       return;
     }
     if ((mode === 'supply' || mode === 'once') && countSavedSupplies(o) === 0) {
-      toast('최근 작성한 주문에는 소모품 품목이 없어요. "전체 구성 불러오기"를 이용해 주세요.', 3200);
-      return;
+      var alt = (o === once) ? base : once;
+      if (alt && countSavedSupplies(alt) > 0) o = alt;
+      else { toast('최근 작성한 주문에는 소모품 품목이 없어요. "전체 구성 불러오기"를 이용해 주세요.', 3200); return; }
     }
     /* V1.2~V1.3: 불러오면 상담 유형은 항상 '기존 거래처 재주문'으로 자동 전환 (불러온 뒤 사용자가 직접 다른 유형으로 바꾸는 것은 허용) */
     state.type = 'reorder';
@@ -2033,14 +2190,14 @@
     scrollToTarget($('resultSec'), 'start');
   }
   function deleteLastOrder(){
-    try { localStorage.removeItem(LAST_ORDER_KEY); } catch (e) {}
+    removeAllOrderKeys();
     lastRestore = null;
     updateLastOrderBox();
     refreshResult();
     toast('저장 기록만 삭제했어요. (현재 입력한 매장 정보까지 지우려면 "초기화" 버튼 또는 "전체 지우기"를 누르세요.)', 4200);
   }
   function deleteAllOrder(){
-    try { localStorage.removeItem(LAST_ORDER_KEY); } catch (e) {}
+    removeAllOrderKeys();
     lastRestore = null;
     clearSelections();
     state.type = 'rental';
@@ -2423,6 +2580,7 @@
   /* ================= 초기화 ================= */
   function init(){
     buildAdminPriceRows();
+    migrateLegacyOrder(); /* V1.4: 기존 단일 키(biz_yuil_last_order_v1) → 기본 이용 구성 / 최근 추가 주문 키로 자동 이전 */
     currentConfig = loadConfig();
     applyConfig();
     bindEvents();
