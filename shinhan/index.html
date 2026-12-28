@@ -610,7 +610,7 @@
 
       <div class="admin-group">
         <h3>항목별 평당 기준가 (표준형 기준 · 만원 / 평)</h3>
-        <p class="g-note">부분 수리 16개 항목 + 전체 리모델링·화재 추가 항목(중문·시스템에어컨·화재 외벽/계단 등)에 함께 적용돼요. 실속형은 ×0.82, 프리미엄은 ×1.32가 자동으로 적용돼요.</p>
+        <p class="g-note">부분 수리 24개 항목(기본 공정 9 + 세부 공정 15) + 화재 외벽·계단 항목에 함께 적용돼요. 실속형은 ×0.82, 프리미엄은 ×1.32가 자동으로 적용돼요.</p>
         <div id="adminPartRows"></div>
       </div>
 
@@ -736,7 +736,7 @@
         </button>
         <button type="button" class="type-btn" data-type="partial" aria-pressed="false">
           <span class="type-ic">🔧</span>
-          <span class="type-tx"><b>부분 수리</b><small>주방 · 욕실 · 중문 · 시스템에어컨 · 붙박이장 · 조명 등</small></span>
+          <span class="type-tx"><b>부분 수리</b><small>싱크대 · 화장실 · 도배 · 필름지 · 타일 · 목공 등</small></span>
           <span class="type-arrow" aria-hidden="true">›</span>
         </button>
         <button type="button" class="type-btn is-fire" data-type="fire" aria-pressed="false">
@@ -852,7 +852,7 @@
   <section class="notice">
     <h3>신한디자인 안내</h3>
     <ul>
-      <li>전문 분야: 전체 리모델링 · 부분 수리(주방·욕실·중문·시스템에어컨·붙박이장·아트월·실링팬·조명 등) · 화재전문청소 및 화재인테리어(외벽·계단 청소 포함) · AS 신속정확</li>
+      <li>전문 분야: 전체 리모델링 · 부분 수리(싱크대·화장실·도배·바닥·필름지·타일·줄눈·목공·맞춤가구·조명·중문·시스템에어컨·붙박이장·아트월·실링팬 등) · 화재전문청소 및 화재인테리어(외벽·계단 청소 포함) · AS 신속정확</li>
       <li>영업시간: 월~금 09:00–20:00 · 토 10:00–17:00 · 일·공휴일 휴무 (영업시간 외 전화·문자 상담 가능)</li>
       <li>주소: 경기 하남시 대청로 119-1, 지하1층 112호 (아파트단지 주차 가능)</li>
       <li>주요 시공 지역: 하남 · 미사 · 서울 강동구 · 남양주 다산</li>
@@ -979,6 +979,8 @@
 
   /* 조명 세부 옵션 (기존 '조명/실링팬' 항목을 '조명'으로 업그레이드) */
   var LIGHT_OPTIONS = ['일반 LED조명', '매입등', '라인조명', '마그네틱조명', '우물간접조명'];
+  /* 필름지 세부 옵션 14종 (기존 '필름/몰딩' 항목을 '필름지'로 업그레이드) */
+  var FILM_OPTIONS = ['현관문', '신발장', '천정몰딩', '걸레받이', '싱크대', '냉장고장', '아일랜드', '문짝문틀', '창호', '화장대', '붙박이장', '등박스', '중문', '벽체'];
 
   /* 항목별 맞춤 사진 촬영 안내 (공사 유형·범위에 따라 자동 변경) */
   var PHOTO_HINTS = {
@@ -986,11 +988,13 @@
     kitchen: '싱크대 상·하부장',
     bath: '욕실 전체(바닥·벽면)',
     wall: '도배 벽면·마루',
+    floor: '바닥 마루·장판',
     film: '필름 문·문틀',
     light: '조명 설치 위치',
     sash: '샷시(창호)',
     tile: '줄눈·타일',
     door: '현관 입구',
+    doorframe: '문짝·문틀',
     coat: '탄성코트·결로방지 도포 구간 벽면',
     ac: '천장·에어컨 설치 위치',
     bathfull: '화장실 전체(철거·방수 구간)',
@@ -998,35 +1002,58 @@
     artwall: '거실 벽면',
     fan: '거실 천장',
     top: '기존 싱크대 상판',
+    sinkbowl: '싱크볼',
+    grout: '줄눈 시공 부위',
+    custom: '맞춤가구 설치 위치',
+    woodwork: '목공 시공 위치',
+    switchoutlet: '스위치·콘센트 위치',
+    hardware: '손잡이·경첩 위치',
     fext: '피해 외벽·계단 구간'
   };
 
-  /* 실전 추가 공정 8종 (전체 리모델링·부분 수리 공용) — 표준형 기준 만원/평 임시 샘플 (admin에서 수정) */
+  /* 기본 공정 9종 (전체 리모델링 가중치 + 부분 수리 평당 단가) — 표준형 기준 만원/평 임시 샘플 (admin에서 수정) */
+  var BASE_ITEMS = [
+    { id: 'demo',    name: '철거/확장',                   icon: '🧱', weight: 16, min: 14, max: 42, sub: '철거·확장·폐기물 반출' },
+    { id: 'wall',    name: '도배',                        icon: '🎨', weight: 8,  min: 7,  max: 18, sub: '실크 · 합지 선택', options: ['실크', '합지'], optMode: 'multi' },
+    { id: 'floor',   name: '바닥공사',                    icon: '🪵', weight: 7,  min: 8,  max: 22, sub: '강마루 · 원목마루 · 장판', options: ['강마루', '원목마루', '장판'], optMode: 'single' },
+    { id: 'sash',    name: '창호',                        icon: '🪟', weight: 16, min: 15, max: 48, sub: '샷시·이중창 교체 · LX·KCC·일반', options: ['LX', 'KCC', '일반'], optMode: 'single' },
+    { id: 'kitchen', name: '싱크대 · 냉장고장 · 아일랜드', icon: '🍳', weight: 18, min: 16, max: 42, sub: '배치·냉장고장·아일랜드 선택', options: ['일자', 'ㄱ자', 'ㄷ자', '냉장고장 1대', '냉장고장 2대', '냉장고장 3대', '아일랜드'], optMode: 'multi' },
+    { id: 'tile',    name: '타일',                        icon: '🧩', weight: 8,  min: 5,  max: 15, sub: '주방벽 · 현관바닥 · 베란다 · 세탁실', options: ['주방벽', '현관바닥', '베란다', '세탁실'], optMode: 'multi' },
+    { id: 'film',    name: '필름지',                      icon: '🎞️', weight: 8,  min: 6,  max: 18, sub: '현관문·신발장·문짝문틀 등 14곳', options: FILM_OPTIONS, optMode: 'multi' },
+    { id: 'bath',    name: '화장실',                      icon: '🚿', weight: 12, min: 9,  max: 30, sub: '화장실 전체 또는 도기 교체', options: ['양변기', '세면기', '수전', '슬라이드장', '샤워부스', '파티션', '욕조'], optMode: 'multi' },
+    { id: 'light',   name: '조명',                        icon: '💡', weight: 7,  min: 5,  max: 15, sub: '일반 LED·매입등·라인·마그네틱·우물간접조명', options: LIGHT_OPTIONS, optMode: 'multi' }
+  ];
+
+  /* 실전 추가 공정 15종 (전체 리모델링·부분 수리 공용) — 표준형 기준 만원/평 임시 샘플 (admin에서 수정) */
   var NEW_ITEMS = {
     door:     { id: 'door',     name: '중문',                    icon: '🚪', min: 4,  max: 12, addonTag: '추가', sub: '현관 입구 중문 설치', options: ['3연동', '원슬라이딩', '비대칭 여닫이도어'], optMode: 'multi' },
+    doorframe:{ id: 'doorframe',name: '문짝·문틀 교체',          icon: '🛠️', min: 2,  max: 6,  addonTag: '추가', sub: '문짝·문틀 교체 · 영림·예림', options: ['영림', '예림'], optMode: 'single' },
     coat:     { id: 'coat',     name: '탄성코트·결로방지페인트', icon: '🧴', min: 3,  max: 10, addonTag: '추가', sub: '구간으로 정해짐', note: '구간으로 정해짐 (현장 구간 확인 후 확정)', options: ['탄성코트', '결로방지페인트'], optMode: 'multi' },
     ac:       { id: 'ac',       name: '시스템에어컨',            icon: '❄️', min: 10, max: 25, addonTag: '추가', sub: '단내림·몰딩 시 추가비 별도', note: '단내림·몰딩 시 추가비 별도', options: ['삼성 무풍', 'LG 프리미엄'], optMode: 'single' },
     bathfull: { id: 'bathfull', name: '화장실 올철거',            icon: '🛁', min: 14, max: 32, addonTag: '추가', sub: '방수 포함' },
     closet:   { id: 'closet',   name: '붙박이장',                 icon: '🗄️', min: 6,  max: 16, addonTag: '추가', sub: '여닫이·슬라이딩 선택', options: ['여닫이', '슬라이딩'], optMode: 'single' },
-    artwall:  { id: 'artwall',  name: '아트월',                   icon: '🖼️', min: 3,  max: 10, addonTag: '추가', sub: '거실 포인트 벽면 마감' },
+    artwall:  { id: 'artwall',  name: '아트월',                   icon: '🖼️', min: 3,  max: 10, addonTag: '추가', sub: '거실 포인트 벽면 마감 · 타일·필름·도배', options: ['타일', '필름', '도배'], optMode: 'multi' },
     fan:      { id: 'fan',      name: '실링팬',                   icon: '🌀', min: 1,  max: 3,  addonTag: '추가', sub: '거실 천장 실링팬' },
-    top:      { id: 'top',      name: '주방상판',                 icon: '🪨', min: 2,  max: 10, addonTag: '추가', sub: '상판 교체 · 재료 선택', options: ['LX 인조대리석', 'LX 오로라', '칸스톤', '세라믹(중국)', '세라믹(이태리)'], optMode: 'single' }
+    top:      { id: 'top',      name: '주방상판',                 icon: '🪨', min: 2,  max: 10, addonTag: '추가', sub: '상판 교체 · 재료 선택', options: ['LX 인조대리석', 'LX 오로라', '칸스톤', '세라믹(중국)', '세라믹(이태리)'], optMode: 'single' },
+    sinkbowl: { id: 'sinkbowl', name: '싱크볼 교체',              icon: '🚰', min: 1,  max: 3,  addonTag: '추가', sub: '백조깜뽀르떼·사각일반·백조일반', options: ['백조깜뽀르떼', '사각일반', '백조일반'], optMode: 'single' },
+    grout:    { id: 'grout',    name: '줄눈',                     icon: '✨', min: 1,  max: 4,  addonTag: '추가', sub: '폴리우레아·퍼플렉스·케라폭시', options: ['폴리우레아', '퍼플렉스', '케라폭시'], optMode: 'single' },
+    custom:   { id: 'custom',   name: '맞춤가구 제작',            icon: '🪑', min: 3,  max: 10, addonTag: '추가', sub: '화장대·홈바장·거실장·월플렉스', options: ['화장대', '홈바장', '거실장', '월플렉스'], optMode: 'multi' },
+    woodwork: { id: 'woodwork', name: '목공',                     icon: '🪚', min: 3,  max: 10, addonTag: '추가', sub: 'TV반매립·무몰딩우물·천정몰딩 등', options: ['TV반매립', '무몰딩우물', '천정몰딩', '걸레받이', '가벽', '중문레일매립'], optMode: 'multi' },
+    switchoutlet:{ id: 'switchoutlet', name: '스위치 · 콘센트 교체', icon: '🔌', min: 1, max: 3, addonTag: '추가', sub: '스위치·콘센트 일괄 교체' },
+    hardware: { id: 'hardware', name: '손잡이 · 경첩 교체',       icon: '🔩', min: 1,  max: 3,  addonTag: '추가', sub: '문짝·서랍 손잡이·경첩 교체' }
   };
 
   /* 화재전문청소·화재인테리어 핵심 항목 — 외벽·계단 (추가 공정 · 기본 체크) */
   var FIRE_EXTRA = { id: 'fext', name: '화재 외벽청소 · 계단청소 · 계단벽 샌딩', icon: '🏢', min: 6, max: 20, addonTag: '핵심', defaultOn: true, sub: '화재 그을음·탄 흔적이 남은 외벽·계단 구간', options: ['화재 외벽청소', '계단청소', '계단벽 샌딩'], optMode: 'multi' };
 
-  var FULL_SCOPE = [
-    { id: 'demo',    name: '철거/확장',            icon: '🧱', weight: 16, sub: '철거·확장·폐기물 반출' },
-    { id: 'kitchen', name: '주방(싱크대/상판)',     icon: '🍳', weight: 18, sub: '싱크대·상판·타일' },
-    { id: 'bath',    name: '욕실(전체/도기교체)',   icon: '🚿', weight: 12, sub: '욕실 전체 또는 도기 교체' },
-    { id: 'wall',    name: '도배/마루',            icon: '🎨', weight: 15, sub: '도배·장판·마루' },
-    { id: 'film',    name: '필름/몰딩',            icon: '🪵', weight: 8,  sub: '필름·몰딩·걸레받이' },
-    { id: 'light',   name: '조명',                 icon: '💡', weight: 7,  sub: '일반 LED·매입등·라인·마그네틱·우물간접조명', options: LIGHT_OPTIONS, optMode: 'multi' },
-    { id: 'sash',    name: '샷시(창호)',           icon: '🪟', weight: 16, sub: '창호 교체·이중창' },
-    { id: 'tile',    name: '줄눈/타일',            icon: '🧩', weight: 8,  sub: '줄눈·타일 보수' },
-    NEW_ITEMS.door, NEW_ITEMS.coat, NEW_ITEMS.ac, NEW_ITEMS.bathfull, NEW_ITEMS.closet, NEW_ITEMS.artwall, NEW_ITEMS.fan, NEW_ITEMS.top
+  /* 추가 공정 순서 (전체 리모델링·부분 수리 공용) */
+  var ADDON_ITEMS = [
+    NEW_ITEMS.door, NEW_ITEMS.doorframe, NEW_ITEMS.coat, NEW_ITEMS.ac, NEW_ITEMS.bathfull, NEW_ITEMS.closet,
+    NEW_ITEMS.artwall, NEW_ITEMS.fan, NEW_ITEMS.top, NEW_ITEMS.sinkbowl, NEW_ITEMS.grout, NEW_ITEMS.custom,
+    NEW_ITEMS.woodwork, NEW_ITEMS.switchoutlet, NEW_ITEMS.hardware
   ];
+
+  var FULL_SCOPE = BASE_ITEMS.concat(ADDON_ITEMS);
 
   var FIRE_SCOPE = [
     FIRE_EXTRA,
@@ -1041,19 +1068,9 @@
   ];
 
   /* 부분 수리 항목별 범위 — 표준형 기준 만원/평 (admin에서 수정) */
-  var PART_ITEMS = [
-    { id: 'demo',    name: '철거/확장',          icon: '🧱', min: 14, max: 42, sub: '철거·확장·폐기물 반출' },
-    { id: 'kitchen', name: '주방(싱크대/상판)',   icon: '🍳', min: 16, max: 42, sub: '싱크대·상판·타일' },
-    { id: 'bath',    name: '욕실(전체/도기교체)', icon: '🚿', min: 9,  max: 30, sub: '욕실 전체 또는 도기 교체' },
-    { id: 'wall',    name: '도배/마루',          icon: '🎨', min: 14, max: 38, sub: '도배·장판·마루' },
-    { id: 'film',    name: '필름/몰딩',          icon: '🪵', min: 6,  max: 18, sub: '필름·몰딩·걸레받이' },
-    { id: 'light',   name: '조명',               icon: '💡', min: 5,  max: 15, sub: '일반 LED·매입등·라인·마그네틱·우물간접조명', options: LIGHT_OPTIONS, optMode: 'multi' },
-    { id: 'sash',    name: '샷시(창호)',         icon: '🪟', min: 15, max: 48, sub: '창호 교체·이중창' },
-    { id: 'tile',    name: '줄눈/타일',          icon: '🧩', min: 5,  max: 15, sub: '줄눈·타일 보수' },
-    NEW_ITEMS.door, NEW_ITEMS.coat, NEW_ITEMS.ac, NEW_ITEMS.bathfull, NEW_ITEMS.closet, NEW_ITEMS.artwall, NEW_ITEMS.fan, NEW_ITEMS.top
-  ];
+  var PART_ITEMS = BASE_ITEMS.concat(ADDON_ITEMS);
 
-  /* 단가 입력 대상(부분 수리 16종 + 화재 외벽·계단 추가 항목) — ?admin에서 수정 */
+  /* 단가 입력 대상(부분 수리 24종 + 화재 외벽·계단 추가 항목) — ?admin에서 수정 */
   var RATE_ITEMS = PART_ITEMS.concat([FIRE_EXTRA]);
 
   var PYEONG_CHIPS = [
@@ -1125,7 +1142,7 @@
     callTime: '',
     confirmed: false
   };
-  /* 전체 리모델링: 기본 공정 8개는 기본 포함, 추가 공정 8개는 필요할 때 체크 */
+  /* 전체 리모델링: 기본 공정 9개는 기본 포함, 추가 공정 15개는 필요할 때 체크 */
   FULL_SCOPE.forEach(function(it){ state.scope.full[it.id] = (it.weight != null); });
   /* 화재 복구: 기본 공정 + 핵심 항목(외벽·계단) 기본 포함 */
   FIRE_SCOPE.forEach(function(it){ state.scope.fire[it.id] = (it.weight != null) || !!it.defaultOn; });
@@ -1275,6 +1292,7 @@
   }
   /* 결과·문자·인쇄 공통 표기: 항목(선택옵션) 예) 중문(원슬라이딩), 조명(매입등·라인조명) */
   function optLabel(d){
+    if (!d.options || !d.options.length) return d.name;
     var o = selectedOpts(d.id);
     if (!o.length) return d.name;
     var j = o.join('·');
@@ -2116,7 +2134,7 @@
     btn.addEventListener('click', function(){
       state.type = btn.getAttribute('data-type');
       if (state.type !== 'full') { /* 전체 범위 상태 유지 */ } else {
-        // 전체 리모델링 기본값: 기본 공정 8개 포함, 추가 공정 8개는 미체크 (처음 한 번만)
+        // 전체 리모델링 기본값: 기본 공정 9개 포함, 추가 공정 15개는 미체크 (처음 한 번만)
         if (!state.scope.full._init) {
           FULL_SCOPE.forEach(function(it){ state.scope.full[it.id] = (it.weight != null); });
           state.scope.full._init = true;
