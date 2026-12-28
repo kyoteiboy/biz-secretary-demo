@@ -470,6 +470,11 @@
   .qr-wrap{display:grid;place-items:center;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fbfdfc;}
   .qr-wrap img{display:block;width:100%;max-width:240px;height:auto;border-radius:10px;}
   .share-url{display:block;margin:10px 0 2px;padding:9px 10px;border-radius:11px;background:var(--mint);font-size:11px;color:var(--green-deep);word-break:break-all;text-align:center;font-weight:700;}
+  .kakao-steps{margin:12px 0 0;padding:11px 12px;border-radius:14px;background:#f2faf5;border:1.5px dashed #a6d0b7;display:grid;gap:6px;}
+  .kakao-steps span{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.4;letter-spacing:-.1px;}
+  .kakao-steps b.no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;}
+  .kakao-steps b{font-weight:800;color:var(--green-deep);}
+  .kakao-compact{margin:9px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
 
   /* ===== Admin (only ?admin) ===== */
   .admin-panel{
@@ -642,7 +647,7 @@
       <span>하남 · 미사 · 서울 강동구 · 남양주 다산</span>
     </div>
     <div class="trust-row">
-      <span>🕘 월~목 09:00–20:00 · 금 (전화 문의) · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</span>
+      <span>🕘 월~금 09:00–20:00 · 토 10:00–17:00 · 일·공휴일 휴무 (영업시간 외 전화·문자 상담 가능)</span>
       <span>📍 경기 하남시 대청로 119-1, 지하1층 112호 · 아파트단지 주차 가능</span>
     </div>
   </header>
@@ -820,7 +825,7 @@
     <h3>신한디자인 안내</h3>
     <ul>
       <li>전문 분야: 전체 리모델링 · 부분 수리(주방·욕실·필름·도배·마루·조명) · 화재전문청소 및 화재인테리어 · AS 신속정확</li>
-      <li>영업시간: 월~목 09:00–20:00 · 금 (전화 문의) · 토 10:00–17:00 · 일 휴무 (영업시간 외 전화·문자 상담 가능)</li>
+      <li>영업시간: 월~금 09:00–20:00 · 토 10:00–17:00 · 일·공휴일 휴무 (영업시간 외 전화·문자 상담 가능)</li>
       <li>주소: 경기 하남시 대청로 119-1, 지하1층 112호 (아파트단지 주차 가능)</li>
       <li>주요 시공 지역: 하남 · 미사 · 서울 강동구 · 남양주 다산</li>
     </ul>
@@ -893,6 +898,24 @@
     <p class="modal-desc" id="smsChoiceDesc">아직 견적 입력 중이에요. 바로 일반 문의 문자를 보내거나, 견적 입력을 이어서 작성할 수 있어요.</p>
     <a class="btn btn-primary btn-block" id="smsChoiceGeneral" href="sms:01089878869">💬 일반 문의 바로 보내기</a>
     <button type="button" class="btn btn-secondary btn-block" id="smsChoiceContinue">✍️ 견적 계속 작성하기</button>
+  </section>
+</div>
+
+<!-- ============ 카카오톡 인앱 브라우저 인쇄 안내 모달 ============ -->
+<div class="modal-backdrop" id="kakaoPrintModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="kakaoPrintTitle" aria-describedby="kakaoPrintDesc">
+    <button type="button" class="modal-close" id="kakaoPrintClose" aria-label="인쇄 안내 닫기">×</button>
+    <span class="modal-badge">견적 요약 인쇄 / PDF</span>
+    <h3 id="kakaoPrintTitle">카카오톡 안에서는 인쇄 창이 열리지 않을 수 있어요</h3>
+    <p class="modal-desc" id="kakaoPrintDesc">카카오톡 안에서는 인쇄/PDF 창이 열리지 않을 수 있어요. 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 여시면 인쇄·PDF 저장이 바로 됩니다!</p>
+    <div class="kakao-steps" aria-label="다른 브라우저로 여는 방법">
+      <span><b class="no">1</b> 오른쪽 아래 <b>⋮</b> 누르기</span>
+      <span><b class="no">2</b> <b>다른 브라우저로 열기</b> 선택</span>
+      <span><b class="no">3</b> 인쇄 · PDF 저장</span>
+    </div>
+    <a class="btn btn-primary btn-block" id="kakaoOpenExternal" href="#">📱 다른 브라우저로 열기</a>
+    <button type="button" class="btn btn-secondary btn-block" id="kakaoCopySummary">📋 상담 내용 복사하기</button>
+    <p class="kakao-compact">선택한 1~4단계는 그대로 유지돼요. 복사한 상담 내용은 카카오톡·문자에 붙여넣어 보내도 돼요.</p>
   </section>
 </div>
 
@@ -1621,6 +1644,119 @@
   }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
 
+  /* ================= 카카오톡 인앱 브라우저 감지·다른 브라우저 인계 ================= */
+  function isKakaoInapp(){
+    var ua = String(navigator.userAgent || '');
+    return /KAKAOTALK/i.test(ua) || /(?:^|[;\s(])inapp(?:$|[;\s)/])/i.test(ua);
+  }
+  /* 인쇄 요약을 다른 브라우저로 넘길 주소 (관리자 ?admin 파라미터는 빼고, 선택 상태는 #에만 담는다) */
+  function printPageBaseUrl(){
+    var u = String(location.href || '').split('#')[0];
+    try {
+      var url = new URL(u);
+      url.searchParams.delete('admin');
+      return url.toString();
+    } catch (e) { return u.replace(/[?&]admin(=|&|$)/, ''); }
+  }
+  function encodeStateForPrint(){
+    var sel = state.scope[state.type] || {};
+    var scopeOn = [];
+    if (state.type) {
+      currentScopeDefs().forEach(function(d){ if (sel[d.id]) scopeOn.push(d.id); });
+    }
+    var payload = {
+      v: 1, pr: 1,
+      t: state.type || '', p: state.pyeong || 0, g: state.grade || 'standard', sc: scopeOn,
+      ti: state.timing || '', b: state.budget || '', r: state.residence || '', c: state.callTime || '',
+      a: cleanLine($('areaInput').value, 40), m: cleanLine($('memoInput').value, 200),
+      cf: state.confirmed ? 1 : 0
+    };
+    try { return encodeURIComponent(JSON.stringify(payload)); } catch (e) { return ''; }
+  }
+  function buildPrintHandoffUrl(){
+    var enc = encodeStateForPrint();
+    return printPageBaseUrl() + (enc ? '#print=' + enc : '');
+  }
+  function buildKakaoOpenExternalUrl(){
+    return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(buildPrintHandoffUrl());
+  }
+  function readPrintHandoffFromHash(){
+    var h = String(location.hash || '');
+    if (h.indexOf('print=') < 0) return null;
+    var raw = h.slice(h.indexOf('print=') + 6);
+    var cut = raw.indexOf('&');
+    if (cut >= 0) raw = raw.slice(0, cut);
+    try {
+      var p = JSON.parse(decodeURIComponent(raw));
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function applyPrintHandoff(p){
+    if (!p || !TYPE_NAMES[p.t]) return false;
+    var pe = Math.floor(Number(p.p));
+    if (!isFinite(pe) || pe < RULES.pyeongMin || pe > RULES.pyeongMax) return false;
+    state.type = p.t;
+    state.pyeong = pe;
+    state.grade = GRADES[p.g] ? p.g : 'standard';
+    var sel = state.scope[state.type];
+    var on = Array.isArray(p.sc) ? p.sc : [];
+    currentScopeDefs().forEach(function(d){ sel[d.id] = on.indexOf(d.id) >= 0; });
+    if (state.type === 'full') sel._init = true;
+    state.timing = (TIMINGS.indexOf(p.ti) >= 0) ? p.ti : '';
+    state.budget = (BUDGET_OPTIONS.indexOf(p.b) >= 0 && p.b !== '선택 안 함') ? p.b : '';
+    state.residence = (RESIDENCE_OPTIONS.indexOf(p.r) >= 0 && p.r !== '선택 안 함') ? p.r : '';
+    state.callTime = (CALLTIME_OPTIONS.indexOf(p.c) >= 0 && p.c !== '선택 안 함') ? p.c : '';
+    $('pyeongInput').value = pe;
+    if (typeof p.a === 'string') $('areaInput').value = cleanLine(p.a, 40);
+    if (typeof p.m === 'string') $('memoInput').value = cleanLine(p.m, 200);
+    state.confirmed = false;
+    $('confirmRange').checked = false;
+    renderTypeButtons();
+    renderPyeong();
+    renderGradeButtons();
+    renderTiming();
+    OPTION_FIELDS.forEach(function(f){ renderOptionChips(f); });
+    renderScope();
+    renderResult();
+    var est = computeEstimate();
+    if (p.cf && est && !est.incomplete) {
+      state.confirmed = true;
+      $('confirmRange').checked = true;
+    }
+    setSmsHrefs();
+    if (est && !est.incomplete) buildPrintSheet(est);
+    return true;
+  }
+  /* ================= 카카오톡 인앱 인쇄 안내 모달 ================= */
+  var kakaoPrintLastFocus = null;
+  function openKakaoPrintModal(){
+    kakaoPrintLastFocus = document.activeElement;
+    var link = $('kakaoOpenExternal');
+    if (link) link.setAttribute('href', buildKakaoOpenExternalUrl());
+    $('kakaoPrintModal').removeAttribute('hidden');
+    try { $('kakaoOpenExternal').focus(); } catch (e) {}
+  }
+  function closeKakaoPrintModal(){
+    var m = $('kakaoPrintModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (kakaoPrintLastFocus && kakaoPrintLastFocus.focus) { try { kakaoPrintLastFocus.focus(); } catch (e) {} }
+  }
+  $('kakaoPrintClose').addEventListener('click', closeKakaoPrintModal);
+  $('kakaoPrintModal').addEventListener('click', function(e){ if (e.target === $('kakaoPrintModal')) closeKakaoPrintModal(); });
+  $('kakaoCopySummary').addEventListener('click', function(){
+    var est = computeEstimate();
+    if (!est || est.incomplete || !state.confirmed) {
+      closeKakaoPrintModal();
+      requireReady();
+      return;
+    }
+    copyText(buildSummaryText(est)).then(function(ok){
+      if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
+      else toast('상담 내용을 복사했어요. 카카오톡·문자에 붙여넣어 보내 주세요.');
+    });
+  });
+
   /* ================= 문자·복사·인쇄 버튼 ================= */
   function requireReady(){
     var est = computeEstimate();
@@ -1686,8 +1822,19 @@
 
   $('printBtn').addEventListener('click', function(){
     var est = computeEstimate();
-    if (!est || est.incomplete) { toast('1~4단계를 먼저 선택하면 요약을 인쇄하거나 PDF로 저장 가능해요.'); return; }
+    if (!est || est.incomplete) {
+      toast('1~4단계를 먼저 선택하면 요약을 인쇄하거나 PDF로 저장 가능해요.');
+      scrollToTarget($('filter'), 'start');
+      return;
+    }
+    // 미리보기 요약을 항상 먼저 생성·갱신한 뒤 인쇄 여부를 결정한다 (빈 페이지 방지)
     buildPrintSheet(est);
+    if (!$('printSheet').innerHTML.trim()) {
+      toast('요약을 만들지 못했어요. 1~4단계 선택을 확인해 주세요.');
+      return;
+    }
+    // 카카오톡 인앱 브라우저: window.print()가 조용히 막히므로 안내 모달로 대체
+    if (isKakaoInapp()) { openKakaoPrintModal(); return; }
     window.print();
   });
   window.addEventListener('beforeprint', function(){ buildPrintSheet(computeEstimate()); });
@@ -1808,7 +1955,7 @@
       'TEL;TYPE=CELL:' + PHONE_DISPLAY,
       'ADR;TYPE=WORK:;;' + ADDRESS + ';;;;',
       'URL:' + BLOG_URL,
-      'NOTE:당신의 품격을 지킵니다 | 전체 리모델링 · 부분 수리 · 화재전문청소 · 화재인테리어 · AS 신속정확 | 네이버 지도 ' + MAP_URL + ' | 예산 확인 ' + LIVE_URL,
+      'NOTE:당신의 품격을 지킵니다 | 전체 리모델링 · 부분 수리 · 화재전문청소 · 화재인테리어 · AS 신속정확 | 영업시간 월~금 09:00–20:00 · 토 10:00–17:00 · 일·공휴일 휴무 | 네이버 지도 ' + MAP_URL + ' | 예산 확인 ' + LIVE_URL,
       'END:VCARD'
     ];
     return lines.join('\r\n') + '\r\n';
@@ -1882,7 +2029,7 @@
     });
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' || e.key === 'Esc') { closeBizModal(); closeShareModal(); closeSmsChoice(); }
+    if (e.key === 'Escape' || e.key === 'Esc') { closeBizModal(); closeShareModal(); closeSmsChoice(); closeKakaoPrintModal(); }
   });
 
   /* ================= 문자 문의 선택 모달 (일반 문의 / 견적 계속) ================= */
@@ -2107,13 +2254,31 @@
     buildTimingChips();
     OPTION_FIELDS.forEach(function(f){ buildOptionChips(f); renderOptionChips(f); });
     applyConfig();
-    renderTypeButtons();
-    renderPyeong();
-    renderGradeButtons();
-    renderTiming();
-    renderScope();
-    renderResult();
+    // 카카오톡 '다른 브라우저로 열기'로 넘어온 경우: 선택 상태를 복원하고 인쇄 창을 이어서 연다
+    var handoff = isAdminMode() ? null : readPrintHandoffFromHash();
+    var handoffApplied = !!(handoff && applyPrintHandoff(handoff));
+    if (!handoffApplied) {
+      renderTypeButtons();
+      renderPyeong();
+      renderGradeButtons();
+      renderTiming();
+      renderScope();
+      renderResult();
+    }
     initAdmin();
+    if (handoffApplied) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      var r = $('result');
+      if (r) scrollToTarget(r, 'start');
+      if (handoff.pr) {
+        setTimeout(function(){
+          var est = computeEstimate();
+          if (!est || est.incomplete) return;
+          buildPrintSheet(est);
+          try { window.print(); } catch (e2) {}
+        }, 450);
+      }
+    }
   }
   init();
 })();
