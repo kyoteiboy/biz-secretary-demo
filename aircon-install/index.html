@@ -291,15 +291,24 @@
   .grand-row small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;margin-top:1px;letter-spacing:-.05px;}
   .grand{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.9px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .total-note{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.05px;}
-  .tol-block{margin-top:11px;}
-  .tol-k{display:block;font-size:10.5px;font-weight:800;color:var(--steel);letter-spacing:-.05px;}
-  .tol-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px;}
-  .tol-chip{
-    appearance:none;-webkit-appearance:none;min-height:38px;padding:7px 4px;border-radius:11px;border:1.5px solid var(--line);
-    background:#fff;color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.1px;
-  }
-  .tol-chip.on{border-color:var(--cyan);background:var(--cyan-soft);color:var(--navy-2);}
-  .range-text{margin-top:6px;font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:-.1px;}
+  .vat-block{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);}
+  .vat-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.05px;}
+  .vat-line b{font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;}
+  .vat-line.total{margin-top:4px;padding-top:8px;border-top:1px dashed var(--line-strong);}
+  .consult-base{margin-top:10px;padding:10px 11px;border-radius:12px;background:var(--gold-soft);border:1.5px dashed #E2C271;color:#6E4E12;display:flex;flex-direction:column;gap:3px;}
+  .consult-base b{font-size:12.5px;font-weight:800;letter-spacing:-.15px;line-height:1.4;}
+  .consult-base span{font-size:11px;font-weight:700;line-height:1.45;}
+  .addon-line{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--cyan-soft);border:1px solid var(--cyan-line);font-size:11.5px;font-weight:800;color:var(--navy-2);line-height:1.45;letter-spacing:-.1px;}
+  .addon-line b{font-size:13px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .addon-line span{font-size:10.5px;font-weight:700;color:var(--steel);}
+  .included-note{margin:8px 2px 0;padding:8px 10px;border-radius:11px;background:#E9F7F1;border:1px solid #B5DDCC;color:#145C49;font-size:11px;font-weight:800;line-height:1.45;letter-spacing:-.1px;}
+  .check-row{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:10px 11px;border-radius:13px;background:var(--card-2);border:1.5px solid var(--line);cursor:pointer;}
+  .check-row input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--cyan);}
+  .check-row .cr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .check-row b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.15px;line-height:1.4;}
+  .check-row small{font-size:10px;font-weight:600;color:var(--muted);line-height:1.4;letter-spacing:-.05px;}
+  .check-row.on{border-color:var(--cyan);background:linear-gradient(135deg,#F0FAFF 0%, #E3F4FB 100%);}
+  .subhint{margin:6px 1px 0;font-size:10px;color:var(--steel);font-weight:700;line-height:1.45;letter-spacing:-.05px;}
   .result-actions{margin-top:12px;}
   .result-sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;}
   .preview-wrap{margin-top:11px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);}
@@ -471,7 +480,6 @@
           <label class="field adm-fl"><span class="field-label">휴대폰 번호 (전화·문자 연동)</span><input type="tel" id="cfgMobile" maxlength="20" autocomplete="off" placeholder="예) 010-0000-0000"></label>
           <label class="field adm-fl"><span class="field-label">영업시간</span><input type="text" id="cfgHours" maxlength="60" autocomplete="off"></label>
           <label class="field adm-fl"><span class="field-label">출장 지역</span><input type="text" id="cfgArea" maxlength="60" autocomplete="off"></label>
-          <label class="field adm-fl"><span class="field-label">보증 문구</span><input type="text" id="cfgWarranty" maxlength="60" autocomplete="off"></label>
         </div>
       </div>
 
@@ -486,7 +494,7 @@
 
       <div class="admin-group">
         <h3>3. 이전 설치 기본 단가 <span class="g-count">4종</span></h3>
-        <p class="g-note">철거 + 이동 + 재설치 기준입니다.</p>
+        <p class="g-note">이전 설치 기본 단가입니다. 이전설치 대상 제품 철거비 포함 여부는 아래 5번에서 설정합니다.</p>
         <div class="adm-row"><span class="rate-name">벽걸이</span><span class="unit-input"><input type="number" id="cfgMoveWall" min="0" max="10000000" step="1000" inputmode="numeric"><span>원</span></span></div>
         <div class="adm-row"><span class="rate-name">일반 스탠드</span><span class="unit-input"><input type="number" id="cfgMoveStand" min="0" max="10000000" step="1000" inputmode="numeric"><span>원</span></span></div>
         <div class="adm-row"><span class="rate-name">스마트·무풍</span><span class="unit-input"><input type="number" id="cfgMoveSmart" min="0" max="10000000" step="1000" inputmode="numeric"><span>원</span></span></div>
@@ -505,17 +513,25 @@
       </div>
 
       <div class="admin-group">
-        <h3>5. 오차 범위 · 안내 문구</h3>
+        <h3>5. 기본 포함 기준 · 출장 · AS <span class="g-count">5종</span></h3>
+        <p class="g-note">기본 배관 포함 길이·기본 타공 횟수·이전설치 철거비 포함 여부·무료 출장 지역·무상 AS 기간을 업체 기준에 맞게 바꿀 수 있습니다. 안내 문구와 문자·인쇄 견적서에 함께 반영돼요.</p>
         <div class="adm-grid">
-          <label class="field"><span class="field-label">기본 오차 범위</span>
-            <select id="cfgTolerance" aria-label="기본 오차 범위">
-              <option value="5">±5%</option>
-              <option value="10">±10%</option>
-              <option value="15">±15%</option>
+          <label class="field"><span class="field-label">기본 배관 포함 길이 (m)</span><input type="number" id="cfgBasePipe" min="0" max="30" step="1" inputmode="numeric"></label>
+          <label class="field"><span class="field-label">기본 타공 횟수 (회)</span><input type="number" id="cfgBaseHole" min="0" max="5" step="1" inputmode="numeric"></label>
+          <label class="field"><span class="field-label">이전설치 철거비 포함 여부</span>
+            <select id="cfgMoveIncludesRemove" aria-label="이전설치 철거비 포함 여부">
+              <option value="yes">포함 (기본 단가에 포함)</option>
+              <option value="no">별도 (철거비 따로 계산)</option>
             </select>
           </label>
+          <label class="field"><span class="field-label">무상 AS 기간 (개월)</span><input type="number" id="cfgAsMonths" min="0" max="60" step="1" inputmode="numeric"></label>
+          <label class="field adm-fl"><span class="field-label">무료 출장 지역</span><input type="text" id="cfgFreeArea" maxlength="40" autocomplete="off" placeholder="예) 서울 · 경기 · 인천 수도권"></label>
         </div>
-        <div class="field" style="margin-top:9px;">
+      </div>
+
+      <div class="admin-group">
+        <h3>6. 안내 문구</h3>
+        <div class="field" style="margin-top:2px;">
           <label class="field-label" for="cfgNoticeTop">상단 안내문</label>
           <textarea id="cfgNoticeTop" maxlength="300"></textarea>
         </div>
@@ -572,7 +588,7 @@
       <div class="hi-row"><span class="hi-k">연락처</span><button type="button" class="hero-mobile" id="heroMobile" aria-label="연락처 010-0000-0000">010-0000-0000</button></div>
       <div class="hi-row"><span class="hi-k">영업시간</span><span class="hi-v" id="heroHours">평일 08:00–20:00 · 토 09:00–18:00</span></div>
       <div class="hi-row"><span class="hi-k">출장지역</span><span class="hi-v" id="heroArea">서울 · 경기 · 인천 수도권 출장</span></div>
-      <div class="hi-row"><span class="hi-k">보증</span><span class="hi-v" id="heroWarranty">설치 후 AS 1년 보증</span></div>
+      <div class="hi-row"><span class="hi-k">보증</span><span class="hi-v" id="heroWarranty">무상 AS 12개월</span></div>
     </div>
     <div class="hero-actions">
       <a class="act-btn primary" id="actCall">📞 전화 상담</a>
@@ -600,9 +616,9 @@
     </div>
     <div class="card">
       <div class="svc-list" id="svcList">
-        <button type="button" class="svc-card on" data-svc="new" aria-pressed="true"><span class="svc-ico">🛠️</span><span class="svc-tx"><b>신규 설치</b><small>신규 에어컨 설치 · 기본 배관 5m 포함</small></span><span class="svc-radio" aria-hidden="true"></span></button>
-        <button type="button" class="svc-card" data-svc="move" aria-pressed="false"><span class="svc-ico">🔁</span><span class="svc-tx"><b>이전 설치</b><small>철거 + 이동 + 재설치</small></span><span class="svc-radio" aria-hidden="true"></span></button>
-        <button type="button" class="svc-card" data-svc="remove" aria-pressed="false"><span class="svc-ico">🗑️</span><span class="svc-tx"><b>철거 및 수거</b><small>기존 에어컨 철거 + 수거 (50,000원/대 기준)</small></span><span class="svc-radio" aria-hidden="true"></span></button>
+        <button type="button" class="svc-card on" data-svc="new" aria-pressed="true"><span class="svc-ico">🛠️</span><span class="svc-tx"><b>신규 설치</b><small id="svcDesc_new">신규 에어컨 설치 · 기본 배관 5m 포함</small></span><span class="svc-radio" aria-hidden="true"></span></button>
+        <button type="button" class="svc-card" data-svc="move" aria-pressed="false"><span class="svc-ico">🔁</span><span class="svc-tx"><b>이전 설치</b><small id="svcDesc_move">철거 + 이동 + 재설치</small></span><span class="svc-radio" aria-hidden="true"></span></button>
+        <button type="button" class="svc-card" data-svc="remove" aria-pressed="false"><span class="svc-ico">🗑️</span><span class="svc-tx"><b>철거 및 수거</b><small id="svcDesc_remove">기존 에어컨 철거 + 수거 (50,000원/대 기준)</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         <button type="button" class="svc-card" data-svc="outdoor" aria-pressed="false"><span class="svc-ico">🌀</span><span class="svc-tx"><b>실외기 이전</b><small>실외기 위치 이동 설치 · 별도 상담</small></span><span class="svc-radio" aria-hidden="true"></span></button>
         <button type="button" class="svc-card" data-svc="refrigerant" aria-pressed="false"><span class="svc-ico">❄️</span><span class="svc-tx"><b>냉매 관련 상담</b><small>냉매 누설 점검 · 가스 충전 상담 · 현장 확인</small></span><span class="svc-radio" aria-hidden="true"></span></button>
       </div>
@@ -648,29 +664,40 @@
     <div class="section-head">
       <span class="eyebrow">Step 02 · 추가 옵션</span>
       <h2>배관 · 타공 · 실외기 옵션</h2>
-      <p>필요한 항목만 숫자를 올려 주세요. 초기값은 0원이고, 기본 포함 범위(배관 5m · 타공 1회)를 넘는 만큼만 추가됩니다.</p>
+      <p id="optIntro">필요한 항목만 숫자를 올려 주세요. 초기값은 0원이고, 기본 포함 범위(배관 5m · 타공 1회)를 넘는 만큼만 추가됩니다. 서비스에 따라 적용되지 않는 항목은 자동으로 숨겨지고 합계에서도 빠집니다.</p>
     </div>
     <div class="card">
-      <div class="pipe-wrap">
-        <div class="opt-row" data-opt="pipe">
-          <div class="opt-tx"><b>추가 배관</b><span>기본 포함 5m · 추가 1m당 <em id="unit_pipe">18,000원</em></span><small class="opt-calc" id="calc_pipe">추가 0m · 0원</small></div>
-          <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="pipeMinus" aria-label="추가 배관 줄이기">−</button><span class="qty-val" id="pipeVal">0</span><button type="button" class="step-btn" id="pipePlus" aria-label="추가 배관 늘리기">+</button></div></div>
+      <div class="pipe-wrap" id="pipeBlock">
+        <div class="field">
+          <span class="field-label" id="pipeKnowLabel">배관 길이를 아시나요? <em id="pipeBaseEm">기본 배관 5m 포함</em></span>
+          <div class="chip-row" id="pipeKnowChips">
+            <button type="button" class="chip pipe-know-chip on" data-pipeknow="unknown" aria-pressed="true">잘 모르겠습니다 (사진 확인 요청)</button>
+            <button type="button" class="chip pipe-know-chip" data-pipeknow="within" aria-pressed="false">기본 포함 거리 이내</button>
+            <button type="button" class="chip pipe-know-chip" data-pipeknow="extra" aria-pressed="false">추가 배관 필요 (길이 입력)</button>
+          </div>
+          <p class="subhint" id="pipeKnowNote">정확한 배관 길이를 모르시면 사진·현장 확인 후 안내드립니다.</p>
         </div>
-        <input type="range" class="pipe-slider" id="pipeRange" min="0" max="30" step="1" value="0" aria-label="추가 배관 길이 (m)">
-        <div class="pipe-scale"><span>0m</span><span>10m</span><span>20m</span><span>30m</span></div>
+        <div id="pipeExtraBox" hidden>
+          <div class="opt-row" data-opt="pipe">
+            <div class="opt-tx"><b>추가 배관</b><span>기본 포함 <span id="basePipeLabel">5m</span> · 추가 1m당 <em id="unit_pipe">18,000원</em></span><small class="opt-calc" id="calc_pipe">추가 0m · 0원</small></div>
+            <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="pipeMinus" aria-label="추가 배관 줄이기">−</button><span class="qty-val" id="pipeVal">0</span><button type="button" class="step-btn" id="pipePlus" aria-label="추가 배관 늘리기">+</button></div></div>
+          </div>
+          <input type="range" class="pipe-slider" id="pipeRange" min="0" max="30" step="1" value="0" aria-label="추가 배관 길이 (m)">
+          <div class="pipe-scale"><span>0m</span><span>10m</span><span>20m</span><span>30m</span></div>
+        </div>
       </div>
 
-      <div class="opt-row" data-opt="hole">
-        <div class="opt-tx"><b>추가 타공</b><span>기본 1회 포함 · 추가 1회당 <em id="unit_hole">30,000원</em></span><small class="opt-calc" id="calc_hole">추가 0회 · 0원</small></div>
+      <div class="opt-row" data-opt="hole" id="holeRow">
+        <div class="opt-tx"><b>추가 타공</b><span>기본 <span id="baseHoleLabel">1회</span> 포함 · 추가 1회당 <em id="unit_hole">30,000원</em></span><small class="opt-calc" id="calc_hole">추가 0회 · 0원</small></div>
         <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="holeMinus" aria-label="추가 타공 줄이기">−</button><span class="qty-val" id="holeVal">0</span><button type="button" class="step-btn" id="holePlus" aria-label="추가 타공 늘리기">+</button></div></div>
       </div>
 
-      <div class="opt-row" data-opt="bracket">
+      <div class="opt-row" data-opt="bracket" id="bracketRow">
         <div class="opt-tx"><b>실외기 앵글</b><span>1개당 <em id="unit_bracket">80,000원</em></span><small class="opt-calc" id="calc_bracket">0개 · 0원</small></div>
         <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="bracketMinus" aria-label="실외기 앵글 줄이기">−</button><span class="qty-val" id="bracketVal">0</span><button type="button" class="step-btn" id="bracketPlus" aria-label="실외기 앵글 늘리기">+</button></div></div>
       </div>
 
-      <div class="opt-row" data-opt="pump">
+      <div class="opt-row" data-opt="pump" id="pumpRow">
         <div class="opt-tx"><b>배수펌프</b><span>1개당 <em id="unit_pump">70,000원</em></span><small class="opt-calc" id="calc_pump">0개 · 0원</small></div>
         <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="pumpMinus" aria-label="배수펌프 줄이기">−</button><span class="qty-val" id="pumpVal">0</span><button type="button" class="step-btn" id="pumpPlus" aria-label="배수펌프 늘리기">+</button></div></div>
       </div>
@@ -679,8 +706,13 @@
         <div class="opt-tx"><b>기존 제품 철거</b><span>1대당 <em id="unit_old">50,000원</em></span><small class="opt-calc" id="calc_old">0대 · 0원</small><small class="opt-off" id="oldOffNote" hidden>철거 및 수거 서비스에 포함</small></div>
         <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="oldMinus" aria-label="기존 제품 철거 줄이기">−</button><span class="qty-val" id="oldVal">0</span><button type="button" class="step-btn" id="oldPlus" aria-label="기존 제품 철거 늘리기">+</button></div></div>
       </div>
+      <label class="check-row" id="oldExtraRow" hidden for="oldExtraChk">
+        <input type="checkbox" id="oldExtraChk">
+        <span class="cr-tx"><b>설치 장소의 다른 기존 에어컨 추가 철거 필요</b><small>이전설치 대상 제품의 철거비는 이전설치비에 포함 · 다른 기존 에어컨 1대당 <em id="unit_old2">50,000원</em> · <span id="oldExtraCalc">0대 · 0원</span></small></span>
+      </label>
+      <p class="included-note" id="moveIncludedNote" hidden>✅ 이전설치 대상 제품의 철거비가 포함되어 있습니다.</p>
 
-      <div class="opt-row" data-opt="flush">
+      <div class="opt-row" data-opt="flush" id="flushRow">
         <div class="opt-tx"><b>매립배관 세척</b><span>1회당 <em id="unit_flush">80,000원</em></span><small class="opt-calc" id="calc_flush">0회 · 0원</small></div>
         <div class="opt-ctrl"><div class="stepper sm"><button type="button" class="step-btn" id="flushMinus" aria-label="매립배관 세척 줄이기">−</button><span class="qty-val" id="flushVal">0</span><button type="button" class="step-btn" id="flushPlus" aria-label="매립배관 세척 늘리기">+</button></div></div>
       </div>
@@ -772,7 +804,7 @@
       <p class="photo-safe" id="photoSafe">안전하게 촬영할 수 있는 범위에서 사진을 첨부해 주세요.</p>
       <div class="file-box">
         <input type="file" id="photoFiles" accept="image/*" multiple aria-label="현장 사진 선택 첨부">
-        <p class="file-note" id="photoNote">사진은 선택만 해 주세요. 실제 업로드가 아닌 기기 내 파일명 표시 · 문자(SMS)에 사진을 직접 첨부해 주세요.</p>
+        <p class="file-note" id="photoNote">📷 선택한 사진은 자동 전송되지 않습니다. 문자 앱이 열리면 사진 첨부 버튼으로 추가해 주세요. (실제 업로드가 아닌 기기 내 파일명만 표시)</p>
       </div>
     </div>
 
@@ -812,20 +844,19 @@
       </div>
       <div class="quote-items" id="quoteItems"></div>
       <div class="consult-note" id="consultNote" hidden></div>
-      <div class="grand-row">
-        <div><span class="grand-k">예상 합계</span><small id="grandSub">부가세 별도 · 현장 확인 후 확정</small></div>
-        <b class="grand" id="grandTotal">100,000원</b>
+      <div class="consult-base" id="consultBaseBox" hidden>
+        <b id="consultBaseMsg">전화 또는 사진 상담이 필요한 제품입니다. 기본 설치비는 현장 확인 후 안내드립니다.</b>
       </div>
-      <div class="total-note" id="totalNote">부가세 10% 별도 · 수도권 출장비 0원 · 설치 후 AS 1년 보증</div>
-      <div class="tol-block">
-        <span class="tol-k">오차 범위 선택</span>
-        <div class="tol-row" id="tolRow">
-          <button type="button" class="tol-chip" data-tol="5" aria-pressed="false">±5%</button>
-          <button type="button" class="tol-chip on" data-tol="10" aria-pressed="true">±10%</button>
-          <button type="button" class="tol-chip" data-tol="15" aria-pressed="false">±15%</button>
+      <div class="addon-line" id="addonLine" hidden>현재 선택한 추가 작업 예상비용: <b id="addonAmt">0원</b> <span>(※ 기본 설치비 미포함)</span></div>
+      <div class="vat-block" id="vatBlock">
+        <div class="vat-line"><span>공급가액</span><b id="vatSupply">100,000원</b></div>
+        <div class="vat-line"><span>부가세 10%</span><b id="vatAmount">10,000원</b></div>
+        <div class="grand-row">
+          <div><span class="grand-k" id="grandLabel">부가세 포함 예상 결제금액</span><small id="grandSub">공급가액 100,000원 + 부가세 10,000원</small></div>
+          <b class="grand" id="grandTotal">110,000원</b>
         </div>
-        <div class="range-text" id="rangeText">예상 범위 90,000원 ~ 110,000원 (±10%)</div>
       </div>
+      <div class="total-note" id="totalNote">무료 출장 지역: 서울 · 경기 · 인천 수도권 · 무상 AS 12개월 · 부가세 포함 예상 금액</div>
       <div class="result-actions">
         <a class="btn btn-gold btn-block" id="smsBtn" role="button">💬 문자(SMS)로 견적·문의 보내기</a>
         <div class="result-sub-actions">
@@ -942,8 +973,13 @@
   var CONFIG_KEY = 'biz_aircon_install_config_v1';
   var DEMO_DIGITS = '01000000000';
   var REQUIRED_SAFETY = '본 페이지의 에어컨 설치 단가·옵션비는 시연용 예시이며 실제 현장·기기 조건에 따라 달라질 수 있습니다 (제작: 비즈비서)';
+  var CONSULT_BASE_MSG = '전화 또는 사진 상담이 필요한 제품입니다. 기본 설치비는 현장 확인 후 안내드립니다.';
+  var PHOTO_SMS_NOTE = '📷 선택한 사진은 자동 전송되지 않습니다. 문자 앱이 열리면 사진 첨부 버튼으로 추가해 주세요.';
+  var MOVE_INCLUDED_NOTE = '✅ 이전설치 대상 제품의 철거비가 포함되어 있습니다.';
+  var MOVE_EXCLUDED_NOTE = 'ℹ️ 이전설치 기본 단가에는 철거비가 포함되어 있지 않아, 이전설치 대상 제품 철거비가 별도로 계산됩니다.';
   var MAX_QTY = 4;
   var MAX_PIPE = 30, MAX_HOLE = 5, MAX_BRACKET = 4, MAX_PUMP = 4, MAX_OLD = 4, MAX_FLUSH = 2;
+  var PIPE_KNOWS = ['unknown', 'within', 'extra'];
 
   /* ================= 기준 데이터 ================= */
   var DEFAULT_BIZ = {
@@ -954,19 +990,35 @@
     managerTitle: '설치실장',
     mobile: '010-0000-0000',
     hours: '평일 08:00–20:00 · 토 09:00–18:00',
-    area: '서울 · 경기 · 인천 수도권 출장',
-    warranty: '설치 후 AS 1년 보증'
+    area: '서울 · 경기 · 인천 수도권 출장'
+  };
+
+  var DEFAULT_POLICY = {
+    basePipeM: 5,
+    baseHoleCount: 1,
+    moveIncludesRemove: true,
+    freeArea: '서울 · 경기 · 인천 수도권',
+    asMonths: 12
   };
 
   var SERVICES = [
-    { id: 'new',         name: '신규 설치',      quoteName: '신규설치',    short: '신규설치', ico: '🛠️', desc: '신규 에어컨 설치 · 기본 배관 5m 포함' },
-    { id: 'move',        name: '이전 설치',      quoteName: '이전설치',    short: '이전설치', ico: '🔁', desc: '철거 + 이동 + 재설치' },
-    { id: 'remove',      name: '철거 및 수거',   quoteName: '철거·수거',   short: '철거·수거', ico: '🗑️', desc: '기존 에어컨 철거 + 수거 (50,000원/대 기준)' },
-    { id: 'outdoor',     name: '실외기 이전',    quoteName: '실외기 이전', short: '실외기 이전', ico: '🌀', desc: '실외기 위치 이동 설치 · 별도 상담' },
-    { id: 'refrigerant', name: '냉매 관련 상담', quoteName: '냉매 관련 작업', short: '냉매 상담', ico: '❄️', desc: '냉매 누설 점검 · 가스 충전 상담 · 현장 확인' }
+    { id: 'new',         name: '신규 설치',      quoteName: '신규설치',    short: '신규설치', ico: '🛠️' },
+    { id: 'move',        name: '이전 설치',      quoteName: '이전설치',    short: '이전설치', ico: '🔁' },
+    { id: 'remove',      name: '철거 및 수거',   quoteName: '철거·수거',   short: '철거·수거', ico: '🗑️' },
+    { id: 'outdoor',     name: '실외기 이전',    quoteName: '실외기 이전', short: '실외기 이전', ico: '🌀' },
+    { id: 'refrigerant', name: '냉매 관련 상담', quoteName: '냉매 관련 작업', short: '냉매 상담', ico: '❄️' }
   ];
   var SERVICE_MAP = {};
   SERVICES.forEach(function(s){ SERVICE_MAP[s.id] = s; });
+
+  /* 서비스별 추가 옵션 허용 매트릭스 (허용하지 않는 옵션은 숨김 + 합계 계산 제외) */
+  var OPT_ALLOW = {
+    new:         { pipe: true,  hole: true,  bracket: true,  pump: true,  old: true,  flush: true  },
+    move:        { pipe: true,  hole: true,  bracket: true,  pump: true,  old: true,  flush: true  },
+    remove:      { pipe: false, hole: false, bracket: false, pump: false, old: false, flush: false },
+    outdoor:     { pipe: true,  hole: true,  bracket: true,  pump: true,  old: false, flush: false },
+    refrigerant: { pipe: false, hole: false, bracket: false, pump: false, old: false, flush: false }
+  };
 
   var MODELS = [
     { id: 'wall',     name: '벽걸이',        sub: '벽걸이형 1대',        unit: '대',   consult: false },
@@ -982,34 +1034,44 @@
 
   var BUILDINGS = ['아파트', '주택·빌라', '상가·사무실'];
   var TIMES = ['오전', '오후', '시간 협의'];
-  var TOLERANCES = [5, 10, 15];
+
+  function autoIncludeText(pol){
+    return '기본 설치(기본 배관 ' + pol.basePipeM + 'm 포함·타공 ' + pol.baseHoleCount + '회 포함)와 선택한 추가 항목 기준 (예시)';
+  }
 
   var DEFAULT_TEXTS = {
     noticeTop: '예상 견적은 시연용 예시 단가로 계산되며, 실제 현장 실측·기기 조건에 따라 달라집니다.',
-    includeText: '기본 설치(기본 배관 5m 포함·타공 1회 포함)와 선택한 추가 항목 기준 (예시)',
     excludeText: '전기 증설·차단기 공사·철거 폐기물 처리·사다리차·고소작업비 등 현장 협의 항목 (예시)',
     guideText: '에어컨 설치 · 이전 설치 · 철거 전문 — 벽걸이·스탠드·스마트·무풍·투인원·천장형·시스템에어컨까지 현장 확인 후 정확한 견적을 안내해 드립니다.',
     resultNote: '문자(SMS) 버튼은 문자 앱에 상담 내용을 미리 채웁니다(자동 발신 없음). 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.'
   };
 
   function cloneDefaults(){
+    var pol = JSON.parse(JSON.stringify(DEFAULT_POLICY));
     return {
       biz: JSON.parse(JSON.stringify(DEFAULT_BIZ)),
       pricesNew: { wall: 100000, stand: 150000, smart: 170000, twoinone: 230000 },
       pricesMove: { wall: 150000, stand: 200000, smart: 220000, twoinone: 300000 },
       opt: { pipe: 18000, hole: 30000, bracket: 80000, pump: 70000, oldRemove: 50000, flush: 80000 },
-      tolerance: 10,
-      texts: JSON.parse(JSON.stringify(DEFAULT_TEXTS))
+      policy: pol,
+      texts: {
+        noticeTop: DEFAULT_TEXTS.noticeTop,
+        includeText: autoIncludeText(pol),
+        excludeText: DEFAULT_TEXTS.excludeText,
+        guideText: DEFAULT_TEXTS.guideText,
+        resultNote: DEFAULT_TEXTS.resultNote
+      }
     };
   }
 
   /* ================= 상태 ================= */
   var state = {
     service: 'new', model: 'wall', qty: 1,
+    pipeKnown: 'unknown',
     extraPipe: 0, extraHoles: 0, bracket: 0, pump: 0, oldRemove: 0, flush: 0,
     consult: { refrigerant: false, high: false, ladder: false },
     building: BUILDINGS[0], elevator: 'yes',
-    tolerance: 10, files: []
+    files: []
   };
 
   var currentConfig = cloneDefaults();
@@ -1034,10 +1096,6 @@
   }
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function digits(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
-  function trimNum(n){
-    var v = Math.round(Number(n) * 100) / 100;
-    return String(v);
-  }
   function clampInt(v, min, max, fb){
     var n = Number(v);
     if (!isFinite(n)) return fb;
@@ -1102,6 +1160,11 @@
     if (n > max) n = max;
     return n;
   }
+  function toBoolIn(v, fb){
+    if (v === true || v === 'yes' || v === 1 || v === '1') return true;
+    if (v === false || v === 'no' || v === 0 || v === '0') return false;
+    return fb;
+  }
   function normalizeConfig(raw){
     var def = cloneDefaults();
     if (!raw || typeof raw !== 'object') return def;
@@ -1115,7 +1178,6 @@
     out.biz.mobile = cleanLine(b.mobile, 20) || def.biz.mobile;
     out.biz.hours = cleanLine(b.hours, 60) || def.biz.hours;
     out.biz.area = cleanLine(b.area, 60) || def.biz.area;
-    out.biz.warranty = cleanLine(b.warranty, 60) || def.biz.warranty;
     ['wall', 'stand', 'smart', 'twoinone'].forEach(function(k){
       if (raw.pricesNew && typeof raw.pricesNew === 'object') out.pricesNew[k] = toIntIn(raw.pricesNew[k], 0, 10000000, def.pricesNew[k]);
       if (raw.pricesMove && typeof raw.pricesMove === 'object') out.pricesMove[k] = toIntIn(raw.pricesMove[k], 0, 10000000, def.pricesMove[k]);
@@ -1124,12 +1186,18 @@
     ['pipe', 'hole', 'bracket', 'pump', 'oldRemove', 'flush'].forEach(function(k){
       out.opt[k] = toIntIn(op[k], 0, 10000000, def.opt[k]);
     });
-    var tol = Number(raw.tolerance);
-    out.tolerance = (tol === 5 || tol === 10 || tol === 15) ? tol : def.tolerance;
+    var p = (raw.policy && typeof raw.policy === 'object') ? raw.policy : {};
+    out.policy.basePipeM = toIntIn(p.basePipeM, 0, 30, def.policy.basePipeM);
+    out.policy.baseHoleCount = toIntIn(p.baseHoleCount, 0, 5, def.policy.baseHoleCount);
+    out.policy.moveIncludesRemove = toBoolIn(p.moveIncludesRemove, def.policy.moveIncludesRemove);
+    out.policy.freeArea = cleanLine(p.freeArea, 40) || def.policy.freeArea;
+    out.policy.asMonths = toIntIn(p.asMonths, 0, 60, def.policy.asMonths);
     var t = (raw.texts && typeof raw.texts === 'object') ? raw.texts : {};
-    ['noticeTop', 'includeText', 'excludeText', 'guideText', 'resultNote'].forEach(function(k){
+    ['noticeTop', 'excludeText', 'guideText', 'resultNote'].forEach(function(k){
       out.texts[k] = typeof t[k] === 'string' && cleanText(t[k], 300) ? cleanText(t[k], 300) : def.texts[k];
     });
+    out.texts.includeText = (typeof t.includeText === 'string' && cleanText(t.includeText, 300))
+      ? cleanText(t.includeText, 300) : autoIncludeText(out.policy);
     return out;
   }
   function loadConfig(){
@@ -1145,12 +1213,35 @@
     try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
   }
 
+  /* ================= 서비스 전환 시 옵션 정리 ================= */
+  function sanitizeForService(){
+    var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+    if (!allow.pipe) { state.extraPipe = 0; state.pipeKnown = 'unknown'; }
+    if (!allow.hole) state.extraHoles = 0;
+    if (!allow.bracket) state.bracket = 0;
+    if (!allow.pump) state.pump = 0;
+    if (!allow.old) state.oldRemove = 0;
+    if (!allow.flush) state.flush = 0;
+    if (state.service === 'move' && state.oldRemove > 1) state.oldRemove = 1;
+    if (state.pipeKnown !== 'extra') state.extraPipe = 0;
+    if (state.service === 'refrigerant') state.consult.refrigerant = false;
+  }
+  function changeService(id){
+    if (!SERVICE_MAP[id]) return;
+    var prev = state.service;
+    state.service = id;
+    if (id === 'move' && prev !== 'move') state.oldRemove = 0; /* 이전설치 전환 시 '다른 기존 에어컨 추가 철거'는 기본 미체크 */
+    sanitizeForService();
+    renderAll();
+  }
+
   /* ================= 계산 ================= */
   function computeQuote(){
-    var c = currentConfig;
+    var c = currentConfig, pol = c.policy;
     var svc = SERVICE_MAP[state.service] || SERVICES[0];
     var mdl = MODEL_MAP[state.model] || MODELS[0];
     var qty = state.qty;
+    var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
     var lines = [];
     var baseAmount = null, baseStatusText = '', baseDetail = '';
     var tbl = null;
@@ -1166,32 +1257,39 @@
       baseAmount = null; baseStatusText = '현장 확인';
     }
     if (baseAmount === null) {
-      baseDetail = mdl.name + (mdl.consult ? ' · 현장 조건에 따라 별도 견적' : ' · 현장 확인 후 안내');
+      baseDetail = mdl.name + (mdl.consult ? ' · 전화·사진 상담 필요' : ' · 현장 확인 후 안내');
     } else if (state.service === 'remove') {
       baseDetail = '기존 제품 철거 × ' + qty + mdl.unit + ' · 1' + mdl.unit + ' ' + fmtWon(c.opt.oldRemove);
     } else {
-      var unitName = state.service === 'new' ? '신규 설치비' : '이전 설치비';
+      var unitName = (state.service === 'new') ? '신규 설치비' : ('이전 설치비' + (pol.moveIncludesRemove ? ' · 철거비 포함' : ' · 철거비 별도'));
       baseDetail = mdl.name + ' × ' + qty + mdl.unit + ' · 1' + mdl.unit + ' ' + fmtWon(tbl[mdl.id]) + ' (' + unitName + ')';
     }
     lines.push({ key: 'base', label: svc.quoteName, detail: baseDetail, amount: baseAmount, statusText: baseStatusText });
 
-    if (state.extraPipe > 0) {
-      lines.push({ key: 'pipe', label: '추가 배관', detail: state.extraPipe + 'm × ' + fmtWon(c.opt.pipe) + ' (기본 포함 5m 외)', amount: state.extraPipe * c.opt.pipe });
+    if (state.service === 'move' && !pol.moveIncludesRemove && baseAmount !== null) {
+      lines.push({ key: 'moveRemove', label: '이전설치 철거 (대상 제품)', detail: qty + mdl.unit + ' × ' + fmtWon(c.opt.oldRemove) + ' · 이전설치 기본 단가에 철거비 미포함', amount: Math.round(qty * c.opt.oldRemove) });
     }
-    if (state.extraHoles > 0) {
-      lines.push({ key: 'hole', label: '추가 타공', detail: state.extraHoles + '회 × ' + fmtWon(c.opt.hole) + ' (기본 1회 포함)', amount: state.extraHoles * c.opt.hole });
+    if (allow.pipe && state.pipeKnown === 'extra' && state.extraPipe > 0) {
+      lines.push({ key: 'pipe', label: '추가 배관', detail: state.extraPipe + 'm × ' + fmtWon(c.opt.pipe) + ' (기본 포함 ' + pol.basePipeM + 'm 외)', amount: state.extraPipe * c.opt.pipe });
     }
-    if (state.bracket > 0) {
+    if (allow.hole && state.extraHoles > 0) {
+      lines.push({ key: 'hole', label: '추가 타공', detail: state.extraHoles + '회 × ' + fmtWon(c.opt.hole) + ' (기본 ' + pol.baseHoleCount + '회 포함)', amount: state.extraHoles * c.opt.hole });
+    }
+    if (allow.bracket && state.bracket > 0) {
       lines.push({ key: 'bracket', label: '실외기 앵글', detail: state.bracket + '개 × ' + fmtWon(c.opt.bracket), amount: state.bracket * c.opt.bracket });
     }
-    if (state.pump > 0) {
+    if (allow.pump && state.pump > 0) {
       lines.push({ key: 'pump', label: '배수펌프', detail: state.pump + '개 × ' + fmtWon(c.opt.pump), amount: state.pump * c.opt.pump });
     }
-    var oldN = (state.service === 'remove') ? 0 : state.oldRemove;
+    var oldN = allow.old ? state.oldRemove : 0;
     if (oldN > 0) {
-      lines.push({ key: 'old', label: '기존 제품 철거', detail: oldN + mdl.unit + ' × ' + fmtWon(c.opt.oldRemove), amount: oldN * c.opt.oldRemove });
+      if (state.service === 'move') {
+        lines.push({ key: 'old', label: '추가 철거 (다른 기존 에어컨)', detail: oldN + '대 × ' + fmtWon(c.opt.oldRemove) + (pol.moveIncludesRemove ? ' · 이전설치 대상 제품의 철거비는 이전설치비에 포함' : ''), amount: oldN * c.opt.oldRemove });
+      } else {
+        lines.push({ key: 'old', label: '기존 제품 철거', detail: oldN + mdl.unit + ' × ' + fmtWon(c.opt.oldRemove), amount: oldN * c.opt.oldRemove });
+      }
     }
-    if (state.flush > 0) {
+    if (allow.flush && state.flush > 0) {
       lines.push({ key: 'flush', label: '매립배관 세척', detail: state.flush + '회 × ' + fmtWon(c.opt.flush), amount: state.flush * c.opt.flush });
     }
     var consultNames = [];
@@ -1207,18 +1305,24 @@
       lines.push({ key: 'consult_ladder', label: '사다리차', detail: '사다리차 장비 사용', amount: null, statusText: '별도 상담' });
       consultNames.push('사다리차 (별도 상담)');
     }
-    var total = 0, hasConsult = false;
-    lines.forEach(function(l){ if (l.amount === null) hasConsult = true; else total += l.amount; });
-    var tol = state.tolerance;
-    var lo = Math.round(total * (100 - tol) / 100);
-    var hi = Math.round(total * (100 + tol) / 100);
-    var optCount = (state.extraPipe > 0 ? 1 : 0) + (state.extraHoles > 0 ? 1 : 0) + (state.bracket > 0 ? 1 : 0)
-      + (state.pump > 0 ? 1 : 0) + (oldN > 0 ? 1 : 0) + (state.flush > 0 ? 1 : 0) + consultNames.length;
+    var supply = 0, addOnSupply = 0, hasConsult = false;
+    lines.forEach(function(l){
+      if (l.amount === null) { hasConsult = true; }
+      else { supply += l.amount; if (l.key !== 'base') addOnSupply += l.amount; }
+    });
+    var consultBase = (baseAmount === null);
+    var vat = Math.round(supply * 0.1);
+    var grand = supply + vat;
+    var optCount = (allow.pipe && state.pipeKnown === 'extra' && state.extraPipe > 0 ? 1 : 0) + (allow.hole && state.extraHoles > 0 ? 1 : 0)
+      + (allow.bracket && state.bracket > 0 ? 1 : 0) + (allow.pump && state.pump > 0 ? 1 : 0)
+      + (oldN > 0 ? 1 : 0) + (allow.flush && state.flush > 0 ? 1 : 0) + consultNames.length;
     return {
-      svc: svc, mdl: mdl, qty: qty, lines: lines, total: total, hasConsult: hasConsult,
-      consultNames: consultNames, tol: tol, lo: lo, hi: hi, optCount: optCount,
-      extraPipe: state.extraPipe, extraHoles: state.extraHoles, bracketN: state.bracket,
-      pumpN: state.pump, oldN: oldN, flushN: state.flush
+      svc: svc, mdl: mdl, qty: qty, lines: lines, supply: supply, vat: vat, grand: grand,
+      consultBase: consultBase, addOnSupply: addOnSupply, hasConsult: hasConsult,
+      consultNames: consultNames, optCount: optCount,
+      extraPipe: allow.pipe ? state.extraPipe : 0, extraHoles: allow.hole ? state.extraHoles : 0,
+      bracketN: allow.bracket ? state.bracket : 0, pumpN: allow.pump ? state.pump : 0,
+      oldN: oldN, flushN: allow.flush ? state.flush : 0, pipeKnown: allow.pipe ? state.pipeKnown : 'unknown'
     };
   }
 
@@ -1238,13 +1342,22 @@
     var note = cleanLine($('productNote').value, 30);
     return (note || q.mdl.name) + ' ' + q.qty + q.mdl.unit;
   }
+  function pipeText(q){
+    var pol = currentConfig.policy;
+    if (q.pipeKnown === 'extra') {
+      if (q.extraPipe > 0) return '기본 포함 ' + pol.basePipeM + 'm 외 ' + q.extraPipe + 'm 예상';
+      return '추가 배관 필요 (길이 미입력 · 사진·현장 확인 요청)';
+    }
+    if (q.pipeKnown === 'within') return '기본 포함 ' + pol.basePipeM + 'm 이내 (추가 없음)';
+    return '정확한 길이 모름 (사진·현장 확인 요청)';
+  }
   function optionsText(q){
-    var arr = [];
-    if (q.extraHoles > 0) arr.push('추가 타공 ' + q.extraHoles + '회');
-    if (q.bracketN > 0) arr.push('실외기 앵글 ' + q.bracketN + '개');
-    if (q.pumpN > 0) arr.push('배수펌프 ' + q.pumpN + '개');
-    if (q.oldN > 0) arr.push('기존 제품 철거 ' + q.oldN + q.mdl.unit);
-    if (q.flushN > 0) arr.push('매립배관 세척 ' + q.flushN + '회');
+    var arr = [], allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+    if (allow.hole && q.extraHoles > 0) arr.push('추가 타공 ' + q.extraHoles + '회');
+    if (allow.bracket && q.bracketN > 0) arr.push('실외기 앵글 ' + q.bracketN + '개');
+    if (allow.pump && q.pumpN > 0) arr.push('배수펌프 ' + q.pumpN + '개');
+    if (q.oldN > 0) arr.push((state.service === 'move' ? '다른 기존 에어컨 추가 철거 ' : '기존 제품 철거 ') + q.oldN + q.mdl.unit);
+    if (allow.flush && q.flushN > 0) arr.push('매립배관 세척 ' + q.flushN + '회');
     if (state.consult.refrigerant && state.service !== 'refrigerant') arr.push('냉매 관련 작업 (현장 확인)');
     if (state.consult.high) arr.push('고층·특수작업 (별도 상담)');
     if (state.consult.ladder) arr.push('사다리차 (별도 상담)');
@@ -1257,7 +1370,7 @@
     return dk + (t ? ' ' + t : '');
   }
   function buildQuoteText(q){
-    var L = [];
+    var L = [], allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
     L.push('[에어컨 ' + q.svc.short + ' 상담 신청]');
     L.push('■ 제품');
     L.push(productText(q));
@@ -1269,20 +1382,39 @@
     L.push(cleanLine($('toRegion').value, 40) || '미입력');
     L.push('■ 설치 환경');
     L.push(envText());
-    L.push('■ 추가 배관');
-    L.push(q.extraPipe > 0 ? ('기본 포함분 외 ' + q.extraPipe + 'm 예상') : '기본 포함 5m 이내 (추가 없음)');
+    if (allow.pipe) {
+      L.push('■ 추가 배관');
+      L.push(pipeText(q));
+    }
     L.push('■ 추가 옵션');
     L.push(optionsText(q));
     L.push('■ 예상 견적');
     q.lines.forEach(function(l){
       L.push(l.amount === null ? (l.label + ' — ' + l.statusText) : (l.label + ' ' + fmtWon(l.amount)));
     });
-    L.push('예상 합계 ' + fmtWon(q.total) + (q.hasConsult ? ' (별도 상담·현장 확인 항목 제외)' : ''));
+    if (q.consultBase) {
+      L.push(CONSULT_BASE_MSG);
+      if (q.addOnSupply > 0) {
+        L.push('현재 선택한 추가 작업 예상비용: ' + fmtWon(q.addOnSupply) + ' (※ 기본 설치비 미포함)');
+        L.push('공급가액 ' + fmtWon(q.supply));
+        L.push('부가세 10% ' + fmtWon(q.vat));
+        L.push('부가세 포함 예상 결제금액 ' + fmtWon(q.grand) + ' (※ 기본 설치비 미포함)');
+      }
+    } else {
+      L.push('공급가액 ' + fmtWon(q.supply));
+      L.push('부가세 10% ' + fmtWon(q.vat));
+      L.push('부가세 포함 예상 결제금액 ' + fmtWon(q.grand));
+    }
+    if (q.hasConsult && !q.consultBase) L.push('※ 별도 상담·현장 확인 항목 제외');
     var memo = cleanLine($('inqMemo').value, 160);
     if (memo) { L.push('■ 요청 메모'); L.push(memo); }
     L.push('■ 희망 설치일');
     L.push(wantDateText());
-    if (state.files.length) { L.push('■ 현장 사진'); L.push(state.files.join(', ') + ' (문자에 직접 첨부)'); }
+    if (state.files.length) {
+      L.push('■ 현장 사진');
+      L.push(state.files.join(', '));
+      L.push(PHOTO_SMS_NOTE);
+    }
     var nm = cleanLine($('inqName').value, 20), ph = cleanLine($('inqPhone').value, 20);
     if (nm || ph) { L.push('■ 신청자'); L.push([nm || '', ph || ''].filter(Boolean).join(' · ')); }
     if ($('agreeChk').checked) L.push('현장 확인 후 최종 비용 확정에 동의합니다.');
@@ -1310,7 +1442,7 @@
   }
 
   function applyBizInfo(){
-    var b = currentConfig.biz, t = currentConfig.texts, c = currentConfig;
+    var b = currentConfig.biz, t = currentConfig.texts, c = currentConfig, pol = c.policy;
     document.title = b.name + ' | ' + b.tagline + ' · 예상 견적 전자명함';
     setTextAll('.brand-name', b.name);
     setTextAll('.brand-name-en', b.nameEn);
@@ -1320,7 +1452,7 @@
     $('heroMobile').setAttribute('aria-label', '연락처 ' + b.mobile);
     $('heroHours').textContent = b.hours;
     $('heroArea').textContent = b.area;
-    $('heroWarranty').textContent = b.warranty;
+    $('heroWarranty').textContent = '무상 AS ' + pol.asMonths + '개월';
     $('noticeManager').textContent = b.managerName + ' ' + b.managerTitle;
     $('noticeMobile').textContent = b.mobile;
     $('noticeHours').textContent = b.hours;
@@ -1332,13 +1464,32 @@
     $('resultNote').textContent = t.resultNote;
     $('safetyBanner').textContent = REQUIRED_SAFETY;
     $('resultNotice').textContent = REQUIRED_SAFETY;
-    $('totalNote').textContent = '부가세 10% 별도 · 수도권 출장비 0원 · ' + b.warranty;
+    $('totalNote').textContent = '무료 출장 지역: ' + pol.freeArea + ' · 무상 AS ' + pol.asMonths + '개월 · 부가세 포함 예상 금액';
+    $('optIntro').textContent = '필요한 항목만 숫자를 올려 주세요. 초기값은 0원이고, 기본 포함 범위(배관 ' + pol.basePipeM + 'm · 타공 ' + pol.baseHoleCount + '회)를 넘는 만큼만 추가됩니다. 서비스에 따라 적용되지 않는 항목은 자동으로 숨겨지고 합계에서도 빠집니다.';
+    $('pipeBaseEm').textContent = '기본 배관 ' + pol.basePipeM + 'm 포함';
+    $('basePipeLabel').textContent = pol.basePipeM + 'm';
+    $('baseHoleLabel').textContent = pol.baseHoleCount + '회';
+    $('svcDesc_new').textContent = '신규 에어컨 설치 · 기본 배관 ' + pol.basePipeM + 'm 포함';
+    $('svcDesc_move').textContent = pol.moveIncludesRemove ? '철거 + 이동 + 재설치' : '이동 + 재설치 (철거비 별도)';
+    $('svcDesc_remove').textContent = '기존 에어컨 철거 + 수거 (' + fmtWon(c.opt.oldRemove) + '/대 기준)';
     $('unit_pipe').textContent = fmtWon(c.opt.pipe);
     $('unit_hole').textContent = fmtWon(c.opt.hole);
     $('unit_bracket').textContent = fmtWon(c.opt.bracket);
     $('unit_pump').textContent = fmtWon(c.opt.pump);
     $('unit_old').textContent = fmtWon(c.opt.oldRemove);
+    $('unit_old2').textContent = fmtWon(c.opt.oldRemove);
     $('unit_flush').textContent = fmtWon(c.opt.flush);
+  }
+
+  function svcHintText(){
+    var c = currentConfig, pol = c.policy;
+    if (state.service === 'new') return '신규 설치는 기종별 기본 설치비가 적용됩니다. (기본 배관 ' + pol.basePipeM + 'm · 타공 ' + pol.baseHoleCount + '회 포함)';
+    if (state.service === 'move') return pol.moveIncludesRemove
+      ? '이전 설치는 철거 + 이동 + 재설치 기준이며, 이전설치 대상 제품의 철거비가 포함되어 있습니다. 철거 지역과 설치 지역을 각각 입력해 주세요.'
+      : '이전 설치는 이동 + 재설치 기준이며, 이전설치 대상 제품의 철거비는 별도로 계산됩니다. 철거 지역과 설치 지역을 각각 입력해 주세요.';
+    if (state.service === 'remove') return '철거 및 수거는 기존 제품 철거 ' + fmtWon(c.opt.oldRemove) + '/대 기준입니다. 배관·타공·앵글 등 설치 옵션은 적용되지 않습니다.';
+    if (state.service === 'outdoor') return '실외기 이전은 현장 조건 확인 후 별도 안내드립니다. 배관·타공·앵글·배수펌프 추가 항목만 합계에 반영됩니다.';
+    return '냉매 관련 작업은 현장 확인 후 비용을 안내드립니다. 추가 설치 옵션은 적용되지 않습니다.';
   }
 
   function renderServices(){
@@ -1348,13 +1499,7 @@
       cards[i].classList.toggle('on', on);
       cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    var hint = '';
-    if (state.service === 'new') hint = '신규 설치는 기종별 기본 설치비가 적용됩니다. (기본 배관 5m · 타공 1회 포함)';
-    else if (state.service === 'move') hint = '이전 설치는 철거 + 이동 + 재설치 기준이며, 철거 지역과 설치 지역을 각각 입력해 주세요.';
-    else if (state.service === 'remove') hint = '철거 및 수거는 기존 제품 철거 ' + fmtWon(currentConfig.opt.oldRemove) + '/대 기준입니다. (추가 옵션의 기존 제품 철거는 자동 포함)';
-    else if (state.service === 'outdoor') hint = '실외기 이전은 현장 조건 확인 후 별도 안내드립니다. 아래 추가 항목만 합계에 반영됩니다.';
-    else hint = '냉매 관련 작업은 현장 확인 후 비용을 안내드립니다. 아래 추가 항목만 합계에 반영됩니다.';
-    $('svcHint').textContent = hint;
+    $('svcHint').textContent = svcHintText();
     $('fromRegionField').hidden = state.service !== 'move';
   }
 
@@ -1374,9 +1519,10 @@
       }
     }
     $('qtyVal').textContent = String(state.qty);
+    var pol = currentConfig.policy;
     var hint = '';
-    if (state.service === 'new') hint = '신규 설치는 기종별 기본 설치비가 적용됩니다 (기본 배관 5m 포함).';
-    else if (state.service === 'move') hint = '이전 설치는 철거 + 이동 + 재설치 기준 단가입니다.';
+    if (state.service === 'new') hint = '신규 설치는 기종별 기본 설치비가 적용됩니다 (기본 배관 ' + pol.basePipeM + 'm 포함).';
+    else if (state.service === 'move') hint = pol.moveIncludesRemove ? '이전 설치는 철거 + 이동 + 재설치 기준 단가입니다.' : '이전 설치는 이동 + 재설치 기준 단가이며, 철거비는 별도로 계산됩니다.';
     else if (state.service === 'remove') hint = '철거 및 수거는 기존 제품 철거 ' + fmtWon(currentConfig.opt.oldRemove) + '/대 기준입니다.';
     else if (state.service === 'outdoor') hint = '실외기 이전은 기종과 무관하게 현장 확인 후 별도 안내드립니다.';
     else hint = '냉매 관련 작업은 기종과 무관하게 현장 확인 후 비용을 안내드립니다.';
@@ -1384,7 +1530,30 @@
   }
 
   function renderOptions(){
-    var c = currentConfig;
+    var c = currentConfig, pol = c.policy;
+    var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
+    var isMove = state.service === 'move';
+    var isRemove = state.service === 'remove';
+
+    $('pipeBlock').hidden = !allow.pipe;
+    $('holeRow').hidden = !allow.hole;
+    $('bracketRow').hidden = !allow.bracket;
+    $('pumpRow').hidden = !allow.pump;
+    $('flushRow').hidden = !allow.flush;
+
+    var pchips = document.querySelectorAll('.pipe-know-chip');
+    for (var i = 0; i < pchips.length; i++) {
+      var pon = pchips[i].getAttribute('data-pipeknow') === state.pipeKnown;
+      pchips[i].classList.toggle('on', pon);
+      pchips[i].setAttribute('aria-pressed', pon ? 'true' : 'false');
+    }
+    $('pipeExtraBox').hidden = !(allow.pipe && state.pipeKnown === 'extra');
+    var pkNote;
+    if (state.pipeKnown === 'extra') pkNote = '추가 1m당 ' + fmtWon(c.opt.pipe) + ' · 기본 포함 ' + pol.basePipeM + 'm를 넘는 길이만 계산됩니다.';
+    else if (state.pipeKnown === 'within') pkNote = '기본 포함 ' + pol.basePipeM + 'm 이내 · 추가 배관 비용 없음';
+    else pkNote = '정확한 배관 길이를 모르시면 사진·현장 확인 후 안내드립니다.';
+    $('pipeKnowNote').textContent = pkNote;
+
     $('pipeVal').textContent = String(state.extraPipe);
     $('pipeRange').value = String(state.extraPipe);
     $('calc_pipe').textContent = '추가 ' + state.extraPipe + 'm · ' + fmtWon(state.extraPipe * c.opt.pipe);
@@ -1394,15 +1563,25 @@
     $('calc_bracket').textContent = state.bracket + '개 · ' + fmtWon(state.bracket * c.opt.bracket);
     $('pumpVal').textContent = String(state.pump);
     $('calc_pump').textContent = state.pump + '개 · ' + fmtWon(state.pump * c.opt.pump);
-    var isRemove = state.service === 'remove';
+    $('flushVal').textContent = String(state.flush);
+    $('calc_flush').textContent = state.flush + '회 · ' + fmtWon(state.flush * c.opt.flush);
+
+    var showOldStepper = isRemove || (allow.old && !isMove);
+    $('oldRow').hidden = !showOldStepper;
     $('oldRow').classList.toggle('off-mode', isRemove);
     $('oldOffNote').hidden = !isRemove;
     $('oldMinus').disabled = isRemove;
     $('oldPlus').disabled = isRemove;
     $('oldVal').textContent = isRemove ? '포함' : String(state.oldRemove);
     $('calc_old').textContent = isRemove ? '철거 및 수거 기본에 포함' : (state.oldRemove + '대 · ' + fmtWon(state.oldRemove * c.opt.oldRemove));
-    $('flushVal').textContent = String(state.flush);
-    $('calc_flush').textContent = state.flush + '회 · ' + fmtWon(state.flush * c.opt.flush);
+
+    $('oldExtraRow').hidden = !isMove;
+    $('oldExtraRow').classList.toggle('on', isMove && state.oldRemove > 0);
+    $('oldExtraChk').checked = isMove && state.oldRemove > 0;
+    $('oldExtraCalc').textContent = (isMove && state.oldRemove > 0) ? ('1대 · ' + fmtWon(c.opt.oldRemove)) : '0대 · 0원';
+
+    $('moveIncludedNote').hidden = !isMove;
+    $('moveIncludedNote').textContent = pol.moveIncludesRemove ? MOVE_INCLUDED_NOTE : MOVE_EXCLUDED_NOTE;
 
     var isRef = state.service === 'refrigerant';
     $('optRefrigerant').classList.toggle('off-mode', isRef);
@@ -1412,9 +1591,9 @@
       ['optHigh', state.consult.high],
       ['optLadder', state.consult.ladder]
     ];
-    for (var i = 0; i < toggles.length; i++) {
-      var el = $(toggles[i][0]);
-      var tv = !!toggles[i][1];
+    for (var j = 0; j < toggles.length; j++) {
+      var el = $(toggles[j][0]);
+      var tv = !!toggles[j][1];
       el.classList.toggle('on', tv);
       el.setAttribute('aria-pressed', tv ? 'true' : 'false');
     }
@@ -1449,16 +1628,29 @@
         '<em id="amt_' + l.key + '">' + esc(right) + '</em></div>';
     });
     $('quoteItems').innerHTML = html;
-    $('consultNote').hidden = !q.hasConsult;
-    $('consultNote').textContent = q.hasConsult ? '별도 상담 · 현장 확인 항목이 포함되어 있어 예상 합계에 반영하지 않았습니다. 현장 확인 후 최종 안내드립니다.' : '';
-    $('grandTotal').textContent = fmtWon(q.total);
-    $('grandSub').textContent = '부가세 별도 · 오차 범위 ±' + trimNum(q.tol) + '%';
-    $('rangeText').textContent = '예상 범위 ' + fmtWon(q.lo) + ' ~ ' + fmtWon(q.hi) + ' (±' + trimNum(q.tol) + '%)';
-    var chips = document.querySelectorAll('.tol-chip');
-    for (var i = 0; i < chips.length; i++) {
-      var on = Number(chips[i].getAttribute('data-tol')) === q.tol;
-      chips[i].classList.toggle('on', on);
-      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    var showConsultNote = q.hasConsult && (!q.consultBase || q.addOnSupply > 0);
+    $('consultNote').hidden = !showConsultNote;
+    $('consultNote').textContent = !showConsultNote ? '' : (q.consultBase
+      ? '기본 설치비는 별도 상담 항목이라 위 추가 작업 금액에 포함되지 않았습니다. 현장 확인 후 최종 안내드립니다.'
+      : '별도 상담 · 현장 확인 항목이 포함되어 있어 공급가액과 부가세 계산에서 제외했습니다. 현장 확인 후 최종 안내드립니다.');
+
+    $('consultBaseBox').hidden = !q.consultBase;
+    $('consultBaseMsg').textContent = CONSULT_BASE_MSG;
+    var showAddon = q.consultBase && q.addOnSupply > 0;
+    $('addonLine').hidden = !showAddon;
+    $('addonAmt').textContent = fmtWon(q.addOnSupply);
+
+    var showVat = !q.consultBase || q.addOnSupply > 0;
+    $('vatBlock').hidden = !showVat;
+    $('vatSupply').textContent = fmtWon(q.supply);
+    $('vatAmount').textContent = fmtWon(q.vat);
+    $('grandTotal').textContent = fmtWon(q.grand);
+    if (q.consultBase) {
+      $('grandLabel').textContent = '추가 작업 부가세 포함 예상 결제금액';
+      $('grandSub').textContent = '※ 기본 설치비 미포함';
+    } else {
+      $('grandLabel').textContent = '부가세 포함 예상 결제금액';
+      $('grandSub').textContent = '공급가액 ' + fmtWon(q.supply) + ' + 부가세 ' + fmtWon(q.vat);
     }
     $('quotePreview').textContent = buildQuoteText(q);
   }
@@ -1498,9 +1690,9 @@
   function renderFileNote(){
     var el = $('photoNote');
     if (state.files.length) {
-      el.innerHTML = '선택한 파일: <b>' + esc(state.files.join(', ')) + '</b> (파일명만 표시 · 실제 업로드 아님 · 문자(SMS)에 사진을 직접 첨부해 주세요)';
+      el.innerHTML = '선택한 파일: <b>' + esc(state.files.join(', ')) + '</b> · ' + esc(PHOTO_SMS_NOTE) + ' (실제 업로드가 아닌 기기 내 파일명만 표시)';
     } else {
-      el.textContent = '사진은 선택만 해 주세요. 실제 업로드가 아닌 기기 내 파일명 표시 · 문자(SMS)에 사진을 직접 첨부해 주세요.';
+      el.textContent = PHOTO_SMS_NOTE + ' (실제 업로드가 아닌 기기 내 파일명만 표시)';
     }
   }
 
@@ -1508,10 +1700,11 @@
   function buildPrintSheet(q){
     var el = $('printSheet');
     if (!q) { el.innerHTML = ''; return; }
-    var b = currentConfig.biz, c = currentConfig;
+    var b = currentConfig.biz, c = currentConfig, pol = c.policy;
     var d = new Date();
     var date = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
     function row(k, v){ return '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>'; }
+    var allow = OPT_ALLOW[state.service] || OPT_ALLOW.new;
 
     var condRows = row('서비스', q.svc.name) +
       row('기종 · 수량', q.mdl.name + ' ' + q.qty + q.mdl.unit) +
@@ -1519,10 +1712,11 @@
       (state.service === 'move' ? row('철거 지역', cleanLine($('fromRegion').value, 40) || '미입력') : '') +
       row('설치 지역', cleanLine($('toRegion').value, 40) || '미입력') +
       row('설치 환경', envText()) +
+      (allow.pipe ? row('추가 배관', pipeText(q)) : '') +
       row('희망 설치일', wantDateText()) +
       row('성함 / 연락처', (cleanLine($('inqName').value, 20) || '—') + ' / ' + (cleanLine($('inqPhone').value, 20) || '—')) +
       row('요청 메모', cleanLine($('inqMemo').value, 160) || '없음') +
-      row('현장 사진', state.files.length ? (state.files.join(', ') + ' (파일명만 표시 · 문자에 직접 첨부)') : '없음');
+      row('현장 사진', state.files.length ? (state.files.join(', ') + ' (파일명만 표시 · 문자 앱에서 사진 첨부 필요)') : '없음');
 
     var itemRows = '<table class="ps-table ps-items"><thead><tr><th>항목</th><th>상세</th><th class="ps-r">금액</th></tr></thead><tbody>';
     q.lines.forEach(function(l){
@@ -1530,9 +1724,23 @@
     });
     itemRows += '</tbody></table>';
 
-    var costRows = row('예상 합계 (부가세 별도)', fmtWon(q.total)) +
-      row('오차 범위', '±' + trimNum(q.tol) + '% (' + fmtWon(q.lo) + ' ~ ' + fmtWon(q.hi) + ')') +
-      (q.hasConsult ? row('별도 상담', '별도 상담·현장 확인 항목은 합계에서 제외') : '') +
+    var costRows;
+    if (q.consultBase) {
+      costRows = row('기본 설치비', CONSULT_BASE_MSG);
+      if (q.addOnSupply > 0) {
+        costRows += row('현재 선택한 추가 작업 예상비용', fmtWon(q.addOnSupply) + ' (※ 기본 설치비 미포함)') +
+          row('공급가액 (추가 작업)', fmtWon(q.supply)) +
+          row('부가세 10%', fmtWon(q.vat)) +
+          row('부가세 포함 예상 결제금액 (※ 기본 설치비 미포함)', fmtWon(q.grand));
+      }
+    } else {
+      costRows = row('공급가액', fmtWon(q.supply)) +
+        row('부가세 10%', fmtWon(q.vat)) +
+        row('부가세 포함 예상 결제금액', fmtWon(q.grand));
+    }
+    if (q.hasConsult) costRows += row('별도 상담·현장 확인', '별도 상담·현장 확인 항목은 위 금액에 포함되지 않았습니다.');
+    costRows += row('무료 출장 지역', pol.freeArea) +
+      row('무상 AS', pol.asMonths + '개월') +
       row('포함 범위', c.texts.includeText) +
       row('별도 항목', c.texts.excludeText) +
       row('동의', $('agreeChk').checked ? '현장 확인 후 최종 비용 확정에 동의합니다.' : '미동의');
@@ -1541,7 +1749,7 @@
       row('휴대폰', b.mobile) +
       row('영업시간', b.hours) +
       row('출장 지역', b.area) +
-      row('보증', b.warranty);
+      row('무상 AS', pol.asMonths + '개월');
 
     el.innerHTML =
       '<div class="ps-head"><div class="ps-brand">' + esc(b.name) + '<small>' + esc(b.nameEn) + ' · ' + esc(b.tagline) + '</small></div>' +
@@ -1571,11 +1779,12 @@
   }
   function encodeStateForPrint(){
     var payload = {
-      v: 1, pr: 1,
+      v: 2, pr: 1,
       sv: state.service, md: state.model, qt: state.qty,
-      ep: state.extraPipe, eh: state.extraHoles, br: state.bracket, pm: state.pump, or: state.oldRemove, fl: state.flush,
+      pk: state.pipeKnown, ep: state.extraPipe,
+      eh: state.extraHoles, br: state.bracket, pm: state.pump, or: state.oldRemove, fl: state.flush,
       cr: [state.consult.refrigerant ? 1 : 0, state.consult.high ? 1 : 0, state.consult.ladder ? 1 : 0],
-      tol: state.tolerance, bd: state.building, el: state.elevator,
+      bd: state.building, el: state.elevator,
       fn: cleanLine($('floorNo').value, 3),
       fr: cleanLine($('fromRegion').value, 40), to: cleanLine($('toRegion').value, 40),
       wd: cleanLine($('wantDate').value, 20), wt: $('wantTime').value,
@@ -1609,16 +1818,16 @@
     state.service = SERVICE_MAP[String(p.sv)] ? String(p.sv) : 'new';
     state.model = MODEL_MAP[String(p.md)] ? String(p.md) : 'wall';
     state.qty = clampInt(p.qt, 1, MAX_QTY, 1);
+    state.pipeKnown = PIPE_KNOWS.indexOf(String(p.pk)) >= 0 ? String(p.pk) : 'unknown';
     state.extraPipe = clampInt(p.ep, 0, MAX_PIPE, 0);
     state.extraHoles = clampInt(p.eh, 0, MAX_HOLE, 0);
     state.bracket = clampInt(p.br, 0, MAX_BRACKET, 0);
     state.pump = clampInt(p.pm, 0, MAX_PUMP, 0);
     state.oldRemove = clampInt(p.or, 0, MAX_OLD, 0);
     state.flush = clampInt(p.fl, 0, MAX_FLUSH, 0);
+    if (PIPE_KNOWS.indexOf(String(p.pk)) < 0 && state.extraPipe > 0) state.pipeKnown = 'extra';
     var cr = Array.isArray(p.cr) ? p.cr : [];
     state.consult = { refrigerant: !!cr[0], high: !!cr[1], ladder: !!cr[2] };
-    var tol = Number(p.tol);
-    state.tolerance = (tol === 5 || tol === 10 || tol === 15) ? tol : currentConfig.tolerance;
     state.building = BUILDINGS.indexOf(String(p.bd)) >= 0 ? String(p.bd) : BUILDINGS[0];
     state.elevator = (String(p.el) === 'no') ? 'no' : 'yes';
     var fn = String(p.fn == null ? '' : p.fn).replace(/[^0-9]/g, '');
@@ -1634,6 +1843,7 @@
     $('inqMemo').value = cleanLine(p.mm, 160);
     $('agreeChk').checked = (p.ag === 1 || p.ag === true);
     state.files = Array.isArray(p.f) ? p.f.slice(0, 6).map(function(s){ return cleanLine(s, 60); }).filter(Boolean) : [];
+    sanitizeForService();
     renderFileNote();
     renderAll();
     return true;
@@ -1724,12 +1934,13 @@
     el.classList.remove('invalid');
     return v;
   }
-  function readNumField(el, label, min, max, isInt){
+  function readNumField(el, label, min, max, isInt, unitTxt){
     var raw = String(el.value == null ? '' : el.value).trim().replace(/,/g, '');
-    if (raw === '' || !isFinite(Number(raw))) { adminErr(el, label + ' 금액을 숫자로 입력해 주세요.'); return null; }
+    var unit = unitTxt || '원';
+    if (raw === '' || !isFinite(Number(raw))) { adminErr(el, label + ' 값을 숫자로 입력해 주세요.'); return null; }
     var n = Number(raw);
     if (isInt) n = Math.round(n);
-    if (n < min || n > max) { adminErr(el, label + ' 금액은 ' + fmt(min) + ' ~ ' + fmt(max) + '원 사이로 입력해 주세요.'); return null; }
+    if (n < min || n > max) { adminErr(el, label + ' 값은 ' + fmt(min) + ' ~ ' + fmt(max) + unit + ' 사이로 입력해 주세요.'); return null; }
     el.classList.remove('invalid');
     return n;
   }
@@ -1740,7 +1951,7 @@
     return v;
   }
   function fillAdminForm(cfg){
-    var b = cfg.biz, t = cfg.texts;
+    var b = cfg.biz, t = cfg.texts, pol = cfg.policy;
     $('cfgBizName').value = b.name;
     $('cfgBizNameEn').value = b.nameEn;
     $('cfgBizTagline').value = b.tagline;
@@ -1749,7 +1960,6 @@
     $('cfgMobile').value = b.mobile;
     $('cfgHours').value = b.hours;
     $('cfgArea').value = b.area;
-    $('cfgWarranty').value = b.warranty;
     $('cfgNewWall').value = cfg.pricesNew.wall;
     $('cfgNewStand').value = cfg.pricesNew.stand;
     $('cfgNewSmart').value = cfg.pricesNew.smart;
@@ -1764,7 +1974,11 @@
     $('cfgOptPump').value = cfg.opt.pump;
     $('cfgOptOld').value = cfg.opt.oldRemove;
     $('cfgOptFlush').value = cfg.opt.flush;
-    $('cfgTolerance').value = String(cfg.tolerance);
+    $('cfgBasePipe').value = pol.basePipeM;
+    $('cfgBaseHole').value = pol.baseHoleCount;
+    $('cfgMoveIncludesRemove').value = pol.moveIncludesRemove ? 'yes' : 'no';
+    $('cfgFreeArea').value = pol.freeArea;
+    $('cfgAsMonths').value = pol.asMonths;
     $('cfgNoticeTop').value = t.noticeTop;
     $('cfgIncludeText').value = t.includeText;
     $('cfgExcludeText').value = t.excludeText;
@@ -1773,7 +1987,7 @@
   }
   function readAdminForm(){
     var cfg = cloneDefaults();
-    var b = cfg.biz, v;
+    var b = cfg.biz, pol = cfg.policy, v;
     v = readTextField($('cfgBizName'), '상호', 30, true); if (v === null) return null; b.name = v;
     v = readTextField($('cfgBizNameEn'), '영문 표기', 40, false); if (v === null) return null; b.nameEn = v || DEFAULT_BIZ.nameEn;
     v = readTextField($('cfgBizTagline'), '업종 문구', 60, false); if (v === null) return null; b.tagline = v || DEFAULT_BIZ.tagline;
@@ -1785,7 +1999,6 @@
     b.mobile = v;
     v = readTextField($('cfgHours'), '영업시간', 60, false); if (v === null) return null; b.hours = v || DEFAULT_BIZ.hours;
     v = readTextField($('cfgArea'), '출장 지역', 60, false); if (v === null) return null; b.area = v || DEFAULT_BIZ.area;
-    v = readTextField($('cfgWarranty'), '보증 문구', 60, false); if (v === null) return null; b.warranty = v || DEFAULT_BIZ.warranty;
 
     cfg.pricesNew.wall = readNumField($('cfgNewWall'), '벽걸이 신규 설치비', 0, 10000000, true); if (cfg.pricesNew.wall === null) return null;
     cfg.pricesNew.stand = readNumField($('cfgNewStand'), '일반 스탠드 신규 설치비', 0, 10000000, true); if (cfg.pricesNew.stand === null) return null;
@@ -1801,10 +2014,17 @@
     cfg.opt.pump = readNumField($('cfgOptPump'), '배수펌프', 0, 10000000, true); if (cfg.opt.pump === null) return null;
     cfg.opt.oldRemove = readNumField($('cfgOptOld'), '기존 제품 철거', 0, 10000000, true); if (cfg.opt.oldRemove === null) return null;
     cfg.opt.flush = readNumField($('cfgOptFlush'), '매립배관 세척', 0, 10000000, true); if (cfg.opt.flush === null) return null;
-    var tol = Number($('cfgTolerance').value);
-    cfg.tolerance = (tol === 5 || tol === 10 || tol === 15) ? tol : 10;
+
+    pol.basePipeM = readNumField($('cfgBasePipe'), '기본 배관 포함 길이', 0, 30, true, 'm'); if (pol.basePipeM === null) return null;
+    pol.baseHoleCount = readNumField($('cfgBaseHole'), '기본 타공 횟수', 0, 5, true, '회'); if (pol.baseHoleCount === null) return null;
+    pol.moveIncludesRemove = $('cfgMoveIncludesRemove').value !== 'no';
+    v = readTextField($('cfgFreeArea'), '무료 출장 지역', 40, false); if (v === null) return null; pol.freeArea = v || DEFAULT_POLICY.freeArea;
+    pol.asMonths = readNumField($('cfgAsMonths'), '무상 AS 기간', 0, 60, true, '개월'); if (pol.asMonths === null) return null;
+
     cfg.texts.noticeTop = readTextArea('cfgNoticeTop', '상단 안내문', 300) || DEFAULT_TEXTS.noticeTop;
-    cfg.texts.includeText = readTextArea('cfgIncludeText', '포함 안내', 300) || DEFAULT_TEXTS.includeText;
+    var prevAuto = autoIncludeText(currentConfig.policy);
+    var typedInclude = readTextArea('cfgIncludeText', '포함 안내', 300);
+    cfg.texts.includeText = (!typedInclude || typedInclude === prevAuto) ? autoIncludeText(cfg.policy) : typedInclude;
     cfg.texts.excludeText = readTextArea('cfgExcludeText', '별도 안내', 300) || DEFAULT_TEXTS.excludeText;
     cfg.texts.guideText = readTextArea('cfgGuideText', '하단 업체 안내', 300) || DEFAULT_TEXTS.guideText;
     cfg.texts.resultNote = readTextArea('cfgResultNote', '결과 카드 안내', 300) || DEFAULT_TEXTS.resultNote;
@@ -1830,9 +2050,9 @@
       var c = readAdminForm();
       if (!c) return;
       currentConfig = c;
-      state.tolerance = c.tolerance;
       var saved = saveConfig(c);
       applyConfig();
+      fillAdminForm(currentConfig);
       toast(saved
         ? '저장했어요. 아래 미리보기에 바로 반영됐어요. (이 기기 브라우저에만 임시 저장)'
         : '이 브라우저에서는 저장이 막혀 있어 화면에만 반영했어요.', 3600);
@@ -1841,7 +2061,6 @@
     $('adminResetBtn').addEventListener('click', function(){
       clearSavedConfig();
       currentConfig = cloneDefaults();
-      state.tolerance = currentConfig.tolerance;
       applyConfig();
       fillAdminForm(currentConfig);
       toast('기본값으로 복구했어요.');
@@ -1888,8 +2107,7 @@
     var scards = document.querySelectorAll('.svc-card');
     for (var s = 0; s < scards.length; s++) {
       scards[s].addEventListener('click', function(){
-        state.service = this.getAttribute('data-svc');
-        renderAll();
+        changeService(this.getAttribute('data-svc'));
       });
     }
     // 기종 카드
@@ -1903,6 +2121,15 @@
     $('qtyPlus').addEventListener('click', function(){ state.qty = Math.min(MAX_QTY, state.qty + 1); renderAll(); });
     $('qtyMinus').addEventListener('click', function(){ state.qty = Math.max(1, state.qty - 1); renderAll(); });
 
+    // 배관 길이 인지 여부
+    var pchips = document.querySelectorAll('.pipe-know-chip');
+    for (var pc = 0; pc < pchips.length; pc++) {
+      pchips[pc].addEventListener('click', function(){
+        state.pipeKnown = this.getAttribute('data-pipeknow');
+        if (state.pipeKnown !== 'extra') state.extraPipe = 0;
+        renderAll();
+      });
+    }
     // 추가 옵션
     $('pipeRange').addEventListener('input', function(){ state.extraPipe = clampInt(this.value, 0, MAX_PIPE, 0); renderAll(); });
     $('pipePlus').addEventListener('click', function(){ state.extraPipe = Math.min(MAX_PIPE, state.extraPipe + 1); renderAll(); });
@@ -1917,15 +2144,19 @@
     steps.forEach(function(st){
       var key = st[0], prop = st[1], max = st[2];
       $(key + 'Plus').addEventListener('click', function(){
-        if (key === 'old' && state.service === 'remove') return;
+        if (key === 'old' && (state.service === 'remove' || state.service === 'move')) return;
         state[prop] = Math.min(max, state[prop] + 1);
         renderAll();
       });
       $(key + 'Minus').addEventListener('click', function(){
-        if (key === 'old' && state.service === 'remove') return;
+        if (key === 'old' && (state.service === 'remove' || state.service === 'move')) return;
         state[prop] = Math.max(0, state[prop] - 1);
         renderAll();
       });
+    });
+    $('oldExtraChk').addEventListener('change', function(){
+      state.oldRemove = this.checked ? 1 : 0;
+      renderAll();
     });
     [['optRefrigerant', 'refrigerant'], ['optHigh', 'high'], ['optLadder', 'ladder']].forEach(function(tg){
       $(tg[0]).addEventListener('click', function(){
@@ -1937,9 +2168,9 @@
 
     $('sampleBtn').addEventListener('click', function(){
       state.service = 'move'; state.model = 'twoinone'; state.qty = 1;
-      state.extraPipe = 3; state.extraHoles = 0; state.bracket = 1; state.pump = 0; state.oldRemove = 0; state.flush = 0;
+      state.pipeKnown = 'extra'; state.extraPipe = 3; state.extraHoles = 0; state.bracket = 1; state.pump = 0; state.oldRemove = 0; state.flush = 0;
       state.consult = { refrigerant: false, high: false, ladder: false };
-      state.building = '아파트'; state.elevator = 'yes'; state.tolerance = 10; state.files = [];
+      state.building = '아파트'; state.elevator = 'yes'; state.files = [];
       $('productNote').value = '삼성 무풍 투인원';
       $('fromRegion').value = '서울 강동구';
       $('toRegion').value = '경기 하남시 미사동';
@@ -1956,9 +2187,9 @@
     });
     $('resetCalcBtn').addEventListener('click', function(){
       state.service = 'new'; state.model = 'wall'; state.qty = 1;
-      state.extraPipe = 0; state.extraHoles = 0; state.bracket = 0; state.pump = 0; state.oldRemove = 0; state.flush = 0;
+      state.pipeKnown = 'unknown'; state.extraPipe = 0; state.extraHoles = 0; state.bracket = 0; state.pump = 0; state.oldRemove = 0; state.flush = 0;
       state.consult = { refrigerant: false, high: false, ladder: false };
-      state.building = '아파트'; state.elevator = 'yes'; state.tolerance = currentConfig.tolerance; state.files = [];
+      state.building = '아파트'; state.elevator = 'yes'; state.files = [];
       $('productNote').value = ''; $('fromRegion').value = ''; $('toRegion').value = ''; $('floorNo').value = '';
       $('wantDate').value = ''; $('wantTime').value = '오전';
       $('inqName').value = ''; $('inqPhone').value = ''; $('inqMemo').value = '';
@@ -1990,15 +2221,6 @@
       renderFileNote();
       renderAll();
     });
-
-    // 오차 범위
-    var tchips = document.querySelectorAll('.tol-chip');
-    for (var t = 0; t < tchips.length; t++) {
-      tchips[t].addEventListener('click', function(){
-        state.tolerance = Number(this.getAttribute('data-tol')) || 10;
-        renderAll();
-      });
-    }
 
     // 문자 · 복사 · 인쇄
     $('smsBtn').addEventListener('click', onSmsClick);
@@ -2047,7 +2269,6 @@
   /* ================= 초기화 ================= */
   function init(){
     currentConfig = loadConfig();
-    state.tolerance = currentConfig.tolerance;
     applyConfig();
     bindEvents();
     var admin = isAdminMode();
