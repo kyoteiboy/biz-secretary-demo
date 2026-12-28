@@ -389,6 +389,7 @@
   .total-note{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.05px;}
   .result-actions{margin-top:12px;}
   .result-sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;}
+  .send-notice{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:var(--lav-soft);border:1.5px dashed var(--lav-line);font-size:10.5px;font-weight:800;color:var(--navy-2);line-height:1.5;letter-spacing:-.1px;text-align:center;}
   .preview-wrap{margin-top:11px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);}
   .preview-wrap summary{padding:9px 11px;font-size:11px;font-weight:800;color:var(--steel);cursor:pointer;letter-spacing:-.05px;}
   .quote-preview{margin:0;padding:0 11px 11px;font-family:inherit;font-size:10.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;font-weight:600;letter-spacing:-.05px;}
@@ -856,13 +857,14 @@
           <button type="button" class="btn btn-steel" id="printBtn">🖨️ A4 인쇄/PDF</button>
         </div>
       </div>
+      <p class="send-notice" id="sendNotice">※ 문자 앱에서 전송 버튼을 눌러야 주문 요청이 전달됩니다. 담당자 확인 후 주문이 확정됩니다.</p>
       <details class="preview-wrap">
         <summary>문자로 보낼 내용 미리보기</summary>
         <pre class="quote-preview" id="quotePreview"></pre>
       </details>
       <p class="result-notice" id="resultNotice">본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)</p>
     </div>
-    <p class="fine" id="resultNote">문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.</p>
+    <p class="fine" id="resultNote">문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 문자 앱에서 전송 버튼을 눌러야 주문 요청이 전달됩니다. 담당자 확인 후 주문이 확정됩니다. 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.</p>
   </section>
 
   <!-- ============ 업체 안내 ============ -->
@@ -953,6 +955,8 @@
   var LAST_ORDER_KEY = 'biz_yuil_last_order_v1';
   var ZERO_NEXT_LABEL = '추가되는 월 정기 비용 없음';
   var ZERO_NEXT_SUB = '기존 렌탈·정기 납품 계약은 그대로 유지됩니다.';
+  /* V1.4.2: 문자 전송 vs 실제 접수 차이 안내 (문자 앱에서 전송해야 전달 · 담당자 확인 후 확정) */
+  var SEND_CONFIRM_NOTICE = '문자 앱에서 전송 버튼을 눌러야 주문 요청이 전달됩니다. 담당자 확인 후 주문이 확정됩니다.';
   var REQUIRED_SAFETY = '본 페이지의 렌탈료·납품 단가는 시연용 예시 금액이며 실제 월 계약 견적은 현장 확인 및 상담 후 확정됩니다 (제작: 비즈비서)';
   var MAX_RENT = 9, MAX_SUPPLY = 30;
   var PRICE_MAX = 1000000;
@@ -1062,7 +1066,7 @@
     includeText: '정기 렌탈(월 단위) · 소모품 납품(박스 단위 · 이번만 주문/정기 납품 구분) 기준 (예시)',
     excludeText: '부가세 10% 별도 · 초도 설치·방문 조건·지역에 따른 배송비는 현장 확인 후 안내 (예시)',
     guideText: '유일(YUIL Hygienic Service)은 로고매트·웰컴매트·방향제·거품비누기/손소독기·자동분사식 변기세정기·기름걸레 세탁서비스 정기 렌탈과 점보화장지·핸드타올·종이컵·냅킨·칵테일냅킨 소모품 납품을 전문으로 합니다. 완벽한 서비스 · 완벽한 청결솔루션.',
-    resultNote: '문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.'
+    resultNote: '문자(SMS) 버튼은 문자 앱에 견적·주문 내용을 미리 채웁니다(자동 발신 없음). 문자 앱에서 전송 버튼을 눌러야 주문 요청이 전달됩니다. 담당자 확인 후 주문이 확정됩니다. 복사한 문구는 카카오톡·문자·메일에 그대로 붙여넣을 수 있어요. 예상 금액은 시연용 예시입니다.'
   };
 
   function cloneDefaults(){
@@ -2014,16 +2018,41 @@
   /* V1.4.1: 복원 버튼 3개에 저장된 매장명 표시 (다지점 혼동 방지)
      · ➕ {추가주문 매장명} 추가 주문 불러오기 — last_once 매장명, 없으면 base 매장명, 둘 다 없으면 기존 라벨
      · 🧴 {정기 매장명} 소모품 불러오기 · 📦 {정기 매장명} 전체 구성 불러오기 — base 매장명, 없으면 기존 라벨
-     · 매장명이 길면 12자까지만 표시하고 말줄임(…) — 버튼 CSS 줄바꿈 허용과 함께 적용 */
+     · V1.4.2: 12자 초과 시 앞부분 + '… ' + 마지막 지점 단어(최대 14자) — 행복한우리동네프랜차이즈 강남점 → 행복한우리… 강남점 (강남점/하남점 구분 유지) */
   var BTN_ONCE_DEFAULT = '➕ 이번만 추가 주문';
   var BTN_SUPPLY_DEFAULT = '🧴 소모품 전체 불러오기';
   var BTN_ALL_DEFAULT = '📦 전체 구성 불러오기';
+  var STORE_LABEL_MAX = 14;
   function savedStoreName(o){
     return (o && o.store && typeof o.store === 'object') ? cleanLine(o.store.name, 30) : '';
   }
+  /* 공백 없는 긴 매장명 끝의 지점 단어 추출 (예: ...강남점 → 강남점 · ...신촌지점 → 신촌지점) */
+  function branchTail(n){
+    var suf = '';
+    if (/지점$/.test(n)) suf = '지점';
+    else if (/본점$/.test(n)) suf = '본점';
+    else if (/호점$/.test(n)) suf = '호점';
+    else if (/점$/.test(n)) suf = '점';
+    if (!suf) return '';
+    var pre = n.slice(0, n.length - suf.length);
+    if (!pre) return suf;
+    if (/(지점|본점|호점|점)$/.test(pre)) {
+      var inner = branchTail(pre);
+      if (inner && inner.length + suf.length <= 8) return inner + suf;
+    }
+    return pre.slice(-2) + suf;
+  }
   function shortStoreName(name){
     var n = cleanLine(name, 30);
-    return n.length > 12 ? (n.slice(0, 12) + '…') : n;
+    if (n.length <= 12) return n;
+    var parts = n.split(/\s+/);
+    var tail = parts.length > 1 ? parts[parts.length - 1] : branchTail(n);
+    if (!tail || tail.length >= n.length) return n.slice(0, 12) + '…';
+    var head = n.slice(0, n.length - tail.length).replace(/\s+$/, '');
+    if (!head) return n.slice(0, 12) + '…';
+    if (tail.length > 10) tail = tail.slice(-10);
+    var prefixLen = Math.min(5, Math.max(2, STORE_LABEL_MAX - 2 - tail.length));
+    return head.slice(0, prefixLen) + '… ' + tail;
   }
   function updateRestoreBtnLabels(){
     var btnOnce = $('loadOnceOnlyBtn'), btnSupplyAll = $('loadSupplyAllBtn'), btnAll = $('loadAllOrderBtn');
@@ -2162,17 +2191,41 @@
   }
   function applyLastOrder(mode){
     /* V1.4 키 분리: 전체 구성·소모품 전체 = 기본 이용 구성(biz_yuil_base_plan_v1) · 이번만 추가 주문 = 최근 일회성 추가 주문(biz_yuil_last_once_v1) 우선, 없으면 기본 구성에서 일회성으로 */
+    /* V1.4.2: 버튼 라벨에 표시된 매장과 실제 복원 대상 매장 100% 일치 — 다른 매장 기록으로 자동 대체(fallback) 금지 */
     var base = readBasePlan(), once = readLastOnce(), legacy = readLegacyOrder();
-    var o = (mode === 'once') ? (once || base || legacy) : (base || once || legacy);
-    if (!o) {
-      toast('저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기나 카톡 복사를 먼저 해 주세요.');
-      updateLastOrderBox();
-      return;
-    }
-    if ((mode === 'supply' || mode === 'once') && countSavedSupplies(o) === 0) {
-      var alt = (o === once) ? base : once;
-      if (alt && countSavedSupplies(alt) > 0) o = alt;
-      else { toast('최근 작성한 주문에는 소모품 품목이 없어요. "전체 구성 불러오기"를 이용해 주세요.', 3200); return; }
+    var o = null;
+    if (mode === 'supply') {
+      /* 🧴 {정기매장명} 소모품 불러오기 = 정기 이용 구성(base) 전용. base에 소모품이 없어도 last_once(다른 매장)로 절대 넘어가지 않음 */
+      o = base || legacy;
+      if (!o) {
+        if (once) toast('저장된 정기 이용 구성이 없습니다. ➕ 추가 주문 불러오기 또는 📦 전체 구성 불러오기를 이용해 주세요.', 3600);
+        else { toast('저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기나 카톡 복사를 먼저 해 주세요.'); updateLastOrderBox(); }
+        return;
+      }
+      if (countSavedSupplies(o) === 0) {
+        toast((savedStoreName(o) || '이 매장') + '에 저장된 소모품 주문 내역이 없습니다. 새로운 소모품을 선택해 주세요.', 3600);
+        return;
+      }
+    } else if (mode === 'once') {
+      /* ➕ {추가주문 매장명} 추가 주문 불러오기 — last_once 매장명(없으면 base 매장명)과 같은 기록만 복원 */
+      o = once || base || legacy;
+      if (!o) {
+        toast('저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기나 카톡 복사를 먼저 해 주세요.');
+        updateLastOrderBox();
+        return;
+      }
+      if (countSavedSupplies(o) === 0) {
+        toast((savedStoreName(o) || '이 매장') + '에 저장된 소모품 주문 내역이 없습니다. 새로운 소모품을 선택해 주세요.', 3600);
+        return;
+      }
+    } else {
+      /* 📦 전체 구성 불러오기 — base(정기 이용 구성) 우선, base가 없을 때만 last_once */
+      o = base || once || legacy;
+      if (!o) {
+        toast('저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기나 카톡 복사를 먼저 해 주세요.');
+        updateLastOrderBox();
+        return;
+      }
     }
     /* V1.2~V1.3: 불러오면 상담 유형은 항상 '기존 거래처 재주문'으로 자동 전환 (불러온 뒤 사용자가 직접 다른 유형으로 바꾸는 것은 허용) */
     state.type = 'reorder';
@@ -2278,6 +2331,8 @@
     if (!orderGate(true)) return;
     saveLastOrder();
     var q = computeQuote();
+    /* V1.4.2: 문자 작성과 실제 접수의 차이 명확 안내 (문자 앱에서 전송해야 전달 · 담당자 확인 후 확정) */
+    toast(SEND_CONFIRM_NOTICE, 5200);
     location.href = 'sms:' + digits(currentConfig.biz.mobile) + '?body=' + encodeURIComponent(buildQuoteText(q));
   }
   function doCopy(){
@@ -2285,7 +2340,7 @@
     saveLastOrder();
     copyText(buildQuoteText(computeQuote())).then(function(ok){
       if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
-      else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요.');
+      else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요. ' + SEND_CONFIRM_NOTICE, 4600);
     });
   }
   function doPrint(){
@@ -2583,7 +2638,7 @@
       saveLastOrder();
       copyText(buildQuoteText(computeQuote())).then(function(ok){
         if (ok === false) toast('복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요.');
-        else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요.');
+        else toast('주문 문구를 복사했어요. 카카오톡·문자·메일에 붙여넣어 보내 주세요. ' + SEND_CONFIRM_NOTICE, 4600);
       });
     });
 
