@@ -311,6 +311,18 @@
   .last-order .btn-primary{min-height:50px;font-size:14px;}
   .last-order .btn-del{min-height:38px;margin-top:6px;font-size:11.5px;background:#FFF3EE;box-shadow:none;}
   .last-order .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  /* V1.3: 이번만 추가 주문(주력) / 소모품 전체 · 전체 구성(보조) / 전체 지우기(옵션) */
+  .last-order .btn-sub{min-height:38px;margin-top:6px;font-size:11.5px;white-space:normal;line-height:1.35;}
+  .last-order-mode-note{margin:5px 0 0;font-size:9px;font-weight:700;color:var(--steel);line-height:1.5;letter-spacing:-.05px;}
+  .last-order-mode-note b{color:var(--navy-2);font-weight:800;}
+  .last-order-mode-note + .btn{margin-top:7px;}
+  /* V1.3: 요청 사항 메모 자동 초기화 + 지난 메모 불러오기 */
+  .memo-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .memo-label-row .field-label{margin-bottom:0;}
+  .memo-load-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--lav-line);background:var(--lav-soft);color:var(--navy-2);font-family:inherit;font-size:10px;font-weight:800;letter-spacing:-.05px;line-height:1.2;cursor:pointer;white-space:nowrap;}
+  .memo-load-btn[hidden]{display:none;}
+  .memo-load-hint{margin:5px 0 0;font-size:9.5px;font-weight:700;color:var(--steel);line-height:1.5;letter-spacing:-.05px;word-break:break-word;}
+  .memo-load-hint[hidden]{display:none;}
 
   /* ===== 실시간 월 예상 합계 카드 ===== */
   .result-card{
@@ -351,6 +363,8 @@
   .brk-row.brk-main .grand{font-size:23px;}
   .brk-main-sub{margin:4px 0 0;font-size:9.5px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.05px;}
   .brk-main-sub b{color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums;}
+  .brk-main-note{margin:5px 0 0;padding-top:5px;border-top:1px dashed var(--lav-line);font-size:9px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.05px;}
+  .brk-main-note b{color:var(--navy);font-weight:800;}
   .brk-row.brk-next{border-style:dashed;border-color:var(--lav-line);}
   .cycle-basis-note{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#F4F2FE;border:1px dashed var(--lav-line);font-size:9.5px;font-weight:700;color:var(--ink-2);line-height:1.55;letter-spacing:-.05px;}
   .cycle-basis-note b{color:var(--navy);font-weight:800;}
@@ -752,7 +766,14 @@
           <option value="토요일">토요일</option>
         </select>
       </label>
-      <label class="field"><span class="field-label">요청 사항</span><textarea id="storeMemo" rows="2" maxlength="160" placeholder="예) 오전 방문 희망 · 로고매트에 매장 로고 인쇄"></textarea></label>
+      <div class="field">
+        <div class="memo-label-row">
+          <label class="field-label" for="storeMemo">요청 사항</label>
+          <button type="button" class="memo-load-btn" id="loadSavedMemoBtn" hidden>⏮️ 지난 메모 불러오기</button>
+        </div>
+        <textarea id="storeMemo" rows="2" maxlength="160" placeholder="예) 오전 방문 희망 · 로고매트에 매장 로고 인쇄"></textarea>
+        <p class="memo-load-hint" id="savedMemoHint" hidden></p>
+      </div>
       <p class="hint-line" id="storeReqHint">상호(매장명)와 배송 지역은 주문 문자에 꼭 필요해요. 업종·요일·요청사항은 선택 입력입니다.</p>
     </div>
 
@@ -773,9 +794,13 @@
         <p class="last-order-honest" id="lastOrderHonest" hidden>최근 작성 내용을 이 기기에 저장했습니다. 실제 주문 접수 여부는 담당자에게 확인해 주세요.</p>
         <div class="last-order-diff" id="lastOrderDiff" hidden></div>
         <p class="last-order-note">이 기기 브라우저에만 저장되는 간편 기록입니다. 다른 기기나 다른 방문자에게는 보이지 않아요.</p>
-        <button type="button" class="btn btn-primary btn-block" id="loadSupplyOnlyBtn" disabled>🧴 소모품만 다시 주문</button>
+        <button type="button" class="btn btn-primary btn-block" id="loadOnceOnlyBtn" disabled>➕ 이번만 추가 주문</button>
+        <p class="last-order-mode-note" id="lastOrderModeNote"><b>➕ 이번만 추가 주문</b>(주력) — 정기 렌탈 6종은 0으로 비우고, 저장된 소모품은 품목·수량만 이번만 주문(일회성)으로 불러와 정기 납품 중복 신청을 막아 줍니다.</p>
+        <button type="button" class="btn btn-steel btn-block" id="loadSupplyAllBtn" disabled>🧴 소모품 전체 불러오기</button>
         <button type="button" class="btn btn-steel btn-block" id="loadAllOrderBtn" disabled>📦 전체 구성 불러오기</button>
+        <p class="last-order-mode-note">🧴 소모품 전체 불러오기 = 렌탈 0 · 소모품 주기 그대로 복원 / 📦 전체 구성 불러오기 = 렌탈+소모품+주기 전부 복원. 세 버튼 모두 상담 유형은 "기존 거래처 재주문"으로 바뀌고, 요청 사항 메모는 비워 둡니다(지난 메모는 요청 사항 옆 "지난 메모 불러오기"로).</p>
         <button type="button" class="btn btn-del btn-block" id="deleteLastOrderBtn" disabled>🗑️ 저장 내용 삭제</button>
+        <button type="button" class="btn btn-steel btn-block btn-sub" id="deleteAllOrderBtn" disabled>🧹 전체 지우기 (저장 기록 + 현재 입력)</button>
       </div>
       <button type="button" class="btn btn-lav btn-block" id="reorderBtn">기존 거래처 재주문으로 선택</button>
     </div>
@@ -811,13 +836,14 @@
         <div class="brk-row brk-main" id="brk_this">
           <div class="brk-main-top"><span class="grand-k">이번 달 예상 합계</span><b class="grand" id="grandTotal">0원</b></div>
           <p class="brk-main-sub">부가세 별도 <b id="grandTotalEx">0원</b> · 부가세 10% <b id="vatAmt">0원</b> · 부가세 포함 <b id="vatTotal">0원</b></p>
+          <p class="brk-main-note" id="firstMonthNote">※ 정기 금액은 <b>한 달 정상 이용 기준</b>입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.</p>
         </div>
         <div class="brk-row brk-next" id="brk_next">
           <div class="brk-tx"><span class="brk-k">다음 달부터 정기 비용</span><small>월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 별도 <b id="nextMonthEx">0원</b> · 부가세 포함 <span id="nextMonthVatIncl">0원</span></small></div>
           <div class="brk-amt"><b id="nextMonthSubtotal">0원</b></div>
         </div>
       </div>
-      <p class="cycle-basis-note" id="cycleBasisNote">※ 정기 소모품 월 환산은 <b>월 4회(또는 월 2회) 고정 환산 기준</b>입니다. 실제 주 1회 방문은 <b>연 52회</b>(월 평균 약 4.33회), 실제 격주 방문은 <b>연 26회</b> 기준 정산이 <b>계약 조건에 따라 달라집니다</b>. 매월 정기는 월 1회 고정 환산(연 12회)입니다.</p>
+      <p class="cycle-basis-note" id="cycleBasisNote">※ 정기 소모품 월 환산은 <b>월 4회(또는 월 2회) 고정 환산 기준</b>입니다. 실제 주 1회 방문은 <b>연 52회</b>(월 평균 약 4.33회), 실제 격주 방문은 <b>연 26회</b> 기준 정산이 <b>계약 조건에 따라 달라집니다</b>. 매월 정기는 월 1회 고정 환산(연 12회)입니다.<br>※ 정기 금액은 <b>한 달 정상 이용 기준</b>입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.</p>
       <div class="total-note" id="totalNote">이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도</div>
       <div class="price-compare" id="priceCompareBox" hidden></div>
       <div class="result-actions">
@@ -1292,6 +1318,7 @@
     L.push('※ 이번 달 예상 합계 = 월 정기 렌탈료 + 월 정기 소모품 납품 + 이번만 추가 주문 · 다음 달부터 정기 비용 = 월 정기 렌탈료 + 월 정기 소모품 납품만 · 부가세 10% 별도');
     L.push('※ 정기 소모품 월 환산 = 1박스 단가 × 월 납품 횟수 (매주 정기 = 월 4회 · 격주 정기 = 월 2회 · 매월 정기 = 월 1회 고정 환산)');
     L.push('※ 매주 정기(월 4회 환산) · 격주 정기(월 2회 환산)는 월 고정 환산 기준이며, 실제 주 1회 방문(연 52회) · 격주 방문(연 26회) 정산은 계약 조건에 따라 달라집니다.');
+    L.push('※ 정기 금액은 한 달 정상 이용 기준입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.');
     if (st.memo) { L.push('■ 요청 사항'); L.push(st.memo); }
     L.push('※ 시연용 예시 단가 기준이며 실제 월 계약 견적은 현장 확인·상담 후 확정됩니다.');
     return L.join('\n');
@@ -1492,6 +1519,7 @@
     renderPriceCompare();
     updateContactLinks(q);
     buildPrintSheet(q);
+    updateClearAllBtn();
   }
 
   function renderAll(){
@@ -1556,6 +1584,7 @@
       row('이번 달 예상 합계 (부가세 포함)', fmtWon(q.totalWithVat)) +
       row('다음 달부터 정기 비용 (부가세 별도)', fmtWon(q.nextSub)) +
       row('다음 달부터 정기 비용 (부가세 포함)', fmtWon(q.nextTotal)) +
+      row('첫 달 실제 청구 안내', '정기 금액은 한 달 정상 이용 기준입니다. 월 중간 시작 시 첫 달 실제 청구액은 실제 납품·방문 횟수에 따라 조정됩니다.') +
       row('정기 소모품 월 환산 기준', '매주 정기 = 월 4회 · 격주 정기 = 월 2회 · 매월 정기 = 월 1회 고정 환산 · 실제 주 1회(연 52회)·격주(연 26회) 정산은 계약 조건에 따라 달라집니다.') +
       row('포함 기준', c.texts.includeText) +
       row('별도 항목', c.texts.excludeText);
@@ -1807,11 +1836,52 @@
       items: items
     };
   }
+  function savedMemoOf(o){
+    var st = (o && o.store && typeof o.store === 'object') ? o.store : null;
+    return st ? cleanLine(st.memo, 160) : '';
+  }
+  function hasCurrentInput(){
+    if (cleanLine($('storeName').value, 30) || cleanLine($('storeIndustry').value, 30)
+        || cleanLine($('storeAddr').value, 60) || cleanLine($('storeMemo').value, 160)) return true;
+    var any = false;
+    RENTALS.forEach(function(r){ if (state.rent[r.id] && state.rent[r.id].qty > 0) any = true; });
+    SUPPLIES.forEach(function(s){ var st = supState(s.id); if (st.qty > 0) any = true; });
+    return any;
+  }
+  function updateClearAllBtn(){
+    var b = $('deleteAllOrderBtn');
+    if (b) b.disabled = !(readLastOrder() || hasCurrentInput());
+  }
+  function updateSavedMemoBtn(){
+    var btn = $('loadSavedMemoBtn'), hint = $('savedMemoHint');
+    if (!btn) return;
+    var memo = savedMemoOf(readLastOrder());
+    if (memo) {
+      btn.removeAttribute('hidden');
+      if (hint) {
+        hint.textContent = '지난 작성 요청 메모(자동 복원 안 함): "' + memo + '" — 필요할 때만 "지난 메모 불러오기"를 누르세요.';
+        hint.removeAttribute('hidden');
+      }
+    } else {
+      btn.setAttribute('hidden', '');
+      if (hint) { hint.setAttribute('hidden', ''); hint.textContent = ''; }
+    }
+  }
+  function loadSavedMemo(){
+    var memo = savedMemoOf(readLastOrder());
+    if (!memo) { toast('저장된 지난 요청 메모가 없어요.'); return; }
+    $('storeMemo').value = memo;
+    $('storeMemo').classList.remove('invalid');
+    refreshResult();
+    toast('지난 요청 메모를 불러왔어요. 이번 주문 내용에 맞는지 꼭 확인해 주세요.', 3200);
+  }
   function updateLastOrderBox(){
     var info = $('lastOrderInfo'), tag = $('lastOrderTag');
-    var btnSupply = $('loadSupplyOnlyBtn'), btnAll = $('loadAllOrderBtn'), btnDel = $('deleteLastOrderBtn');
+    var btnOnce = $('loadOnceOnlyBtn'), btnSupplyAll = $('loadSupplyAllBtn'), btnAll = $('loadAllOrderBtn'), btnDel = $('deleteLastOrderBtn');
     var honest = $('lastOrderHonest'), diff = $('lastOrderDiff');
     if (!info || !tag) return;
+    updateSavedMemoBtn();
+    updateClearAllBtn();
     var o = readLastOrder();
     if (!o) {
       tag.textContent = '저장 기록 없음';
@@ -1819,7 +1889,7 @@
       info.textContent = '아직 저장된 최근 작성 주문이 없어요. 문자(SMS) 보내기 또는 카톡 복사를 하면 최근 작성 내용이 이 기기에 저장돼요.';
       if (honest) honest.setAttribute('hidden', '');
       if (diff) { diff.setAttribute('hidden', ''); diff.innerHTML = ''; }
-      [btnSupply, btnAll, btnDel].forEach(function(b){ if (b) b.disabled = true; });
+      [btnOnce, btnSupplyAll, btnAll, btnDel].forEach(function(b){ if (b) b.disabled = true; });
       return;
     }
     var sq = savedQuote(o);
@@ -1857,7 +1927,8 @@
         diff.removeAttribute('hidden');
       }
     }
-    if (btnSupply) btnSupply.disabled = false;
+    if (btnOnce) btnOnce.disabled = false;
+    if (btnSupplyAll) btnSupplyAll.disabled = false;
     if (btnAll) btnAll.disabled = false;
     if (btnDel) btnDel.disabled = false;
   }
@@ -1891,8 +1962,13 @@
         html += '<div class="pc-items" id="pcItems">단가 변동 없음</div>';
       }
     }
+    var modeNote = lastRestore.mode === 'supply'
+      ? '이번 화면에는 소모품만 다시 불러왔으므로 아래 합계에는 정기 렌탈 0원이 반영돼 있습니다.'
+      : (lastRestore.mode === 'once'
+        ? '이번 화면에는 저장된 소모품을 모두 이번만 주문(일회성)으로 다시 불러왔으므로 아래 합계에는 정기 렌탈·정기 소모품 0원이 반영돼 있습니다.'
+        : '아래 합계는 전체 구성을 불러온 금액입니다.');
     html += '<div class="pc-note">※ 저장된 주문 구성(정기 렌탈 포함) 전체를 기준으로 작성 당시 단가와 현재 단가를 비교한 금액입니다. ' +
-      (lastRestore.mode === 'supply' ? '이번 화면에는 소모품만 다시 불러왔으므로 아래 합계에는 정기 렌탈 0원이 반영돼 있습니다.' : '아래 합계는 전체 구성을 불러온 금액입니다.') + '</div>';
+      modeNote + '</div>';
     box.innerHTML = html;
     box.removeAttribute('hidden');
   }
@@ -1911,16 +1987,16 @@
       updateLastOrderBox();
       return;
     }
-    if (mode === 'supply' && countSavedSupplies(o) === 0) {
+    if ((mode === 'supply' || mode === 'once') && countSavedSupplies(o) === 0) {
       toast('최근 작성한 주문에는 소모품 품목이 없어요. "전체 구성 불러오기"를 이용해 주세요.', 3200);
       return;
     }
-    /* V1.2: 불러오면 상담 유형은 항상 '기존 거래처 재주문'으로 자동 전환 (불러온 뒤 사용자가 직접 다른 유형으로 바꾸는 것은 허용) */
+    /* V1.2~V1.3: 불러오면 상담 유형은 항상 '기존 거래처 재주문'으로 자동 전환 (불러온 뒤 사용자가 직접 다른 유형으로 바꾸는 것은 허용) */
     state.type = 'reorder';
     state.preset = '';
     RENTALS.forEach(function(r){
-      if (mode === 'supply') {
-        /* 소모품만 다시 주문: 정기 렌탈 6종은 0으로 비움 (이미 계약된 렌탈 중복 신청 방지) */
+      if (mode !== 'all') {
+        /* 이번만 추가 주문 · 소모품 전체 불러오기: 정기 렌탈 6종은 0으로 비움 (이미 계약된 렌탈 중복 신청 방지) */
         state.rent[r.id] = { cycle: r.defaultCycle, qty: 0 };
         return;
       }
@@ -1933,6 +2009,8 @@
       var it = (o.sup && typeof o.sup === 'object') ? o.sup[s.id] : null;
       var cyc = it && SUP_CYCLE_MAP[String(it.cycle)] ? String(it.cycle) : 'once';
       var qty = it ? clampInt(it.qty, 0, MAX_SUPPLY, 0) : 0;
+      /* V1.3 '이번만 추가 주문': 저장된 정기 주기까지 전부 '이번만 주문'으로 강제 전환 (기존 정기 소모품 중복 신청·청구 방지) */
+      if (mode === 'once') cyc = 'once';
       state.sup[s.id] = { cycle: cyc, qty: qty };
     });
     var st = (o.store && typeof o.store === 'object') ? o.store : {};
@@ -1941,13 +2019,17 @@
     $('storeAddr').value = cleanLine(st.addr, 60);
     var wd = String(st.day || '');
     $('wantDay').value = DAYS.indexOf(wd) >= 0 ? wd : DAYS[0];
-    $('storeMemo').value = cleanLine(st.memo, 160);
+    /* V1.3: 지난 요청 사항 메모는 자동 복원하지 않고 비워 둠 (일회성 요청이 다음 주문에 남아 혼동되는 것 방지). 필요할 때만 '지난 메모 불러오기'로 복원 */
+    $('storeMemo').value = '';
     clearInvalidMarks();
     lastRestore = { mode: mode, record: o };
     renderAll();
-    toast(mode === 'supply'
-      ? '소모품만 다시 불러왔어요. 정기 렌탈 6종은 0으로 비웠고, 상담 유형은 "기존 거래처 재주문"으로 설정했어요.'
-      : '최근 작성한 주문을 그대로 불러왔어요. 상담 유형은 "기존 거래처 재주문"으로 설정했어요.', 3600);
+    var msg = mode === 'once'
+      ? '이번만 추가 주문으로 불러왔어요. 정기 렌탈 6종은 0으로 비우고 소모품 주기를 모두 "이번만 주문"으로 바꿨고, 상담 유형은 "기존 거래처 재주문"으로 설정했어요. 요청 사항 메모는 비워 두었어요.'
+      : (mode === 'supply'
+        ? '소모품 전체를 불러왔어요. 정기 렌탈 6종은 0으로 비웠고 소모품 주기는 저장된 그대로 복원했으며, 상담 유형은 "기존 거래처 재주문"으로 설정했어요. 요청 사항 메모는 비워 두었어요.'
+        : '전체 구성을 그대로 불러왔어요. 상담 유형은 "기존 거래처 재주문"으로 설정했어요. 요청 사항 메모는 비워 두었어요.');
+    toast(msg, 4200);
     scrollToTarget($('resultSec'), 'start');
   }
   function deleteLastOrder(){
@@ -1955,7 +2037,23 @@
     lastRestore = null;
     updateLastOrderBox();
     refreshResult();
-    toast('이 기기에 저장된 최근 작성 주문 기록을 삭제했어요.');
+    toast('저장 기록만 삭제했어요. (현재 입력한 매장 정보까지 지우려면 "초기화" 버튼 또는 "전체 지우기"를 누르세요.)', 4200);
+  }
+  function deleteAllOrder(){
+    try { localStorage.removeItem(LAST_ORDER_KEY); } catch (e) {}
+    lastRestore = null;
+    clearSelections();
+    state.type = 'rental';
+    state.preset = '';
+    $('storeName').value = '';
+    $('storeIndustry').value = '';
+    $('storeAddr').value = '';
+    $('wantDay').value = DAYS[0];
+    $('storeMemo').value = '';
+    clearInvalidMarks();
+    renderAll();
+    toast('저장 기록과 현재 입력·매장 정보를 모두 지웠어요.');
+    scrollToTarget($('presetSec'), 'start');
   }
 
   /* ================= 문자 · 복사 · 인쇄 ================= */
@@ -2271,9 +2369,12 @@
       toast('기존 거래처 재주문 상담으로 선택했어요.');
       scrollToTarget($('typeSec'), 'start');
     });
-    $('loadSupplyOnlyBtn').addEventListener('click', function(){ applyLastOrder('supply'); });
+    $('loadOnceOnlyBtn').addEventListener('click', function(){ applyLastOrder('once'); });
+    $('loadSupplyAllBtn').addEventListener('click', function(){ applyLastOrder('supply'); });
     $('loadAllOrderBtn').addEventListener('click', function(){ applyLastOrder('all'); });
     $('deleteLastOrderBtn').addEventListener('click', deleteLastOrder);
+    $('deleteAllOrderBtn').addEventListener('click', deleteAllOrder);
+    $('loadSavedMemoBtn').addEventListener('click', loadSavedMemo);
 
     // 매장 정보
     ['storeName', 'storeIndustry', 'storeAddr', 'storeMemo'].forEach(function(id){
