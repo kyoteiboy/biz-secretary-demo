@@ -141,6 +141,40 @@
   .eyebrow::before{content:"";width:16px;height:1px;background:rgba(var(--accent-rgb),.55);}
   .card-title{margin:0 0 4px;font-size:20px;font-weight:900;letter-spacing:-.025em;line-height:1.3;}
 
+  /* ===== VIP 1:1 personalized letter (?to=고객명&car=차종&msg=메모) ===== */
+  .letter{
+    margin-top:0;margin-bottom:11px;overflow:hidden;padding:21px 17px 18px;
+    border-color:rgba(var(--accent-rgb),.54);
+    background:
+      radial-gradient(340px 200px at 100% -10%, rgba(var(--accent-rgb),.18), transparent 72%),
+      radial-gradient(260px 180px at -10% 110%, rgba(255,255,255,.06), transparent 70%),
+      var(--noise), linear-gradient(165deg,#18171B 0%,#0C0D10 56%,#141318 100%);
+    box-shadow:0 22px 48px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .letter::before{content:"";position:absolute;inset:5px;border-radius:19px;border:1px solid rgba(var(--accent-rgb),.18);pointer-events:none;}
+  .letter-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .letter-top .eyebrow{margin:0;}
+  .letter-tag{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);
+    background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.40);white-space:nowrap;
+  }
+  .letter-to{position:relative;margin:2px 0 0;font-size:clamp(23px,6.2vw,29px);font-weight:900;letter-spacing:-.03em;line-height:1.24;
+    background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .letter-sub{position:relative;margin:4px 0 0;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.01em;}
+  .letter-car{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin-top:9px;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line-2);background:rgba(255,255,255,.035);font-size:10.5px;font-weight:800;color:var(--ink-2);}
+  .letter-car::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);}
+  .letter-msg{position:relative;margin:12px 0 0;padding:12px 13px;border-radius:4px 14px 14px 4px;border-left:2px solid var(--accent);
+    background:rgba(var(--accent-rgb),.075);font-size:14px;font-weight:600;color:#F2EEE5;line-height:1.82;white-space:pre-line;letter-spacing:-.005em;}
+  .letter-sign{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px dashed rgba(var(--accent-rgb),.24);}
+  .letter-sign img{width:128px;height:auto;max-width:48%;flex:none;filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.20));}
+  .letter-sign-tx{text-align:right;line-height:1.35;}
+  .letter-sign-tx span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);}
+  .letter-sign-tx b{display:block;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.01em;}
+  .letter-cta{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;}
+  .letter-cta .cta-btn{min-height:48px;font-size:13.5px;}
+
   /* ===== Seasonal greeting banner ===== */
   .season{
     overflow:hidden;text-align:center;padding:22px 17px 20px;
@@ -435,6 +469,12 @@
     .season-title{font-size:24px;}
     .season-text p{font-size:14px;}
     .season-sign img{width:124px;}
+    .letter{padding:28px 26px 24px;border-radius:28px;}
+    .letter::before{border-radius:23px;}
+    .letter-to{font-size:32px;}
+    .letter-msg{font-size:15px;padding:15px 17px;}
+    .letter-sign img{width:150px;}
+    .adm-presets{display:flex;flex-wrap:wrap;gap:6px;}
     .greet-line{font-size:16px;}
     .greet-line.hl{font-size:20px;}
     .greet-sign img{width:158px;}
@@ -597,7 +637,44 @@
       </details>
 
       <details class="adm-group" open>
-        <summary><span class="adm-no">07</span> 카톡 프로필 링크 · QR 스티커 팁 <span class="adm-sub">차장님께 그대로 안내</span></summary>
+        <summary><span class="adm-no">07</span> ✉️ 고객별 맞춤 편지 링크 만들기 <span class="adm-sub">고객명 · 차종 · 한 줄 메모 → 1:1 링크</span></summary>
+        <div class="adm-body">
+          <p class="admin-note" style="margin-top:10px">링크에 담긴 이름은 해당 고객님만 보이며, 어디에도 저장되거나 뿌려지지 않습니다. 링크를 받은 고객님 화면 맨 위에 ‘OO 고객님께 드리는 정진엽의 편지’가 나타납니다. 기본 화면(주소에 파라미터 없음)은 지금과 똑같이 고객명 없이 깔끔합니다.</p>
+          <div class="adm-row">
+            <label class="adm-label" for="admLetterName">고객명</label>
+            <input class="adm-input" id="admLetterName" type="text" maxlength="30" placeholder="예: 홍길동" autocomplete="off">
+          </div>
+          <div class="adm-row">
+            <label class="adm-label" for="admLetterCar">보유/관심 차종</label>
+            <input class="adm-input" id="admLetterCar" type="text" maxlength="30" placeholder="예: E300" autocomplete="off">
+          </div>
+          <div class="adm-row">
+            <label class="adm-label" for="admLetterMsg">한 줄 안부/메모 <small>비우면 차종 맞춤 기본 문구</small></label>
+            <textarea class="adm-input" id="admLetterMsg" rows="3" maxlength="400" placeholder="예: 지난주 점검 때 말씀하신 타이어 공기압, 이번 주에 한번 봐 드릴까요?"></textarea>
+          </div>
+          <div class="adm-row">
+            <span class="adm-label">빠른 문구</span>
+            <div class="adm-presets">
+              <button type="button" class="adm-btn ghost" data-letter-preset="regular">정기 안부</button>
+              <button type="button" class="adm-btn ghost" data-letter-preset="check">정비·수리 체크</button>
+              <button type="button" class="adm-btn ghost" data-letter-preset="finance">금융·리스 상담</button>
+              <button type="button" class="adm-btn ghost" data-letter-preset="newyear">2027 새해 인사</button>
+            </div>
+          </div>
+          <div class="adm-row">
+            <label class="adm-label" for="admLetterUrl">맞춤 링크</label>
+            <input class="adm-input" id="admLetterUrl" type="text" readonly>
+          </div>
+          <div class="adm-row adm-file-row">
+            <button type="button" class="adm-btn" id="admLetterCopy">맞춤 링크 복사</button>
+            <a class="adm-btn" id="admLetterPreview" href="#" target="_blank" rel="noopener">미리보기 ↗</a>
+            <a class="adm-btn" id="admLetterSmsDraft" href="#">문자 초안 열기</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="adm-group" open>
+        <summary><span class="adm-no">08</span> 카톡 프로필 링크 · QR 스티커 팁 <span class="adm-sub">차장님께 그대로 안내</span></summary>
         <div class="adm-body">
           <ol class="adm-tip-list">
             <li><b>카톡 프로필 링크</b> — 카카오톡 → 내 프로필 → 프로필 편집 → <b>링크</b>에 아래 주소를 붙여넣으면, 손님이 프로필만 열어도 전자명함이 바로 열립니다.</li>
@@ -611,6 +688,35 @@
         </div>
       </details>
     </form>
+  </section>
+
+  <!-- ============ VIP 1:1 맞춤 편지 (?to=고객명&car=차종&msg=메모 있을 때만 표시) ============ -->
+  <section class="card letter" id="letterCard" hidden aria-labelledby="letterTo">
+    <div class="letter-top">
+      <span class="eyebrow">Private Letter · 1:1</span>
+      <span class="letter-tag">담당 SA 정진엽 · 1:1 안부</span>
+    </div>
+    <h2 class="letter-to" id="letterTo">고객님께</h2>
+    <p class="letter-sub" id="letterSub">고객님께 드리는 정진엽의 편지</p>
+    <span class="letter-car" id="letterCarChip" hidden></span>
+    <p class="letter-msg" id="letterMsg"></p>
+    <div class="letter-sign">
+      <img src="signature.png" alt="정진엽 차장 손글씨 서명" width="128" height="26" decoding="async">
+      <div class="letter-sign-tx">
+        <span>한성자동차 인증중고사업부</span>
+        <b>정진엽 차장 배상</b>
+      </div>
+    </div>
+    <div class="letter-cta">
+      <a class="cta-btn pri" id="letterTel" href="tel:01031188494">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        전화 문의
+      </a>
+      <a class="cta-btn sec" id="letterSms" href="sms:01031188494">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+        문자 문의
+      </a>
+    </div>
   </section>
 
   <!-- ============ Hero : luxury personal card ============ -->
@@ -1064,6 +1170,58 @@
     }).join('');
   }
 
+  /* ================= VIP 1:1 personalized letter (?to=&car=&msg=) ================= */
+  function cleanParam(v, max){
+    if (v == null) return '';
+    var s = String(v).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g, ' ');
+    var lines = s.split('\n').map(function(l){ return l.replace(/[ \t]+/g, ' ').trim(); }).filter(function(l){ return l.length; });
+    s = lines.join('\n').trim();
+    if (s.length > max) s = s.slice(0, max).trim();
+    return s;
+  }
+  function getPersonalized(){
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return null; }
+    var to = cleanParam(sp.get('to'), 30);
+    var car = cleanParam(sp.get('car'), 30);
+    var msg = cleanParam(sp.get('msg'), 500);
+    if (!to && !car && !msg) return null;
+    return { to: to, car: car, msg: msg };
+  }
+  function renderLetter(){
+    var card = $('#letterCard');
+    if (!card) return;
+    var p = getPersonalized();
+    if (!p) { card.hidden = true; return; }
+    card.hidden = false;
+
+    var who = p.to || '고객';
+    var toLine = p.to ? (p.to + ' 고객님께') : '고객님께';
+    var subLine = (p.to ? p.to + ' 고객님께 드리는 ' : '') + '정진엽의 편지';
+    setText('#letterTo', toLine);
+    setText('#letterSub', subLine);
+
+    var chip = $('#letterCarChip');
+    if (chip) {
+      if (p.car) { chip.hidden = false; chip.textContent = '보유·관심 차종 · ' + p.car; }
+      else { chip.hidden = true; chip.textContent = ''; }
+    }
+
+    var msg;
+    if (p.msg) {
+      msg = p.msg;
+    } else if (p.car) {
+      msg = who + ' 고객님, ' + p.car + ' 운행하시며 궁금하신 점이나 점검·정비·금융 상담이 필요하시면 언제든 편하게 연락 주세요. 이건 고치는 게 좋은지, 그냥 두셔도 되는지까지 솔직하고 꼼꼼하게 함께 봐 드리겠습니다.';
+    } else {
+      msg = who + ' 고객님, 차량 운행하시며 궁금하신 점이나 점검·정비·금융 상담이 필요하시면 언제든 편하게 연락 주세요. 이건 고치는 게 좋은지, 그냥 두셔도 되는지까지 솔직하고 꼼꼼하게 함께 봐 드리겠습니다.';
+    }
+    setText('#letterMsg', msg);
+
+    var lt = $('#letterTel'); if (lt) lt.setAttribute('href', telHref(cfg.mobile));
+    var ls = $('#letterSms'); if (ls) ls.setAttribute('href', smsHref(cfg.mobile));
+    if (p.to) document.title = p.to + ' 고객님께 드리는 정진엽의 편지 · Mercedes-Benz 한성자동차 용답';
+  }
+
   function renderSeason(){
     var sec = $('#seasonBanner');
     if (!sec) return;
@@ -1127,6 +1285,7 @@
     var gTel = $('#guideTel'); if (gTel) gTel.setAttribute('href', telHref(cfg.mobile));
     var gSms = $('#guideSms'); if (gSms) gSms.setAttribute('href', smsHref(cfg.mobile));
 
+    renderLetter();
     renderSeason();
     renderGreeting();
     renderPromise();
@@ -1360,6 +1519,59 @@
     }
   }
 
+  /* ================= Admin : 고객별 맞춤 편지 링크 만들기 ================= */
+  var LETTER_PRESETS = {
+    regular: '{name} 고객님, 그동안 잘 지내셨는지 안부 여쭙고 싶었습니다. 차량 운행하시며 궁금하신 점이나 점검·정비·금융 상담이 필요하시면 언제든 편하게 연락 주세요.',
+    check: '{name} 고객님, {car} 최근 운행은 어떠셨는지요? 소음·경고등·타이어·오일 등 궁금한 부분이나 고치는 게 좋은지 그냥 두셔도 되는지까지 솔직하고 꼼꼼하게 함께 봐 드리겠습니다.',
+    finance: '{name} 고객님, {car} 관련해서 할부·리스·보험 등 금융 조건이 어떻게 쓰일 때 가장 도움이 되는지 궁금하시면 언제든 편하게 연락 주세요.',
+    newyear: '{name} 고객님, 2027년 정미년(丁未年) 새해 복 많이 받으세요. 항상 고객님의 감사함을 잊지 않고 가슴에 새기겠습니다. 2027년에도 많은 관심과 성원을 진심으로 부탁드립니다.'
+  };
+  function buildLetterUrl(){
+    var name = ($('#admLetterName') && $('#admLetterName').value || '').trim();
+    var car = ($('#admLetterCar') && $('#admLetterCar').value || '').trim();
+    var msg = ($('#admLetterMsg') && $('#admLetterMsg').value || '').trim();
+    var parts = [];
+    if (name) parts.push('to=' + encodeURIComponent(name));
+    if (car) parts.push('car=' + encodeURIComponent(car));
+    if (msg) parts.push('msg=' + encodeURIComponent(msg));
+    return parts.length ? (LIVE_URL + '?' + parts.join('&')) : LIVE_URL;
+  }
+  function updateLetterTool(){
+    var url = buildLetterUrl();
+    var inp = $('#admLetterUrl'); if (inp) inp.value = url;
+    var prev = $('#admLetterPreview'); if (prev) prev.setAttribute('href', url);
+    var name = ($('#admLetterName') && $('#admLetterName').value || '').trim();
+    var sms = $('#admLetterSmsDraft');
+    if (sms) {
+      var draft = '[정진엽 차장 · 한성자동차 인증중고] ' + (name || '고객') + ' 고객님께 전하는 1:1 편지 링크입니다.\n' + url;
+      sms.setAttribute('href', 'sms:?body=' + encodeURIComponent(draft));
+    }
+  }
+  function initLetterTool(){
+    ['admLetterName','admLetterCar','admLetterMsg'].forEach(function(id){
+      var el = $('#' + id);
+      if (el) el.addEventListener('input', updateLetterTool);
+    });
+    $$('[data-letter-preset]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-letter-preset');
+        var tpl = LETTER_PRESETS[key];
+        if (!tpl) return;
+        var name = ($('#admLetterName') && $('#admLetterName').value || '').trim() || '고객';
+        var car = ($('#admLetterCar') && $('#admLetterCar').value || '').trim() || '차량';
+        var msgEl = $('#admLetterMsg');
+        if (msgEl) msgEl.value = tpl.replace(/\{name\}/g, name).replace(/\{car\}/g, car);
+        updateLetterTool();
+        toast('빠른 문구를 넣었어요.');
+      });
+    });
+    var copyBtn = $('#admLetterCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      copyText(buildLetterUrl(), '맞춤 링크를 복사했어요');
+    });
+    updateLetterTool();
+  }
+
   function initAdmin(){
     if (!adminOn) return;
     var panel = $('#adminPanel');
@@ -1369,6 +1581,7 @@
 
     buildSwatches();
     fillAdminFields();
+    initLetterTool();
 
     var form = $('#adminForm');
     if (form) {
