@@ -391,6 +391,53 @@
   #budPeople::-webkit-outer-spin-button,#budPeople::-webkit-inner-spin-button,#budPer::-webkit-outer-spin-button,#budPer::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   #budPeople,#budPer{-moz-appearance:textfield;appearance:textfield;}
 
+  /* ===== V1.2 additions ===== */
+  .purpose-row{display:flex;flex-direction:column;gap:6px;margin-top:11px;}
+  .purpose-label{font-size:11.5px;font-weight:700;color:var(--espresso-2);padding-left:2px;}
+  .purpose-label small{font-weight:600;color:var(--muted);font-size:10.5px;}
+  .purpose-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+  .purpose-btn{min-height:56px;padding:6px 2px;border-radius:12px;border:1.5px solid var(--line-2);background:#FFF9F1;color:var(--espresso-2);font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;}
+  .purpose-btn small{font-size:9px;font-weight:600;color:var(--muted);letter-spacing:-.2px;line-height:1.2;}
+  .purpose-btn[aria-pressed="true"]{border-color:var(--terracotta);background:#FBEAE2;color:var(--terracotta-2);box-shadow:0 4px 12px rgba(196,86,47,.16);}
+  .purpose-btn[aria-pressed="true"] small{color:#9A5A36;}
+  .bud-status{margin-top:9px;border-radius:13px;border:1.5px solid var(--line-2);padding:9px 11px;background:#F7F2EA;transition:background .2s,border-color .2s;}
+  .bud-status[data-state="ok"]{background:#EEF7F0;border-color:#8CC3A0;}
+  .bud-status[data-state="warn"]{background:#FFF4E2;border-color:#E3B06B;}
+  .bud-status[data-state="over"]{background:#FDEDE8;border-color:#D14D33;}
+  .bs-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .bs-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;color:#FFF;}
+  .bud-status[data-state="ok"] .bs-badge{background:#3F7D5A;}
+  .bud-status[data-state="warn"] .bs-badge{background:#C77A16;}
+  .bud-status[data-state="over"] .bs-badge{background:#D14D33;}
+  .bs-ratio{font-size:11px;font-weight:700;color:var(--muted);}
+  .bud-status[data-state="over"] .bs-ratio{color:#B33A20;}
+  .bs-bar{height:7px;border-radius:999px;background:rgba(44,27,18,.10);margin-top:7px;overflow:hidden;}
+  .bs-bar > span{display:block;height:100%;border-radius:999px;width:0;transition:width .25s ease;}
+  .bud-status[data-state="ok"] .bs-bar > span{background:#3F7D5A;}
+  .bud-status[data-state="warn"] .bs-bar > span{background:#C77A16;}
+  .bud-status[data-state="over"] .bs-bar > span{background:#D14D33;}
+  .bs-nums{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--espresso-2);}
+  .bs-nums b{font-weight:800;font-variant-numeric:tabular-nums;}
+  .bud-status[data-state="over"] .bs-nums b{color:#B33A20;}
+  .btn-blocked{opacity:.55;box-shadow:none;}
+  .calc-bud-line{margin:9px 0 0;padding:8px 10px;border-radius:11px;font-size:11.5px;font-weight:800;border:1.5px solid transparent;line-height:1.45;}
+  .calc-bud-line[data-state="ok"]{background:#EEF7F0;border-color:#8CC3A0;color:#2F6648;}
+  .calc-bud-line[data-state="warn"]{background:#FFF4E2;border-color:#E3B06B;color:#8A5510;}
+  .calc-bud-line[data-state="over"]{background:#FDEDE8;border-color:#D14D33;color:#8E2F16;}
+  .reserve-notice{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#FFE0C2;background:rgba(255,246,234,.07);border:1px solid rgba(255,246,234,.16);border-radius:10px;padding:8px 10px;line-height:1.55;}
+  .store-block{margin-top:11px;}
+  .store-block p{margin:5px 0 0;font-size:12px;font-weight:600;line-height:1.5;}
+  .store-block .btn{margin-top:9px;min-height:44px;font-size:12.5px;border-radius:11px;}
+  .lead-guide{margin:8px 2px 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.5;}
+  .lead-warn{margin:0;font-size:11.5px;font-weight:700;color:#A4471F;background:#FBEAE2;border:1px dashed #E0A98A;border-radius:10px;padding:7px 9px;line-height:1.5;}
+  .shortage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;}
+  .shortage-cell{background:#FBF0E3;border:1px solid #EAD3B8;border-radius:12px;padding:9px 4px;text-align:center;min-width:0;}
+  .shortage-cell small{display:block;font-size:10px;font-weight:700;color:var(--muted);}
+  .shortage-cell b{display:block;margin-top:3px;font-size:14px;font-weight:800;color:var(--terracotta-2);font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+  .shortage-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;}
+  .shortage-actions .btn{min-height:48px;border-radius:12px;font-size:12px;padding:0 4px;}
+  .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+
   /* ===== Toast ===== */
   .toast{
     position:fixed;left:50%;bottom:98px;transform:translate(-50%,10px);z-index:120;background:#2C1B12;
@@ -464,6 +511,11 @@
       <div id="adminItems"></div>
     </div>
     <p class="admin-note">참고 단가는 화면에 '참고 예상가'로만 표시돼요. 실제 메뉴판·결제가와 다를 수 있으니 확정 후 입력해 주세요.</p>
+    <div class="admin-group">
+      <h3>3. 최소 사전예약 시간 기준 <span class="g-count">인원별</span></h3>
+      <div id="adminLead" class="lead-grid"></div>
+      <p class="admin-note">수령 시간이 이 기준보다 촉박하면 고객 화면에 확정 불가 주의 안내가 표시돼요. (100인 초과는 전화 협의 고정)</p>
+    </div>
     <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">저장하고 고객 화면에 반영</button>
     <button type="button" class="btn btn-reset btn-block" id="adminResetBtn">기본값으로 초기화</button>
     <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
@@ -533,6 +585,7 @@
         <div class="sum-row big"><span>총합계 <small>참고 예상 금액</small></span><b id="sumTotal">0원</b></div>
         <div class="sum-row per" id="perRow" hidden><span>1인당 예상액 <small id="sumPerSub"></small></span><b id="sumPer">0원</b></div>
       </div>
+      <p class="calc-bud-line" id="calcBudLine" hidden data-state="ok"></p>
     </section>
 
     <!-- 예산별 메뉴 자동 추천기 -->
@@ -543,6 +596,20 @@
         <label class="field"><span>1인당 예산 <small>(원)</small></span><input type="number" id="budPer" inputmode="numeric" min="0" step="100" placeholder="예: 10000"></label>
       </div>
       <div class="budget-total"><span>전체 예산</span><span class="bud-total-val"><b id="budTotal">0원</b><small id="budFormula"></small></span></div>
+      <div class="purpose-row">
+        <span class="purpose-label">행사 목적 <small>(목적별 배분이 달라져요)</small></span>
+        <div class="purpose-grid" role="group" aria-label="행사 목적 선택">
+          <button type="button" class="purpose-btn" data-purpose="meal" aria-pressed="false">식사 중심<small>음식 수량 우선</small></button>
+          <button type="button" class="purpose-btn" data-purpose="snack" aria-pressed="true">간식 중심<small>음식·음료 균형</small></button>
+          <button type="button" class="purpose-btn" data-purpose="meeting" aria-pressed="false">회의 중심<small>커피·디저트 우선</small></button>
+          <button type="button" class="purpose-btn" data-purpose="drinkonly" aria-pressed="false">음료 전용<small>음료만</small></button>
+        </div>
+      </div>
+      <div class="bud-status" id="budStatus" hidden data-state="ok" role="status" aria-live="polite">
+        <div class="bs-head"><span class="bs-badge" id="bsBadge">예산 이내</span><span class="bs-ratio" id="bsRatio"></span></div>
+        <div class="bs-bar" aria-hidden="true"><span id="bsFill"></span></div>
+        <div class="bs-nums"><span>주문금액 <b id="bsOrder">0원</b></span><span id="bsRemainWrap">잔여 예산 <b id="bsRemain">0원</b></span></div>
+      </div>
       <label class="bud-check"><input type="checkbox" id="budDrinks" checked> 음료 1인 1잔 포함 (HOT/ICE 자동 배분)</label>
       <p class="inline-error" id="budgetError" role="alert" hidden></p>
       <button type="button" class="btn btn-primary btn-block" id="budApplyBtn">💰 예산에 맞춰 메뉴 추천받기</button>
@@ -568,6 +635,8 @@
           <label class="field"><span>희망 시간 <small>(필수)</small></span><input type="time" id="ordTime"></label>
         </div>
         <p class="datetime-warn" id="datetimeWarn" role="status" hidden></p>
+        <p class="lead-guide" id="leadGuide"></p>
+        <p class="lead-warn" id="leadWarn" role="status" hidden></p>
         <label class="field">
           <span>수령 방법 <small>(필수)</small></span>
           <select id="ordMethod">
@@ -629,15 +698,23 @@
         <button type="button" class="btn split-copy-btn" id="copyAllBtn">📋 통합 주문서 복사</button>
       </div>
 
-      <div class="cta-grid">
-        <button type="button" class="btn btn-light" id="quoteBtn">📋 일반 견적 문의 복사</button>
-        <button type="button" class="btn btn-primary" id="reserveBtn">📝 예약주문 신청</button>
+      <div class="inline-error store-block" id="storeBlockNotice" role="alert" hidden>
+        <b>선택한 매장에 담긴 메뉴가 없어요.</b>
+        <p id="storeBlockMsg"></p>
+        <button type="button" class="btn btn-primary" id="storeFixBtn">정상 매장으로 자동 연결</button>
       </div>
 
-      <p class="sms-warning">※ 일반/0507 번호는 문자 미수신 가능 → 주문 복사 후 전화 확인을 권장합니다. 주문 확정은 매장 회신 후 처리됩니다.</p>
+      <div class="cta-grid">
+        <button type="button" class="btn btn-light" id="quoteBtn">📋 견적 문의서 복사</button>
+        <button type="button" class="btn btn-primary" id="reserveBtn">📝 예약주문서 작성·복사</button>
+      </div>
+
+      <p class="reserve-notice" id="reserveNotice">※ 주문서 복사 후 반드시 매장에 전달해 주세요. 매장 확인 및 회신 후 예약이 확정됩니다.</p>
+
+      <p class="sms-warning">※ 일반/0507 번호는 문자 미수신 가능 → 주문서 복사 후 전화 확인을 권장합니다. 주문 확정은 매장 회신 후 처리됩니다.</p>
 
       <div id="smsSingleWrap">
-        <a class="btn sms-btn-full" id="smsBtn" href="sms:033-541-9277">✉️ 문자 초안 열기</a>
+        <a class="btn sms-btn-full" id="smsBtn" href="sms:033-541-9277">✉️ 매장 문자로 문의하기</a>
       </div>
       <div class="perstore-list" id="perStoreList" hidden></div>
 
@@ -665,7 +742,7 @@
         <small>참고 예상 금액 · <span id="barQty">0개</span></small>
         <b id="barTotal">0원</b>
       </div>
-      <button type="button" class="btn btn-primary" id="barCopyBtn">📋 주문 복사</button>
+      <button type="button" class="btn btn-primary" id="barCopyBtn">📋 견적 문의서 복사</button>
     </div>
   </div>
 </div>
@@ -679,7 +756,7 @@
     </div>
     <p class="modal-lead">이 페이지는 주문을 자동으로 보내지 않아요. 아래 순서로 매장에 전달해 주세요.</p>
     <ol class="guide-steps">
-      <li><span class="step-num">1</span><span>계산기에서 메뉴와 수량을 고르고 <b>일반 견적 문의 복사</b> 또는 <b>예약주문 신청</b>을 눌러요.</span></li>
+      <li><span class="step-num">1</span><span>계산기에서 메뉴와 수량을 고르고 <b>견적 문의서 복사</b> 또는 <b>예약주문서 작성·복사</b>를 눌러요.</span></li>
       <li><span class="step-num">2</span><span>매장으로 <b>전화</b>하거나, <b>문자·카카오톡</b>에 복사한 문구를 붙여넣어 보내요.</span></li>
       <li><span class="step-num">3</span><span>매장에서 재고·배달 가능 여부·최종 금액을 확인해 드려요.</span></li>
     </ol>
@@ -712,6 +789,27 @@
     <div class="confirm-actions">
       <button type="button" class="btn btn-ghost" id="confirmCancel">기존 구성 유지</button>
       <button type="button" class="btn btn-primary" id="confirmOk">적용</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 예산 부족(음료 1인 1잔) 확인 모달 ============ -->
+<div class="modal" id="shortageModal" hidden role="dialog" aria-modal="true" aria-labelledby="shortageTitle">
+  <div class="modal-card shortage-card">
+    <div class="modal-head">
+      <h3 id="shortageTitle">음료 1인 1잔 예산이 부족해요</h3>
+      <button type="button" class="modal-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-lead" id="shortageDesc"></p>
+    <div class="shortage-grid">
+      <div class="shortage-cell"><small>부족 수량</small><b id="shortageQty">0잔</b></div>
+      <div class="shortage-cell"><small>최소 필요 예산</small><b id="shortageMin">0원</b></div>
+      <div class="shortage-cell"><small>추가 필요 금액</small><b id="shortageExtra">0원</b></div>
+    </div>
+    <div class="shortage-actions">
+      <button type="button" class="btn btn-ghost" id="shortageEdit">예산 변경</button>
+      <button type="button" class="btn btn-ghost" id="shortageExclude">음료 제외</button>
+      <button type="button" class="btn btn-primary" id="shortageProceed">0잔으로 진행</button>
     </div>
   </div>
 </div>
@@ -771,7 +869,8 @@
       cf2i: { id:'cf2i', cat:'coffee', name:'카페라떼(ICE)', price:4800 },
       cf2h: { id:'cf2h', cat:'coffee', name:'카페라떼(HOT)', price:4800 },
       cf3:  { id:'cf3',  cat:'coffee', name:'아이스크림·디저트 세트', price:5500 }
-    }
+    },
+    lead: { t1:1, t2:2, t3:4, t4:24 }
   };
 
   var PRESETS = {
@@ -798,6 +897,8 @@
   var smsStoreChoice = 'auto';
   var activePreset = null;
   var pendingConfirm = null;
+  var pendingShortage = null;
+  var budgetPurpose = 'snack';
   var toastTimer = null;
   var lastFocus = null;
 
@@ -855,6 +956,12 @@
           if(typeof it.price === 'number' && isFinite(it.price) && it.price >= 0) s.items[id].price = Math.round(it.price);
         });
       }
+      if(o.lead && typeof o.lead === 'object'){
+        ['t1','t2','t3','t4'].forEach(function(k){
+          var n = Number(o.lead[k]);
+          if(isFinite(n) && n >= 0) s.lead[k] = Math.min(240, Math.round(n));
+        });
+      }
     }
     return s;
   }
@@ -867,6 +974,7 @@
     ITEM_ORDER.forEach(function(id){
       payload.items[id] = { name:state.items[id].name, price:state.items[id].price };
     });
+    payload.lead = { t1:state.lead.t1, t2:state.lead.t2, t3:state.lead.t3, t4:state.lead.t4 };
     try{
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       return true;
@@ -1025,6 +1133,111 @@
     return { q:q, total:total, ppl:ppl, per:per };
   }
 
+  /* ---------- V1.2 도우미 ---------- */
+  function storeItemCount(storeKey){
+    var cat = STORE_CAT[storeKey], n = 0;
+    ITEM_ORDER.forEach(function(id){ if(state.items[id].cat === cat) n += (qty[id] || 0); });
+    return n;
+  }
+  function blockedManualStore(){
+    if(smsStoreChoice === 'auto') return null;
+    var manual = smsStoreChoice;
+    if(!state.stores[manual]) return null;
+    if(totals().q === 0) return null;
+    if(activeStoreKeys().length >= 2) return null;
+    if(storeItemCount(manual) === 0) return manual;
+    return null;
+  }
+  function drinkItemIds(){ return ['cf1i','cf1h','cf2i','cf2h']; }
+  function minDrinkPrice(){
+    var m = Infinity;
+    drinkItemIds().forEach(function(id){ if(state.items[id]) m = Math.min(m, state.items[id].price); });
+    return isFinite(m) ? m : 0;
+  }
+  function purposeLabel(p){
+    if(p === 'meal') return '식사 중심';
+    if(p === 'meeting') return '회의 중심';
+    if(p === 'drinkonly') return '음료 전용';
+    return '간식 중심';
+  }
+  function leadTier(ppl){
+    var L = (state && state.lead) ? state.lead : DEFAULTS.lead;
+    var p = ppl > 0 ? ppl : 1;
+    if(p > 100) return { hours:null, text:'100인 초과 주문은 전화 협의가 필요해요.' };
+    if(p >= 51) return { hours:L.t4, text:'51~100인은 하루 전(' + L.t4 + '시간 전)까지' };
+    if(p >= 31) return { hours:L.t3, text:'31~50인은 ' + L.t3 + '시간 전까지' };
+    if(p >= 11) return { hours:L.t2, text:'11~30인은 ' + L.t2 + '시간 전까지' };
+    return { hours:L.t1, text:'10인 이하 ' + L.t1 + '시간 전까지' };
+  }
+  function updateLeadCheck(){
+    var ppl = getPeople();
+    var tier = leadTier(ppl);
+    var guide = $('#leadGuide');
+    if(guide) guide.textContent = '⏱ 최소 사전예약 시간 — ' + (ppl > 0 ? ppl + '명 기준: ' : '') + tier.text + (tier.hours == null ? '' : ' 주문을 권장해요.');
+    var warn = $('#leadWarn');
+    if(!warn) return;
+    var date = $('#ordDate').value, time = $('#ordTime').value;
+    var msg = '';
+    if(date && time && date >= todayStr()){
+      var target = new Date(date + 'T' + time + ':00');
+      if(!isNaN(target.getTime())){
+        var diffMin = Math.floor((target.getTime() - Date.now()) / 60000);
+        if(diffMin > 0){
+          if(tier.hours == null){
+            msg = '⚠ ' + tier.text + ' 접수·확정이 어려울 수 있어요.';
+          }else if(diffMin < tier.hours * 60){
+            var hh = Math.floor(diffMin / 60), mm = diffMin % 60;
+            var left = (hh > 0 ? hh + '시간 ' : '') + (mm > 0 ? mm + '분' : (hh > 0 ? '' : '0분'));
+            msg = '⚠ 최소 사전예약 시간(' + tier.hours + '시간)보다 촉박해요. 현재 약 ' + left.trim() + ' 남았어요 — 접수·확정이 어려울 수 있으니 시간을 미루거나 매장에 전화로 확인해 주세요.';
+          }
+        }
+      }
+    }
+    if(msg){ warn.hidden = false; warn.textContent = msg; }
+    else { warn.hidden = true; warn.textContent = ''; }
+  }
+  function renderBudgetStatus(){
+    var v = budValues();
+    var t = totals();
+    var bar = $('#budStatus');
+    var line = $('#calcBudLine');
+    var budget = v.total;
+    var show = budget > 0 && t.q > 0;
+    if(!show){
+      if(bar) bar.hidden = true;
+      if(line) line.hidden = true;
+      return;
+    }
+    var order = t.total;
+    var diff = budget - order;
+    var ratio = budget > 0 ? order / budget : 0;
+    var stateName, badge, remainLabel, remainVal;
+    if(order > budget){
+      stateName = 'over'; badge = '예산 초과'; remainLabel = '초과 금액'; remainVal = order - budget;
+    }else if(ratio >= 0.9){
+      stateName = 'warn'; badge = '예산 90% 이상'; remainLabel = '잔여 예산'; remainVal = diff;
+    }else{
+      stateName = 'ok'; badge = '예산 이내'; remainLabel = '잔여 예산'; remainVal = diff;
+    }
+    var pctRaw = Math.round(ratio * 100);
+    var pct = Math.min(100, pctRaw);
+    if(bar){
+      bar.hidden = false;
+      bar.setAttribute('data-state', stateName);
+      var badgeEl = $('#bsBadge'); if(badgeEl) badgeEl.textContent = badge;
+      var ratioEl = $('#bsRatio'); if(ratioEl) ratioEl.textContent = pctRaw + '% 사용';
+      var fillEl = $('#bsFill'); if(fillEl) fillEl.style.width = pct + '%';
+      var orderEl = $('#bsOrder'); if(orderEl) orderEl.textContent = won(order);
+      var wrap = $('#bsRemainWrap');
+      if(wrap) wrap.innerHTML = remainLabel + ' <b id="bsRemain">' + won(remainVal) + '</b>';
+    }
+    if(line){
+      line.hidden = false;
+      line.setAttribute('data-state', stateName);
+      line.textContent = '💰 전체 예산 ' + won(budget) + ' · 주문금액 ' + won(order) + ' · ' + remainLabel + ' ' + won(remainVal) + (stateName === 'over' ? ' (예산 초과)' : '');
+    }
+  }
+
   /* ---------- 주문 수신 매장 자동 연결 ---------- */
   function receiverInfo(){
     var keys = activeStoreKeys();
@@ -1034,7 +1247,7 @@
         mode:'combined', keys:keys, manual:manual,
         title:'통합 주문서',
         sub: keys.length + '개 매장 선택 → 매장별 소계가 분리된 통합 주문서로 자동 전환',
-        warn: manual ? ('직접 지정한 매장(' + storeName(manual) + ')과 별개로, 2개 이상 매장이 선택되어 통합 주문서로 자동 전환됐어요. 매장별 문자는 아래 [문자 초안]을 이용해 주세요.') : ''
+        warn: manual ? ('직접 지정한 매장(' + storeName(manual) + ')과 별개로, 2개 이상 매장이 선택되어 통합 주문서로 자동 전환됐어요. 매장별 문자는 아래 [매장 문자로 문의하기]를 이용해 주세요.') : ''
       };
     }
     if(keys.length === 1){
@@ -1043,6 +1256,7 @@
       var mismatch = !!manual && manual !== autoKey;
       return {
         mode:'single', key:key, autoKey:autoKey, keys:keys, manual:manual,
+        blocked: mismatch && storeItemCount(manual) === 0,
         title: storeName(key),
         sub: manual ? ('직접 지정: ' + storeName(manual) + (mismatch ? '' : ' (선택한 메뉴의 매장과 일치)'))
                     : ('선택한 메뉴 기준 자동 연결: ' + storeName(autoKey)),
@@ -1202,10 +1416,14 @@
     return buildEmptyText(kind);
   }
 
+  function currentSmsKind(){
+    if(blockedManualStore()) return 'quote';
+    return checkReserve().ok ? 'reserve' : 'quote';
+  }
   function updateSmsHref(rec, t){
     var key = rec.key || 'pizza';
     var st = state.stores[key];
-    var body = currentOrderText('quote');
+    var body = currentOrderText(currentSmsKind());
     var a = $('#smsBtn');
     if(a){
       a.href = 'sms:' + telDigits(st.phone) + '?body=' + encodeURIComponent(body);
@@ -1238,6 +1456,23 @@
     var resetBtn = $('#receiverReset');
     if(resetBtn) resetBtn.hidden = (smsStoreChoice === 'auto');
 
+    var blockKey = blockedManualStore();
+    var blockBox = $('#storeBlockNotice');
+    if(blockBox){
+      if(blockKey){
+        blockBox.hidden = false;
+        var blockMsg = $('#storeBlockMsg');
+        if(blockMsg) blockMsg.textContent = '직접 지정한 매장(' + storeName(blockKey) + ')에 담긴 메뉴가 없어 예약주문서를 만들 수 없어요. 메뉴가 담긴 매장으로 자동 연결하거나, 일반 견적 문의서만 복사할 수 있어요.';
+      }else{
+        blockBox.hidden = true;
+      }
+    }
+    var reserveBtnEl = $('#reserveBtn');
+    if(reserveBtnEl){
+      if(blockKey){ reserveBtnEl.dataset.blocked = 'true'; reserveBtnEl.classList.add('btn-blocked'); }
+      else { delete reserveBtnEl.dataset.blocked; reserveBtnEl.classList.remove('btn-blocked'); }
+    }
+
     var sumRec = $('#sumReceiver');
     if(sumRec) sumRec.textContent = rec.mode === 'combined' ? '통합 주문서' : (rec.mode === 'single' ? rec.title : '—');
 
@@ -1263,21 +1498,22 @@
     if(list){
       if(rec.mode === 'combined'){
         list.hidden = false;
+        var perKind = currentSmsKind();
         list.innerHTML = STORE_ORDER.filter(function(k){ return keys.indexOf(k) !== -1; }).map(function(k){
           var st = state.stores[k];
-          var body = buildSingleStoreText(k, 'quote', t);
+          var body = buildSingleStoreText(k, perKind, t);
           return '<div class="perstore-item" data-store="' + k + '">' +
             '<div class="perstore-head"><span class="perstore-name">' + st.icon + ' ' + escHtml(st.brand) + ' ' + escHtml(st.branch) + '</span><b class="perstore-sub">' + won(subs[k]) + '</b></div>' +
             '<div class="perstore-actions">' +
-              '<button type="button" class="btn ps-copy" data-store="' + k + '">📋 개별 주문서 복사</button>' +
-              '<a class="btn ps-sms" data-store="' + k + '" href="sms:' + telDigits(st.phone) + '?body=' + encodeURIComponent(body) + '">✉️ 문자 초안</a>' +
+              '<button type="button" class="btn ps-copy" data-store="' + k + '">📋 견적 문의서 복사</button>' +
+              '<a class="btn ps-sms" data-store="' + k + '" href="sms:' + telDigits(st.phone) + '?body=' + encodeURIComponent(body) + '">✉️ 매장 문자로 문의하기</a>' +
             '</div>' +
           '</div>';
         }).join('');
         var wrapSingle = $('#smsSingleWrap');
         if(wrapSingle) wrapSingle.hidden = true;
         var hint = $('#smsHint');
-        if(hint) hint.textContent = '매장별 문자 초안은 위 매장 카드의 [✉️ 문자 초안] 버튼으로 보내요.';
+        if(hint) hint.textContent = '매장별 문자는 위 매장 카드의 [✉️ 매장 문자로 문의하기] 버튼으로 보내요.';
       }else{
         list.hidden = true;
         list.innerHTML = '';
@@ -1321,6 +1557,8 @@
     }
 
     renderReceiver(t);
+    renderBudgetStatus();
+    updateLeadCheck();
 
     var preview = $('#previewText');
     if(preview) preview.value = currentOrderText('quote');
@@ -1371,15 +1609,10 @@
   async function handleQuoteCopy(btn){
     var t = totals();
     var status = $('#copyStatus');
-    if(t.q === 0){
-      if(status){ status.textContent = '메뉴 수량을 먼저 선택해 주세요.'; status.className = 'copy-status warn'; }
-      toast('먼저 메뉴 수량을 선택해 주세요');
-      return;
-    }
     var text = currentOrderText('quote');
     var ok = await copyText(text);
     if(ok){
-      if(status){ status.textContent = '복사 완료! 문자·카톡·메모에 붙여넣어 보내세요.'; status.className = 'copy-status ok'; }
+      if(status){ status.textContent = (t.q === 0 ? '메뉴 없이 일반 견적 문의서를 복사했어요. 매장에 전달해 주세요.' : '복사 완료! 문자·카톡·메모에 붙여넣어 보내세요.'); status.className = 'copy-status ok'; }
       feedback(btn, '✓ 복사 완료');
       var id = btn && btn.id;
       if(id === 'quoteBtn') feedback($('#barCopyBtn'), '✓ 복사 완료');
@@ -1392,6 +1625,16 @@
   }
 
   async function handleReserve(){
+    var blockKey = blockedManualStore();
+    if(blockKey){
+      renderSummary();
+      var blockBox = $('#storeBlockNotice');
+      if(blockBox){ try{ blockBox.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ blockBox.scrollIntoView(); }catch(e2){} } }
+      var stMsg = $('#copyStatus');
+      if(stMsg){ stMsg.textContent = '직접 지정한 매장(' + storeName(blockKey) + ')에 담긴 메뉴가 없어 예약주문서를 만들 수 없어요. [정상 매장으로 자동 연결]을 눌러 주세요.'; stMsg.className = 'copy-status warn'; }
+      toast('메뉴가 없는 매장이라 예약주문서를 만들 수 없어요');
+      return;
+    }
     var v = validateReserve();
     var banner = $('#orderError');
     var status = $('#copyStatus');
@@ -1413,9 +1656,10 @@
     var text = currentOrderText('reserve');
     var ok = await copyText(text);
     if(ok){
-      if(status){ status.textContent = '예약주문 신청서를 복사했어요. 매장 문자·카톡으로 보내 주세요.'; status.className = 'copy-status ok'; }
-      feedback($('#reserveBtn'), '✓ 신청서 복사');
-      toast('예약주문 신청서를 복사했어요');
+      renderSummary();
+      if(status){ status.textContent = '예약주문서를 복사했어요. 매장 문자·카톡으로 보내고 매장 회신을 받아야 예약이 확정돼요.'; status.className = 'copy-status ok'; }
+      feedback($('#reserveBtn'), '✓ 복사 완료');
+      toast('예약주문서를 복사했어요');
     }else{
       if(status){ status.textContent = '자동 복사가 안 됐어요. 아래 "주문 문구 미리보기"를 길게 눌러 복사해 주세요.'; status.className = 'copy-status warn'; }
       toast('복사가 안 돼 미리보기에서 복사해 주세요');
@@ -1454,40 +1698,42 @@
     }
   }
 
-  function validateReserve(){
-    var errors = [];
-    var firstEl = null;
-    function mark(el, msg){
-      errors.push(msg);
-      if(el){
-        el.classList.add('invalid-field');
-        if(!firstEl) firstEl = el;
-      }
-    }
-    $$('.invalid-field').forEach(function(el){ el.classList.remove('invalid-field'); });
-
+  function checkReserve(){
+    var errs = [];
+    function add(id, msg){ errs.push({ id:id, msg:msg }); }
     var f = fieldValues();
-    var dateEl = $('#ordDate'), timeEl = $('#ordTime'), methodEl = $('#ordMethod'), contactEl = $('#ordContact'), addrEl = $('#ordAddress');
     var today = todayStr();
     var now = nowTimeStr();
 
-    if(totals().q === 0){
-      errors.push('메뉴 수량을 먼저 선택해 주세요.');
-      if(!firstEl) firstEl = $('#itemsList');
-    }
-    if(!f.date){ mark(dateEl, '희망 날짜를 입력해 주세요.'); }
-    else if(f.date < today){ mark(dateEl, '과거 날짜로는 예약주문할 수 없어요. 오늘(' + today + ') 이후 날짜를 선택해 주세요.'); }
+    if(totals().q === 0) add('itemsList', '메뉴 수량을 먼저 선택해 주세요.');
+    if(blockedManualStore()) add('smsStore', '직접 지정한 매장에 담긴 메뉴가 없어 예약주문서를 만들 수 없어요. [정상 매장으로 자동 연결]을 눌러 주세요.');
+    if(!f.date) add('ordDate', '희망 날짜를 입력해 주세요.');
+    else if(f.date < today) add('ordDate', '과거 날짜로는 예약주문할 수 없어요. 오늘(' + today + ') 이후 날짜를 선택해 주세요.');
 
-    if(!f.time){ mark(timeEl, '희망 시간을 입력해 주세요.'); }
-    else if(f.date === today && f.time <= now){ mark(timeEl, '오늘은 현재 시각(' + now + ') 이전 시간으로 예약주문할 수 없어요.'); }
+    if(!f.time) add('ordTime', '희망 시간을 입력해 주세요.');
+    else if(f.date === today && f.time <= now) add('ordTime', '오늘은 현재 시각(' + now + ') 이전 시간으로 예약주문할 수 없어요.');
 
-    if(!f.method){ mark(methodEl, '수령 방법을 선택해 주세요.'); }
-    else if(f.method === '배달 문의' && !f.address){ mark(addrEl, '배달 문의 시 배달 주소를 입력해 주세요.'); }
+    if(!f.method) add('ordMethod', '수령 방법을 선택해 주세요.');
+    else if(f.method === '배달 문의' && !f.address) add('ordAddress', '배달 문의 시 배달 주소를 입력해 주세요.');
 
-    if(!f.contact){ mark(contactEl, '연락처를 입력해 주세요.'); }
-    else if(!/^[0-9+\-\s()]{8,20}$/.test(f.contact)){ mark(contactEl, '연락처 형식을 확인해 주세요. (예: 010-0000-0000)'); }
+    var digits = parseDigits(f.contact);
+    if(!f.contact) add('ordContact', '연락처를 입력해 주세요.');
+    else if(digits.length < 9 || digits.length > 11) add('ordContact', '연락처는 숫자 9~11자리로 입력해 주세요. (예: 010-1234-5678)');
 
-    return { ok: errors.length === 0, errors: errors, firstEl: firstEl };
+    return { ok: errs.length === 0, errors: errs };
+  }
+
+  function validateReserve(){
+    $$('.invalid-field').forEach(function(el){ el.classList.remove('invalid-field'); });
+    var res = checkReserve();
+    var firstEl = null;
+    res.errors.forEach(function(e){
+      if(e.id === 'itemsList'){ if(!firstEl) firstEl = $('#itemsList'); return; }
+      if(e.id === 'smsStore'){ if(!firstEl) firstEl = $('#storeBlockNotice'); return; }
+      var el = document.getElementById(e.id);
+      if(el){ el.classList.add('invalid-field'); if(!firstEl) firstEl = el; }
+    });
+    return { ok: res.ok, errors: res.errors.map(function(e){ return e.msg; }), firstEl: firstEl };
   }
 
   /* ---------- 예산 추천기 ---------- */
@@ -1518,62 +1764,108 @@
     var r = $('#budPer'); if(r) r.classList.remove('invalid-field');
   }
 
-  function recommendMenu(people, perBudget, includeDrinks){
+  function purposeDrinkStyle(purpose){
+    if(purpose === 'meal') return 'value';
+    if(purpose === 'snack') return 'balanced';
+    return 'latte';
+  }
+  function drinkMix(people, style){
+    var hA, iL, hL, iA;
+    if(style === 'value'){
+      hA = Math.round(people * 0.30); iL = 0; hL = 0; iA = people - hA;
+    }else if(style === 'latte'){
+      hA = Math.round(people * 0.10); iL = Math.round(people * 0.30); hL = Math.round(people * 0.20);
+      iA = people - hA - iL - hL;
+    }else{
+      hA = Math.round(people * 0.20); iL = Math.round(people * 0.20); hL = Math.round(people * 0.10);
+      iA = people - hA - iL - hL;
+    }
+    if(iA < 0){ iA = 0; hA = 0; iL = 0; hL = Math.min(people, Math.max(0, hL)); }
+    return { cf1i:iA, cf1h:hA, cf2i:iL, cf2h:hL };
+  }
+  function addDrinks(q, people, style, maxCount, budget){
+    var mix = drinkMix(people, style);
+    var perRound = [];
+    drinkItemIds().forEach(function(id){ var n = mix[id] || 0; for(var i=0;i<n;i++) perRound.push(id); });
+    var list = [];
+    var guard = 0;
+    while(list.length < maxCount && perRound.length && guard < 20){
+      guard++;
+      perRound.forEach(function(id){ if(list.length < maxCount) list.push(id); });
+    }
+    var cheapest = 'cf1i';
+    drinkItemIds().forEach(function(id){ if(state.items[id].price < state.items[cheapest].price) cheapest = id; });
+    var planned = 0;
+    list.forEach(function(id){ planned += state.items[id].price; });
+    if(planned > budget){
+      list = [];
+      var c = Math.min(maxCount, Math.floor(budget / state.items[cheapest].price), people * 2);
+      for(var j=0;j<c;j++) list.push(cheapest);
+    }
+    var spent = 0;
+    list.forEach(function(id){ q[id] = (q[id] || 0) + 1; spent += state.items[id].price; });
+    return { spent:spent, added:list.length };
+  }
+
+  function recommendMenu(people, perBudget, includeDrinks, purpose, drinkCap){
+    purpose = purpose || budgetPurpose || 'snack';
+    if(purpose === 'drinkonly' && includeDrinks === false){ purpose = 'meal'; }
     var budget = people * perBudget;
     var q = {};
     ITEM_ORDER.forEach(function(id){ q[id] = 0; });
     function price(id){ return state.items[id].price; }
     var spent = 0;
 
-    // 1) 음료 1인 1잔 (ICE 아메리카노 50% · HOT 아메리카노 20% · ICE 라떼 20% · HOT 라떼 10%)
-    if(includeDrinks && people > 0){
-      var hA = Math.round(people * 0.20);
-      var iL = Math.round(people * 0.20);
-      var hL = Math.round(people * 0.10);
-      var iA = people - hA - iL - hL;
-      if(iA < 0){ iA = 0; hA = 0; iL = 0; hL = Math.min(people, hL); }
-      var dCost = iA * price('cf1i') + hA * price('cf1h') + iL * price('cf2i') + hL * price('cf2h');
-      if(dCost > budget){
-        var totalCount = iA + hA + iL + hL;
-        iA = totalCount; hA = 0; iL = 0; hL = 0;
-        dCost = totalCount * price('cf1i');
-      }
-      if(dCost > budget){
-        var affordable = Math.floor(budget / price('cf1i'));
-        iA = Math.max(0, Math.min(people, affordable)); hA = 0; iL = 0; hL = 0;
-        dCost = iA * price('cf1i');
-      }
-      q.cf1i += iA; q.cf1h += hA; q.cf2i += iL; q.cf2h += hL;
-      spent += dCost;
+    // 1) 음료 배분 (목적별 스타일: 식사 중심=아메리카노 위주 / 간식 중심=균형 / 회의·음료 전용=라떼 위주)
+    var drinksOn = includeDrinks || purpose === 'drinkonly';
+    var desiredDrinks = purpose === 'drinkonly' ? people * 2 : people;
+    if(drinksOn && people > 0){
+      var maxCount = drinkCap != null ? Math.min(drinkCap, desiredDrinks) : desiredDrinks;
+      if(maxCount < 0) maxCount = 0;
+      var dRes = addDrinks(q, people, purposeDrinkStyle(purpose), maxCount, budget);
+      spent += dRes.spent;
     }
 
-    // 2) 남은 예산의 55% 피자 / 45% 치킨 → 3) 남는 예산으로 번갈아 추가
     var remaining = budget - spent;
-    if(remaining >= price('pz2')){
-      var pizzaCycle = ['pz2','pz3','pz1'];
-      var chickenCycle = ['ck1','ck2','ck3'];
-      var pizzaCap = remaining * 0.55;
-      var chickenCap = remaining * 0.45;
-      var pSpent = 0, cSpent = 0, pi = 0, ci = 0;
-      while(pSpent + price(pizzaCycle[pi % 3]) <= pizzaCap){
-        var pid = pizzaCycle[pi % 3];
-        q[pid]++; pSpent += price(pid); pi++;
+
+    if(purpose !== 'drinkonly'){
+      // 1-2) 회의 중심: 커피·디저트 우선 (디저트 5인당 1개)
+      if(purpose === 'meeting'){
+        var dTarget = Math.max(1, Math.floor(people / 5));
+        for(var di=0; di<dTarget && remaining >= price('cf3'); di++){
+          q.cf3++; remaining -= price('cf3'); spent += price('cf3');
+        }
       }
-      while(cSpent + price(chickenCycle[ci % 3]) <= chickenCap){
-        var cid = chickenCycle[ci % 3];
-        q[cid]++; cSpent += price(cid); ci++;
-      }
-      spent += pSpent + cSpent;
-      remaining = budget - spent;
-      var guard = 0;
-      while(guard < 200){
-        guard++;
-        var added = false;
-        var np = pizzaCycle[pi % 3];
-        if(price(np) <= remaining){ q[np]++; remaining -= price(np); spent += price(np); pi++; added = true; }
-        var nc = chickenCycle[ci % 3];
-        if(price(nc) <= remaining){ q[nc]++; remaining -= price(nc); spent += price(nc); ci++; added = true; }
-        if(!added) break;
+      // 2) 남은 예산 피자/치킨 배분 (식사 중심 50:50 · 그 외 55:45) → 3) 남는 예산으로 번갈아 추가
+      var minFood = Math.min(price('pz2'), price('ck1'));
+      if(remaining >= minFood){
+        var pizzaCycle = ['pz2','pz3','pz1'];
+        var chickenCycle = ['ck1','ck2','ck3'];
+        var pShare = purpose === 'meal' ? 0.50 : 0.55;
+        var cShare = purpose === 'meal' ? 0.50 : 0.45;
+        var pizzaCap = remaining * pShare;
+        var chickenCap = remaining * cShare;
+        var pSpent = 0, cSpent = 0, pi = 0, ci = 0;
+        while(pSpent + price(pizzaCycle[pi % 3]) <= pizzaCap){
+          var pid = pizzaCycle[pi % 3];
+          q[pid]++; pSpent += price(pid); pi++;
+        }
+        while(cSpent + price(chickenCycle[ci % 3]) <= chickenCap){
+          var cid = chickenCycle[ci % 3];
+          q[cid]++; cSpent += price(cid); ci++;
+        }
+        spent += pSpent + cSpent;
+        remaining = budget - spent;
+        var guard = 0;
+        while(guard < 200){
+          guard++;
+          var added = false;
+          var np = pizzaCycle[pi % 3];
+          if(price(np) <= remaining){ q[np]++; remaining -= price(np); spent += price(np); pi++; added = true; }
+          var nc = chickenCycle[ci % 3];
+          if(price(nc) <= remaining){ q[nc]++; remaining -= price(nc); spent += price(nc); ci++; added = true; }
+          if(!added) break;
+        }
       }
     }
 
@@ -1589,7 +1881,7 @@
       else if(id === 'cf3') counts.dessert += n;
       else counts.drink += n;
     });
-    return { qty:q, total:total, remaining: budget - total, budget:budget, counts:counts };
+    return { qty:q, total:total, remaining: budget - total, budget:budget, counts:counts, purpose:purpose };
   }
 
   function applyBudgetPlan(plan, v){
@@ -1602,13 +1894,13 @@
     renderSummary();
 
     var per = v.people > 0 ? Math.round(plan.total / v.people) : 0;
-    $('#brBudget').textContent = '전체 예산 ' + won(v.total) + ' (' + v.people + '명 × ' + won(v.per) + ')';
+    $('#brBudget').textContent = '전체 예산 ' + won(v.total) + ' (' + v.people + '명 × ' + won(v.per) + ') · ' + purposeLabel(plan.purpose);
     $('#brAmount').textContent = won(plan.total);
     $('#brPer').textContent = won(per);
     $('#brRemain').textContent = won(plan.remaining);
     var brBreak = $('#brBreak');
     if(plan.total > 0){
-      brBreak.textContent = '구성: 피자 ' + plan.counts.pizza + '개 · 치킨 ' + plan.counts.chicken + '개 · 음료 ' + plan.counts.drink + '잔' +
+      brBreak.textContent = '구성(' + purposeLabel(plan.purpose) + '): 피자 ' + plan.counts.pizza + '개 · 치킨 ' + plan.counts.chicken + '개 · 음료 ' + plan.counts.drink + '잔' +
         (plan.counts.dessert ? ' · 디저트 ' + plan.counts.dessert + '개' : '');
     }else{
       brBreak.textContent = '예산이 부족해 추천할 구성이 없어요. 1인당 예산을 늘려 주세요.';
@@ -1617,9 +1909,92 @@
     var d = $('#presetDesc');
     if(d && plan.total > 0){
       d.hidden = false;
-      d.textContent = '💰 예산 추천 구성 — ' + brBreak.textContent.replace(/^구성: /, '');
+      d.textContent = '💰 예산 추천 구성 — ' + brBreak.textContent.replace(/^구성\([^)]*\): /, '');
     }
     toast(plan.total > 0 ? '예산에 맞춘 구성을 적용했어요' : '예산이 부족해요. 1인당 예산을 확인해 주세요');
+  }
+
+  function applyOrConfirm(plan, v){
+    var run = function(){ applyBudgetPlan(plan, v); };
+    if(hasAnyQty()){
+      openConfirm({
+        title: '기존에 선택한 메뉴가 있습니다. 예산 추천 구성으로 변경하시겠습니까?',
+        desc: '전체 예산 ' + won(v.total) + ' · ' + v.people + '명 × ' + won(v.per) + ' · 목적: ' + purposeLabel(plan.purpose),
+        cancelText: '기존 구성 유지',
+        okText: '예산 추천 적용',
+        onOk: run
+      });
+    }else{
+      run();
+    }
+  }
+
+  function requestBudgetApply(){
+    var v = budValues();
+    if(v.people <= 0){
+      showBudgetError('인원을 1명 이상 입력해 주세요.', $('#budPeople'));
+      return;
+    }
+    if(v.per <= 0){
+      showBudgetError('1인당 예산을 입력해 주세요.', $('#budPer'));
+      return;
+    }
+    hideBudgetError();
+    var includeDrinks = $('#budDrinks').checked;
+    var purpose = budgetPurpose || 'snack';
+    var minPrice = minDrinkPrice();
+    if((includeDrinks || purpose === 'drinkonly') && minPrice > 0 && v.total < v.people * minPrice){
+      var affordable = Math.floor(v.total / minPrice);
+      if(affordable > v.people) affordable = v.people;
+      var shortageCount = v.people - affordable;
+      pendingShortage = {
+        v: v,
+        purpose: purpose,
+        includeDrinks: includeDrinks,
+        affordable: affordable,
+        shortageCount: shortageCount,
+        minBudget: v.people * minPrice,
+        extra: v.people * minPrice - v.total,
+        minPrice: minPrice
+      };
+      $('#shortageDesc').textContent = v.people + '명 × ' + won(v.per) + ' = 전체 예산 ' + won(v.total) + '인데, 음료 1인 1잔(최소 ' + won(minPrice) + ' 기준)까지는 예산이 부족해요. 어떻게 진행할까요?';
+      $('#shortageQty').textContent = shortageCount + '잔';
+      $('#shortageMin').textContent = won(v.people * minPrice);
+      $('#shortageExtra').textContent = won(v.people * minPrice - v.total);
+      $('#shortageProceed').textContent = affordable + '잔으로 진행';
+      openModal('shortageModal');
+      return;
+    }
+    var plan = recommendMenu(v.people, v.per, includeDrinks, purpose, null);
+    applyOrConfirm(plan, v);
+  }
+
+  function onShortageEdit(){
+    pendingShortage = null;
+    closeModal('shortageModal');
+    var per = $('#budPer');
+    if(per){
+      try{ per.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ per.scrollIntoView(); }catch(e2){} }
+      try{ per.focus({preventScroll:true}); }catch(e){ try{ per.focus(); }catch(e2){} }
+    }
+    toast('1인당 예산을 올린 뒤 다시 추천받아 보세요');
+  }
+  function onShortageExclude(){
+    var ctx = pendingShortage;
+    pendingShortage = null;
+    closeModal('shortageModal');
+    if(!ctx) return;
+    var purpose = ctx.purpose === 'drinkonly' ? 'meal' : ctx.purpose;
+    var plan = recommendMenu(ctx.v.people, ctx.v.per, false, purpose, null);
+    applyOrConfirm(plan, ctx.v);
+  }
+  function onShortageProceed(){
+    var ctx = pendingShortage;
+    pendingShortage = null;
+    closeModal('shortageModal');
+    if(!ctx) return;
+    var plan = recommendMenu(ctx.v.people, ctx.v.per, true, ctx.purpose, ctx.affordable);
+    applyOrConfirm(plan, ctx.v);
   }
 
   /* ---------- 토스트 ---------- */
@@ -1651,6 +2026,7 @@
     if(!m) return;
     m.hidden = true;
     if(m.id === 'confirmModal') pendingConfirm = null;
+    if(m.id === 'shortageModal') pendingShortage = null;
     if(!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
   }
@@ -1729,6 +2105,19 @@
         '</div>';
       }).join('');
     }
+    var leadWrap = $('#adminLead');
+    if(leadWrap){
+      var L = state.lead;
+      var leadRows = [
+        ['t1', '10인 이하'],
+        ['t2', '11~30인'],
+        ['t3', '31~50인'],
+        ['t4', '51~100인']
+      ];
+      leadWrap.innerHTML = leadRows.map(function(r){
+        return '<label class="adm-field"><span>' + r[1] + ' · 최소 준비시간(시간 전)</span><input type="number" inputmode="numeric" min="0" max="240" step="1" data-lead="' + r[0] + '" value="' + L[r[0]] + '"></label>';
+      }).join('');
+    }
   }
 
   function handleAdminSave(e){
@@ -1762,9 +2151,16 @@
         next.items[id].price = Math.round(n);
       }
     });
+    $$('#adminLead input').forEach(function(inp){
+      var k = inp.dataset.lead;
+      var n = Number(inp.value);
+      if(inp.value === '' || !isFinite(n) || n < 0 || n > 240){ inp.classList.add('invalid'); bad = true; return; }
+      inp.classList.remove('invalid');
+      next.lead[k] = Math.round(n);
+    });
 
     if(bad){
-      setAdminStatus('빈 메뉴명·전화번호나 잘못된 단가를 확인해 주세요.', true);
+      setAdminStatus('빈 메뉴명·전화번호나 잘못된 단가·시간 기준을 확인해 주세요.', true);
       return;
     }
     state = next;
@@ -1861,32 +2257,29 @@
         el.classList.remove('invalid-field');
         hideBudgetError();
         renderBudTotal();
+        renderBudgetStatus();
       });
     });
-    $('#budApplyBtn').addEventListener('click', function(){
-      var v = budValues();
-      if(v.people <= 0){
-        showBudgetError('인원을 1명 이상 입력해 주세요.', $('#budPeople'));
-        return;
-      }
-      if(v.per <= 0){
-        showBudgetError('1인당 예산을 입력해 주세요.', $('#budPer'));
-        return;
-      }
-      hideBudgetError();
-      var plan = recommendMenu(v.people, v.per, $('#budDrinks').checked);
-      var run = function(){ applyBudgetPlan(plan, v); };
-      if(hasAnyQty()){
-        openConfirm({
-          title: '기존에 선택한 메뉴가 있습니다. 예산 추천 구성으로 변경하시겠습니까?',
-          desc: '전체 예산 ' + won(v.total) + ' · ' + v.people + '명 × ' + won(v.per),
-          cancelText: '기존 구성 유지',
-          okText: '예산 추천 적용',
-          onOk: run
+    $('#budApplyBtn').addEventListener('click', requestBudgetApply);
+    $$('.purpose-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        budgetPurpose = btn.dataset.purpose || 'snack';
+        $$('.purpose-btn').forEach(function(x){
+          x.setAttribute('aria-pressed', x.dataset.purpose === budgetPurpose ? 'true' : 'false');
         });
-      }else{
-        run();
-      }
+        if(budgetPurpose === 'drinkonly'){ var bd = $('#budDrinks'); if(bd) bd.checked = true; }
+        toast('행사 목적: ' + purposeLabel(budgetPurpose));
+      });
+    });
+    var budDrinksEl = $('#budDrinks');
+    if(budDrinksEl) budDrinksEl.addEventListener('change', renderBudgetStatus);
+    $('#shortageEdit').addEventListener('click', onShortageEdit);
+    $('#shortageExclude').addEventListener('click', onShortageExclude);
+    $('#shortageProceed').addEventListener('click', onShortageProceed);
+    $('#storeFixBtn').addEventListener('click', function(){
+      smsStoreChoice = 'auto';
+      renderSummary();
+      toast('선택한 메뉴의 정상 매장으로 자동 연결했어요');
     });
 
     // 수령 정보
