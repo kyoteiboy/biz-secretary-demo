@@ -521,6 +521,48 @@
   }
   .admin-status{margin:10px 0 0;font-size:12px;font-weight:700;color:var(--ok);text-align:center;line-height:1.5;}
   .admin-status.err{color:#B33A20;}
+
+  /* ===== V1.3 실매장 데이터 반영 ===== */
+  .hero-combine{
+    position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin:13px 0 0;
+    font-size:12.5px;font-weight:800;letter-spacing:-.1px;color:#3A2317;background:#FFD9A8;
+    border-radius:999px;padding:6px 12px;line-height:1.3;box-shadow:0 4px 12px rgba(0,0,0,.20);
+  }
+  .combine-badge{
+    margin:0 0 11px;text-align:center;font-size:12px;font-weight:800;color:#3A2317;background:#FFD9A8;
+    border-radius:999px;padding:6px 10px;line-height:1.4;letter-spacing:-.1px;
+  }
+  .sum-caution{
+    margin:7px 0 0;padding-top:7px;border-top:1px dashed rgba(255,246,234,.16);
+    font-size:10.5px;font-weight:600;color:#C7A88F;line-height:1.45;text-align:center;
+  }
+  .hours-warn{
+    margin:0;font-size:11.5px;font-weight:800;color:#7A3A10;background:#FFF1D6;
+    border:1.5px solid #E8B25C;border-radius:10px;padding:8px 10px;line-height:1.55;
+  }
+  .item-badge.main{background:#FBEAE2;color:#A84422;border:1px solid #E0A98A;}
+  .hero-contact{
+    position:relative;z-index:1;display:block;margin:10px 0 0;padding:8px 11px;border-radius:12px;
+    font-size:12.5px;font-weight:800;color:#FFE7CF;background:rgba(255,231,207,.12);
+    border:1px solid rgba(255,231,207,.30);line-height:1.45;text-decoration:none;
+  }
+  .hero-contact:active{transform:scale(.99);}
+  .sum-combined{
+    display:block;margin:5px 0 0;padding:6px 8px;border-radius:10px;font-size:11.5px;font-weight:800;
+    color:#FFE7CF;background:rgba(255,217,168,.12);border:1px dashed rgba(255,217,168,.40);
+    line-height:1.45;text-align:center;text-decoration:none;
+  }
+  .combined-contact{
+    margin-top:11px;padding:11px 11px 12px;border-radius:14px;background:rgba(255,217,168,.10);
+    border:1px solid rgba(255,217,168,.36);
+  }
+  .combined-contact .cc-label{margin:0;font-size:12px;font-weight:800;color:#FFE7CF;line-height:1.5;text-align:center;}
+  .combined-contact .cc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px;}
+  .combined-contact .btn{min-height:46px;border-radius:12px;font-size:12.5px;font-weight:800;padding:0 6px;text-decoration:none;}
+  .combined-contact .cc-tel{background:#FFD9A8;color:#3A2317;}
+  .combined-contact .cc-sms{background:var(--terracotta);color:#FFF8EE;box-shadow:0 6px 16px rgba(196,86,47,.35);}
+  .footer-contact{margin:8px 0 0;font-size:11px;font-weight:800;color:#7A4A2A;line-height:1.5;}
+  .footer-contact a{color:inherit;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -540,10 +582,10 @@
       <div id="adminStores"></div>
     </div>
     <div class="admin-group">
-      <h3>2. 메뉴명 · 참고 단가 <span class="g-count" id="adminItemCount">11개</span></h3>
+      <h3>2. 메뉴명 · 참고 단가 <span class="g-count" id="adminItemCount">14개</span></h3>
       <div id="adminItems"></div>
     </div>
-    <p class="admin-note">참고 단가는 화면에 '참고 예상가'로만 표시돼요. 실제 메뉴판·결제가와 다를 수 있으니 확정 후 입력해 주세요.<br>단가를 0원으로 두거나 품절(판매 중지)에 체크한 메뉴는 자동 추천에서 완전히 제외돼요.</p>
+    <p class="admin-note">참고 단가는 화면에 '참고 예상가'로만 표시돼요. 실제 메뉴판·판매가와 다를 수 있으니 확정 후 입력해 주세요.<br>단가를 0원으로 두거나 품절(판매 중지)에 체크한 메뉴는 자동 추천에서 완전히 제외돼요.</p>
     <div class="admin-group">
       <h3>3. 최소 사전예약 시간 기준 <span class="g-count">인원별</span></h3>
       <div id="adminLead" class="lead-grid"></div>
@@ -567,6 +609,8 @@
       </div>
       <h1><small>삼척 도계 · 단체·예약주문</small>세 매장 한 번에<br>주문 문구까지</h1>
       <p class="hero-sub">피자 · 치킨 · 커피 <b>3개 매장</b>을 한 화면에서 고르고<br>인원에 맞는 주문 문구를 바로 복사하세요.</p>
+      <p class="hero-combine">✓ 3개 매장 통합주문 가능</p>
+      <a class="hero-contact" href="tel:01048476704">📱 3개 매장 통합 주문·문자 접수: 010-4847-6704</a>
       <div class="hero-strip" aria-hidden="true">
         <span>🍕 피자</span><span>🍗 치킨</span><span>☕ 커피·음료</span>
       </div>
@@ -600,7 +644,7 @@
         <button type="button" class="tab" role="tab" id="tab-coffee" aria-selected="false" aria-controls="itemsList" data-tab="coffee">☕ 커피·음료</button>
       </div>
       <div class="items" id="itemsList" role="tabpanel" aria-labelledby="tab-pizza"></div>
-      <p class="price-caution">참고 예상가 · 실제 결제가는 매장 확인 기준</p>
+      <p class="price-caution">참고 예상가 · 실제 판매가는 매장 확인 기준</p>
 
       <div class="people-row">
         <label for="ordPeople">인원 <small>(선택 · 1인당 계산)</small></label>
@@ -618,6 +662,8 @@
         <div class="sum-stores" id="sumStores" hidden></div>
         <div class="sum-row big"><span>총합계 <small>참고 예상 금액</small></span><b id="sumTotal">0원</b></div>
         <div class="sum-row per" id="perRow" hidden><span>1인당 예상액 <small id="sumPerSub"></small></span><b id="sumPer">0원</b></div>
+        <a class="sum-combined" href="tel:01048476704">📱 3개 매장 통합 주문·문자 접수: 010-4847-6704</a>
+        <p class="sum-caution">참고 예상가 · 실제 판매가는 매장 확인 기준</p>
       </div>
       <p class="calc-bud-line" id="calcBudLine" hidden data-state="ok"></p>
     </section>
@@ -683,6 +729,7 @@
           <label class="field"><span>희망 시간 <small>(필수)</small></span><input type="time" id="ordTime"></label>
         </div>
         <p class="datetime-warn" id="datetimeWarn" role="status" hidden></p>
+        <p class="hours-warn" id="hoursWarn" role="status" hidden></p>
         <p class="lead-guide" id="leadGuide"></p>
         <p class="lead-warn" id="leadWarn" role="status" hidden></p>
         <label class="field">
@@ -727,6 +774,8 @@
     <section class="cta-card" id="cta" aria-label="주문 수신 매장·주문 문구 복사·예약주문 신청">
       <div class="cta-total"><span>참고 예상 금액</span><b id="ctaTotal">0원</b></div>
 
+      <p class="combine-badge" id="combineBadge">✓ 3개 매장 통합주문 가능</p>
+
       <div class="receiver-box" id="receiverBox">
         <div class="receiver-label">주문 수신 매장 · 선택한 메뉴에 자동 연결</div>
         <div class="receiver-name" id="receiverName">메뉴를 선택하면 자동 연결돼요</div>
@@ -734,7 +783,7 @@
         <p class="receiver-warn" id="receiverWarn" hidden></p>
         <button type="button" class="receiver-reset" id="receiverReset" hidden>↺ 자동 연결로 되돌리기</button>
         <label class="field sms-pick">
-          <span>문자 보낼 매장 (수동 변경 가능)</span>
+          <span>문자 받을 번호 (기본: 통합 주문·문자 접수 · 변경 가능)</span>
           <select id="smsStore"></select>
         </label>
       </div>
@@ -760,10 +809,18 @@
 
       <p class="reserve-notice" id="reserveNotice">※ 주문서 복사 후 반드시 매장에 전달해 주세요. 매장 확인 및 회신 후 예약이 확정됩니다.</p>
 
-      <p class="sms-warning">※ 일반/0507 번호는 문자 미수신 가능 → 주문서 복사 후 전화 확인을 권장합니다. 주문 확정은 매장 회신 후 처리됩니다.</p>
+      <div class="combined-contact" id="combinedContact">
+        <p class="cc-label">📱 3개 매장 통합 주문·문자 접수: 010-4847-6704</p>
+        <div class="cc-actions">
+          <a class="btn cc-tel" id="combinedTelBtn" href="tel:01048476704">📞 통합 주문 전화 상담</a>
+          <a class="btn cc-sms" id="combinedSmsBtn" href="sms:01048476704">✉️ 통합 문자 접수</a>
+        </div>
+      </div>
+
+      <p class="sms-warning">※ 통합 주문·문자 접수(010-4847-6704)로 주문을 받아요. 각 매장 공개 대표번호는 보조 연락처입니다 · 일반/0507 번호는 문자 미수신 가능 → 주문서 복사 후 전화 확인을 권장합니다. 주문 확정은 매장 회신 후 처리됩니다.</p>
 
       <div id="smsSingleWrap">
-        <a class="btn sms-btn-full" id="smsBtn" href="sms:033-541-9277">✉️ 매장 문자로 문의하기</a>
+        <a class="btn sms-btn-full" id="smsBtn" href="sms:01048476704">✉️ 매장 문자로 문의하기</a>
       </div>
       <div class="perstore-list" id="perStoreList" hidden></div>
 
@@ -780,7 +837,8 @@
     <!-- Footer -->
     <footer class="footer">
       <button type="button" class="footer-powered" id="inquiryBtn">Powered by <b>비즈비서</b></button>
-      <p class="footer-note">삼척 도계 3매장 통합 단체·예약주문 시안<br>실제 메뉴·가격·영업시간은 각 매장 확인 기준입니다.</p>
+      <p class="footer-note">삼척 도계 3매장 통합 단체·예약주문 시안<br>참고 예상가 · 실제 판매가·영업시간은 각 매장 확인 기준입니다.</p>
+      <p class="footer-contact"><a href="tel:01048476704">📱 3개 매장 통합 주문·문자 접수: 010-4847-6704</a></p>
     </footer>
   </div>
 
@@ -810,7 +868,7 @@
       <li><span class="step-num">3</span><span>매장에서 재고·배달 가능 여부·최종 금액을 확인해 드려요.</span></li>
     </ol>
     <div class="guide-calls" id="guideCalls"></div>
-    <p class="modal-foot-note">※ 참고 예상가는 실제 결제가와 다를 수 있어요. 주문 확정과 결제는 매장과 통화·문자로 진행돼요.</p>
+    <p class="modal-foot-note">※ 참고 예상가는 실제 판매가와 다를 수 있어요. 주문 확정과 결제는 매장과 통화·문자로 진행돼요.</p>
   </div>
 </div>
 
@@ -913,7 +971,8 @@
   'use strict';
 
   var STORAGE_KEY = 'dogye_admin_v1';
-  var ITEM_ORDER = ['pz1','pz2','pz3','ck1','ck2','ck3','cf1i','cf1h','cf2i','cf2h','cf3'];
+  var COMBINED_PHONE = '010-4847-6704';
+  var ITEM_ORDER = ['pz4','pz5','pz3','pz1','pz2','ck4','ck2','ck1','ck3','cf1h','cf1i','cf2h','cf2i','cf3'];
   var STORE_ORDER = ['pizza','bbq','coffee'];
   var STORE_CAT = { pizza:'pizza', bbq:'chicken', coffee:'coffee' };
   var MAX_QTY = 999;
@@ -926,23 +985,26 @@
         id:'pizza', icon:'🍕', brand:'피자마루', branch:'삼척도계점', tone:'pizza',
         phone:'033-541-9277',
         address:'강원 삼척시 도계읍 도계로 264-24',
-        hours:'영업시간 · 매장 전화 확인',
+        hours:'영업시간 · 11:00 ~ 23:00 (휴무일 별도 확인)',
+        open:'11:00', close:'23:00',
         note:'2014년 개업(13년차) · 영업시간·메뉴는 변동될 수 있어요.',
         addrNote:''
       },
       bbq: {
         id:'bbq', icon:'🍗', brand:'BBQ', branch:'삼척도계점', tone:'bbq',
         phone:'033-541-1111',
-        address:'강원 삼척시 도계읍 도계느티로 18',
-        hours:'영업시간 · 매장 전화 확인',
-        note:'방문 전 전화로 주소·영업시간을 확인해 주세요.',
-        addrNote:'주소 확인 중 · 방문 전 전화 문의'
+        address:'강원 삼척시 도계읍 도계로 264-24',
+        hours:'영업시간 · 11:00 ~ 23:00 (휴무일 별도 확인)',
+        open:'11:00', close:'23:00',
+        note:'치킨 전문점 · 영업시간·메뉴는 변동될 수 있어요.',
+        addrNote:''
       },
       coffee: {
         id:'coffee', icon:'☕', brand:'와드커피', branch:'삼척도계점', tone:'coffee',
         phone:'0507-2093-4045',
-        address:'강원 삼척시 도계읍 도계느티로 16-11',
-        hours:'영업시간 · 매장 전화 확인',
+        address:'강원 삼척시 도계읍 도계느티로 18',
+        hours:'영업시간 · 10:00 ~ 18:00 (휴무일 별도 확인)',
+        open:'10:00', close:'18:00',
         note:'2025년 개업 · 커피·아이스크림·디저트 카페',
         addrNote:''
       }
@@ -953,16 +1015,19 @@
       { id:'coffee', label:'☕ 커피·음료', short:'커피·음료' }
     ],
     items: {
+      pz4: { id:'pz4', cat:'pizza', name:'불고기 피자 (L)', price:22900, main:true },
+      pz5: { id:'pz5', cat:'pizza', name:'포테이토 피자 (L)', price:20900, main:true },
+      pz3: { id:'pz3', cat:'pizza', name:'고구마 피자 (L)', price:21900, main:true },
       pz1: { id:'pz1', cat:'pizza', name:'콤비네이션 피자 (L)', price:22900 },
       pz2: { id:'pz2', cat:'pizza', name:'페퍼로니 피자 (L)', price:20900 },
-      pz3: { id:'pz3', cat:'pizza', name:'고구마 피자 (L)', price:21900 },
+      ck4: { id:'ck4', cat:'chicken', name:'황금올리브 치킨', price:23000, main:true },
+      ck2: { id:'ck2', cat:'chicken', name:'양념 치킨', price:23500, main:true },
       ck1: { id:'ck1', cat:'chicken', name:'후라이드 치킨', price:23000 },
-      ck2: { id:'ck2', cat:'chicken', name:'양념치킨', price:23500 },
       ck3: { id:'ck3', cat:'chicken', name:'반반치킨', price:24000 },
-      cf1i: { id:'cf1i', cat:'coffee', name:'아메리카노(ICE)', price:3800 },
-      cf1h: { id:'cf1h', cat:'coffee', name:'아메리카노(HOT)', price:3800 },
-      cf2i: { id:'cf2i', cat:'coffee', name:'카페라떼(ICE)', price:4800 },
-      cf2h: { id:'cf2h', cat:'coffee', name:'카페라떼(HOT)', price:4800 },
+      cf1h: { id:'cf1h', cat:'coffee', name:'아메리카노 (HOT)', price:3800, main:true },
+      cf1i: { id:'cf1i', cat:'coffee', name:'아메리카노 (ICE)', price:3800, main:true },
+      cf2h: { id:'cf2h', cat:'coffee', name:'카페라떼 (HOT)', price:4800 },
+      cf2i: { id:'cf2i', cat:'coffee', name:'카페라떼 (ICE)', price:4800 },
       cf3:  { id:'cf3',  cat:'coffee', name:'아이스크림·디저트 세트', price:5500 }
     },
     lead: { t1:1, t2:2, t3:4, t4:24 }
@@ -971,17 +1036,17 @@
   var PRESETS = {
     club20: {
       label:'학과·동아리 20인 (식사+음료)', people:20,
-      qty:{ pz1:1, pz2:1, pz3:1, ck1:1, ck2:1, cf1i:8, cf1h:4, cf2i:4, cf2h:4 },
+      qty:{ pz4:1, pz5:1, pz3:1, ck4:1, ck2:1, cf1i:8, cf1h:4, cf2i:4, cf2h:4 },
       desc:'🍕 피자 3 · 🍗 치킨 2 · ☕ 음료 20잔 (1인 1잔)'
     },
     office30: {
       label:'관공서·회의 30인 (간식+음료)', people:30,
-      qty:{ pz1:2, pz2:1, pz3:1, ck1:1, ck2:1, ck3:1, cf1i:12, cf1h:8, cf2i:6, cf2h:4, cf3:3 },
+      qty:{ pz4:2, pz5:1, pz3:1, ck4:1, ck2:1, ck3:1, cf1i:12, cf1h:8, cf2i:6, cf2h:4, cf3:3 },
       desc:'🍕 피자 4 · 🍗 치킨 3 · ☕ 음료 30잔 (1인 1잔) · 🍦 디저트 3개 별도'
     },
     family10: {
       label:'가족·소모임 10인 (간식 구성)', people:10,
-      qty:{ pz1:1, pz3:1, ck1:1, cf1i:5, cf1h:3, cf2i:1, cf2h:1 },
+      qty:{ pz4:1, pz3:1, ck4:1, cf1i:5, cf1h:3, cf2i:1, cf2h:1 },
       desc:'🍕 피자 2 · 🍗 치킨 1 · ☕ 커피 10잔 (HOT/ICE 구분)'
     }
   };
@@ -1150,8 +1215,9 @@
       if(!avail) qty[id] = 0;
       var q = qty[id] || 0;
       var badge = '';
-      if(it.soldout) badge = ' <span class="item-badge soldout">품절</span>';
-      else if(it.price <= 0) badge = ' <span class="item-badge hold">단가 확인 중</span>';
+      if(it.main) badge += ' <span class="item-badge main">★ 주력</span>';
+      if(it.soldout) badge += ' <span class="item-badge soldout">품절</span>';
+      else if(it.price <= 0) badge += ' <span class="item-badge hold">단가 확인 중</span>';
       return '<div class="item' + (avail ? '' : ' is-unavailable') + '" data-item="' + id + '">' +
         '<div class="item-info">' +
           '<div class="item-name">' + escHtml(it.name) + badge + '</div>' +
@@ -1360,6 +1426,89 @@
         : '※ 주문서 복사 후 반드시 매장에 전달해 주세요. 매장 확인 및 회신 후 예약이 확정됩니다.';
     }
   }
+  /* ---------- V1.3 실매장 영업시간 자동 체크 ---------- */
+  function hoursToMin(hhmm){
+    var m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
+    return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : null;
+  }
+  function storeMinutes(key){
+    var st = state && state.stores ? state.stores[key] : null;
+    if(!st) return null;
+    var m = /(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/.exec(st.hours || '');
+    if(m){
+      return { open: parseInt(m[1], 10) * 60 + parseInt(m[2], 10), close: parseInt(m[3], 10) * 60 + parseInt(m[4], 10) };
+    }
+    var d = DEFAULTS.stores[key];
+    if(!d) return null;
+    var o = hoursToMin(d.open), c = hoursToMin(d.close);
+    return (o == null || c == null) ? null : { open:o, close:c };
+  }
+  function minToHhmm(min){ return pad2(Math.floor(min / 60)) + ':' + pad2(min % 60); }
+  function storeHoursSummary(){
+    return STORE_ORDER.map(function(k){
+      var r = storeMinutes(k);
+      if(!r) return '';
+      return state.stores[k].brand + ' ' + minToHhmm(r.open) + '~' + minToHhmm(r.close);
+    }).filter(Boolean).join(' · ');
+  }
+  function hoursNoticeInfo(){
+    var timeEl = $('#ordTime');
+    var time = timeEl ? timeEl.value : '';
+    var tm = /^(\d{1,2}):(\d{2})/.exec(time || '');
+    if(!tm) return null;
+    var t = parseInt(tm[1], 10) * 60 + parseInt(tm[2], 10);
+    var allOpen = null, allClose = null;
+    STORE_ORDER.forEach(function(k){
+      var r = storeMinutes(k);
+      if(!r) return;
+      if(allOpen == null || r.open < allOpen) allOpen = r.open;
+      if(allClose == null || r.close > allClose) allClose = r.close;
+    });
+    if(allOpen == null || allClose == null) return null;
+    if(t < allOpen || t > allClose){
+      return {
+        type:'closed',
+        text:'🕒 영업시간 외 시간이에요 — ' + storeHoursSummary() + ' 운영. 매장 사전 문의 후 진행해 주세요.'
+      };
+    }
+    var keys = activeStoreKeys();
+    var hasCoffee = keys.indexOf('coffee') !== -1;
+    var hasFood = keys.indexOf('pizza') !== -1 || keys.indexOf('bbq') !== -1;
+    if(hasCoffee){
+      var cr = storeMinutes('coffee');
+      if(cr && t >= cr.close){
+        return {
+          type:'coffee',
+          text:'☕ 와드커피는 ' + minToHhmm(cr.close) + ' 마감이에요 — 음료 포함 주문은 ' + minToHhmm(cr.close) + ' 이전 수령 또는 매장 사전 문의'
+        };
+      }
+    }
+    if(hasFood){
+      var pr = storeMinutes('pizza') || storeMinutes('bbq');
+      if(pr && t < pr.open){
+        return {
+          type:'food',
+          text:'🍕 피자마루·BBQ는 ' + minToHhmm(pr.open) + ' 오픈이에요 — 식사 포함 주문은 ' + minToHhmm(pr.open) + ' 이후 수령 또는 매장 사전 문의'
+        };
+      }
+    }
+    return null;
+  }
+  function updateHoursCheck(){
+    var info = hoursNoticeInfo();
+    var el = $('#hoursWarn');
+    if(!el) return;
+    if(info){
+      el.hidden = false;
+      el.textContent = info.text;
+      el.setAttribute('data-type', info.type);
+    }else{
+      el.hidden = true;
+      el.textContent = '';
+      el.removeAttribute('data-type');
+    }
+  }
+
   function updateLeadCheck(){
     var ep = estimatedPeople();
     var ppl = ep.people;
@@ -1484,7 +1633,7 @@
   function renderSmsSelect(){
     var sel = $('#smsStore');
     if(!sel) return;
-    var html = '<option value="auto">자동 연결 (선택한 메뉴 기준)</option>';
+    var html = '<option value="auto">통합 주문·문자 접수 (기본) · ' + COMBINED_PHONE + '</option>';
     Object.keys(state.stores).forEach(function(k){
       var st = state.stores[k];
       html += '<option value="' + k + '">' + escHtml(st.brand + ' ' + st.branch + ' · ' + st.phone) + '</option>';
@@ -1546,6 +1695,10 @@
   function urgentNoticeLine(kind){
     return (kind === 'urgent') ? '※ 희망 수령 시간이 최소 준비시간보다 촉박해 예약 확정이 아닌 [긴급 주문 가능 여부 문의]입니다. 매장 확인 후 가능 여부를 회신해 드려요.' : '';
   }
+  function hoursNoticeLine(){
+    var info = hoursNoticeInfo();
+    return info ? ('※ ' + info.text) : '';
+  }
 
   function buildSingleStoreText(storeKey, kind, t){
     t = t || totals();
@@ -1563,6 +1716,9 @@
     lines = lines.concat(headLines(f, t));
     lines.push('');
     if(urgentNoticeLine(kind)) lines.push(urgentNoticeLine(kind));
+    if(hoursNoticeLine()) lines.push(hoursNoticeLine());
+    lines.push('✓ 3개 매장 통합주문 가능 (피자마루·BBQ·와드커피)');
+    lines.push('📱 통합 주문·문자 접수: ' + COMBINED_PHONE);
     if(count > 0){
       var catLabel = '';
       state.cats.forEach(function(c){ if(c.id === STORE_CAT[storeKey]) catLabel = c.label; });
@@ -1576,7 +1732,7 @@
       lines.push('메뉴: 아직 선택 전');
     }
     lines = lines.concat(docLines(f.docs));
-    lines.push('※ 참고 예상가 · 실제 결제가는 매장 확인 기준입니다.');
+    lines.push('※ 참고 예상가 · 실제 판매가는 매장 확인 기준입니다.');
     return lines.join('\n');
   }
 
@@ -1591,6 +1747,9 @@
     lines = lines.concat(headLines(f, t));
     lines.push('');
     if(urgentNoticeLine(kind)) lines.push(urgentNoticeLine(kind));
+    if(hoursNoticeLine()) lines.push(hoursNoticeLine());
+    lines.push('✓ 3개 매장 통합주문 가능 (피자마루·BBQ·와드커피)');
+    lines.push('📱 통합 주문·문자 접수: ' + COMBINED_PHONE);
     keys.forEach(function(k){
       var st = state.stores[k];
       lines.push('━━━━━━━━━━━━━━━━━━');
@@ -1605,7 +1764,7 @@
     lines.push('총 수량: ' + t.q + '개');
     lines.push('총합계: ' + won(t.total) + (t.ppl > 0 ? ' (1인당 ' + won(t.per) + ')' : ''));
     lines = lines.concat(docLines(f.docs));
-    lines.push('※ 참고 예상가 · 실제 결제가는 매장 확인 기준입니다.');
+    lines.push('※ 참고 예상가 · 실제 판매가는 매장 확인 기준입니다.');
     return lines.join('\n');
   }
 
@@ -1618,9 +1777,12 @@
     lines = lines.concat(headLines(f, t));
     lines.push('');
     if(urgentNoticeLine(kind)) lines.push(urgentNoticeLine(kind));
+    if(hoursNoticeLine()) lines.push(hoursNoticeLine());
+    lines.push('✓ 3개 매장 통합주문 가능 (피자마루·BBQ·와드커피)');
+    lines.push('📱 통합 주문·문자 접수: ' + COMBINED_PHONE);
     lines.push('메뉴: 아직 선택 전');
     lines = lines.concat(docLines(f.docs));
-    lines.push('※ 참고 예상가 · 실제 결제가는 매장 확인 기준입니다.');
+    lines.push('※ 참고 예상가 · 실제 판매가는 매장 확인 기준입니다.');
     return lines.join('\n');
   }
 
@@ -1640,17 +1802,28 @@
   function updateSmsHref(rec, t){
     var key = rec.key || 'pizza';
     var st = state.stores[key];
+    var manualKey = (smsStoreChoice !== 'auto' && state.stores[smsStoreChoice]) ? smsStoreChoice : null;
+    var useCombined = !manualKey;
+    var phone = useCombined ? COMBINED_PHONE : state.stores[manualKey].phone;
     var body = currentOrderText(currentSmsKind());
     var a = $('#smsBtn');
     if(a){
-      a.href = 'sms:' + telDigits(st.phone) + '?body=' + encodeURIComponent(body);
-      a.setAttribute('aria-label', st.brand + ' ' + st.branch + ' 번호(' + st.phone + ')로 문자 초안 열기');
+      a.href = 'sms:' + telDigits(phone) + '?body=' + encodeURIComponent(body);
+      a.setAttribute('aria-label', (useCombined ? '통합 주문·문자 접수' : storeName(manualKey)) + ' 번호(' + phone + ')로 문자 초안 열기');
     }
     var hint = $('#smsHint');
     if(hint){
-      if(rec.mode === 'single') hint.textContent = st.brand + ' ' + st.branch + ' · ' + st.phone + ' 번호로 문자 앱이 열려요.';
-      else hint.textContent = '';
+      if(useCombined) hint.textContent = (rec.mode === 'single' ? st.brand + ' ' + st.branch + ' 주문도 ' : '') + '통합 주문·문자 접수 ' + COMBINED_PHONE + ' 번호로 문자 앱이 열려요.';
+      else hint.textContent = storeName(manualKey) + ' · ' + phone + ' 번호로 문자 앱이 열려요.';
     }
+  }
+
+  function updateCombinedContact(){
+    var a = $('#combinedSmsBtn');
+    if(!a) return;
+    var body = currentOrderText(currentSmsKind());
+    a.href = 'sms:' + telDigits(COMBINED_PHONE) + '?body=' + encodeURIComponent(body);
+    a.setAttribute('aria-label', '통합 주문·문자 접수 번호(' + COMBINED_PHONE + ')로 문자 초안 열기');
   }
 
   function renderReceiver(t){
@@ -1660,6 +1833,7 @@
     var keys = activeStoreKeys();
 
     renderSmsSelect();
+    updateCombinedContact();
 
     var nameEl = $('#receiverName');
     if(nameEl) nameEl.textContent = rec.title;
@@ -1774,6 +1948,7 @@
     }
 
     updateLeadCheck();
+    updateHoursCheck();
     renderReceiver(t);
     renderBudgetStatus();
 
@@ -3045,6 +3220,15 @@
 
     // 문자 초안 (메뉴 미선택 가드)
     $('#smsBtn').addEventListener('click', function(e){
+      if(totals().q === 0){
+        e.preventDefault();
+        var status = $('#copyStatus');
+        if(status){ status.textContent = '메뉴 수량을 먼저 선택해 주세요.'; status.className = 'copy-status warn'; }
+        toast('먼저 메뉴 수량을 선택해 주세요');
+      }
+    });
+    var combinedSmsEl = $('#combinedSmsBtn');
+    if(combinedSmsEl) combinedSmsEl.addEventListener('click', function(e){
       if(totals().q === 0){
         e.preventDefault();
         var status = $('#copyStatus');
