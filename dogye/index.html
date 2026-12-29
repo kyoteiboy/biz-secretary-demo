@@ -460,6 +460,17 @@
   .adm-soldout{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#8E2F16;background:#FBF0E3;border:1px dashed #E3C3A3;border-radius:9px;padding:7px 9px;cursor:pointer;line-height:1.35;}
   .adm-soldout input{width:17px;height:17px;flex:none;margin:0;accent-color:#D14D33;}
 
+  /* ===== V1.2.2 additions ===== */
+  .preset-sold-banner{margin:8px 2px 0;padding:9px 11px;border-radius:11px;font-size:11.5px;font-weight:800;line-height:1.55;background:#FDEDE8;border:1.5px solid #E7A693;color:#8E2F16;}
+  .preset-sold-banner .psb-detail{display:block;margin-top:3px;font-size:11px;font-weight:600;color:#8A4A36;line-height:1.5;}
+  .preset-sold-banner .psb-btn{margin-top:7px;min-height:38px;border-radius:10px;border:1.5px solid #D14D33;background:#FFF9F1;color:#8E2F16;font-size:11.5px;font-weight:800;padding:0 11px;}
+  .br-note{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:11px;font-weight:700;line-height:1.5;background:rgba(255,246,234,.1);border:1px dashed rgba(255,246,234,.28);color:#FFE7CF;}
+  .plan-validate{margin:9px 0 0;padding:8px 10px;border-radius:10px;font-size:11px;font-weight:700;line-height:1.55;border:1px solid transparent;}
+  .plan-validate[data-state="ok"]{background:rgba(159,224,184,.14);border-color:rgba(159,224,184,.45);color:#C9F0D8;}
+  .plan-validate[data-state="warn"]{background:rgba(255,196,120,.16);border-color:rgba(255,196,120,.5);color:#FFD9A8;}
+  .drink-short-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:14px;}
+  .drink-short-actions .btn{min-height:48px;border-radius:12px;font-size:12.5px;padding:0 8px;line-height:1.3;}
+
   /* ===== Toast ===== */
   .toast{
     position:fixed;left:50%;bottom:98px;transform:translate(-50%,10px);z-index:120;background:#2C1B12;
@@ -576,6 +587,7 @@
         <button type="button" class="preset" data-preset="family10" aria-pressed="false"><b>가족·소모임</b><span>10인 (간식 구성)</span></button>
       </div>
       <p class="preset-desc" id="presetDesc" hidden></p>
+      <div class="preset-sold-banner" id="presetSoldBanner" role="status" hidden></div>
       <p class="hint">프리셋은 음료 1인 1잔 기준이에요. 아래 계산기에서 수량을 자유롭게 고쳐 주세요.</p>
     </section>
 
@@ -654,6 +666,8 @@
           <div class="br-cell"><small>잔여 예산</small><b id="brRemain">0원</b></div>
         </div>
         <p class="br-break" id="brBreak"></p>
+        <p class="br-note" id="brNote" hidden></p>
+        <p class="plan-validate" id="planValidate" role="status" hidden data-state="ok"></p>
         <p class="meal-short-banner" id="mealShortBanner" role="status" hidden></p>
       </div>
       <p class="field-hint">실제 단가(참고 예상가)로 예산 안에서 피자·치킨·음료 조합을 자동 계산해 수량에 바로 적용해요.</p>
@@ -871,6 +885,27 @@
   </div>
 </div>
 
+<!-- ============ 식사 중심 추천 후 음료 부족 선택창 (V1.2.2) ============ -->
+<div class="modal" id="drinkShortageModal" hidden role="dialog" aria-modal="true" aria-labelledby="drinkShortTitle">
+  <div class="modal-card shortage-card">
+    <div class="modal-head">
+      <h3 id="drinkShortTitle">음료가 부족해요</h3>
+      <button type="button" class="modal-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-lead" id="drinkShortDesc"></p>
+    <div class="shortage-grid">
+      <div class="shortage-cell"><small>현재 음료</small><b id="drinkShortHave">0잔</b></div>
+      <div class="shortage-cell"><small>필요 음료</small><b id="drinkShortNeed">0잔</b></div>
+      <div class="shortage-cell"><small>부족 수량</small><b id="drinkShortLack">0잔</b></div>
+    </div>
+    <div class="drink-short-actions">
+      <button type="button" class="btn btn-primary" id="drinkShortFix">음식 수량 조정 후 30잔 맞추기</button>
+      <button type="button" class="btn btn-ghost" id="drinkShortMoreBudget">예산 늘리기</button>
+      <button type="button" class="btn btn-ghost" id="drinkShortProceed">19잔만 주문하기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -961,6 +996,9 @@
   var budgetPurpose = 'snack';
   var drinkOnlyMode = '1';   // '1' = 1인 1잔, '2' = 1인 2잔, 'custom' = 직접 수량 입력
   var pendingMealShortage = null;
+  var pendingDrinkShortage = null;
+  var pendingPresetSub = [];
+  var pendingPresetKey = null;
   var leadShort = false;
   var leadCallConsult = false;
   var toastTimer = null;
@@ -1140,6 +1178,10 @@
     });
     var d = $('#presetDesc');
     if(d){ d.hidden = true; d.textContent = ''; }
+    var sb = $('#presetSoldBanner');
+    if(sb){ sb.hidden = true; sb.innerHTML = ''; }
+    pendingPresetSub = [];
+    pendingPresetKey = null;
   }
 
   function setQty(id, val){
@@ -1241,6 +1283,13 @@
     list.forEach(function(id){ m = Math.min(m, state.items[id].price); });
     return isFinite(m) ? m : 0;
   }
+  function minFoodPrice(){
+    var list = availableByCat('pizza').concat(availableByCat('chicken'));
+    if(!list.length) return 0;
+    var m = Infinity;
+    list.forEach(function(id){ m = Math.min(m, state.items[id].price); });
+    return isFinite(m) ? m : 0;
+  }
   function purposeLabel(p){
     if(p === 'meal') return '식사 중심';
     if(p === 'meeting') return '회의 중심';
@@ -1258,10 +1307,26 @@
   }
   function estimatedPeople(){
     var p = getPeople();
-    if(p > 0) return { people: p, estimated: false };
-    var q = totals().q;
-    if(q > 0) return { people: Math.min(999, q), estimated: true };
-    return { people: 0, estimated: false };
+    if(p > 0) return { people: p, estimated: false, totalQ: 0 };
+    // V1.2.2: 종류별 추정 — 피자 1판=3명 · 치킨 1마리=3명 · 음료 1잔=1명 · 디저트 1개=1명 → max(음식인원, 음료인원)
+    var totalQ = 0, pizza = 0, chicken = 0, drink = 0, dessert = 0;
+    ITEM_ORDER.forEach(function(id){
+      var n = qty[id] || 0;
+      if(!n) return;
+      totalQ += n;
+      var cat = state.items[id].cat;
+      if(cat === 'pizza') pizza += n;
+      else if(cat === 'chicken') chicken += n;
+      else if(id === 'cf3') dessert += n;
+      else drink += n;
+    });
+    if(totalQ > 0){
+      var foodPpl = (pizza + chicken) * FOOD_SERVINGS_PER_ITEM;
+      var drinkPpl = drink + dessert;
+      var est = Math.max(foodPpl, drinkPpl, 1);
+      return { people: Math.min(999, est), estimated: true, totalQ: totalQ, foodPpl: foodPpl, drinkPpl: drinkPpl };
+    }
+    return { people: 0, estimated: false, totalQ: 0 };
   }
   function getDrinkOnlyTarget(people){
     if(drinkOnlyMode === '2') return people * 2;
@@ -1303,7 +1368,7 @@
     if(guide){
       var basis = '';
       if(ppl > 0){
-        if(ep.estimated) basis = (ppl >= 51 ? '대량 주문 · ' : '') + '주문 수량 ' + ppl + '개 기준(추정 ' + ppl + '명): ';
+        if(ep.estimated) basis = (ppl >= 51 ? '대량 주문 · ' : '') + '주문 수량 ' + (ep.totalQ || ppl) + '개 기준(추정 ' + ppl + '명): ';
         else basis = ppl + '명 기준: ';
       }
       guide.textContent = '⏱ 최소 사전예약 시간 — ' + basis + tier.text + (tier.hours == null ? '' : ' 주문을 권장해요.');
@@ -1991,8 +2056,23 @@
     }
     return { spent:spent, added:added };
   }
+  // V1.2.2: drinkLock — 음료 N잔을 최저가(아메리카노 등)부터 먼저 강제 확보
+  function addDrinksLocked(q, count, budget){
+    var avail = drinkItemIds();
+    if(!avail.length || count <= 0 || budget <= 0) return { spent:0, added:0 };
+    var spent = 0, added = 0;
+    for(var i = 0; i < avail.length && added < count; i++){
+      var id = avail[i];
+      var pr = state.items[id].price;
+      while(added < count && (q[id] || 0) < MAX_QTY && spent + pr <= budget){
+        q[id] = (q[id] || 0) + 1;
+        spent += pr; added++;
+      }
+    }
+    return { spent:spent, added:added };
+  }
 
-  function recommendMenu(people, perBudget, includeDrinks, purpose, drinkCap){
+  function recommendMenu(people, perBudget, includeDrinks, purpose, drinkCap, drinkLock){
     purpose = purpose || budgetPurpose || 'snack';
     if(purpose === 'drinkonly') includeDrinks = true;
     var budget = people * perBudget;
@@ -2004,6 +2084,7 @@
     var pizzaCycle = availableByCat('pizza');
     var chickenCycle = availableByCat('chicken');
     var MAX_ITER = RECO_ITER_LIMIT;
+    var lockN = (drinkLock != null && isFinite(Number(drinkLock))) ? Math.max(0, Math.min(MAX_QTY, Math.floor(Number(drinkLock)))) : null;
 
     function addOne(id){
       q[id]++; spent += price(id); remaining -= price(id);
@@ -2032,28 +2113,44 @@
 
     if(purpose === 'drinkonly'){
       // 음료 전용: 기본 1인 1잔(또는 1인 2잔 / 직접 수량) — 사람 수를 2배로 계산하지 않는다
-      var target = getDrinkOnlyTarget(people);
-      var maxC = drinkCap != null ? Math.min(drinkCap, target) : target;
+      // V1.2.2: drinkLock이 있으면 N잔을 최저가 음료로 먼저 강제 확보
+      var target = lockN != null ? lockN : getDrinkOnlyTarget(people);
+      var maxC = target;
       if(maxC < 0) maxC = 0;
-      var dOnly = addDrinks(q, people, purposeDrinkStyle(purpose), maxC, budget);
+      var dOnly = (lockN != null) ? addDrinksLocked(q, maxC, budget) : addDrinks(q, people, purposeDrinkStyle(purpose), maxC, budget);
       spent += dOnly.spent; remaining = budget - spent;
     }else if(purpose === 'meal'){
-      // 식사 중심: 1) 피자·치킨 먼저(3명당 1개 목표) → 2) 남은 예산으로 음료(1인 1잔까지) → 3) 남는 예산은 음식 추가
-      var needFoodItems = Math.max(1, Math.ceil(people / FOOD_SERVINGS_PER_ITEM));
-      addFoodAlternating(needFoodItems);
-      if(includeDrinks && people > 0){
-        var mealDrinks = people;
-        if(drinkCap != null) mealDrinks = Math.min(mealDrinks, drinkCap);
-        var dm = addDrinks(q, people, purposeDrinkStyle('meal'), mealDrinks, remaining);
-        spent += dm.spent; remaining = budget - spent;
+      if(lockN != null && includeDrinks && people > 0){
+        // V1.2.2: 음식 수량 조정 후 N잔 맞추기 — 음료 N잔을 먼저 강제 확보 → 남은 예산으로 피자·치킨 배정
+        var lkRes = addDrinksLocked(q, lockN, budget);
+        spent += lkRes.spent; remaining = budget - spent;
+        var needFoodLocked = Math.max(1, Math.ceil(people / FOOD_SERVINGS_PER_ITEM));
+        addFoodAlternating(needFoodLocked);
+        if(remaining > 0) addFoodAlternating(MAX_QTY);
+      }else{
+        // 식사 중심: 1) 피자·치킨 먼저(3명당 1개 목표) → 2) 남은 예산으로 음료(1인 1잔까지) → 3) 남는 예산은 음식 추가
+        var needFoodItems = Math.max(1, Math.ceil(people / FOOD_SERVINGS_PER_ITEM));
+        addFoodAlternating(needFoodItems);
+        if(includeDrinks && people > 0){
+          var mealDrinks = people;
+          if(drinkCap != null) mealDrinks = Math.min(mealDrinks, drinkCap);
+          var dm = addDrinks(q, people, purposeDrinkStyle('meal'), mealDrinks, remaining);
+          spent += dm.spent; remaining = budget - spent;
+        }
+        if(remaining > 0) addFoodAlternating(MAX_QTY);
       }
-      if(remaining > 0) addFoodAlternating(MAX_QTY);
     }else{
-      // 간식 중심·회의 중심: 음료 먼저 → 디저트(회의) → 남은 예산 피자·치킨 55:45 → 남는 예산 번갈아 추가
+      // 간식 중심·회의 중심: 음료 먼저(또는 drinkLock 강제 확보) → 디저트(회의) → 남은 예산 피자·치킨 55:45 → 남는 예산 번갈아 추가
       if(includeDrinks && people > 0){
         var desiredDrinks = people;
         if(drinkCap != null) desiredDrinks = Math.min(desiredDrinks, drinkCap);
-        var dRes = addDrinks(q, people, purposeDrinkStyle(purpose), desiredDrinks, budget);
+        var dRes;
+        if(lockN != null){
+          desiredDrinks = lockN;
+          dRes = addDrinksLocked(q, lockN, budget);
+        }else{
+          dRes = addDrinks(q, people, purposeDrinkStyle(purpose), desiredDrinks, budget);
+        }
         spent += dRes.spent; remaining = budget - spent;
       }
       if(purpose === 'meeting'){
@@ -2101,7 +2198,39 @@
       else counts.drink += n;
     });
     counts.food = counts.pizza + counts.chicken;
-    return { qty:q, total:total, remaining: budget - total, budget:budget, counts:counts, purpose:purpose };
+    var plan = { qty:q, total:total, remaining: budget - total, budget:budget, counts:counts, purpose:purpose, lockDrinks: lockN };
+    // V1.2.2: 반환 직전 최종 검증 4종 — ① 예산 초과 ② 음료 부족 ③ 음식 부족 ④ 품절/0원 포함
+    plan.validation = validatePlan(plan, people, includeDrinks, purpose);
+    return plan;
+  }
+
+  function validatePlan(plan, people, includeDrinks, purpose){
+    var overBudget = plan.total > plan.budget;
+    var drinkTarget = 0;
+    if(includeDrinks && people > 0){
+      if(purpose === 'drinkonly') drinkTarget = (plan.lockDrinks != null) ? plan.lockDrinks : getDrinkOnlyTarget(people);
+      else drinkTarget = people;
+    }
+    var drinkHave = plan.counts.drink;
+    var drinkShort = drinkTarget > 0 && drinkHave < drinkTarget;
+    var foodNeed = (purpose === 'meal' && people > 0) ? mealNeedFood(people) : 0;
+    var foodHave = plan.counts.food;
+    var foodShort = foodNeed > 0 && foodHave < foodNeed;
+    var badItems = [];
+    ITEM_ORDER.forEach(function(id){
+      if((plan.qty[id] || 0) > 0 && !isOrderable(id)) badItems.push(id);
+    });
+    var issues = [];
+    if(overBudget) issues.push('budget');
+    if(drinkShort) issues.push('drink');
+    if(foodShort) issues.push('food');
+    if(badItems.length) issues.push('unavailable');
+    return {
+      overBudget: overBudget, issues: issues,
+      drinkTarget: drinkTarget, drinkHave: drinkHave, drinkShort: drinkShort,
+      foodNeed: foodNeed, foodHave: foodHave, foodShort: foodShort,
+      badItems: badItems
+    };
   }
 
   function applyBudgetPlan(plan, v){
@@ -2125,11 +2254,29 @@
     }else{
       brBreak.textContent = '예산이 부족해 추천할 구성이 없어요. 1인당 예산을 늘려 주세요.';
     }
+    var noteEl = $('#brNote');
+    if(noteEl){
+      if(plan.lockDrinks != null && plan.lockDrinks > 0 && plan.total > 0){
+        var minFood = minFoodPrice();
+        var cannotAddFood = (minFood > 0 && plan.remaining < minFood);
+        noteEl.hidden = false;
+        noteEl.textContent = '🔒 음료 ' + plan.counts.drink + '잔 우선 확보' +
+          (plan.lockDrinks !== plan.counts.drink ? ' (목표 ' + plan.lockDrinks + '잔)' : '') +
+          ' · 남은 예산 ' + won(plan.remaining) +
+          (cannotAddFood ? '으로는 음식을 추가할 수 없어요.' : '으로 음식 ' + plan.counts.food + '개를 배정했어요.');
+      }else{
+        noteEl.hidden = true; noteEl.textContent = '';
+      }
+    }
+    renderPlanValidation(plan);
     var mb = $('#mealShortBanner');
     if(mb){
       if(isMealShort(plan, v.people)){
         mb.hidden = false;
-        mb.textContent = '⚠ 현재 예산으로는 ' + v.people + '인 식사 구성이 부족할 수 있어요. [음료 제외 후 재추천] · [간식 구성으로 변경] · [예산 늘리기] 중에서 선택해 보세요.';
+        var dNote = (plan.validation && plan.validation.drinkShort)
+          ? (' ☕ 음료도 ' + plan.validation.drinkHave + '/' + plan.validation.drinkTarget + '잔으로 부족해요.')
+          : '';
+        mb.textContent = '⚠ 현재 예산으로는 ' + v.people + '인 식사 구성이 부족할 수 있어요.' + dNote + ' [음료 제외 후 재추천] · [간식 구성으로 변경] · [예산 늘리기] 중에서 선택해 보세요.';
       }else{
         mb.hidden = true; mb.textContent = '';
       }
@@ -2141,6 +2288,37 @@
       d.textContent = '💰 예산 추천 구성 — ' + brBreak.textContent.replace(/^구성\([^)]*\): /, '');
     }
     toast(plan.total > 0 ? '예산에 맞춘 구성을 적용했어요' : '예산이 부족해요. 1인당 예산을 확인해 주세요');
+  }
+
+  function renderPlanValidation(plan){
+    var el = $('#planValidate');
+    if(!el) return;
+    var v = plan && plan.validation;
+    if(!v){ el.hidden = true; el.textContent = ''; return; }
+    var parts = [];
+    parts.push(v.overBudget
+      ? ('⚠ 예산 초과 (+' + won(plan.total - plan.budget) + ')')
+      : ('✓ 예산 이내 (' + won(plan.total) + '/' + won(plan.budget) + ')'));
+    if(v.drinkTarget > 0){
+      parts.push(v.drinkShort
+        ? ('⚠ 음료 부족 (' + v.drinkHave + '/' + v.drinkTarget + '잔)')
+        : ('✓ 음료 충족 (' + v.drinkHave + '/' + v.drinkTarget + '잔)'));
+    }else{
+      parts.push('음료 미포함 (' + v.drinkHave + '잔)');
+    }
+    if(v.foodNeed > 0){
+      parts.push(v.foodShort
+        ? ('⚠ 음식 부족 (' + v.foodHave + '/' + v.foodNeed + '개)')
+        : ('✓ 음식 충족 (' + v.foodHave + '/' + v.foodNeed + '개)'));
+    }else{
+      parts.push('음식 ' + v.foodHave + '개');
+    }
+    parts.push(v.badItems.length
+      ? ('⚠ 품절/0원 포함 ' + v.badItems.length + '개')
+      : '✓ 품절/0원 없음');
+    el.hidden = false;
+    el.setAttribute('data-state', v.issues.length ? 'warn' : 'ok');
+    el.textContent = '🔎 최종 검증 — ' + parts.join(' · ');
   }
 
   function applyOrConfirm(plan, v){
@@ -2162,10 +2340,14 @@
   function isMealShort(plan, people){
     return !!(plan && plan.purpose === 'meal' && plan.counts && plan.counts.food < mealNeedFood(people));
   }
-  function showMealShortage(plan, v){
+  function showMealShortage(plan, v, includeDrinks){
     var need = mealNeedFood(v.people);
     $('#mealShortageTitle').textContent = '현재 예산으로는 ' + v.people + '인 식사 구성이 부족할 수 있어요';
-    $('#mealShortageDesc').textContent = '전체 예산 ' + won(v.total) + '(' + v.people + '명 × ' + won(v.per) + ')으로는 피자·치킨 ' + plan.counts.food + '개(약 ' + (plan.counts.food * FOOD_SERVINGS_PER_ITEM) + '인분)만 구성돼요. ' + v.people + '인 식사에는 약 ' + need + '개가 필요해요. 어떻게 할까요?';
+    var drinkNote = '';
+    if(includeDrinks && plan.counts.drink < v.people){
+      drinkNote = ' ☕ 음료도 ' + plan.counts.drink + '잔/' + v.people + '잔으로 ' + (v.people - plan.counts.drink) + '잔 부족해요.';
+    }
+    $('#mealShortageDesc').textContent = '전체 예산 ' + won(v.total) + '(' + v.people + '명 × ' + won(v.per) + ')으로는 피자·치킨 ' + plan.counts.food + '개(약 ' + (plan.counts.food * FOOD_SERVINGS_PER_ITEM) + '인분)만 구성돼요. ' + v.people + '인 식사에는 약 ' + need + '개가 필요해요.' + drinkNote + ' 어떻게 할까요?';
     $('#mealQty').textContent = plan.counts.food + '개';
     $('#mealNeed').textContent = need + '개';
     $('#mealRemain').textContent = won(plan.remaining);
@@ -2202,6 +2384,46 @@
     var ctx = pendingMealShortage;
     pendingMealShortage = null;
     closeModal('mealShortageModal');
+    if(!ctx) return;
+    applyOrConfirm(ctx.plan, ctx.v);
+  }
+  /* V1.2.2: 식사 중심 추천 후 음료 부족 선택창 */
+  function showDrinkShortage(plan, v){
+    var have = plan.counts.drink;
+    var need = v.people;
+    var lack = Math.max(0, need - have);
+    $('#drinkShortTitle').textContent = '음료가 부족해요 (' + have + '잔/' + need + '잔)';
+    $('#drinkShortDesc').textContent = '식사(피자·치킨)를 먼저 배정하니 남은 예산으로는 음료 ' + have + '잔밖에 확보하지 못했어요. ' + need + '인 기준 1인 1잔까지 ' + lack + '잔이 부족해요. 어떻게 할까요?';
+    $('#drinkShortHave').textContent = have + '잔';
+    $('#drinkShortNeed').textContent = need + '잔';
+    $('#drinkShortLack').textContent = lack + '잔';
+    $('#drinkShortFix').textContent = '음식 수량 조정 후 ' + need + '잔 맞추기';
+    $('#drinkShortProceed').textContent = have + '잔만 주문하기';
+    openModal('drinkShortageModal');
+  }
+  function onDrinkShortFix(){
+    var ctx = pendingDrinkShortage;
+    pendingDrinkShortage = null;
+    closeModal('drinkShortageModal');
+    if(!ctx) return;
+    // drinkLock = 인원(잔) → 음료 N잔 우선 확보 후 남은 예산으로 음식 배정
+    var plan = recommendMenu(ctx.v.people, ctx.v.per, true, ctx.purpose, null, ctx.v.people);
+    applyOrConfirm(plan, ctx.v);
+  }
+  function onDrinkShortMoreBudget(){
+    pendingDrinkShortage = null;
+    closeModal('drinkShortageModal');
+    var per = $('#budPer');
+    if(per){
+      try{ per.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ per.scrollIntoView(); }catch(e2){} }
+      try{ per.focus({preventScroll:true}); }catch(e){ try{ per.focus(); }catch(e2){} }
+    }
+    toast('1인당 예산을 올린 뒤 다시 추천받아 보세요');
+  }
+  function onDrinkShortProceed(){
+    var ctx = pendingDrinkShortage;
+    pendingDrinkShortage = null;
+    closeModal('drinkShortageModal');
     if(!ctx) return;
     applyOrConfirm(ctx.plan, ctx.v);
   }
@@ -2281,14 +2503,25 @@
       $('#shortageQty').textContent = shortageCount + '잔';
       $('#shortageMin').textContent = won(minBudget);
       $('#shortageExtra').textContent = won(minBudget - v.total);
-      $('#shortageProceed').textContent = affordable + '잔으로 진행';
+      if(affordable > 0){
+        $('#shortageProceed').hidden = false;
+        $('#shortageProceed').textContent = affordable + '잔으로 진행';
+      }else{
+        $('#shortageProceed').hidden = true;
+      }
       openModal('shortageModal');
       return;
     }
     var plan = recommendMenu(v.people, v.per, includeDrinks, purpose, null);
     if(isMealShort(plan, v.people)){
       pendingMealShortage = { plan: plan, v: v, purpose: purpose, includeDrinks: includeDrinks };
-      showMealShortage(plan, v);
+      showMealShortage(plan, v, includeDrinks);
+      return;
+    }
+    if(purpose === 'meal' && includeDrinks && v.people > 0 && plan.counts.drink < v.people){
+      // V1.2.2: 식사 중심 추천 후 음료 부족 검사 → 선택창
+      pendingDrinkShortage = { plan: plan, v: v, purpose: purpose, includeDrinks: includeDrinks };
+      showDrinkShortage(plan, v);
       return;
     }
     applyOrConfirm(plan, v);
@@ -2317,8 +2550,9 @@
     var ctx = pendingShortage;
     pendingShortage = null;
     closeModal('shortageModal');
-    if(!ctx) return;
-    var plan = recommendMenu(ctx.v.people, ctx.v.per, true, ctx.purpose, ctx.affordable);
+    if(!ctx || ctx.affordable <= 0) return;
+    // V1.2.2: drinkLock = affordable → "N잔으로 진행" 시 반드시 N잔 실제 확보(0잔으로 떨어지지 않음)
+    var plan = recommendMenu(ctx.v.people, ctx.v.per, true, ctx.purpose, null, ctx.affordable);
     applyOrConfirm(plan, ctx.v);
   }
 
@@ -2353,6 +2587,7 @@
     if(m.id === 'confirmModal') pendingConfirm = null;
     if(m.id === 'shortageModal') pendingShortage = null;
     if(m.id === 'mealShortageModal') pendingMealShortage = null;
+    if(m.id === 'drinkShortageModal') pendingDrinkShortage = null;
     if(!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
   }
@@ -2369,11 +2604,103 @@
   }
 
   /* ---------- 프리셋 ---------- */
+  function presetSummaryText(){
+    var counts = { pizza:0, chicken:0, drink:0, dessert:0 };
+    ITEM_ORDER.forEach(function(id){
+      var n = qty[id] || 0;
+      if(!n) return;
+      var cat = state.items[id].cat;
+      if(cat === 'pizza') counts.pizza += n;
+      else if(cat === 'chicken') counts.chicken += n;
+      else if(id === 'cf3') counts.dessert += n;
+      else counts.drink += n;
+    });
+    var parts = [];
+    if(counts.pizza) parts.push('🍕 피자 ' + counts.pizza);
+    if(counts.chicken) parts.push('🍗 치킨 ' + counts.chicken);
+    if(counts.drink) parts.push('☕ 음료 ' + counts.drink + '잔');
+    if(counts.dessert) parts.push('🍦 디저트 ' + counts.dessert + '개 별도');
+    return parts.join(' · ');
+  }
+  function findPresetSubstitute(id){
+    var it = state.items[id];
+    if(!it) return null;
+    var isDessert = (id === 'cf3');
+    var cands = ITEM_ORDER.filter(function(x){
+      if(x === id || !isOrderable(x)) return false;
+      var c2 = state.items[x].cat;
+      if(it.cat === 'pizza' || it.cat === 'chicken') return c2 === it.cat;
+      return isDessert ? x === 'cf3' : (c2 === 'coffee' && x !== 'cf3');
+    }).sort(function(a, b){ return state.items[a].price - state.items[b].price; });
+    return cands.length ? cands[0] : null;
+  }
+  function renderPresetSoldBanner(p, excluded, excludedQty, key){
+    var b = $('#presetSoldBanner');
+    if(!b) return;
+    if(!excluded || !excluded.length){
+      b.hidden = true; b.innerHTML = '';
+      pendingPresetSub = []; pendingPresetKey = null;
+      return;
+    }
+    var names = excluded.map(function(e){ return state.items[e.id].name + ' ' + e.qty + '개'; }).join(', ');
+    var subList = [];
+    excluded.forEach(function(e){
+      var to = findPresetSubstitute(e.id);
+      if(to) subList.push({ from:e, to:to });
+    });
+    var html = '<span>⚠ 품절 제외 ' + excludedQty + '개 · 대체 메뉴 확인</span>' +
+      '<span class="psb-detail">' + escHtml(names) + '이(가) 품절·단가 확인 중이라 제외됐어요. ';
+    if(subList.length){
+      html += '같은 카테고리 대체 메뉴로 수량을 보정할 수 있어요: ' +
+        subList.map(function(s){ return escHtml(state.items[s.from.id].name) + ' ' + s.from.qty + '개 → ' + escHtml(state.items[s.to].name); }).join(' · ') +
+        '</span><button type="button" class="psb-btn" id="presetSubBtn">대체 메뉴로 수량 보정</button>';
+    }else{
+      html += '대체 가능한 같은 카테고리 메뉴가 없어 수량 보정은 할 수 없어요.</span>';
+    }
+    b.innerHTML = html;
+    b.hidden = false;
+    pendingPresetSub = subList;
+    pendingPresetKey = key;
+  }
+  function applyPresetSubstitute(){
+    if(!pendingPresetSub || !pendingPresetSub.length) return;
+    var done = [];
+    pendingPresetSub.forEach(function(s){
+      var to = findPresetSubstitute(s.from.id);
+      if(!to) return;
+      var add = Math.min(s.from.qty, MAX_QTY - (qty[to] || 0));
+      if(add <= 0) return;
+      qty[to] = (qty[to] || 0) + add;
+      done.push(state.items[s.from.id].name + ' ' + add + '개 → ' + state.items[to].name);
+    });
+    pendingPresetSub = [];
+    var p = pendingPresetKey ? PRESETS[pendingPresetKey] : null;
+    if(done.length){
+      var d = $('#presetDesc');
+      if(d && p) d.textContent = p.label + ' — ' + presetSummaryText();
+      var b = $('#presetSoldBanner');
+      if(b){
+        b.innerHTML = '<span>✅ 대체 메뉴로 보정 완료</span><span class="psb-detail">' + escHtml(done.join(' · ')) + ' — 같은 카테고리 대체 메뉴로 수량을 보정했어요.</span>';
+        b.hidden = false;
+      }
+      renderItems();
+      renderSummary();
+      toast('대체 메뉴로 수량을 보정했어요');
+    }else{
+      toast('대체 가능한 같은 카테고리 메뉴가 없어요');
+    }
+  }
   function applyPreset(key){
     var p = PRESETS[key];
     if(!p) return;
     ITEM_ORDER.forEach(function(id){ qty[id] = 0; });
-    Object.keys(p.qty).forEach(function(id){ if(isOrderable(id)) qty[id] = p.qty[id]; });
+    var excluded = [];
+    Object.keys(p.qty).forEach(function(id){
+      if(isOrderable(id)) qty[id] = p.qty[id];
+      else excluded.push({ id:id, qty:p.qty[id] });
+    });
+    var excludedQty = 0;
+    excluded.forEach(function(e){ excludedQty += e.qty; });
     activePreset = key;
     $('#ordPeople').value = String(p.people);
     activeTab = 'pizza';
@@ -2383,7 +2710,13 @@
       x.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var d = $('#presetDesc');
-    if(d){ d.hidden = false; d.textContent = p.label + ' — ' + p.desc; }
+    if(d){
+      d.hidden = false;
+      // V1.2.2: 품절·0원 메뉴가 제외되면 고정 문구 대신 실제 적용된 수량으로 설명
+      if(excluded.length) d.textContent = p.label + ' — ' + presetSummaryText() + ' (품절 제외 ' + excludedQty + '개)';
+      else d.textContent = p.label + ' — ' + p.desc;
+    }
+    renderPresetSoldBanner(p, excluded, excludedQty, key);
     renderTabs();
     renderItems();
     renderSummary();
@@ -2633,6 +2966,13 @@
     $('#mealToSnack').addEventListener('click', onMealToSnack);
     $('#mealMoreBudget').addEventListener('click', onMealMoreBudget);
     $('#mealProceed').addEventListener('click', onMealProceed);
+    $('#drinkShortFix').addEventListener('click', onDrinkShortFix);
+    $('#drinkShortMoreBudget').addEventListener('click', onDrinkShortMoreBudget);
+    $('#drinkShortProceed').addEventListener('click', onDrinkShortProceed);
+    var psb = $('#presetSoldBanner');
+    if(psb) psb.addEventListener('click', function(e){
+      if(e.target.closest('#presetSubBtn')) applyPresetSubstitute();
+    });
     $('#storeFixBtn').addEventListener('click', function(){
       smsStoreChoice = 'auto';
       renderSummary();
