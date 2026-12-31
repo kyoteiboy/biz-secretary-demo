@@ -1193,7 +1193,7 @@ body.modal-open{overflow:hidden;}
               </div>
             </div>
             <div class="f-field full">
-              <label class="f-lbl" for="calcGap">재단 간격 (cm) <span>선택 · 기본 0</span></label>
+              <label class="f-lbl" for="calcGap">재단 간격 (cm) <span>가로·세로 공통 · 기본 0</span></label>
               <input class="f-input" id="calcGap" type="text" inputmode="decimal" value="0" autocomplete="off">
             </div>
             <div class="f-field full">
@@ -1223,7 +1223,7 @@ body.modal-open{overflow:hidden;}
             <span id="calcApplyLbl">발주서에 적용하기</span>
           </button>
 
-          <p class="calc-note">※ 실제 재단(롤 배치) 기준 추정치입니다. 무늬 결 고정은 회전 없이 한 줄씩 배치하며, 모서리 감싸기 여유·재단 간격을 반영해 한 줄에 들어가는 장수를 다시 계산합니다. 현장 여건에 따라 실제 소요량이 달라질 수 있으므로 확정 발주 전 실장님과 확인해 주세요.</p>
+          <p class="calc-note">※ 실제 재단(롤 배치) 기준 추정치입니다. 무늬 결 고정은 회전 없이 한 줄씩 배치하며, 모서리 감싸기 여유와 가로·세로 재단 간격(한 줄에 들어가는 장수 + 세로 줄 사이 간격)을 반영해 계산합니다. 현장 여건에 따라 실제 소요량이 달라질 수 있으므로 확정 발주 전 실장님과 확인해 주세요.</p>
         </div>
       </div>
     </section>
@@ -1955,7 +1955,7 @@ body.modal-open{overflow:hidden;}
   function fmtN(n){ return String(Math.round(n * 1000) / 1000); }
   function fmtG(n){ return String(Math.round(n * 100) / 100); }
 
-  /* ----- V1.3.1: 단일 엄격 숫자 파서 (발주 수량·합계·문자 본문·대량 검증·계산기 공용) ----- */
+  /* ----- V1.3.1: 단일 엄격 숫자 파서 (발주 수량·합계·문자 본문·대량 검증·계산기 공용) · V1.3.2: 숫자 중간 공백 차단 ----- */
   function splitUnitToken(raw){
     var s = String(raw == null ? '' : raw).trim();
     var m = s.match(/^(.*?)\s*(m|미터|meter|롤|roll)$/i);
@@ -1966,10 +1966,12 @@ body.modal-open{overflow:hidden;}
     }
     return { num: s, unit: '' };
   }
-  /* 엄격 숫자: '12' '3.8' '1,000' '2,500.5' → 숫자 · '1,5'/'1,0000' → 모호한 쉼표 · '100abc'/'-1' → 형식 오류 */
+  /* 엄격 숫자: '12' '3.8' '1,000' '2,500.5' → 숫자 · '1 5'/'2 0'/'1 0 0' → 숫자 사이 공백 · '1,5'/'1,0000' → 모호한 쉼표 · '100abc'/'-1' → 형식 오류 */
   function parseStrictNumber(raw){
-    var s = String(raw == null ? '' : raw).trim().replace(/\s+/g, '');
+    /* V1.3.2: 앞뒤 공백만 제거 — 문자열 내부(숫자·기호 사이) 공백은 병합하지 않고 즉시 차단 */
+    var s = String(raw == null ? '' : raw).trim();
     if (s === '') return { ok: false, empty: true, code: 'empty' };
+    if (/\s/.test(s)) return { ok: false, code: 'space', space: true };
     if (/,/.test(s)) {
       if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
         s = s.replace(/,/g, '');
@@ -2049,6 +2051,7 @@ body.modal-open{overflow:hidden;}
       if (unit === 'm') return "m 단위로 입력 중인데 수량에 '롤'이 붙어 있어요. 롤로 발주하려면 단위를 롤로 바꾸거나, m 수량은 숫자만 입력해 주세요.";
       return "'m'·'롤' 단위는 기타 단위에 넣을 수 없어요. 주문 단위를 m 또는 롤로 바꿔 주세요.";
     }
+    if (p.code === 'space') return '숫자 사이 공백을 확인해 주세요. (예: 15, 20, 100처럼 붙여서 입력)';
     if (p.code === 'comma') return '쉼표 위치가 모호해요. 천 단위는 1,000처럼, 소수는 쉼표 대신 마침표(예: 1.5)로 입력해 주세요.';
     if (p.code === 'rollDecimal') return '롤 단위는 소수(예: 1.5롤)로 발주할 수 없어요. 정수(예: 2롤)로 입력하거나 m 단위로 바꿔 주세요.';
     if (p.code === 'zero') return unit === '롤' ? '롤 수량은 1롤 이상이어야 해요.' : '수량은 0보다 커야 해요. (예: 10)';
@@ -2561,7 +2564,7 @@ body.modal-open{overflow:hidden;}
   });
   recToggle.addEventListener('click', function(){ setRecPanel(recPanel.hidden); });
 
-  /* ================= 필름 소요량 계산기 (V1.3.1: 감싸기 여유·재단 간격·엄격 검증·적용 대상 선택) ================= */
+  /* ================= 필름 소요량 계산기 (V1.3.1: 감싸기 여유·재단 간격·엄격 검증·적용 대상 선택 · V1.3.2: 세로 줄 간격 반영) ================= */
   var calcToggle = $('calcToggle');
   var calcBody = $('calcBody');
   var cW = $('calcW'), cH = $('calcH'), cQ = $('calcQty'), cR = $('calcRoll'), cM = $('calcMargin');
@@ -2605,6 +2608,8 @@ body.modal-open{overflow:hidden;}
     if (!p.ok) {
       bad = p.code === 'comma'
         ? label + ' 값의 쉼표 위치가 모호해요. 천 단위는 1,000처럼, 소수는 마침표(예: 1.5)로 입력해 주세요.'
+        : p.code === 'space'
+        ? label + ' 값의 숫자 사이 공백을 확인해 주세요. 공백 없이 붙여서 입력해 주세요. (예: ' + (opt.example || '100') + ')'
         : label + (opt.zeroAllowed ? ' 값은 0 이상의 숫자만 입력해 주세요. (문자·단위·기호 붙이지 마세요 · 예: ' : ' 값은 0보다 큰 숫자만 입력해 주세요. (문자·단위·기호 붙이지 마세요 · 예: ') + (opt.example || '100') + ')';
     } else if (opt.integer && p.hasDot) {
       bad = label + ' 값은 양의 정수만 입력할 수 있어요. (예: ' + (opt.example || '2') + ')';
@@ -2666,10 +2671,12 @@ body.modal-open{overflow:hidden;}
     var best = null;
     options.forEach(function(o){
       var rows = Math.ceil(q / o.perRow - 1e-9);
-      var baseLenM = rows * (o.along / 100);
+      /* V1.3.2: 가로 배치 간격(nW 계산)에 더해 세로 줄 사이 간격 (rows - 1) × gap 도 기본 길이에 반영 */
+      var rowGaps = Math.max(0, rows - 1);
+      var baseLenM = (rows * o.along + rowGaps * gap) / 100;
       var finalLenM = baseLenM * (1 + mg / 100);
       var apply = Math.ceil(finalLenM * 10 - 1e-9) / 10;
-      var cand = { perRow: o.perRow, rows: rows, along: o.along, rotated: o.rotated, baseLenM: baseLenM, finalLenM: finalLenM, apply: apply };
+      var cand = { perRow: o.perRow, rows: rows, rowGaps: rowGaps, along: o.along, rotated: o.rotated, baseLenM: baseLenM, finalLenM: finalLenM, apply: apply };
       if (!best || cand.finalLenM < best.finalLenM - 1e-9) best = cand;
     });
     if (!best) { base.blocked = true; base.fit = false; return base; }
@@ -2698,7 +2705,7 @@ body.modal-open{overflow:hidden;}
     calcCut.hidden = false;
     calcCut.innerHTML = '실제 재단 치수 <b>' + fmtG(cs.cutW) + ' × ' + fmtG(cs.cutH) + ' cm</b> — 원단 ' +
       fmtG(cs.w) + '×' + fmtG(cs.h) + 'cm + 좌 ' + fmtG(cs.wl) + ' · 우 ' + fmtG(cs.wr) + ' · 상 ' + fmtG(cs.wt) + ' · 하 ' + fmtG(cs.wb) + 'cm' +
-      (cs.gap ? ' · 재단 간격 ' + fmtG(cs.gap) + 'cm' : '');
+      (cs.gap ? ' · 가로·세로 재단 간격 ' + fmtG(cs.gap) + 'cm' : '');
     if (cs.blocked) {
       calcBlock.hidden = false;
       $('calcBlockWhy').textContent = (calcMode === 'fixed')
@@ -2721,7 +2728,7 @@ body.modal-open{overflow:hidden;}
     var diffTxt = (diff >= 0 ? '+' : '') + diff.toFixed(1) + 'm';
     var modeTxt = (calcMode === 'fixed') ? '무늬 결 고정' : '회전 가능';
     $('calcSub').innerHTML =
-      '실제 재단 배치(' + modeTxt + '): 한 줄 ' + c.perRow + '장 × ' + c.rows + '줄 × ' + fmtG(c.along) + 'cm = ' + c.baseLenM.toFixed(2) + 'm' + (c.rotated ? ' (회전 배치)' : '') + '<br>' +
+      '실제 재단 배치(' + modeTxt + '): 한 줄 ' + c.perRow + '장 × ' + c.rows + '줄 × ' + fmtG(c.along) + 'cm' + (c.rowGaps > 0 && cs.gap ? ' + 세로 줄 간격 ' + fmtG(cs.gap) + 'cm × ' + c.rowGaps : '') + ' = ' + c.baseLenM.toFixed(2) + 'm' + (c.rotated ? ' (회전 배치)' : '') + '<br>' +
       '여유 ' + fmtG(cs.mg) + '% 포함 ' + c.finalLenM.toFixed(2) + 'm → 발주 적용(0.1m 올림): <b>' + c.apply.toFixed(1) + ' m</b><br>' +
       '단순 면적 환산값: ' + cs.areaLenM.toFixed(2) + 'm · 실제 재단과 차이 ' + diffTxt + '<br>' +
       '※ 면적 환산값은 실제 발주용으로 사용할 수 없습니다.';
