@@ -429,6 +429,113 @@ a.c-value:hover{color:var(--teal-deep); border-bottom-color:rgba(43,122,132,.4);
 #smsSend.is-off{opacity:.62; box-shadow:none;}
 #smsCopy{margin-top:8px;}
 
+/* ===== V1.4: QR 명함 공유 ===== */
+.qr-card{padding:16px 14px 14px;}
+.qr-top{display:flex; align-items:center; gap:14px;}
+.qr-thumb{
+  flex:0 0 132px; width:132px; height:132px; padding:9px; border-radius:20px;
+  background:#fff; border:1px solid var(--line-2);
+  box-shadow:0 6px 16px rgba(28,31,35,.07);
+}
+.qr-thumb img{display:block; width:100%; height:100%; object-fit:contain;}
+.qr-info{flex:1; min-width:0;}
+.qr-lead{margin:0 0 5px; font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4;}
+.qr-desc{margin:0; font-size:11.5px; line-height:1.6; color:var(--muted); letter-spacing:-.01em;}
+.qr-url{
+  display:block; margin-top:12px; padding:7px 10px; border-radius:10px;
+  background:#F7F3EC; border:1px solid #EDE6DA;
+  font-size:10.5px; font-weight:700; line-height:1.5; letter-spacing:.01em; color:var(--bronze-deep);
+  word-break:break-all;
+}
+#qrOpen{margin-top:12px; min-height:50px; font-size:14px;}
+.qr-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+.qr-actions .btn{min-height:44px; padding:0 8px; font-size:12px; gap:6px;}
+.qr-actions .btn svg{width:15px; height:15px; flex:0 0 15px;}
+
+/* QR 크게 보기 모달 */
+.modal-card.qr-modal-card{max-width:356px; padding:24px 20px 22px; text-align:center;}
+.qr-big{
+  width:100%; max-width:304px; aspect-ratio:1/1; margin:14px auto 12px; padding:12px;
+  border-radius:24px; background:#fff; border:1px solid var(--line-2);
+  box-shadow:0 10px 26px rgba(28,31,35,.10);
+}
+.qr-big img{display:block; width:100%; height:100%; object-fit:contain;}
+.qr-modal-name{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35;}
+.qr-modal-name span{font-size:12.5px; font-weight:700; color:var(--muted); margin-left:2px;}
+.qr-modal-sub{margin:2px 0 0; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5;}
+.qr-modal-hint{margin:12px 0 9px; font-size:11.5px; line-height:1.55; color:#4A5057;}
+.qr-modal-url{
+  display:inline-block; max-width:100%; padding:6px 10px; border-radius:10px;
+  background:#F7F3EC; border:1px solid #EDE6DA;
+  font-size:10px; font-weight:700; color:var(--bronze-deep); line-height:1.5; word-break:break-all;
+}
+
+/* ===== V1.3.3: 사장님 모드 (?admin 전용 · 이 기기 localStorage 임시 저장) ===== */
+.admin-bar{
+  margin:0 0 12px; padding:11px 12px 11px 14px; border-radius:18px;
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+  background:linear-gradient(140deg,#2B3036 0%, #1C1F23 58%, #15171B 100%);
+  border:1px solid rgba(179,116,68,.5); color:#F8F4EE;
+  box-shadow:0 10px 24px rgba(28,31,35,.20);
+}
+.admin-bar[hidden]{display:none;}
+.ab-badge{
+  flex:0 0 auto; display:inline-flex; padding:5px 9px; border-radius:999px;
+  background:rgba(179,116,68,.26); border:1px solid rgba(211,162,120,.55);
+  color:#F3D2B2; font-size:10px; font-weight:800; letter-spacing:.05em; line-height:1.25;
+}
+.ab-txt{flex:1 1 120px; min-width:0; font-size:11.5px; font-weight:600; line-height:1.45; letter-spacing:-.01em; color:#E6E0D7;}
+.ab-btn{
+  appearance:none; flex:0 0 auto; border:0; border-radius:11px; padding:9px 12px;
+  background:linear-gradient(155deg,#33868F 0%, #2B7A84 50%, #226069 100%);
+  color:#fff; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.15;
+  box-shadow:0 6px 14px rgba(43,122,132,.32);
+}
+.ab-btn:hover{box-shadow:0 8px 18px rgba(43,122,132,.4);}
+.ab-btn:active{transform:scale(.97);}
+
+.notice-banner{
+  margin:0 0 12px; display:flex; align-items:flex-start; gap:8px;
+  padding:11px 13px; border-radius:16px;
+  background:var(--bronze-soft); border:1px solid rgba(179,116,68,.4);
+  color:var(--bronze-deep); font-size:12.5px; font-weight:700; line-height:1.55; letter-spacing:-.01em;
+}
+.notice-banner[hidden]{display:none;}
+.nb-ico{flex:0 0 auto; font-size:13px; line-height:1.45;}
+
+.modal-card.admin-card{max-width:400px; padding:22px 18px 18px;}
+.admin-notice{
+  margin:10px 0 0; padding:11px 13px 12px; border-radius:16px;
+  background:#FFF3E2; border:1.5px solid #DFA054;
+  color:#6A3B10; font-size:12.5px; font-weight:700; line-height:1.6; letter-spacing:-.01em;
+  box-shadow:inset 0 0 0 3px rgba(223,160,84,.14);
+}
+.admin-notice .an-tag{
+  display:inline-flex; align-items:center; margin:0 0 5px; padding:4px 9px; border-radius:999px;
+  background:var(--bronze-deep); color:#fff; font-size:10px; font-weight:800; letter-spacing:.04em; line-height:1.2;
+}
+.admin-notice b{color:#3F2307; font-weight:800;}
+.admin-notice code{font-family:inherit; font-weight:800; background:rgba(179,116,68,.18); border-radius:5px; padding:1px 4px;}
+.modal-card.admin-card h3{margin:10px 0 0;}
+.adm-grid{margin-top:12px;}
+.adm-field{margin-top:10px;}
+.f-hint.adm-hint{margin-top:7px;}
+select.adm-select{
+  padding-right:32px; font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2372787F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+.adm-error{
+  margin:12px 0 0; padding:9px 11px; border-radius:12px;
+  background:#FCEFEB; border:1px solid #E7B4A5; color:#9A3E2A;
+  font-size:11.5px; font-weight:700; line-height:1.5;
+}
+.adm-error[hidden]{display:none;}
+.adm-actions{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+.adm-actions-2{display:grid; grid-template-columns:1.2fr .8fr; gap:8px;}
+.adm-actions-2 .btn{min-height:44px; padding:0 6px; font-size:11.5px; gap:5px;}
+.adm-actions-2 .btn svg{width:14px; height:14px; flex:0 0 14px;}
+
 /* ===== Official site ===== */
 .site-link{
   position:relative; overflow:hidden; margin-top:22px;
@@ -784,6 +891,8 @@ body.modal-open{overflow:hidden;}
     <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v1"/><path d="M14 20h1"/><path d="M18 18h3v3h-3z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
   </defs>
 </svg>
 
@@ -792,6 +901,19 @@ body.modal-open{overflow:hidden;}
   <span class="stage-note right" aria-hidden="true">SONGPA · SEOUL</span>
 
   <main class="page" id="page">
+
+    <!-- ============ V1.3.3: 사장님 모드 상단 배너 (?admin URL 전용 · 일반 고객 화면 비노출) ============ -->
+    <div class="admin-bar" id="adminBar" hidden>
+      <span class="ab-badge">사장님 모드</span>
+      <span class="ab-txt">이 기기에서만 보이는 관리자 화면입니다</span>
+      <button class="ab-btn" id="adminOpen" type="button" aria-haspopup="dialog" aria-controls="adminModal">설정 열기</button>
+    </div>
+
+    <!-- ============ V1.3.3: 공지 배너 (설정 문구가 있을 때만 표시) ============ -->
+    <div class="notice-banner" id="noticeBanner" hidden>
+      <span class="nb-ico" aria-hidden="true">📢</span>
+      <span id="noticeText"></span>
+    </div>
 
     <!-- ============ HERO CARD ============ -->
     <section class="hero" aria-label="박주현 실장 디지털 명함">
@@ -824,7 +946,7 @@ body.modal-open{overflow:hidden;}
           <span class="role">실장</span>
           <h1 class="name">박주현</h1>
         </div>
-        <p class="tagline">시공 · 샘플 · 자재 상담</p>
+        <p class="tagline" id="heroTagline">시공 · 샘플 · 자재 상담</p>
 
         <div class="actions" role="group" aria-label="주요 연락처 바로가기">
           <a class="act primary" id="actCall" href="tel:01062660748" aria-label="휴대전화 010-6266-0748로 전화 걸기">
@@ -1171,11 +1293,11 @@ body.modal-open{overflow:hidden;}
               <input class="f-input" id="calcQty" type="text" inputmode="numeric" value="1" autocomplete="off">
             </div>
             <div class="f-field">
-              <label class="f-lbl" for="calcRoll">필름 폭 (cm) <span>기본 122</span></label>
+              <label class="f-lbl" for="calcRoll">필름 폭 (cm) <span id="calcRollHint">기본 122</span></label>
               <input class="f-input" id="calcRoll" type="text" inputmode="decimal" value="122" autocomplete="off">
             </div>
             <div class="f-field full">
-              <label class="f-lbl" for="calcMargin">재단 여유분 (%) <span>기본 15</span></label>
+              <label class="f-lbl" for="calcMargin">재단 여유분 (%) <span id="calcMarginHint">기본 15</span></label>
               <input class="f-input" id="calcMargin" type="text" inputmode="decimal" value="15" autocomplete="off">
             </div>
             <div class="f-field full">
@@ -1224,6 +1346,41 @@ body.modal-open{overflow:hidden;}
           </button>
 
           <p class="calc-note">※ 실제 재단(롤 배치) 기준 추정치입니다. 무늬 결 고정은 회전 없이 한 줄씩 배치하며, 모서리 감싸기 여유와 가로·세로 재단 간격(한 줄에 들어가는 장수 + 세로 줄 사이 간격)을 반영해 계산합니다. 현장 여건에 따라 실제 소요량이 달라질 수 있으므로 확정 발주 전 실장님과 확인해 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 QR SHARE (V1.4) ============ -->
+    <section class="sec" id="qrShare" aria-labelledby="qrTitle">
+      <header class="sec-head">
+        <span class="eyebrow">05 · QR SHARE</span>
+        <h2 id="qrTitle">QR로 명함 공유하기</h2>
+      </header>
+
+      <div class="card qr-card">
+        <div class="qr-top">
+          <div class="qr-thumb">
+            <img id="qrImg" src="data:image/png;base64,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" width="1000" height="1000" alt="박주현 실장 전자명함 QR코드">
+          </div>
+          <div class="qr-info">
+            <p class="qr-lead">카메라로 QR을 비춰 보세요</p>
+            <p class="qr-desc">스캔하면 박주현 실장의 전자명함이 바로 열립니다. 고객에게 화면 그대로 보여 주거나 이미지로 저장해 보낼 수 있어요.</p>
+          </div>
+        </div>
+        <span class="qr-url" id="qrUrlText">https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/</span>
+        <button class="btn btn-primary btn-block" id="qrOpen" type="button" aria-haspopup="dialog" aria-controls="qrModal">
+          <svg aria-hidden="true" focusable="false"><use href="#i-qr"/></svg>
+          QR 크게 보기
+        </button>
+        <div class="qr-actions">
+          <button class="btn btn-ghost" id="qrSave" type="button">
+            <svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+            QR 이미지 저장
+          </button>
+          <button class="btn btn-ghost js-copy" id="qrCopyLink" type="button" data-copy="https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/" data-msg="명함 링크를 복사했어요">
+            <svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+            링크 복사
+          </button>
         </div>
       </div>
     </section>
@@ -1323,6 +1480,78 @@ body.modal-open{overflow:hidden;}
     <p class="target-note" id="targetNote"></p>
     <button class="btn btn-primary btn-block" id="targetApply" type="button" disabled>적용하기</button>
     <button class="btn btn-ghost btn-block" id="targetCancel" type="button">취소</button>
+  </section>
+</div>
+
+<!-- ============ QR 크게 보기 모달 (V1.4) ============ -->
+<div class="modal-backdrop" id="qrModal" hidden>
+  <section class="modal-card qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <button class="modal-close" id="qrModalClose" type="button" aria-label="QR 크게 보기 닫기">×</button>
+    <span class="modal-badge">QR 명함 공유</span>
+    <h3 id="qrModalTitle">스캔하면 명함이 열려요</h3>
+    <div class="qr-big">
+      <img id="qrModalImg" alt="박주현 실장 전자명함 QR코드 크게 보기">
+    </div>
+    <p class="qr-modal-name">박주현 <span>실장</span></p>
+    <p class="qr-modal-sub">현대 L&amp;C 인테리어필름 · 송파총판뉴해냄</p>
+    <p class="qr-modal-hint">고객이 카메라로 이 QR을 비추면 전자명함 페이지가 바로 열립니다.</p>
+    <span class="qr-modal-url" id="qrModalUrl">https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/</span>
+  </section>
+</div>
+
+<!-- ============ 사장님 모드 설정 모달 (V1.3.3 · ?admin URL 전용) ============ -->
+<div class="modal-backdrop" id="adminModal" hidden>
+  <section class="modal-card admin-card" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" aria-describedby="adminNoticeText">
+    <button class="modal-close" id="adminModalClose" type="button" aria-label="사장님 모드 설정 닫기">×</button>
+    <span class="modal-badge">사장님 모드 · 설정</span>
+    <h3 id="adminModalTitle">명함 화면 설정</h3>
+    <p class="admin-notice" id="adminNoticeText"><span class="an-tag">⚠ 꼭 확인해 주세요</span>이 화면의 설정값은 <b>이 기기(브라우저)에만 임시 저장</b>됩니다(<code>localStorage</code> 전용). 다른 고객 화면에는 자동 반영되지 않으니, 실제 전체 반영할 숫자는 비즈비서(또는 담당자)에게 전달해 주세요.</p>
+
+    <div class="f-grid adm-grid">
+      <div class="f-field">
+        <label class="f-lbl" for="admRoll">필름 기본 폭 (cm)</label>
+        <input class="f-input" id="admRoll" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 122">
+      </div>
+      <div class="f-field">
+        <label class="f-lbl" for="admMargin">재단 여유분 (%)</label>
+        <input class="f-input" id="admMargin" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 15">
+      </div>
+    </div>
+    <p class="f-hint adm-hint">숫자만 입력할 수 있어요(문자·단위·숫자 사이 공백 불가). 필름 폭은 0보다 큰 숫자(최대 300), 재단 여유분은 0 이상(최대 300)이며 계산기 기본값에 적용됩니다.</p>
+    <div class="f-field adm-field">
+      <label class="f-lbl" for="admUnit">최소 판매 단위</label>
+      <select class="f-input adm-select" id="admUnit">
+        <option value="0.1">0.1m</option>
+        <option value="0.5">0.5m</option>
+        <option value="1">1m</option>
+        <option value="2">2m</option>
+      </select>
+      <p class="f-hint">계산 결과를 발주서에 적용할 때 이 단위로 올림합니다. (예: 4.6m → 0.5m 선택 시 5.0m · 1m 선택 시 5m · 2m 선택 시 6m)</p>
+    </div>
+    <div class="f-field adm-field">
+      <label class="f-lbl" for="admHours">영업시간 / 안내 문구</label>
+      <input class="f-input" id="admHours" type="text" maxlength="60" autocomplete="off" placeholder="예: 시공 · 샘플 · 자재 상담">
+      <p class="f-hint">명함 이름 아래 태그라인에 표시됩니다.</p>
+    </div>
+    <div class="f-field adm-field">
+      <label class="f-lbl" for="admNotice">공지 배너 문구 <span>선택</span></label>
+      <input class="f-input" id="admNotice" type="text" maxlength="120" autocomplete="off" placeholder="예: 설 연휴 기간 배송이 중단됩니다">
+      <p class="f-hint">비워 두면 공지 배너가 숨겨집니다.</p>
+    </div>
+    <p class="adm-error" id="adminError" role="alert" hidden></p>
+    <div class="adm-actions">
+      <button class="btn btn-primary btn-block" id="admSave" type="button">
+        <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+        저장하기
+      </button>
+      <div class="adm-actions-2">
+        <button class="btn btn-ghost" id="admReset" type="button">초기 기본값으로 복원</button>
+        <button class="btn btn-ghost" id="admJsonCopy" type="button">
+          <svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+          JSON 복사
+        </button>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -1464,6 +1693,46 @@ body.modal-open{overflow:hidden;}
       copyText(text + '\n' + url, '공유 문구와 링크를 복사했어요');
     }
   });
+
+  /* ================= V1.4: QR 명함 공유 ================= */
+  (function initQrShare(){
+    var QR_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/';
+    var QR_PNG_NAME = 'hyundai-lnc-songpa-qr.png';
+    var qrImg = $('qrImg');
+    var qrModal = $('qrModal');
+    var qrModalImg = $('qrModalImg');
+    if (!qrImg || !qrModal) return;
+    if (qrModalImg) qrModalImg.src = qrImg.src;
+    if ($('qrModalUrl')) $('qrModalUrl').textContent = QR_URL;
+
+    $('qrOpen').addEventListener('click', function(){ openDialog(qrModal); });
+    $('qrModalClose').addEventListener('click', function(){ closeDialog(qrModal); });
+
+    function dataUriToBlob(dataUri){
+      var parts = dataUri.split(',');
+      var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || 'image/png';
+      var bin = atob(parts[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+    $('qrSave').addEventListener('click', function(){
+      try {
+        var blob = dataUriToBlob(qrImg.src);
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = QR_PNG_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        toast('QR 이미지를 저장했어요');
+      } catch(e) {
+        toast('저장에 실패했어요. 다시 시도해 주세요');
+      }
+    });
+  })();
 
   /* ================= 지도 링크 (주소 기반 검색 URL) ================= */
   (function initMapLinks(){
@@ -2655,7 +2924,7 @@ body.modal-open{overflow:hidden;}
     var areaM = area * (1 + mg / 100);
     var areaLenM = areaM * 100 / roll;  /* 단순 면적 환산 길이 m (참고값 · 발주용 아님) */
     var base = { w: w, h: h, q: q, roll: roll, mg: mg, wl: wl, wr: wr, wt: wt, wb: wb, gap: gap,
-                 cutW: cutW, cutH: cutH, area: area, areaM: areaM, areaLenM: areaLenM };
+                 cutW: cutW, cutH: cutH, area: area, areaM: areaM, areaLenM: areaLenM, minUnit: adminUnitNum() };
 
     /* 한 줄 배치 수량: n장이면 n*재단폭 + (n-1)*재단간격 <= 필름 폭 → n = floor((폭+간격)/(재단폭+간격)) */
     var options = [];
@@ -2675,8 +2944,11 @@ body.modal-open{overflow:hidden;}
       var rowGaps = Math.max(0, rows - 1);
       var baseLenM = (rows * o.along + rowGaps * gap) / 100;
       var finalLenM = baseLenM * (1 + mg / 100);
-      var apply = Math.ceil(finalLenM * 10 - 1e-9) / 10;
-      var cand = { perRow: o.perRow, rows: rows, rowGaps: rowGaps, along: o.along, rotated: o.rotated, baseLenM: baseLenM, finalLenM: finalLenM, apply: apply };
+      /* V1.3.3: 최소 판매 단위(사장님 모드 설정, 기본 0.1m) 단위로 올림 */
+      var unitM = base.minUnit;
+      var apply = Math.ceil(finalLenM / unitM - 1e-9) * unitM;
+      apply = Math.round(apply * 1000) / 1000;
+      var cand = { perRow: o.perRow, rows: rows, rowGaps: rowGaps, along: o.along, rotated: o.rotated, baseLenM: baseLenM, finalLenM: finalLenM, apply: apply, unit: unitM };
       if (!best || cand.finalLenM < best.finalLenM - 1e-9) best = cand;
     });
     if (!best) { base.blocked = true; base.fit = false; return base; }
@@ -2729,10 +3001,10 @@ body.modal-open{overflow:hidden;}
     var modeTxt = (calcMode === 'fixed') ? '무늬 결 고정' : '회전 가능';
     $('calcSub').innerHTML =
       '실제 재단 배치(' + modeTxt + '): 한 줄 ' + c.perRow + '장 × ' + c.rows + '줄 × ' + fmtG(c.along) + 'cm' + (c.rowGaps > 0 && cs.gap ? ' + 세로 줄 간격 ' + fmtG(cs.gap) + 'cm × ' + c.rowGaps : '') + ' = ' + c.baseLenM.toFixed(2) + 'm' + (c.rotated ? ' (회전 배치)' : '') + '<br>' +
-      '여유 ' + fmtG(cs.mg) + '% 포함 ' + c.finalLenM.toFixed(2) + 'm → 발주 적용(0.1m 올림): <b>' + c.apply.toFixed(1) + ' m</b><br>' +
+      '여유 ' + fmtG(cs.mg) + '% 포함 ' + c.finalLenM.toFixed(2) + 'm → 발주 적용(' + fmtG(cs.minUnit) + 'm 올림): <b>' + fmtApply(c.apply, cs.minUnit) + ' m</b><br>' +
       '단순 면적 환산값: ' + cs.areaLenM.toFixed(2) + 'm · 실제 재단과 차이 ' + diffTxt + '<br>' +
       '※ 면적 환산값은 실제 발주용으로 사용할 수 없습니다.';
-    calcApplyLbl.textContent = c.apply.toFixed(1) + 'm 발주서에 적용하기';
+    calcApplyLbl.textContent = fmtApply(c.apply, cs.minUnit) + 'm 발주서에 적용하기';
   }
   [cW, cH, cQ, cR, cM, cWL, cWR, cWT, cWB, cGap].forEach(function(el){ el.addEventListener('input', renderCalc); });
 
@@ -2750,8 +3022,8 @@ body.modal-open{overflow:hidden;}
     return '현재 ' + (p.numText || r.qty.value.trim()) + ' ' + r.unit + ' (확인 필요)';
   }
   function openTargetModal(st){
-    targetState = { apply: st.cut.apply, selected: null };
-    targetQtyEl.textContent = st.cut.apply.toFixed(1) + ' m';
+    targetState = { apply: st.cut.apply, applyText: fmtApply(st.cut.apply, st.minUnit), selected: null };
+    targetQtyEl.textContent = targetState.applyText + ' m';
     targetList.innerHTML = '';
     items.forEach(function(r, i){
       var code = r.nocode.checked ? '품번 모름 (사진 상담)' : (r.code.value.trim() || '품번 미입력');
@@ -2780,7 +3052,7 @@ body.modal-open{overflow:hidden;}
     var b2 = document.createElement('b'); b2.textContent = '＋ 신규 품목으로 추가';
     var sp2 = document.createElement('span');
     sp2.textContent = canNew
-      ? ('새 품목(' + (items.length + 1) + '번)으로 추가하고 ' + st.cut.apply.toFixed(1) + ' m · 단위 m를 적용')
+      ? ('새 품목(' + (items.length + 1) + '번)으로 추가하고 ' + targetState.applyText + ' m · 단위 m를 적용')
       : '품목은 최대 10종까지 추가할 수 있어요';
     body2.appendChild(b2); body2.appendChild(sp2);
     lab2.appendChild(inp2); lab2.appendChild(body2);
@@ -2797,7 +3069,7 @@ body.modal-open{overflow:hidden;}
   }
   function selectTarget(val){
     if (!targetState) return;
-    var newTxt = targetState.apply.toFixed(1) + ' m';
+    var newTxt = targetState.applyText + ' m';
     targetState.selected = val;
     targetChk.checked = false;
     if (val === 'new') {
@@ -2841,7 +3113,7 @@ body.modal-open{overflow:hidden;}
     if (!targetState || !targetState.selected) return;
     if (!targetChkRow.hidden && !targetChk.checked) { toast('기존 수량 변경 확인에 체크해 주세요'); return; }
     var val = targetState.selected;
-    var applyTxt = targetState.apply.toFixed(1);
+    var applyTxt = targetState.applyText;
     ordAttempted = true;
     var rec = null, idx = -1;
     if (val === 'new') {
@@ -2871,6 +3143,133 @@ body.modal-open{overflow:hidden;}
     if (calcState.blocked) { toast('한 장 통시공 불가 · 별도 상담 필요'); return; }
     openTargetModal(calcState);
   });
+
+  /* ================= V1.3.3: 사장님 모드 (?admin · 이 기기 localStorage 전용) ================= */
+  var ADMIN_KEY = 'hyundai_lnc_songpa_admin_v133';
+  var ADMIN_DEFAULT = { rollWidth: 122, marginPct: 15, minUnit: '0.1', hoursText: '시공 · 샘플 · 자재 상담', noticeText: '' };
+  var ADMIN_UNITS = ['0.1', '0.5', '1', '2'];
+
+  function adminNormalize(o){
+    o = o || {};
+    var s = {};
+    var rw = (o.rollWidth === '' || o.rollWidth == null) ? NaN : Number(o.rollWidth);
+    s.rollWidth = (isFinite(rw) && rw > 0 && rw <= 300) ? Math.round(rw * 100) / 100 : ADMIN_DEFAULT.rollWidth;
+    var mg = (o.marginPct === '' || o.marginPct == null) ? NaN : Number(o.marginPct);
+    s.marginPct = (isFinite(mg) && mg >= 0 && mg <= 300) ? Math.round(mg * 100) / 100 : ADMIN_DEFAULT.marginPct;
+    s.minUnit = ADMIN_UNITS.indexOf(String(o.minUnit)) >= 0 ? String(o.minUnit) : ADMIN_DEFAULT.minUnit;
+    var ht = (typeof o.hoursText === 'string') ? o.hoursText.replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    s.hoursText = ht || ADMIN_DEFAULT.hoursText;
+    s.noticeText = (typeof o.noticeText === 'string') ? o.noticeText.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+    return s;
+  }
+  function adminRead(){
+    try {
+      var raw = window.localStorage.getItem(ADMIN_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return null;
+      return adminNormalize(obj);
+    } catch(e){ return null; }
+  }
+  function adminWrite(s){
+    try { window.localStorage.setItem(ADMIN_KEY, JSON.stringify(s)); return true; } catch(e){ return false; }
+  }
+  function adminClear(){
+    try { window.localStorage.removeItem(ADMIN_KEY); } catch(e){}
+  }
+  var adminSettings = adminRead() || adminNormalize(ADMIN_DEFAULT);
+  function adminUnitNum(){ var u = parseFloat(adminSettings.minUnit); return (u > 0) ? u : 0.1; }
+  function fmtApply(v, unit){
+    /* 0.1m·0.5m 단위는 소수 1자리(4.7 / 5.0), 1m·2m 단위는 정수(5 / 6) */
+    return (unit >= 1) ? String(Math.round(v)) : v.toFixed(1);
+  }
+  function adminIsMode(){
+    try { if (typeof URLSearchParams !== 'undefined') return new URLSearchParams(window.location.search).has('admin'); } catch(e){}
+    return /[?&]admin(=|&|$)/.test(window.location.search);
+  }
+  function adminApplyToPage(s){
+    var tl = $('heroTagline');
+    if (tl) tl.textContent = s.hoursText || ADMIN_DEFAULT.hoursText;
+    var nb = $('noticeBanner'), ntx = $('noticeText');
+    if (nb && ntx) {
+      if (s.noticeText) { ntx.textContent = s.noticeText; nb.hidden = false; }
+      else { ntx.textContent = ''; nb.hidden = true; }
+    }
+    if (cR) cR.value = fmtG(s.rollWidth);
+    if (cM) cM.value = fmtG(s.marginPct);
+    var rh = $('calcRollHint'), mh = $('calcMarginHint');
+    if (rh) rh.textContent = '기본 ' + fmtG(s.rollWidth);
+    if (mh) mh.textContent = '기본 ' + fmtG(s.marginPct);
+    renderCalc();
+  }
+
+  var adminModal = $('adminModal');
+  function adminFillForm(s){
+    $('admRoll').value = fmtG(s.rollWidth);
+    $('admMargin').value = fmtG(s.marginPct);
+    $('admUnit').value = s.minUnit;
+    $('admHours').value = s.hoursText;
+    $('admNotice').value = s.noticeText;
+    $('admRoll').classList.remove('is-invalid');
+    $('admMargin').classList.remove('is-invalid');
+    $('adminError').hidden = true; $('adminError').textContent = '';
+  }
+  function adminShowError(msg){ var e = $('adminError'); e.textContent = msg; e.hidden = false; }
+  function adminCollect(){
+    var fr = calcField($('admRoll'), '필름 기본 폭(cm)', { example: '122', max: 300 });
+    if (!fr.ok) { adminShowError(fr.msg); return null; }
+    var fm = calcField($('admMargin'), '재단 여유분(%)', { example: '15', zeroAllowed: true, max: 300 });
+    if (!fm.ok) { adminShowError(fm.msg); return null; }
+    var unit = String($('admUnit').value);
+    if (ADMIN_UNITS.indexOf(unit) < 0) { adminShowError('최소 판매 단위를 다시 선택해 주세요.'); return null; }
+    var hours = String($('admHours').value || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var notice = String($('admNotice').value || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    $('adminError').hidden = true; $('adminError').textContent = '';
+    return { rollWidth: fr.value, marginPct: fm.value, minUnit: unit, hoursText: hours || ADMIN_DEFAULT.hoursText, noticeText: notice };
+  }
+  function adminJsonText(s){
+    return JSON.stringify({
+      page: 'hyundai-lnc-songpa',
+      version: 'V1.3.3',
+      exportedAt: new Date().toISOString(),
+      settings: { rollWidth: s.rollWidth, marginPct: s.marginPct, minUnit: s.minUnit, hoursText: s.hoursText, noticeText: s.noticeText },
+      note: '이 값은 이 기기(브라우저)에만 임시 저장된 설정입니다. 실제 사이트에 적용하려면 비즈비서(담당자)에게 전달해 주세요.'
+    }, null, 2);
+  }
+  (function initAdminMode(){
+    adminApplyToPage(adminSettings);
+    if (!adminIsMode()) return;   /* 일반 고객 화면(?admin 없음): 관리자 UI 절대 노출하지 않음 */
+    $('adminBar').hidden = false;
+    $('adminOpen').addEventListener('click', function(){ adminFillForm(adminSettings); openDialog(adminModal); });
+    $('adminModalClose').addEventListener('click', function(){ closeDialog(adminModal); });
+    $('admSave').addEventListener('click', function(){
+      var s = adminCollect();
+      if (!s) return;
+      adminSettings = s;
+      var ok = adminWrite(s);
+      adminApplyToPage(s);
+      if (ok) { toast('이 기기에만 임시 저장했어요'); closeDialog(adminModal); }
+      else { toast('이 브라우저에서는 저장할 수 없어요'); }
+    });
+    $('admReset').addEventListener('click', function(){
+      adminClear();
+      adminSettings = adminNormalize(ADMIN_DEFAULT);
+      adminFillForm(adminSettings);
+      adminApplyToPage(adminSettings);
+      toast('초기 기본값으로 복원했어요');
+    });
+    $('admJsonCopy').addEventListener('click', function(){
+      var s = adminCollect();
+      if (!s) return;
+      copyText(adminJsonText(s), '설정 JSON을 복사했어요 · 담당자에게 전달해 주세요');
+    });
+    Array.prototype.forEach.call(adminModal.querySelectorAll('input'), function(el){
+      el.addEventListener('input', function(){
+        el.classList.remove('is-invalid');
+        var e = $('adminError'); if (e) { e.hidden = true; e.textContent = ''; }
+      });
+    });
+  })();
 
   /* ================= 비즈비서 문의 모달 ================= */
   var bizModal = $('bizModal');
