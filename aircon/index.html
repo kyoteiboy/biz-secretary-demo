@@ -711,11 +711,11 @@ body{padding-bottom:88px;}
   <!-- ============ 퀵 액션 ============ -->
   <nav class="quick-card" aria-label="빠른 상담 메뉴">
     <div class="quick-grid">
-      <a class="qa-btn" id="callBtn" href="tel:010-0000-0000">
+      <a class="qa-btn" id="callBtn" href="#" role="button" data-demo-contact="call">
         <span class="qa-ic ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
         <span class="qa-txt"><span class="qa-title">전화 상담</span><span class="qa-sub" id="callSub" style="white-space:normal">010-0000-0000<br>(예시 번호)</span></span>
       </a>
-      <a class="qa-btn" id="smsBtn" href="sms:010-0000-0000">
+      <a class="qa-btn" id="smsBtn" href="#" role="button" data-demo-contact="sms">
         <span class="qa-ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
         <span class="qa-txt"><span class="qa-title">문자 상담</span><span class="qa-sub">견적·일정 문자 문의</span></span>
       </a>
@@ -949,7 +949,7 @@ body{padding-bottom:88px;}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         견적 복사해서 카톡/문자 보내기
       </button>
-      <a id="smsQuoteBtn" class="btn btn-secondary btn-block" href="sms:010-0000-0000">
+      <a id="smsQuoteBtn" class="btn btn-secondary btn-block" href="#" data-demo-contact="smsQuote">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
         이 견적 그대로 문자 보내기
       </a>
@@ -1266,8 +1266,18 @@ body{padding-bottom:88px;}
     if (kSub) kSub.textContent = hasKakao() ? '채널 1:1 상담' : '채널 주소 미등록';
 
     var digits = phoneDigits();
-    $('callBtn').setAttribute('href', 'tel:' + digits);
-    $('smsBtn').setAttribute('href', 'sms:' + digits);
+    if (isDemoPhone()) {
+      // 샘플(예시 번호) 상태: tel:/sms: 링크를 만들지 않고 클릭 시 샘플 안내 모달을 띄운다.
+      $('callBtn').setAttribute('href', '#');
+      $('smsBtn').setAttribute('href', '#');
+      $('callBtn').setAttribute('role', 'button');
+      $('smsBtn').setAttribute('role', 'button');
+    } else {
+      $('callBtn').setAttribute('href', 'tel:' + digits);
+      $('smsBtn').setAttribute('href', 'sms:' + digits);
+      $('callBtn').removeAttribute('role');
+      $('smsBtn').removeAttribute('role');
+    }
     var callSub = $('callSub');
     callSub.textContent = c.phone;
     callSub.appendChild(document.createElement('br'));
@@ -1505,6 +1515,7 @@ body{padding-bottom:88px;}
     var body = (q && q.total > 0)
       ? buildQuoteText(q)
       : '에어컨·세탁기 분해청소 견적 문의드립니다.';
+    if (isDemoPhone()) { el.setAttribute('href', '#'); return; }
     el.setAttribute('href', 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(body));
   }
 
@@ -1605,13 +1616,33 @@ body{padding-bottom:88px;}
     var body = '업종: \n상호: \n연락처(선택): \n편한 시간(선택): \n\n위 업종·상호로 무료 전자명함 문의드립니다.';
     a.setAttribute('href', 'mailto:' + BIZ_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
   })();
-  function openBizModal(){
+  var BIZ_MODAL_ORIG = null;
+  function setBizModalContact(mode){
+    var t = $('bizModalTitle'), d = $('bizModalDesc');
+    if (!t || !d) return;
+    if (!BIZ_MODAL_ORIG) BIZ_MODAL_ORIG = { title: t.textContent, desc: d.innerHTML };
+    if (mode) {
+      var extra = mode === 'call'
+        ? '표시된 번호는 예시 번호라 실제로 전화가 연결되지 않습니다.'
+        : '표시된 번호는 예시 번호라 실제 문자는 발송되지 않습니다.';
+      t.textContent = '샘플 데모 페이지 안내';
+      d.innerHTML = '샘플 데모 페이지입니다. 실제 상담·제작 문의는 <b>kyotei22@gmail.com</b>으로 연락해 주세요.<br>' + extra;
+    } else {
+      t.textContent = BIZ_MODAL_ORIG.title;
+      d.innerHTML = BIZ_MODAL_ORIG.desc;
+    }
+  }
+  function openBizModal(mode){
     var m = $('bizModal');
     if (!m) return;
+    setBizModalContact(mode || null);
     modalLastFocus = document.activeElement;
     m.removeAttribute('hidden');
     var closeBtn = $('bizModalClose');
     if (closeBtn) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function openDemoContactNotice(kind){
+    openBizModal(kind === 'call' ? 'call' : 'sms');
   }
   function closeBizModal(){
     var m = $('bizModal');
@@ -1920,6 +1951,7 @@ body{padding-bottom:88px;}
   });
 
   function v11DemoNotice(kind){
+    if (kind === 'call' || kind === 'sms' || kind === 'smsQuote') { openDemoContactNotice(kind); return; }
     var phone = (currentConfig && currentConfig.phone) || DEMO_PHONE;
     var isKakao = kind === 'kakao', isSms = kind === 'sms' || kind === 'smsQuote';
     var title = isKakao ? '카카오톡 상담 안내' : (isSms ? '문자 상담 안내' : '전화 상담 안내');
