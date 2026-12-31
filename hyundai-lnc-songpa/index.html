@@ -660,6 +660,68 @@ body.modal-open{overflow:hidden;}
 .calc-apply{margin-top:10px;}
 .calc-note{margin:10px 2px 0; font-size:10.5px; line-height:1.55; color:#8B8680;}
 
+/* ===== V1.3: 발주 오류 방지 · 복수 품번 · 긴급 요청 ===== */
+.f-field[hidden]{display:none !important;}
+.ord-hint{margin:2px 0 0; font-size:10.5px; line-height:1.5; color:#8B9096;}
+#ordUrg{margin-top:2px;}
+#ordUrg .chip{padding:8px 11px; font-size:12px;}
+.ord-items-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:14px 2px 6px;}
+.oi-head-lbl{font-size:12px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em;}
+.oi-head-lbl b{color:var(--teal-deep);}
+.oi-head-hint{font-size:9.5px; color:#9A958D; font-weight:600; text-align:right;}
+#ordItems{display:flex; flex-direction:column; gap:8px;}
+.ord-item{border:1px solid var(--line-2); border-radius:16px; background:#FBF9F5; padding:10px 10px 9px;}
+.ord-item.has-error{border-color:#D99B8A; background:#FDF7F5;}
+.oi-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+.oi-title{font-size:11.5px; font-weight:800; color:var(--ink-2);}
+.oi-title b{color:var(--bronze-deep);}
+.oi-del{appearance:none; border:1px solid var(--line-2); background:#fff; border-radius:8px; padding:4px 9px; font-size:10.5px; font-weight:700; color:#8A6A62; line-height:1.2;}
+.oi-del[hidden]{display:none;}
+.oi-nocode-l{margin-top:1px;}
+.oi-lotrow{margin-top:6px; display:flex; flex-direction:column; gap:4px;}
+.oi-lotrow[hidden]{display:none;}
+.ord-item .oi-unit .seg-btn{padding:8px 4px; font-size:11.5px;}
+.oi-error{margin:7px 2px 0; font-size:11px; font-weight:700; line-height:1.45; color:#B4553F;}
+.oi-error[hidden]{display:none;}
+.oi-unitconfirm{margin-top:7px; padding:8px 9px; border-radius:12px; background:#FFF7E8; border:1px solid #EAD3A8;}
+.oi-unitconfirm[hidden]{display:none;}
+.oi-uc-msg{margin:0 0 6px; font-size:11px; font-weight:700; line-height:1.45; color:#7A5A1E;}
+.oi-uc-btns{display:grid; grid-template-columns:1fr 1fr; gap:5px;}
+.oi-uc-btn{appearance:none; border:1px solid #E0C48C; background:#fff; border-radius:9px; padding:8px 4px; font-size:11.5px; font-weight:700; color:#6E5220; line-height:1.2;}
+.oi-uc-btn.oi-uc-clear{background:#1F2226; border-color:transparent; color:#FBF7F0;}
+.ord-add{appearance:none; width:100%; margin-top:8px; border:1px dashed #CDBFA9; background:#fff; border-radius:12px; padding:10px 8px; font-size:12.5px; font-weight:800; color:var(--teal-deep); line-height:1.2;}
+.ord-add[disabled]{opacity:.45; cursor:not-allowed;}
+.ord-total{margin-top:8px; padding:9px 11px; border-radius:12px; background:#F2F7F7; border:1px solid rgba(43,122,132,.2); font-size:12px; font-weight:800; color:var(--teal-deep); letter-spacing:-.01em; line-height:1.45;}
+.ord-error{margin:7px 2px 0; font-size:11.5px; font-weight:700; line-height:1.45; color:#B4553F;}
+.ord-error[hidden]{display:none;}
+.ord-note{grid-column:1 / -1; margin:-2px 2px 0; font-size:10.5px; font-weight:700; line-height:1.45;}
+.ord-note[hidden]{display:none;}
+.ord-note.is-info{color:var(--teal-deep);}
+.ord-note.is-warn{color:#B4553F;}
+.label-guide{margin:10px 0 0; padding:10px 12px; border-radius:14px; background:#F7F3EC; border:1px solid #EADFCF; font-size:11px; line-height:1.55; color:#6A5B48; letter-spacing:-.01em;}
+.calc-mode .seg-btn{font-size:11px; line-height:1.25; padding:8px 4px;}
+.calc-block{margin-top:10px; padding:11px 12px; border-radius:14px; background:#FDEDE9; border:1px solid #E2A294;}
+.calc-block[hidden]{display:none;}
+.calc-block b{display:block; font-size:13px; font-weight:800; color:#A63D28; line-height:1.35;}
+.calc-block span{display:block; margin-top:3px; font-size:11px; line-height:1.5; color:#8A4B3D;}
+.confirm-card{max-width:380px; padding-top:22px;}
+.confirm-large{margin:0 0 10px; padding:10px 12px; border-radius:14px; background:#FDEDE9; border:1px solid #E2A294;}
+.confirm-large[hidden]{display:none;}
+.confirm-large b{display:block; font-size:12.5px; font-weight:800; color:#A63D28;}
+.confirm-large span{display:block; margin-top:2px; font-size:11px; line-height:1.5; color:#8A4B3D;}
+.confirm-summary{margin:0 0 10px; border:1px solid var(--line-2); border-radius:14px; overflow:hidden; background:#fff;}
+.cf-row{display:flex; gap:8px; padding:7px 10px; font-size:11.5px; line-height:1.5;}
+.cf-row + .cf-row{border-top:1px solid #EFE9E0;}
+.cf-k{flex:0 0 66px; color:#8B8680; font-weight:700;}
+.cf-v{flex:1; min-width:0; color:var(--ink); font-weight:600; white-space:pre-line; word-break:break-word;}
+.confirm-preview{margin:0 0 12px; padding:10px 11px; border-radius:12px; background:#F7F3EC; border:1px dashed #DCD2C4; font-family:inherit; font-size:11px; line-height:1.55; color:#4A5057; white-space:pre-wrap; word-break:break-word; max-height:150px; overflow-y:auto;}
+#confirmEdit{margin-top:8px;}
+.color-modal-card .c-a{display:block; margin:0 0 6px; padding:8px 10px; border-radius:10px; font-size:11px; line-height:1.45; color:#4A5057; font-weight:700;}
+.color-modal-card .c-a span{display:block; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:#8B8680; margin-bottom:2px;}
+.color-modal-card .c-a b{font-size:13px; font-weight:800; color:var(--ink); word-break:break-word;}
+.color-modal-card .c-old{background:#F7F3EC; border:1px solid #EDE6DA;}
+.color-modal-card .c-new{background:var(--teal-soft); border:1px solid rgba(43,122,132,.25); margin-bottom:12px;}
+
 @media (max-width:359px){
   .person .name{font-size:44px;}
   .act{font-size:10.5px;}
@@ -930,47 +992,58 @@ body.modal-open{overflow:hidden;}
           <p class="f-hint" style="margin-top:8px">색상은 02 필름 쇼룸에서 컬러를 탭해 담으면 문자에 자동으로 들어가고, 담지 않으면 ‘색상 미정·추천 희망’으로 표기돼요.</p>
         </div>
 
-        <!-- 자재 발주·재고 확인 -->
+        <!-- 자재 발주·재고 확인 (V1.3) -->
         <div class="qpanel" id="panelOrd" role="tabpanel" aria-labelledby="qtab-ord" hidden>
-          <div class="f-grid">
+
+          <div class="f-field full">
+            <span class="f-lbl" id="ordPurposeLbl">문의 목적</span>
+            <div class="seg" role="group" aria-labelledby="ordPurposeLbl" id="ordPurpose">
+              <button class="seg-btn" type="button" data-val="recommend" aria-pressed="false">제품 추천 상담</button>
+              <button class="seg-btn" type="button" data-val="stock" aria-pressed="true">재고 확인</button>
+              <button class="seg-btn" type="button" data-val="order" aria-pressed="false">자재 발주 요청</button>
+            </div>
+            <p class="ord-hint" id="ordPurposeHint"></p>
+          </div>
+
+          <div class="f-field full" style="margin-top:10px">
+            <span class="f-lbl" id="ordUrgLbl">긴급도</span>
+            <div class="chips" id="ordUrg" role="group" aria-labelledby="ordUrgLbl">
+              <button class="chip" type="button" data-val="general" aria-pressed="true">일반 문의</button>
+              <button class="chip" type="button" data-val="today" aria-pressed="false">오늘 필요</button>
+              <button class="chip" type="button" data-val="urgent" aria-pressed="false">긴급 현장</button>
+              <button class="chip" type="button" data-val="reserve" aria-pressed="false">예약 발주</button>
+            </div>
+          </div>
+
+          <div class="f-grid" style="margin-top:10px">
             <div class="f-field">
-              <label class="f-lbl" for="ordShop">거래처명 <em>필수</em></label>
+              <label class="f-lbl" for="ordShop">거래처명 <em id="ordShopReq" hidden>필수</em><span id="ordShopOpt">선택</span></label>
               <input class="f-input" id="ordShop" type="text" maxlength="40" placeholder="예: OO인테리어" autocomplete="off">
             </div>
             <div class="f-field">
               <label class="f-lbl" for="ordName">담당자 <span>선택</span></label>
               <input class="f-input" id="ordName" type="text" maxlength="30" placeholder="예: 김기사" autocomplete="off">
             </div>
-            <div class="f-field full">
-              <label class="f-lbl" for="ordColor">색상 <span>필름 자동·수정 가능</span></label>
-              <input class="f-input" id="ordColor" type="text" maxlength="90" placeholder="예: 우드 / 화이트 오크" autocomplete="off">
+            <div class="f-field full" id="ordUseField" hidden>
+              <label class="f-lbl" for="ordUse">용도 · 희망 색상/분위기 <span>선택</span></label>
+              <input class="f-input" id="ordUse" type="text" maxlength="80" placeholder="예: 주방 상부장, 밝은 화이트 우드 톤" autocomplete="off">
             </div>
-            <div class="f-field">
-              <label class="f-lbl" for="ordCode">제품 품번 <span>선택</span></label>
-              <input class="f-input" id="ordCode" type="text" maxlength="30" placeholder="예: 품번 확인 중" autocomplete="off">
-            </div>
-            <div class="f-field">
-              <label class="f-lbl" for="ordQty">주문 수량 <em>필수</em></label>
-              <div class="qty-wrap" id="qtyWrap">
-                <input class="f-input" id="ordQty" type="text" inputmode="decimal" maxlength="12" placeholder="예: 12" autocomplete="off">
-                <span class="qty-unit" id="ordQtyUnit">m</span>
-              </div>
-            </div>
-            <div class="f-field full">
-              <span class="f-lbl" id="ordUnitLbl">주문 단위</span>
-              <div class="seg" role="group" aria-labelledby="ordUnitLbl" id="ordUnit">
-                <button class="seg-btn" type="button" data-val="m" aria-pressed="true">m</button>
-                <button class="seg-btn" type="button" data-val="롤" aria-pressed="false">롤</button>
-                <button class="seg-btn" type="button" data-val="기타" aria-pressed="false">기타</button>
-              </div>
-            </div>
-            <div class="f-field full">
-              <span class="f-lbl">재고 확인</span>
-              <div class="checks">
-                <label class="check"><input type="checkbox" id="ordStock" checked> 재고 확인 요청</label>
-                <label class="check"><input type="checkbox" id="ordLot"> 동일 생산 로트 확인 요청</label>
-              </div>
-            </div>
+          </div>
+
+          <div class="ord-items-head">
+            <span class="oi-head-lbl">발주 품목 <b id="ordItemCount">1</b>/10</span>
+            <span class="oi-head-hint">품번 · 색상 · 단위 · 수량을 품목별로 입력</span>
+          </div>
+          <div id="ordItems"></div>
+          <button class="ord-add" id="ordAddItem" type="button">＋ 품목 추가</button>
+          <div class="ord-total" id="ordTotal">총 1종 · m 합계 0m · 롤 합계 0롤</div>
+          <p class="ord-error" id="ordError" hidden></p>
+
+          <p class="label-guide" id="labelGuide">기존 필름 이름·품번을 모르시나요? 표면·뒷면·제품 라벨·롤 포장 스티커·기존 샘플북·로트 번호 사진을 문자에 함께 첨부해 주세요. (사진만으로 동일 제품 확정은 어려워 실물 비교가 필요할 수 있습니다.)</p>
+
+          <div class="q-div" aria-hidden="true"></div>
+
+          <div class="f-grid">
             <div class="f-field full">
               <span class="f-lbl" id="ordRecvLbl">수령 방법</span>
               <div class="seg" role="group" aria-labelledby="ordRecvLbl" id="ordRecv">
@@ -978,15 +1051,17 @@ body.modal-open{overflow:hidden;}
                 <button class="seg-btn" type="button" data-val="택배" aria-pressed="false">택배</button>
                 <button class="seg-btn" type="button" data-val="퀵" aria-pressed="false">퀵</button>
               </div>
+              <p class="ord-hint" id="ordRecvNote"></p>
             </div>
             <div class="f-field">
               <label class="f-lbl" for="ordDate">희망 납품일 <span>선택</span></label>
               <input class="f-input" id="ordDate" type="date">
             </div>
             <div class="f-field">
-              <label class="f-lbl" for="ordAddr">배송 지역 <span>선택</span></label>
+              <label class="f-lbl" for="ordAddr">배송 지역 <span>시·구 · 택배/퀵 필수</span></label>
               <input class="f-input" id="ordAddr" type="text" maxlength="40" placeholder="예: 송파구 잠실동" autocomplete="off">
             </div>
+            <p class="ord-note" id="ordDateNote" hidden></p>
             <div class="f-field full">
               <span class="f-lbl" id="ordTaxLbl">세금계산서</span>
               <div class="seg" role="group" aria-labelledby="ordTaxLbl" id="ordTax">
@@ -1043,7 +1118,7 @@ body.modal-open{overflow:hidden;}
         <button class="calc-toggle" id="calcToggle" type="button" aria-expanded="false" aria-controls="calcBody">
           <span class="ct-t">
             <b>가로·세로만 넣으면 필요 길이(m)를 계산해요</b>
-            <span>면적 기준 · 필름 폭 122cm · 재단 여유분 15% 기본값</span>
+            <span>실제 재단(롤 배치) 기준 · 필름 폭 122cm · 재단 여유분 15% 기본값</span>
           </span>
           <span class="ct-ico" aria-hidden="true"><svg><use href="#i-calc"/></svg></span>
         </button>
@@ -1059,7 +1134,7 @@ body.modal-open{overflow:hidden;}
               <input class="f-input" id="calcH" type="text" inputmode="decimal" value="200" autocomplete="off">
             </div>
             <div class="f-field">
-              <label class="f-lbl" for="calcQty">수량 (개)</label>
+              <label class="f-lbl" for="calcQty">수량 (장)</label>
               <input class="f-input" id="calcQty" type="text" inputmode="numeric" value="1" autocomplete="off">
             </div>
             <div class="f-field">
@@ -1070,12 +1145,23 @@ body.modal-open{overflow:hidden;}
               <label class="f-lbl" for="calcMargin">재단 여유분 (%) <span>기본 15</span></label>
               <input class="f-input" id="calcMargin" type="text" inputmode="decimal" value="15" autocomplete="off">
             </div>
+            <div class="f-field full">
+              <span class="f-lbl" id="calcModeLbl">재단 배치 방식</span>
+              <div class="seg calc-mode" role="group" aria-labelledby="calcModeLbl" id="calcMode">
+                <button class="seg-btn" type="button" data-val="fixed" aria-pressed="true">무늬 결 고정 (실제 재단 배치)</button>
+                <button class="seg-btn" type="button" data-val="rotate" aria-pressed="false">회전 가능</button>
+              </div>
+            </div>
           </div>
 
           <div class="calc-result" aria-live="polite">
-            <span class="calc-res-k">PREDICTED LENGTH</span>
+            <span class="calc-res-k">ACTUAL CUT LENGTH</span>
             <div class="calc-res-v" id="calcLen">—</div>
             <p class="calc-res-sub" id="calcSub"></p>
+          </div>
+          <div class="calc-block" id="calcBlock" hidden>
+            <b>⛔ 한 장 통시공 불가 · 별도 상담 필요</b>
+            <span id="calcBlockWhy"></span>
           </div>
           <p class="calc-err" id="calcErr" hidden></p>
 
@@ -1084,7 +1170,7 @@ body.modal-open{overflow:hidden;}
             발주 수량에 적용
           </button>
 
-          <p class="calc-note">※ 단순 면적 기반 참고 추정치입니다. 재단 방향·무늬 결·모서리 감싸기에 따라 실제 소요량이 달라지므로 확정 발주 전 실장님과 확인해 주세요.</p>
+          <p class="calc-note">※ 실제 재단(롤 배치) 기준 추정치입니다. 무늬 결 고정은 회전 없이 한 줄씩 배치하며, 모서리 감싸기·현장 여건에 따라 실제 소요량이 달라질 수 있으므로 확정 발주 전 실장님과 확인해 주세요.</p>
         </div>
       </div>
     </section>
@@ -1136,6 +1222,39 @@ body.modal-open{overflow:hidden;}
       <li>업종·상호만 적어 주시면 샘플 링크를 보내 드려요.</li>
       <li>원하실 때만 연락처·편한 시간을 남겨 주세요.</li>
     </ul>
+  </section>
+</div>
+
+<!-- ============ 발송 전 최종 확인 모달 (V1.3) ============ -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <section class="modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <button class="modal-close" id="confirmClose" type="button" aria-label="최종 확인 닫기">×</button>
+    <span class="modal-badge">발송 전 최종 확인</span>
+    <h3 id="confirmTitle">이 내용으로 문자를 보낼까요?</h3>
+    <div class="confirm-large" id="confirmLarge" hidden>
+      <b>⚠ 대량 주문 확인 필요</b>
+      <span id="confirmLargeText"></span>
+    </div>
+    <div class="confirm-summary" id="confirmSummary"></div>
+    <pre class="confirm-preview" id="confirmPreview"></pre>
+    <a class="btn btn-primary btn-block" id="confirmSend" href="#">
+      <svg aria-hidden="true" focusable="false"><use href="#i-sms"/></svg>
+      문자 앱 열기
+    </a>
+    <button class="btn btn-ghost btn-block" id="confirmEdit" type="button">수정하기</button>
+  </section>
+</div>
+
+<!-- ============ 색상 충돌 확인 모달 (V1.3) ============ -->
+<div class="modal-backdrop" id="colorModal" hidden>
+  <section class="modal-card color-modal-card" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
+    <button class="modal-close" id="colorModalClose" type="button" aria-label="색상 확인 닫기">×</button>
+    <span class="modal-badge">색상 확인</span>
+    <h3 id="colorModalTitle">발주 색상이 이미 입력돼 있어요</h3>
+    <p class="c-a c-old"><span>기존 발주 색상</span><b id="colorModalOld"></b></p>
+    <p class="c-a c-new"><span>쇼룸에서 새로 고른 관심 컬러</span><b id="colorModalNew"></b></p>
+    <button class="btn btn-ghost btn-block" id="colorKeep" type="button">기존 색상 유지</button>
+    <button class="btn btn-primary btn-block" id="colorApply" type="button">새 관심 색상 적용</button>
   </section>
 </div>
 
@@ -1373,7 +1492,7 @@ body.modal-open{overflow:hidden;}
     syncSwatches();
   }
 
-  function updatePicks(){
+  function updatePicks(pickAdded){
     pickCountEl.textContent = String(picks.length);
     pickListEl.innerHTML = '';
     if (!picks.length) {
@@ -1399,22 +1518,24 @@ body.modal-open{overflow:hidden;}
     }
     filmTbdEl.setAttribute('aria-pressed', picks.length ? 'false' : 'true');
     syncSwatches();
-    syncOrderColor();
-    updateInquiry();
+    syncOrderColor(!!pickAdded);
+    refreshOrd();
   }
 
   function togglePick(cat, idx){
+    var added = false;
     if (isPicked(cat, idx)) {
       picks = picks.filter(function(p){ return !(p.cat === cat && p.idx === idx); });
     } else {
       if (picks.length >= MAX_PICKS) { toast('관심 컬러는 최대 3개까지 담을 수 있어요'); return; }
       picks.push({ cat: cat, idx: idx });
+      added = true;
     }
-    updatePicks();
+    updatePicks(added);
   }
 
   filmTbdEl.addEventListener('click', function(){
-    if (picks.length) { picks = []; updatePicks(); }
+    if (picks.length) { picks = []; updatePicks(false); }
     toast('색상 미정·추천 희망으로 표기돼요');
   });
 
@@ -1461,6 +1582,38 @@ body.modal-open{overflow:hidden;}
     });
   });
 
+  /* ================= 공통: 모달 다이얼로그 ================= */
+  var openDialogs = [];
+  function openDialog(el){
+    clearTimeout(el._hideTimer);
+    el.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+    if (openDialogs.indexOf(el) === -1) openDialogs.push(el);
+    var c = el.querySelector('.modal-close');
+    if (c) { try { c.focus(); } catch(e){} }
+  }
+  function closeDialog(el){
+    el.classList.remove('open');
+    clearTimeout(el._hideTimer);
+    el._hideTimer = setTimeout(function(){ el.hidden = true; }, 210);
+    openDialogs = openDialogs.filter(function(x){ return x !== el; });
+    if (!openDialogs.length) document.body.classList.remove('modal-open');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.modal-backdrop'), function(bd){
+    bd.addEventListener('click', function(e){ if (e.target === bd) closeDialog(bd); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && openDialogs.length) closeDialog(openDialogs[openDialogs.length - 1]);
+  });
+
+  /* ================= 날짜 (KST 오늘) ================= */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayKST(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
   /* ================= 빠른 문의: 시공·샘플 상담 / 자재 발주·재고 확인 ================= */
   var qtab = 'svc';
   var qtabEls = Array.prototype.slice.call(document.querySelectorAll('.qtab'));
@@ -1473,11 +1626,35 @@ body.modal-open{overflow:hidden;}
   var smsSend = $('smsSend');
   var smsCopy = $('smsCopy');
 
-  var ordShop = $('ordShop'), ordName = $('ordName'), ordCode = $('ordCode'), ordColor = $('ordColor');
-  var ordQty = $('ordQty'), ordDate = $('ordDate'), ordAddr = $('ordAddr');
-  var ordStock = $('ordStock'), ordLot = $('ordLot');
-  var segUnit = 'm', segRecv = '방문', segTax = '불필요';
-  var ordColorTouched = false;
+  var ordShop = $('ordShop'), ordName = $('ordName'), ordUse = $('ordUse');
+  var ordDate = $('ordDate'), ordAddr = $('ordAddr');
+  var ordItemsEl = $('ordItems'), ordAddItem = $('ordAddItem');
+  var ordTotalEl = $('ordTotal'), ordErrorEl = $('ordError');
+  var ordPurposeHint = $('ordPurposeHint'), ordUseField = $('ordUseField');
+  var ordShopReq = $('ordShopReq'), ordShopOpt = $('ordShopOpt');
+  var ordDateNote = $('ordDateNote'), ordRecvNote = $('ordRecvNote');
+  var ordItemCount = $('ordItemCount');
+
+  var segRecv = '방문', segTax = '불필요';
+  var ordPurpose = 'stock', ordUrg = 'general';
+  var ordAttempted = false;
+  var dateClearedMsg = '';
+  var items = [];
+  var itemSeq = 0;
+
+  var PURPOSE_LABEL = { recommend: '제품 추천 상담', stock: '재고 확인', order: '자재 발주 요청' };
+  var PURPOSE_TITLE = {
+    recommend: '[현대 L&C 인테리어필름 제품 추천 상담]',
+    stock: '[현대 L&C 인테리어필름 재고 확인 문의]',
+    order: '[현대 L&C 인테리어필름 자재 발주 요청]'
+  };
+  var PURPOSE_HINT = {
+    recommend: '품번 없이 용도와 원하는 색상·분위기만 남겨 주세요. (품번 미입력 가능)',
+    stock: '품번을 입력하거나 ‘품번을 모르겠습니다 (사진 상담)’를 체크해 주세요.',
+    order: '거래처명 · 품번(또는 품번 모름) · 단위 · 수량 · 수령 방법이 필요해요.'
+  };
+  var URG_LABEL = { general: '일반 문의', today: '오늘 필요', urgent: '긴급 현장', reserve: '예약 발주' };
+  var URG_PREFIX = { general: '', today: '⚡ [당일 자재 재고 문의] ', urgent: '🚨 [긴급 자재 재고 문의] ', reserve: '' };
 
   function selectedUses(){
     return chipEls.filter(function(c){ return c.getAttribute('aria-pressed') === 'true'; })
@@ -1496,41 +1673,296 @@ body.modal-open{overflow:hidden;}
     return lines.join('\n');
   }
 
+  /* ----- 품목별 입력 ----- */
+  function applyUnitUI(rec){
+    Array.prototype.forEach.call(rec.unitWrap.querySelectorAll('.seg-btn'), function(x){
+      x.setAttribute('aria-pressed', x.getAttribute('data-val') === rec.unit ? 'true' : 'false');
+    });
+    rec.qtyUnit.textContent = rec.unit === '기타' ? '' : rec.unit;
+    rec.qtyWrap.classList.toggle('is-etc', rec.unit === '기타');
+    rec.qty.placeholder = rec.unit === '기타' ? '예: 3' : (rec.unit === '롤' ? '예: 2' : '예: 12');
+    rec.qty.setAttribute('inputmode', rec.unit === '롤' ? 'numeric' : (rec.unit === '기타' ? 'text' : 'decimal'));
+    rec.etcWrap.hidden = rec.unit !== '기타';
+  }
+  function hideUnitConfirm(rec){ rec.uc.hidden = true; rec.pendingFrom = null; }
+  function setItemUnitDirect(rec, u){ rec.unit = u; hideUnitConfirm(rec); applyUnitUI(rec); }
+
+  function handleUnitClick(rec, val){
+    if (val === rec.unit) { if (!rec.uc.hidden) hideUnitConfirm(rec); return; }
+    var from = rec.unit;
+    rec.unit = val;
+    applyUnitUI(rec);
+    var q = rec.qty.value.trim();
+    if (q) {
+      rec.pendingFrom = from;
+      rec.ucMsg.textContent = '단위를 ' + from + ' → ' + val + '로 바꿨어요. 입력한 수량 ' + q +
+        (val === '롤' ? '을 롤 수량으로 그대로 둘까요?' : '을 그대로 둘까요?');
+      rec.uc.hidden = false;
+    } else {
+      hideUnitConfirm(rec);
+    }
+    ordAttempted = true;
+    refreshOrd();
+  }
+
+  function renumberItems(){
+    items.forEach(function(r, i){
+      r.no.textContent = String(i + 1);
+      r.del.hidden = items.length <= 1;
+    });
+    ordItemCount.textContent = String(items.length);
+    ordAddItem.disabled = items.length >= 10;
+    ordAddItem.textContent = items.length >= 10 ? '품목 추가 · 최대 10종' : '＋ 품목 추가';
+  }
+
+  function addItem(prefill, opts){
+    if (items.length >= 10) return null;
+    prefill = prefill || {}; opts = opts || {};
+    itemSeq++;
+    var rec = { id: itemSeq, unit: 'm', colorTouched: !!opts.colorTouched, pendingFrom: null };
+    var box = document.createElement('div');
+    box.className = 'ord-item';
+    box.setAttribute('data-item', String(rec.id));
+    box.innerHTML = '' +
+      '<div class="oi-head"><span class="oi-title">품목 <b class="oi-no"></b></span>' +
+      '<button class="oi-del" type="button" aria-label="품목 삭제">삭제</button></div>' +
+      '<div class="f-grid">' +
+        '<div class="f-field"><label class="f-lbl">제품 품번 <span>선택</span></label>' +
+          '<input class="f-input oi-code" type="text" maxlength="30" placeholder="예: HQ-1234" autocomplete="off" aria-label="제품 품번"></div>' +
+        '<div class="f-field"><label class="f-lbl">색상 <span>자동·수정 가능</span></label>' +
+          '<input class="f-input oi-color" type="text" maxlength="90" placeholder="예: 우드 / 화이트 오크" autocomplete="off" aria-label="색상"></div>' +
+        '<div class="f-field full"><label class="check oi-nocode-l"><input type="checkbox" class="oi-nocode"> 품번을 모르겠습니다 (사진 상담)</label></div>' +
+        '<div class="f-field"><span class="f-lbl">주문 단위</span>' +
+          '<div class="seg oi-unit" role="group" aria-label="주문 단위">' +
+            '<button class="seg-btn" type="button" data-val="m" aria-pressed="true">m</button>' +
+            '<button class="seg-btn" type="button" data-val="롤" aria-pressed="false">롤</button>' +
+            '<button class="seg-btn" type="button" data-val="기타" aria-pressed="false">기타</button>' +
+          '</div></div>' +
+        '<div class="f-field"><label class="f-lbl">주문 수량</label>' +
+          '<div class="qty-wrap oi-qtywrap"><input class="f-input oi-qty" type="text" inputmode="decimal" maxlength="12" placeholder="예: 12" autocomplete="off" aria-label="주문 수량">' +
+          '<span class="qty-unit oi-qtyunit">m</span></div></div>' +
+        '<div class="f-field full oi-etc" hidden><label class="f-lbl">기타 단위 <em>필수</em></label>' +
+          '<input class="f-input oi-etc-unit" type="text" maxlength="12" placeholder="예: 박스" autocomplete="off" aria-label="기타 단위"></div>' +
+        '<div class="f-field full">' +
+          '<div class="checks"><label class="check"><input type="checkbox" class="oi-lot"> 동일 생산 로트 확인 요청</label></div>' +
+          '<div class="oi-lotrow" hidden><label class="f-lbl">기존 로트 번호 <span>선택</span></label>' +
+          '<input class="f-input oi-lotno" type="text" maxlength="30" placeholder="예: L2026-12" autocomplete="off" aria-label="기존 로트 번호"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="oi-unitconfirm" hidden><p class="oi-uc-msg"></p>' +
+        '<div class="oi-uc-btns"><button class="oi-uc-btn oi-uc-clear" type="button">수량 다시 입력</button>' +
+        '<button class="oi-uc-btn oi-uc-keep" type="button">기존 숫자 유지</button></div></div>' +
+      '<p class="oi-error" hidden></p>';
+
+    rec.el = box;
+    rec.no = box.querySelector('.oi-no');
+    rec.del = box.querySelector('.oi-del');
+    rec.code = box.querySelector('.oi-code');
+    rec.color = box.querySelector('.oi-color');
+    rec.nocode = box.querySelector('.oi-nocode');
+    rec.unitWrap = box.querySelector('.oi-unit');
+    rec.qty = box.querySelector('.oi-qty');
+    rec.qtyWrap = box.querySelector('.oi-qtywrap');
+    rec.qtyUnit = box.querySelector('.oi-qtyunit');
+    rec.etcWrap = box.querySelector('.oi-etc');
+    rec.etcUnit = box.querySelector('.oi-etc-unit');
+    rec.lot = box.querySelector('.oi-lot');
+    rec.lotRow = box.querySelector('.oi-lotrow');
+    rec.lotNo = box.querySelector('.oi-lotno');
+    rec.uc = box.querySelector('.oi-unitconfirm');
+    rec.ucMsg = box.querySelector('.oi-uc-msg');
+    rec.err = box.querySelector('.oi-error');
+
+    rec.code.value = prefill.code || '';
+    rec.color.value = (prefill.color !== undefined && prefill.color !== null) ? prefill.color : colorText();
+    rec.nocode.checked = !!prefill.nocode;
+    if (rec.nocode.checked) { rec.code.disabled = true; rec.code.value = ''; }
+    rec.unit = prefill.unit || 'm';
+    rec.qty.value = prefill.qty || '';
+    rec.etcUnit.value = prefill.unitText || '';
+    rec.lot.checked = !!prefill.lot;
+    rec.lotRow.hidden = !rec.lot.checked;
+    rec.lotNo.value = prefill.lotNo || '';
+    applyUnitUI(rec);
+
+    rec.code.addEventListener('input', function(){
+      if (rec.code.value.trim() && rec.nocode.checked) { rec.nocode.checked = false; rec.code.disabled = false; }
+      ordAttempted = true; refreshOrd();
+    });
+    rec.nocode.addEventListener('change', function(){
+      rec.code.disabled = rec.nocode.checked;
+      if (rec.nocode.checked) rec.code.value = '';
+      ordAttempted = true; refreshOrd();
+    });
+    rec.color.addEventListener('input', function(){ rec.colorTouched = true; refreshOrd(); });
+    Array.prototype.forEach.call(rec.unitWrap.querySelectorAll('.seg-btn'), function(b){
+      b.addEventListener('click', function(){ handleUnitClick(rec, b.getAttribute('data-val')); });
+    });
+    rec.qty.addEventListener('input', function(){
+      if (!rec.uc.hidden) hideUnitConfirm(rec);
+      ordAttempted = true; refreshOrd();
+    });
+    rec.etcUnit.addEventListener('input', function(){ ordAttempted = true; refreshOrd(); });
+    rec.lot.addEventListener('change', function(){ rec.lotRow.hidden = !rec.lot.checked; ordAttempted = true; refreshOrd(); });
+    rec.lotNo.addEventListener('input', function(){ refreshOrd(); });
+    rec.del.addEventListener('click', function(){ removeItem(rec.id); });
+    box.querySelector('.oi-uc-clear').addEventListener('click', function(){
+      rec.qty.value = ''; hideUnitConfirm(rec); refreshOrd();
+      try { rec.qty.focus(); } catch(e){}
+    });
+    box.querySelector('.oi-uc-keep').addEventListener('click', function(){ hideUnitConfirm(rec); refreshOrd(); });
+
+    items.push(rec);
+    ordItemsEl.appendChild(box);
+    renumberItems();
+    return rec;
+  }
+
+  function removeItem(id){
+    if (items.length <= 1) { toast('품목은 최소 1개 이상 필요해요'); return; }
+    var idx = -1;
+    items.forEach(function(r, i){ if (r.id === id) idx = i; });
+    if (idx < 0) return;
+    items[idx].el.remove();
+    items.splice(idx, 1);
+    renumberItems();
+    refreshOrd();
+  }
+  function clearItems(){
+    items.forEach(function(r){ r.el.remove(); });
+    items = [];
+  }
+
+  ordAddItem.addEventListener('click', function(){
+    if (items.length >= 10) { toast('품목은 최대 10종까지 추가할 수 있어요'); return; }
+    var rec = addItem();
+    ordAttempted = true;
+    refreshOrd();
+    if (rec) {
+      var y = rec.el.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      try { rec.code.focus(); } catch(e){}
+    }
+  });
+
+  /* ----- 수량/합계/검증 ----- */
+  function fmtN(n){ return String(Math.round(n * 1000) / 1000); }
+  function fmtG(n){ return String(Math.round(n * 100) / 100); }
+
+  function parseM(raw){
+    var s = String(raw == null ? '' : raw).trim().replace(',', '.').replace(/\s*m$/i, '').trim();
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  function parseRoll(raw){
+    var s = String(raw == null ? '' : raw).trim().replace(/,/g, '').replace(/\s*롤$/, '').trim();
+    if (!/^\d+$/.test(s)) return NaN;
+    return parseInt(s, 10);
+  }
+  function totals(){
+    var m = 0, roll = 0, etc = 0;
+    items.forEach(function(r){
+      var raw = r.qty.value.trim();
+      if (r.unit === 'm') { var v = parseM(raw); if (isFinite(v) && v > 0) m += v; }
+      else if (r.unit === '롤') { var k = parseRoll(raw); if (isFinite(k) && k > 0) roll += k; }
+      else if (raw) etc++;
+    });
+    return { m: Math.round(m * 1000) / 1000, roll: roll, etc: etc };
+  }
+  function totalsText(t){
+    var s = '총 ' + items.length + '종 · m 합계 ' + fmtN(t.m) + 'm · 롤 합계 ' + t.roll + '롤';
+    if (t.etc) s += ' · 기타 ' + t.etc + '건';
+    return s;
+  }
+  function itemQtyText(r){
+    var q = r.qty.value.trim();
+    if (r.unit === 'm') return (q || '미입력') + ' m';
+    if (r.unit === '롤') return (q || '미입력') + ' 롤';
+    return (q || '미입력') + ' ' + (r.etcUnit.value.trim() || '단위 미입력');
+  }
+  function qtyError(unit, raw, unitText){
+    var q = String(raw == null ? '' : raw).trim();
+    if (unit === 'm') {
+      if (!q) return '수량을 입력해 주세요.';
+      var s = q.replace(',', '.').replace(/\s*m$/i, '').trim();
+      if (!/^\d+(\.\d+)?$/.test(s)) return 'm 수량은 0보다 큰 숫자로 입력해 주세요. (예: 10 또는 3.8)';
+      if (!(parseFloat(s) > 0)) return 'm 수량은 0보다 커야 해요. (예: 10)';
+      return '';
+    }
+    if (unit === '롤') {
+      if (!q) return '수량을 입력해 주세요.';
+      var r = q.replace(',', '.').replace(/\s*롤$/, '').trim();
+      if (/^\d+\.\d+$/.test(r)) return '롤 단위는 소수(예: 1.5롤)로 발주할 수 없어요. 정수(예: 2롤)로 입력하거나 m 단위로 바꿔 주세요.';
+      if (!/^\d+$/.test(r)) return '롤 수량은 양의 정수로 입력해 주세요. (예: 2)';
+      if (!(parseInt(r, 10) > 0)) return '롤 수량은 1롤 이상이어야 해요.';
+      return '';
+    }
+    if (!String(unitText || '').trim()) return '기타 단위를 입력해 주세요. (예: 박스)';
+    if (!q) return '수량을 입력해 주세요.';
+    var g = q.replace(',', '.');
+    if (/^-?\d+(\.\d+)?$/.test(g) && !(parseFloat(g) > 0)) return '수량은 0보다 커야 해요.';
+    return '';
+  }
+
+  function validateOrd(){
+    var global = [];
+    var per = items.map(function(){ return []; });
+    items.forEach(function(r, i){
+      var code = r.code.value.trim();
+      if (ordPurpose !== 'recommend' && !r.nocode.checked && !code) {
+        per[i].push('품번을 입력하거나 ‘품번을 모르겠습니다 (사진 상담)’를 체크해 주세요.');
+      }
+      var raw = r.qty.value.trim();
+      var needQty = (ordPurpose === 'order');
+      if (needQty || raw !== '' || (r.unit === '기타' && r.etcUnit.value.trim() !== '')) {
+        var e = qtyError(r.unit, raw, r.etcUnit.value);
+        if (e) per[i].push(e);
+      }
+    });
+    if (ordPurpose === 'order' && !ordShop.value.trim()) global.push('거래처명을 입력해 주세요.');
+    if ((segRecv === '택배' || segRecv === '퀵') && !ordAddr.value.trim()) {
+      global.push(segRecv + ' 선택 시 배송 지역(시·구)을 꼭 입력해 주세요.');
+    }
+    if (ordDate.value && ordDate.value < todayKST()) global.push('희망 납품일은 오늘 이후 날짜로 선택해 주세요.');
+    var t = totals();
+    var large = (t.m > 100) || (t.roll > 5);
+    var ok = global.length === 0 && per.every(function(a){ return a.length === 0; });
+    return { ok: ok, global: global, per: per, totals: t, large: large };
+  }
+
+  function itemLine(r, i){
+    var codePart = r.nocode.checked ? '품번 모름 (사진 상담)' : (r.code.value.trim() ? ('품번 ' + r.code.value.trim()) : '품번 미입력');
+    var color = r.color.value.trim() || '색상 미정·추천 희망';
+    var line = (i + 1) + ') ' + codePart + ' · 색상 ' + color + ' · 수량 ' + itemQtyText(r);
+    if (r.lot.checked) line += ' · 동일 로트 확인 요청' + (r.lotNo.value.trim() ? ' (기존 로트 ' + r.lotNo.value.trim() + ')' : '');
+    return line;
+  }
+
   function ordDraft(){
-    var lines = ['[현대 L&C 인테리어필름 자재 발주·재고 문의]'];
+    var t = totals();
+    var lines = [(URG_PREFIX[ordUrg] || '') + PURPOSE_TITLE[ordPurpose]];
+    lines.push('· 문의 목적: ' + PURPOSE_LABEL[ordPurpose]);
+    lines.push('· 긴급도: ' + URG_LABEL[ordUrg]);
     lines.push('· 거래처명: ' + (ordShop.value.trim() || '(미입력)'));
     if (ordName.value.trim()) lines.push('· 담당자: ' + ordName.value.trim());
-    if (ordCode.value.trim()) lines.push('· 제품 품번: ' + ordCode.value.trim());
-    lines.push('· 색상: ' + (ordColor.value.trim() || colorText()));
-    lines.push('· 주문 단위: ' + segUnit);
-    lines.push('· 주문 수량: ' + (ordQty.value.trim() || '(미입력)'));
-    var checks = [];
-    if (ordStock.checked) checks.push('재고 확인 요청');
-    if (ordLot.checked) checks.push('동일 생산 로트 확인 요청');
-    lines.push('· 재고 확인: ' + (checks.length ? checks.join(' · ') : '해당 없음'));
+    if (ordPurpose === 'recommend' && ordUse.value.trim()) lines.push('· 용도·희망: ' + ordUse.value.trim());
+    lines.push('· 품목 (총 ' + items.length + '종)');
+    items.forEach(function(r, i){ lines.push(itemLine(r, i)); });
+    lines.push('· 합계: ' + totalsText(t));
     lines.push('· 수령 방법: ' + segRecv);
-    if (ordDate.value) lines.push('· 희망 납품일: ' + ordDate.value);
     if (ordAddr.value.trim()) lines.push('· 배송 지역: ' + ordAddr.value.trim());
+    if (ordDate.value) lines.push('· 희망 납품일: ' + ordDate.value);
     lines.push('· 세금계산서: ' + segTax);
     return lines.join('\n');
   }
 
   function currentDraft(){ return qtab === 'svc' ? svcDraft() : ordDraft(); }
 
-  function isReady(){
-    if (qtab === 'svc') return selectedUses().length > 0;
-    return ordShop.value.trim() !== '' && ordQty.value.trim() !== '';
-  }
-
-  function syncOrderColor(){
-    if (ordColorTouched) return;
-    ordColor.value = colorText();
-  }
-
   function updateInquiry(){
     var body = currentDraft();
     pvBody.textContent = body;
-    if (isReady()) {
+    var ready = (qtab === 'svc') ? selectedUses().length > 0 : validateOrd().ok;
+    if (ready) {
       smsSend.href = 'sms:' + CARD.mobileRaw + '?body=' + encodeURIComponent(body);
       smsSend.classList.remove('is-off');
     } else {
@@ -1538,6 +1970,72 @@ body.modal-open{overflow:hidden;}
       smsSend.classList.add('is-off');
     }
   }
+
+  function updateDateNote(){
+    var v = ordDate.value, msg = '', kind = 'info';
+    if (v) {
+      dateClearedMsg = '';
+      if (v === todayKST()) { msg = '당일 납품·출고는 재고/시간 별도 확인 필요'; kind = 'info'; }
+    } else if (dateClearedMsg) {
+      msg = dateClearedMsg; kind = 'warn';
+    }
+    ordDateNote.textContent = msg;
+    ordDateNote.hidden = !msg;
+    ordDateNote.className = 'ord-note ' + (kind === 'warn' ? 'is-warn' : 'is-info');
+  }
+
+  function refreshOrd(){
+    var res = validateOrd();
+    items.forEach(function(r, i){
+      var msg = (ordAttempted && res.per[i] && res.per[i].length) ? res.per[i][0] : '';
+      r.err.textContent = msg;
+      r.err.hidden = !msg;
+      r.el.classList.toggle('has-error', !!msg);
+    });
+    var g = (ordAttempted && res.global.length) ? res.global[0] : '';
+    ordErrorEl.textContent = g;
+    ordErrorEl.hidden = !g;
+    ordTotalEl.textContent = totalsText(res.totals);
+    ordUseField.hidden = ordPurpose !== 'recommend';
+    ordShopReq.hidden = ordPurpose !== 'order';
+    ordShopOpt.hidden = ordPurpose === 'order';
+    ordPurposeHint.textContent = PURPOSE_HINT[ordPurpose];
+    updateDateNote();
+    ordRecvNote.textContent = segRecv === '방문'
+      ? '방문 수령 시 희망 납품일을 방문 예정일로 함께 남겨 주세요.'
+      : segRecv + ' 선택 시 배송 지역(시·구)을 꼭 입력해 주세요.';
+    renumberItems();
+    updateInquiry();
+  }
+
+  function syncOrderColor(pickAdded){
+    var nt = colorText();
+    items.forEach(function(r){ if (!r.colorTouched) r.color.value = nt; });
+    var touched = items.filter(function(r){
+      return r.colorTouched && r.color.value.trim() !== '' && r.color.value.trim() !== nt;
+    });
+    if (pickAdded && touched.length) openColorConflict(touched, nt);
+  }
+
+  var colorModal = $('colorModal');
+  var conflictItems = [];
+  function openColorConflict(touched, newText){
+    conflictItems = touched;
+    var olds = [];
+    touched.forEach(function(r){ var v = r.color.value.trim(); if (olds.indexOf(v) === -1) olds.push(v); });
+    $('colorModalOld').textContent = olds.join(' / ');
+    $('colorModalNew').textContent = newText;
+    openDialog(colorModal);
+  }
+  $('colorModalClose').addEventListener('click', function(){ closeDialog(colorModal); conflictItems = []; });
+  $('colorKeep').addEventListener('click', function(){ closeDialog(colorModal); conflictItems = []; });
+  $('colorApply').addEventListener('click', function(){
+    var nt = colorText();
+    conflictItems.forEach(function(r){ r.color.value = nt; r.colorTouched = false; });
+    conflictItems = [];
+    closeDialog(colorModal);
+    refreshOrd();
+  });
 
   function switchQTab(name, focus){
     qtab = name;
@@ -1570,7 +2068,7 @@ body.modal-open{overflow:hidden;}
     });
   });
 
-  /* ----- 세그먼트 선택 (주문 단위 / 수령 방법 / 세금계산서) ----- */
+  /* ----- 세그먼트 선택 (문의 목적 / 긴급도 / 수령 방법 / 세금계산서) ----- */
   function setSeg(id, val){
     var wrap = $(id);
     var btns = Array.prototype.slice.call(wrap.querySelectorAll('.seg-btn'));
@@ -1580,59 +2078,148 @@ body.modal-open{overflow:hidden;}
       if (on) found = true;
       x.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (!found) btns[0].setAttribute('aria-pressed', 'true');
+    if (!found && btns[0]) btns[0].setAttribute('aria-pressed', 'true');
     return found;
   }
-  function setUnit(u){
-    var ok = setSeg('ordUnit', u);
-    segUnit = ok ? u : 'm';
-    $('ordQtyUnit').textContent = segUnit === '기타' ? '' : segUnit;
-    $('qtyWrap').classList.toggle('is-etc', segUnit === '기타');
-    ordQty.placeholder = segUnit === '기타' ? '예: 1박스' : '예: 12';
-  }
-  function setRecv(v){ segRecv = setSeg('ordRecv', v) ? v : '방문'; }
-  function setTax(v){ segTax = setSeg('ordTax', v) ? v : '불필요'; }
-
   function bindSeg(id, fn){
     var wrap = $(id);
     Array.prototype.forEach.call(wrap.querySelectorAll('.seg-btn'), function(b){
-      b.addEventListener('click', function(){
-        fn(b.getAttribute('data-val'));
-        updateInquiry();
-      });
+      b.addEventListener('click', function(){ fn(b.getAttribute('data-val')); });
     });
   }
-  bindSeg('ordUnit', setUnit);
-  bindSeg('ordRecv', setRecv);
-  bindSeg('ordTax', setTax);
+  function setOrdPurpose(v){
+    if (!PURPOSE_LABEL[v]) v = 'stock';
+    ordPurpose = v;
+    setSeg('ordPurpose', v);
+  }
+  function setOrdUrgency(v){
+    if (!URG_LABEL[v]) v = 'general';
+    ordUrg = v;
+    Array.prototype.forEach.call(document.querySelectorAll('#ordUrg .chip'), function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-val') === v ? 'true' : 'false');
+    });
+  }
 
-  [svcQty, svcArea, memoInput, ordShop, ordName, ordCode, ordQty, ordAddr].forEach(function(el){
+  bindSeg('ordPurpose', function(v){ setOrdPurpose(v); ordAttempted = true; refreshOrd(); });
+  bindSeg('ordRecv', function(v){ segRecv = setSeg('ordRecv', v) ? v : '방문'; ordAttempted = true; refreshOrd(); });
+  bindSeg('ordTax', function(v){ segTax = setSeg('ordTax', v) ? v : '불필요'; refreshOrd(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#ordUrg .chip'), function(c){
+    c.addEventListener('click', function(){ setOrdUrgency(c.getAttribute('data-val')); refreshOrd(); });
+  });
+
+  [svcQty, svcArea, memoInput].forEach(function(el){
     el.addEventListener('input', updateInquiry);
   });
-  ordDate.addEventListener('change', updateInquiry);
-  ordStock.addEventListener('change', updateInquiry);
-  ordLot.addEventListener('change', updateInquiry);
-  ordColor.addEventListener('input', function(){ ordColorTouched = true; updateInquiry(); });
+  [ordShop, ordName, ordUse, ordAddr].forEach(function(el){
+    el.addEventListener('input', refreshOrd);
+  });
+  function onOrdDateChange(){
+    if (ordDate.value && ordDate.value < todayKST()) {
+      ordDate.value = '';
+      dateClearedMsg = '과거 납품일이 초기화됐습니다. 새 날짜를 선택해 주세요.';
+      toast(dateClearedMsg);
+    }
+    refreshOrd();
+  }
+  ordDate.addEventListener('change', onOrdDateChange);
+  ordDate.addEventListener('input', onOrdDateChange);
+
+  /* ----- 발송 전 최종 확인 모달 ----- */
+  var confirmModal = $('confirmModal');
+  function openConfirm(){
+    var isSvc = qtab === 'svc';
+    var draft = currentDraft();
+    var sum = $('confirmSummary');
+    sum.innerHTML = '';
+    function addRow(k, v){
+      var d = document.createElement('div');
+      d.className = 'cf-row';
+      var ks = document.createElement('span'); ks.className = 'cf-k'; ks.textContent = k;
+      var vs = document.createElement('span'); vs.className = 'cf-v'; vs.textContent = v;
+      d.appendChild(ks); d.appendChild(vs);
+      sum.appendChild(d);
+    }
+    var large = false;
+    if (isSvc) {
+      addRow('문의 목적', '시공·샘플 상담');
+      addRow('용도', selectedUses().join(', ') || '—');
+      addRow('색상', colorText());
+      if (svcQty.value.trim()) addRow('수량·규모', svcQty.value.trim());
+      if (svcArea.value.trim()) addRow('현장 지역', svcArea.value.trim());
+      if (memoInput.value.trim()) addRow('요청사항', memoInput.value.trim());
+    } else {
+      var res = validateOrd();
+      large = res.large;
+      addRow('문의 목적', PURPOSE_LABEL[ordPurpose]);
+      addRow('긴급도', URG_LABEL[ordUrg]);
+      addRow('거래처', ordShop.value.trim() + (ordName.value.trim() ? ' (' + ordName.value.trim() + ')' : ''));
+      if (ordPurpose === 'recommend' && ordUse.value.trim()) addRow('용도·희망', ordUse.value.trim());
+      var lines = items.map(function(r, i){
+        var code = r.nocode.checked ? '품번 모름 (사진 상담)' : (r.code.value.trim() || '품번 미입력');
+        var color = r.color.value.trim() || '색상 미정·추천 희망';
+        return (i + 1) + ') ' + code + ' · ' + color + ' · ' + itemQtyText(r) + (r.lot.checked ? ' · 동일 로트' : '');
+      }).join('\n');
+      addRow('품목', lines);
+      addRow('합계', totalsText(res.totals));
+      var lots = items.filter(function(r){ return r.lot.checked; }).map(function(r){
+        return (items.indexOf(r) + 1) + '번 ' + (r.lotNo.value.trim() ? r.lotNo.value.trim() : '로트번호 미입력');
+      });
+      addRow('로트', lots.length ? lots.join(', ') : '해당 없음');
+      addRow('수령', segRecv);
+      addRow('배송 지역', ordAddr.value.trim() || (segRecv === '방문' ? '방문 수령' : '—'));
+      addRow('납품일', ordDate.value || '미지정');
+      addRow('세금계산서', segTax);
+    }
+    $('confirmLarge').hidden = !large;
+    $('confirmLargeText').textContent = large
+      ? ('m 합계 ' + fmtN(res.totals.m) + 'm · 롤 합계 ' + res.totals.roll + '롤 (100m 또는 5롤 초과). 재고와 납기를 실장님과 꼭 확인해 주세요.')
+      : '';
+    $('confirmPreview').textContent = draft;
+    $('confirmSend').href = 'sms:' + CARD.mobileRaw + '?body=' + encodeURIComponent(draft);
+    openDialog(confirmModal);
+  }
+  $('confirmClose').addEventListener('click', function(){ closeDialog(confirmModal); });
+  $('confirmEdit').addEventListener('click', function(){ closeDialog(confirmModal); });
 
   smsSend.addEventListener('click', function(e){
-    if (isReady()) { toast('문자 앱으로 이동합니다'); return; }
     e.preventDefault();
     if (qtab === 'svc') {
-      toast('용도를 하나 이상 선택해 주세요');
-      chipsWrap.classList.remove('shake');
-      void chipsWrap.offsetWidth;
-      chipsWrap.classList.add('shake');
-    } else {
-      toast('거래처명과 주문 수량을 입력해 주세요');
+      if (!selectedUses().length) {
+        toast('용도를 하나 이상 선택해 주세요');
+        chipsWrap.classList.remove('shake');
+        void chipsWrap.offsetWidth;
+        chipsWrap.classList.add('shake');
+        return;
+      }
+      openConfirm();
+      return;
     }
+    ordAttempted = true;
+    var res = validateOrd();
+    refreshOrd();
+    if (!res.ok) {
+      var first = res.global[0] || (res.per.map(function(a){ return a[0]; }).filter(Boolean)[0]) || '입력 내용을 확인해 주세요.';
+      toast(first);
+      return;
+    }
+    openConfirm();
   });
 
   smsCopy.addEventListener('click', function(){
-    if (!isReady()) {
-      toast(qtab === 'svc' ? '용도를 먼저 선택해 주세요' : '거래처명과 주문 수량을 입력해 주세요');
+    if (qtab === 'svc') {
+      if (!selectedUses().length) { toast('용도를 먼저 선택해 주세요'); return; }
+      copyText(svcDraft(), '문의 내용을 복사했어요');
       return;
     }
-    copyText(currentDraft(), '문의 내용을 복사했어요');
+    ordAttempted = true;
+    var res = validateOrd();
+    refreshOrd();
+    if (!res.ok) {
+      var first = res.global[0] || (res.per.map(function(a){ return a[0]; }).filter(Boolean)[0]) || '입력 내용을 확인해 주세요.';
+      toast(first);
+      return;
+    }
+    copyText(ordDraft(), '문의 내용을 복사했어요');
   });
 
   /* ================= 최근 작성 발주서 (기기 내 localStorage, 최대 5건) ================= */
@@ -1656,17 +2243,22 @@ body.modal-open{overflow:hidden;}
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(recs)); return true; }
     catch(e){ return false; }
   }
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function fmtTs(ts){
     var d = new Date(ts);
     return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
   function snapshot(){
     return {
-      shop: ordShop.value.trim(), name: ordName.value.trim(), code: ordCode.value.trim(),
-      color: ordColor.value.trim(), unit: segUnit, qty: ordQty.value.trim(),
-      stock: ordStock.checked, lot: ordLot.checked, recv: segRecv,
-      date: ordDate.value, addr: ordAddr.value.trim(), tax: segTax
+      shop: ordShop.value.trim(), name: ordName.value.trim(),
+      purpose: ordPurpose, urg: ordUrg, use: ordUse.value.trim(),
+      items: items.map(function(r){
+        return {
+          code: r.code.value.trim(), nocode: r.nocode.checked, color: r.color.value.trim(),
+          unit: r.unit, qty: r.qty.value.trim(), unitText: r.etcUnit.value.trim(),
+          lot: r.lot.checked, lotNo: r.lotNo.value.trim()
+        };
+      }),
+      recv: segRecv, date: ordDate.value, addr: ordAddr.value.trim(), tax: segTax
     };
   }
   function setRecPanel(open){
@@ -1697,8 +2289,15 @@ body.modal-open{overflow:hidden;}
       var t = document.createElement('span'); t.textContent = fmtTs(r.ts);
       top.appendChild(b); top.appendChild(t);
       var sub = document.createElement('span'); sub.className = 'rec-sub';
-      var qtyTxt = r.qty ? (r.unit === '기타' ? r.qty : r.qty + ' ' + r.unit) : '수량 미입력';
-      sub.textContent = (r.color || colorText()) + ' · ' + qtyTxt + ' · ' + (r.recv || '방문');
+      var its = (Array.isArray(r.items) && r.items.length) ? r.items : null;
+      var n = its ? its.length : 1;
+      var it0 = its ? (its[0] || {}) : r;
+      var qtyTxt = it0.qty
+        ? (it0.unit === '기타' ? (it0.qty + ' ' + (it0.unitText || '')) : (it0.qty + ' ' + it0.unit))
+        : '수량 미입력';
+      var subTxt = (r.purpose && PURPOSE_LABEL[r.purpose] ? PURPOSE_LABEL[r.purpose] + ' · ' : '') +
+        '총 ' + n + '종 · ' + (it0.color || colorText()) + ' · ' + qtyTxt + ' · ' + (r.recv || '방문');
+      sub.textContent = subTxt;
       load.appendChild(top); load.appendChild(sub);
       load.addEventListener('click', function(){ loadRec(r.id); });
 
@@ -1720,20 +2319,41 @@ body.modal-open{overflow:hidden;}
     if (!r) return;
     ordShop.value = r.shop || '';
     ordName.value = r.name || '';
-    ordCode.value = r.code || '';
-    ordColor.value = r.color || '';
-    ordColorTouched = true;
-    ordQty.value = r.qty || '';
-    ordStock.checked = r.stock !== false;
-    ordLot.checked = !!r.lot;
-    ordDate.value = r.date || '';
+    ordUse.value = r.use || '';
+    clearItems();
+    if (Array.isArray(r.items) && r.items.length) {
+      r.items.slice(0, 10).forEach(function(it){
+        addItem({
+          code: it.code || '', nocode: !!it.nocode, color: it.color || '',
+          unit: it.unit || 'm', qty: it.qty || '', unitText: it.unitText || '',
+          lot: !!it.lot, lotNo: it.lotNo || ''
+        }, { colorTouched: true });
+      });
+    } else {
+      addItem({
+        code: r.code || '', nocode: false, color: r.color || '',
+        unit: r.unit || 'm', qty: r.qty || '', unitText: '',
+        lot: !!r.lot, lotNo: ''
+      }, { colorTouched: true });
+    }
+    setOrdPurpose(r.purpose || 'stock');
+    setOrdUrgency(r.urg || 'general');
+    segRecv = setSeg('ordRecv', r.recv || '방문') ? (r.recv || '방문') : '방문';
+    segTax = setSeg('ordTax', r.tax || '불필요') ? (r.tax || '불필요') : '불필요';
     ordAddr.value = r.addr || '';
-    setUnit(r.unit || 'm');
-    setRecv(r.recv || '방문');
-    setTax(r.tax || '불필요');
+    dateClearedMsg = '';
+    var cleared = false;
+    if (r.date && r.date < todayKST()) {
+      ordDate.value = '';
+      dateClearedMsg = '과거 납품일이 초기화됐습니다. 새 날짜를 선택해 주세요.';
+      cleared = true;
+    } else {
+      ordDate.value = r.date || '';
+    }
+    ordAttempted = true;
     switchQTab('ord', false);
-    updateInquiry();
-    toast('저장된 작성 내역을 불러왔어요');
+    refreshOrd();
+    toast(cleared ? dateClearedMsg : '저장된 작성 내역을 불러왔어요');
     var top2 = $('ordShop').getBoundingClientRect().top + window.pageYOffset - 110;
     window.scrollTo({ top: top2, behavior: 'smooth' });
   }
@@ -1744,8 +2364,11 @@ body.modal-open{overflow:hidden;}
     toast('저장된 내역을 삭제했어요');
   }
   $('ordSave').addEventListener('click', function(){
-    if (!ordShop.value.trim()) { toast('거래처명을 입력해 주세요'); ordShop.focus(); return; }
-    if (!ordQty.value.trim()) { toast('주문 수량을 입력해 주세요'); ordQty.focus(); return; }
+    if (!ordShop.value.trim()) { toast('거래처명을 입력해 주세요'); try { ordShop.focus(); } catch(e){} return; }
+    var hasAny = items.some(function(r){
+      return r.qty.value.trim() !== '' || r.code.value.trim() !== '' || r.nocode.checked;
+    });
+    if (!hasAny) { toast('발주 품목을 하나 이상 입력해 주세요'); return; }
     var snap = snapshot();
     snap.id = 'r' + Date.now() + Math.floor(Math.random() * 1000);
     snap.ts = Date.now();
@@ -1758,11 +2381,13 @@ body.modal-open{overflow:hidden;}
   });
   recToggle.addEventListener('click', function(){ setRecPanel(recPanel.hidden); });
 
-  /* ================= 필름 소요량 계산기 ================= */
+  /* ================= 필름 소요량 계산기 (V1.3: 실제 재단 배치 기준) ================= */
   var calcToggle = $('calcToggle');
   var calcBody = $('calcBody');
   var cW = $('calcW'), cH = $('calcH'), cQ = $('calcQty'), cR = $('calcRoll'), cM = $('calcMargin');
   var calcApply = $('calcApply');
+  var calcBlock = $('calcBlock');
+  var calcMode = 'fixed';
   var calcState = null;
 
   calcToggle.addEventListener('click', function(){
@@ -1771,6 +2396,13 @@ body.modal-open{overflow:hidden;}
     calcToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) renderCalc();
   });
+  Array.prototype.forEach.call($('calcMode').querySelectorAll('.seg-btn'), function(b){
+    b.addEventListener('click', function(){
+      calcMode = b.getAttribute('data-val') === 'rotate' ? 'rotate' : 'fixed';
+      setSeg('calcMode', calcMode);
+      renderCalc();
+    });
+  });
   function numVal(el){
     var v = parseFloat(String(el.value).trim().replace(',', '.'));
     return isFinite(v) ? v : NaN;
@@ -1778,11 +2410,35 @@ body.modal-open{overflow:hidden;}
   function calcNow(){
     var w = numVal(cW), h = numVal(cH), q = numVal(cQ), roll = numVal(cR), mg = numVal(cM);
     if (!(w > 0) || !(h > 0) || !(q > 0) || !(roll > 0) || !(mg >= 0) || mg > 300) return null;
-    var area = w * h * q / 10000;          /* m² */
-    var areaM = area * (1 + mg / 100);     /* 여유분 포함 m² */
-    var lenM = areaM * 10000 / roll / 100; /* m */
-    var apply = Math.ceil(lenM * 10 - 1e-9) / 10; /* 0.1m 올림 */
-    return { area: area, areaM: areaM, lenM: lenM, apply: apply };
+    var area = w * h * q / 10000;            /* m² (단순 면적) */
+    var areaM = area * (1 + mg / 100);       /* 여유분 포함 m² */
+    var areaLenM = areaM * 100 / roll;       /* 단순 면적 기준 길이 m */
+    var areaApply = Math.ceil(areaLenM * 10 - 1e-9) / 10;
+    var base = { w: w, h: h, q: q, roll: roll, mg: mg, area: area, areaM: areaM, areaLenM: areaLenM, areaApply: areaApply };
+
+    var options = [];
+    if (w <= roll) options.push({ perRow: Math.floor(roll / w), along: h, rotated: false });
+    if (calcMode === 'rotate' && h <= roll) options.push({ perRow: Math.floor(roll / h), along: w, rotated: true });
+    if (!options.length) {
+      base.blocked = true;
+      base.fit = false;
+      return base;
+    }
+    var best = null;
+    options.forEach(function(o){
+      if (o.perRow < 1) return;
+      var rows = Math.ceil(q / o.perRow - 1e-9);
+      var baseLenM = rows * (o.along / 100);
+      var finalLenM = baseLenM * (1 + mg / 100);
+      var apply = Math.ceil(finalLenM * 10 - 1e-9) / 10;
+      var cand = { perRow: o.perRow, rows: rows, along: o.along, rotated: o.rotated, baseLenM: baseLenM, finalLenM: finalLenM, apply: apply };
+      if (!best || cand.finalLenM < best.finalLenM - 1e-9) best = cand;
+    });
+    if (!best) { base.blocked = true; base.fit = false; return base; }
+    base.blocked = false;
+    base.fit = true;
+    base.cut = best;
+    return base;
   }
   function renderCalc(){
     calcState = calcNow();
@@ -1790,76 +2446,79 @@ body.modal-open{overflow:hidden;}
     if (!calcState) {
       $('calcLen').innerHTML = '—';
       $('calcSub').textContent = '가로·세로·수량·필름 폭을 0보다 크게, 여유분은 0~300%로 입력해 주세요.';
+      calcBlock.hidden = true;
       err.hidden = false;
       err.textContent = '입력값을 확인해 주세요. 계산할 수 없어요.';
       calcApply.disabled = true;
       return;
     }
     err.hidden = true; err.textContent = '';
+    if (calcState.blocked) {
+      calcBlock.hidden = false;
+      $('calcBlockWhy').textContent = (calcMode === 'fixed')
+        ? '재단 가로 ' + fmtG(calcState.w) + 'cm가 필름 폭 ' + fmtG(calcState.roll) + 'cm보다 큽니다. ‘회전 가능’으로 바꾸거나 분할 시공을 실장님과 상담해 주세요.'
+        : '가로 ' + fmtG(calcState.w) + 'cm·세로 ' + fmtG(calcState.h) + 'cm 모두 필름 폭 ' + fmtG(calcState.roll) + 'cm보다 커서 회전해도 한 장으로 통시공할 수 없어요. 분할 시공을 실장님과 상담해 주세요.';
+      $('calcLen').innerHTML = '—';
+      $('calcSub').innerHTML = '단순 면적 기준: ' + calcState.areaLenM.toFixed(2) + 'm (발주 ' + calcState.areaApply.toFixed(1) + 'm)<br>필름 폭보다 재단 폭이 커서 실제 재단 배치로 계산할 수 없어요.';
+      calcApply.disabled = true;
+      return;
+    }
+    calcBlock.hidden = true;
     calcApply.disabled = false;
-    $('calcLen').innerHTML = calcState.lenM.toFixed(2) + '<small> m</small>';
-    $('calcSub').innerHTML = '예상 면적 ' + calcState.area.toFixed(2) + ' m² · 여유분 포함 ' + calcState.areaM.toFixed(2) +
-      ' m²<br>발주 적용(0.1m 올림): <b>' + calcState.apply.toFixed(1) + ' m</b>';
+    var c = calcState.cut;
+    $('calcLen').innerHTML = c.finalLenM.toFixed(2) + '<small> m</small>';
+    var diff = c.apply - calcState.areaApply;
+    var diffTxt = (diff >= 0 ? '+' : '') + diff.toFixed(1) + 'm';
+    var modeTxt = (calcMode === 'fixed') ? '무늬 결 고정' : '회전 가능';
+    $('calcSub').innerHTML =
+      '실제 재단 배치(' + modeTxt + '): 한 줄 ' + c.perRow + '장 × ' + c.rows + '줄 × ' + fmtG(c.along) + 'cm = ' + c.baseLenM.toFixed(2) + 'm' + (c.rotated ? ' (회전 배치)' : '') + '<br>' +
+      '여유 ' + fmtG(calcState.mg) + '% 포함 ' + c.finalLenM.toFixed(2) + 'm → 발주 적용(0.1m 올림): <b>' + c.apply.toFixed(1) + ' m</b><br>' +
+      '단순 면적 기준: ' + calcState.areaLenM.toFixed(2) + 'm (발주 ' + calcState.areaApply.toFixed(1) + 'm) · 차이 ' + diffTxt;
   }
   [cW, cH, cQ, cR, cM].forEach(function(el){ el.addEventListener('input', renderCalc); });
   calcApply.addEventListener('click', function(){
     if (!calcState) { toast('계산 값을 먼저 확인해 주세요'); return; }
-    setUnit('m');
-    ordQty.value = calcState.apply.toFixed(1);
+    if (calcState.blocked) { toast('한 장 통시공 불가 · 별도 상담 필요'); return; }
+    var rec = items[0];
+    if (!rec) return;
+    ordAttempted = true;
+    setItemUnitDirect(rec, 'm');
+    rec.qty.value = calcState.cut.apply.toFixed(1);
     switchQTab('ord', false);
-    updateInquiry();
-    toast('발주 수량에 ' + calcState.apply.toFixed(1) + ' m를 적용했어요');
-    var top3 = $('ordQty').getBoundingClientRect().top + window.pageYOffset - 130;
+    refreshOrd();
+    toast('품목 1 발주 수량에 ' + calcState.cut.apply.toFixed(1) + ' m를 적용했어요');
+    var top3 = rec.qty.getBoundingClientRect().top + window.pageYOffset - 130;
     window.scrollTo({ top: top3, behavior: 'smooth' });
   });
 
-  /* ================= 초기화 ================= */
-  renderSwatches();
-  paintFilm(false);
-  syncOrderColor();
-  recs = readRecs();
-  renderRecs();
-  renderCalc();
-  updatePicks();
-
   /* ================= 비즈비서 문의 모달 ================= */
-  var modal = $('bizModal');
-  var promo = $('bizPromo');
-  var modalClose = $('bizModalClose');
-  var modalTimer = null;
-  var lastFocus = null;
-
+  var bizModal = $('bizModal');
   (function initModalMailto(){
     var subject = '[비즈비서] 전자명함 문의';
     var body = '업종: \n상호: \n연락처·편한 시간(선택): \n\n위 내용으로 비즈비서 전자명함 문의드립니다.';
     $('bizModalMailto').href = 'mailto:kyotei22@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   })();
-
-  function openModal(){
-    lastFocus = document.activeElement;
-    clearTimeout(modalTimer);
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    requestAnimationFrame(function(){ modal.classList.add('open'); });
-    modalClose.focus();
-  }
-  function closeModal(){
-    modal.classList.remove('open');
-    document.body.classList.remove('modal-open');
-    clearTimeout(modalTimer);
-    modalTimer = setTimeout(function(){ modal.hidden = true; }, 210);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  promo.addEventListener('click', openModal);
-  modalClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
+  $('bizPromo').addEventListener('click', function(){ openDialog(bizModal); });
+  $('bizModalClose').addEventListener('click', function(){ closeDialog(bizModal); });
   $('bizModalCopy').addEventListener('click', function(){
     copyText('kyotei22@gmail.com', '이메일 주소를 복사했어요');
   });
+
+  /* ================= 초기화 ================= */
+  renderSwatches();
+  paintFilm(false);
+  recs = readRecs();
+  renderRecs();
+  addItem();
+  renumberItems();
+  ordDate.min = todayKST();
+  setOrdPurpose('stock');
+  setOrdUrgency('general');
+  setSeg('ordRecv', '방문');
+  setSeg('ordTax', '불필요');
+  renderCalc();
+  updatePicks(false);
+  refreshOrd();
 
 })();
 </script>
