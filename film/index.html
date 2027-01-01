@@ -86,12 +86,20 @@
   .brand-role .bar{margin:0 5px;opacity:.5;}
   .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chip{
-    font-size:12px;font-weight:600;letter-spacing:-.1px;
-    padding:5px 9px;border-radius:9px;
+    font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.1px;line-height:1.5;
+    padding:5px 9px;margin:0;border-radius:9px;
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
     color:#f2fffb;
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+    -webkit-user-select:none;user-select:none;
+    transition:background .15s ease,border-color .15s ease,transform .1s ease;
   }
   .chip.chip-key{background:#ffffff;color:var(--teal-deep);border-color:#fff;}
+  .chip:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.42);}
+  .chip.chip-key:hover{background:#eafff7;border-color:#fff;}
+  .chip:active{transform:scale(.96);background:rgba(255,255,255,.34);}
+  .chip.chip-key:active{background:#d5f2e7;}
+  .chip:focus-visible{outline:2px solid #ffffff;outline-offset:2px;}
   .region-line{position:relative;display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
   .region-line svg{width:14px;height:14px;flex:none;opacity:.9;}
   .trust-row{
@@ -647,6 +655,19 @@ body{padding-bottom:88px;}
 .film-admin-photo-tab{font-size:11px;font-weight:800;color:var(--teal-deep);margin:8px 0 4px;}
 .film-admin-photo-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
 .admin-panel .film-admin-photo-row input[type="text"]{font-size:11.5px;padding:8px 9px;min-height:40px;}
+
+/* ===== V1.1.1 히어로 칩 바로가기: 도착한 항목 강조 펄스(1.4초) ===== */
+@keyframes chipJumpPulse{
+  0%{outline-color:rgba(15,118,110,.85);}
+  65%{outline-color:rgba(15,118,110,.6);}
+  100%{outline-color:rgba(15,118,110,0);}
+}
+.chip-jump-pulse{outline:3px solid rgba(15,118,110,.85);outline-offset:2px;animation:chipJumpPulse 1.4s ease-out 1 both;}
+/* 바로가기 도착 시 상단 고정 바 없음 → 펄스 테두리가 잘리지 않게 12px 여유 */
+#quote,.stepper-row,.film-block{scroll-margin-top:12px;}
+@media (prefers-reduced-motion: reduce){
+  .chip-jump-pulse{animation:none;outline-color:rgba(15,118,110,.75);}
+}
 </style>
 </head>
 <body>
@@ -901,12 +922,12 @@ body{padding-bottom:88px;}
         <div class="brand-role"><b id="heroOwnerName">대표님</b><span class="bar">|</span><span id="heroOwnerTitle">대표</span></div>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip chip-key">인테리어 필름</span>
-      <span class="chip">싱크대·붙박이장 리폼</span>
-      <span class="chip">문·문틀·샷시</span>
-      <span class="chip">현관문·몰딩</span>
-      <span class="chip">아트월·전체 시공</span>
+    <div class="chips" role="group" aria-label="시공 부위 바로가기">
+      <button type="button" class="chip chip-key" data-chip-jump="quote" aria-controls="quote">인테리어 필름</button>
+      <button type="button" class="chip" data-chip-jump="sink-closet" aria-controls="itemName_sink itemName_closet">싱크대·붙박이장 리폼</button>
+      <button type="button" class="chip" data-chip-jump="door-sash" aria-controls="itemName_door itemName_sash">문·문틀·샷시</button>
+      <button type="button" class="chip" data-chip-jump="entry-molding" aria-controls="itemName_entry itemName_molding">현관문·몰딩</button>
+      <button type="button" class="chip" data-chip-jump="artwall-whole" aria-controls="artWallBlock wholeBlock">아트월·전체 시공</button>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -3515,6 +3536,68 @@ body{padding-bottom:88px;}
   }
 
 
+  /* ================= V1.1.1 히어로 칩 → 견적 항목 바로가기 ================= */
+  var CHIP_JUMP_TARGETS = {
+    'quote':         { scroll: '#quote',                         pulse: ['#quote .calc-card'] },
+    'sink-closet':   { scroll: '.stepper-row[data-item="sink"]', pulse: ['.stepper-row[data-item="sink"]', '.stepper-row[data-item="closet"]'] },
+    'door-sash':     { scroll: '.stepper-row[data-item="door"]', pulse: ['.stepper-row[data-item="door"]', '.stepper-row[data-item="sash"]'] },
+    'entry-molding': { scroll: '.stepper-row[data-item="entry"]', pulse: ['.stepper-row[data-item="entry"]', '.stepper-row[data-item="molding"]'] },
+    'artwall-whole': { scroll: '#artWallBlock',                  pulse: ['#artWallBlock', '#wholeBlock'] }
+  };
+  var chipJumpTimer = null;
+
+  function chipJumpClearPulse(){
+    var old = document.querySelectorAll('.chip-jump-pulse');
+    Array.prototype.forEach.call(old, function(el){ el.classList.remove('chip-jump-pulse'); });
+    if (chipJumpTimer) { clearTimeout(chipJumpTimer); chipJumpTimer = null; }
+  }
+
+  function chipJumpApplyPulse(selectors){
+    chipJumpClearPulse();
+    var hit = [];
+    (selectors || []).forEach(function(sel){
+      var el = document.querySelector(sel);
+      if (el) { el.classList.add('chip-jump-pulse'); hit.push(el); }
+    });
+    if (hit.length) {
+      chipJumpTimer = setTimeout(function(){
+        hit.forEach(function(el){ el.classList.remove('chip-jump-pulse'); });
+        chipJumpTimer = null;
+      }, 1500);
+    }
+  }
+
+  function chipJumpExecute(key){
+    var map = CHIP_JUMP_TARGETS[key];
+    if (!map) return false;
+    // 아트월·전체 시공: 접혀 있는 '전체 시공' 입력칸(wholeBody)을 먼저 펼쳐서 보여 준다
+    if (key === 'artwall-whole') {
+      var wt = $('wholeToggle'), wb = $('wholeBody');
+      if (wt && wb && wb.hasAttribute('hidden') && !wt.checked) {
+        wt.checked = true;
+        try { wt.dispatchEvent(new Event('change', { bubbles: true })); }
+        catch (err) { renderQuote(); }
+      }
+    }
+    var target = document.querySelector(map.scroll);
+    if (!target) return false;
+    chipJumpApplyPulse(map.pulse);
+    try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (err) { target.scrollIntoView(); }
+    return true;
+  }
+
+  function initHeroChipJump(){
+    var chips = document.querySelectorAll('.chips .chip[data-chip-jump]');
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        chipJumpExecute(btn.getAttribute('data-chip-jump'));
+      });
+    });
+  }
+
+
   /* ================= 초기화 ================= */
   (function init(){
     currentConfig = loadConfig();
@@ -3522,6 +3605,7 @@ body{padding-bottom:88px;}
     applyConfig();
     initAdmin();
     renderQuote();
+    initHeroChipJump();
   })();
 })();
 </script>
