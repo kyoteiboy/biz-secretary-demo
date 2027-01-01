@@ -82,10 +82,28 @@
   .brand-slogan{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.9);line-height:1.4;}
   .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chip{
+    font-family:inherit;line-height:inherit;
     font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:9px;
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);color:#f2fff9;
+    cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+    transition:background .12s ease,border-color .12s ease,transform .1s ease;
   }
   .chip.chip-key{background:#6EE7B7;color:#083a2c;border-color:#6EE7B7;font-weight:800;}
+  .chip:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.26);}
+  .chip.chip-key:hover{background:#6EE7B7;color:#083a2c;border-color:#6EE7B7;}
+  .chip:active{transform:scale(.96);}
+  .chip:focus-visible{outline:3px solid rgba(255,255,255,.85);outline-offset:2px;}
+  /* ===== Hero chip click: highlight ring on the destination area (1.4s) ===== */
+  @keyframes heroChipPulse{
+    0%{outline-color:rgba(14,143,110,.9);}
+    65%{outline-color:rgba(14,143,110,.55);}
+    100%{outline-color:rgba(14,143,110,0);}
+  }
+  .hero-chip-pulse{outline:3px solid rgba(14,143,110,.9);outline-offset:2px;animation:heroChipPulse 1.4s ease-out 1 both;}
+  #step1,#step2,#ptypeGrid,#serviceGrid,.incl-row.excl,#resultNotice,#result{scroll-margin-top:12px;}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chip-pulse{animation:none;outline-color:rgba(14,143,110,.75);}
+  }
   .region-line{position:relative;display:flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
   .trust-row{
     position:relative;display:flex;flex-direction:column;gap:4px;margin-top:13px;
@@ -456,12 +474,12 @@
         <p class="brand-slogan" id="brandTagline">Instant sample cleaning estimate for Singapore homes</p>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip chip-key">HDB</span>
-      <span class="chip">Condo</span>
-      <span class="chip">Landed</span>
-      <span class="chip">Move-in / Move-out</span>
-      <span class="chip">GST 9% excluded</span>
+    <div class="chips" role="group" aria-label="Quick jump: property type, service type, GST note">
+      <button type="button" class="chip chip-key" data-chip="hdb" aria-controls="ptypeGrid" aria-pressed="true">HDB</button>
+      <button type="button" class="chip" data-chip="condo" aria-controls="ptypeGrid" aria-pressed="false">Condo</button>
+      <button type="button" class="chip" data-chip="landed" aria-controls="ptypeGrid" aria-pressed="false">Landed</button>
+      <button type="button" class="chip" data-chip="moveout" aria-controls="serviceGrid" aria-pressed="false">Move-in / Move-out</button>
+      <button type="button" class="chip" data-chip="gst" aria-controls="resultNotice" aria-pressed="false">GST 9% excluded</button>
     </div>
     <div class="region-line">📍 HDB · Condo · Landed — all Singapore districts</div>
     <div class="trust-row">
@@ -958,6 +976,7 @@
       btns[i].classList.toggle('on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    sgSyncHeroChips();
   }
   function renderSizes(){
     var box = $('sizeChips');
@@ -982,6 +1001,7 @@
       btns[i].classList.toggle('on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    sgSyncHeroChips();
   }
   function buildAddons(){
     var html = '';
@@ -1530,6 +1550,71 @@
     });
   }
 
+  var heroChipPulseTimer = null;
+  function heroChipClearPulse(){
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-chip-pulse'), function(el){ el.classList.remove('hero-chip-pulse'); });
+    if (heroChipPulseTimer) { clearTimeout(heroChipPulseTimer); heroChipPulseTimer = null; }
+  }
+  function heroChipApplyPulse(targets){
+    heroChipClearPulse();
+    var hit = (targets || []).filter(Boolean);
+    if (!hit.length) return;
+    hit.forEach(function(el){ el.classList.add('hero-chip-pulse'); });
+    heroChipPulseTimer = setTimeout(function(){
+      hit.forEach(function(el){ el.classList.remove('hero-chip-pulse'); });
+      heroChipPulseTimer = null;
+    }, 1500);
+  }
+  function heroChipScroll(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (err) { el.scrollIntoView(); }
+  }
+  /* ================= Hero chip click actions =================
+     - HDB / Condo / Landed: select the Property type button, refresh the size list, scroll to #step1
+     - Move-in / Move-out: select Service type 'Move-In / Move-Out (End-of-Tenancy)', update the estimate, scroll to #step2
+     - GST 9% excluded: keep the estimate logic unchanged; scroll to the "Not included - GST (9%)" note in the result card and highlight it
+     .chip-key = selected Property type / Service type chip (before anything is chosen the HDB chip stays active, as in the original design) */
+  function sgSyncHeroChips(){
+    var curType = state.ptype || 'hdb';
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      var k = ch.getAttribute('data-chip'), on = false;
+      if (k === 'hdb' || k === 'condo' || k === 'landed') on = (curType === k);
+      else if (k === 'moveout') on = (state.service === 'moveout');
+      ch.classList.toggle('chip-key', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function sgHeroChipClick(k){
+    if (k === 'hdb' || k === 'condo' || k === 'landed') {
+      state.ptype = k;
+      if (!state.size || !sizeDef(state.size) || sizeDef(state.size).type !== k) state.size = null;
+      renderPtype(); renderSizes(); renderResult();
+      var grid = $('ptypeGrid') || $('step1');
+      heroChipApplyPulse([grid]);
+      heroChipScroll($('step1') || grid, 'start');
+    } else if (k === 'moveout') {
+      state.service = 'moveout';
+      renderServices(); renderResult();
+      var sgrid = $('serviceGrid') || $('step2');
+      heroChipApplyPulse([sgrid]);
+      heroChipScroll($('step2') || sgrid, 'start');
+    } else if (k === 'gst') {
+      var gstRow = document.querySelector('#result .incl-row.excl');
+      heroChipApplyPulse([gstRow]);
+      heroChipScroll(gstRow || $('resultNotice') || $('result'), 'center');
+    }
+  }
+  function initHeroChips(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      ch.addEventListener('click', function(e){
+        e.preventDefault();
+        sgHeroChipClick(ch.getAttribute('data-chip'));
+      });
+    });
+    sgSyncHeroChips();
+  }
+
   /* ================= Init ================= */
   function init(){
     currentConfig = loadConfig();
@@ -1538,6 +1623,7 @@
     renderAll();
     applyConfig();
     wire();
+    initHeroChips();
 
     if (isAdminMode()) {
       document.body.classList.add('admin-mode');

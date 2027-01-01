@@ -89,12 +89,30 @@
   .brand-role .bar{margin:0 5px;opacity:.5;}
   .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chip{
+    font-family:inherit;line-height:inherit;
     font-size:12px;font-weight:600;letter-spacing:-.1px;
     padding:5px 9px;border-radius:9px;
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
     color:#f2fffb;
+    cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+    transition:background .12s ease,border-color .12s ease,transform .1s ease;
   }
   .chip.chip-key{background:#ffffff;color:var(--teal-deep);border-color:#fff;}
+  .chip:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.24);}
+  .chip.chip-key:hover{background:#ffffff;border-color:#fff;}
+  .chip:active{transform:scale(.96);}
+  .chip:focus-visible{outline:3px solid rgba(255,255,255,.85);outline-offset:2px;}
+  /* ===== V1.1.3 상단 히어로 칩 클릭: 도착 영역 하이라이트 링(1.4초) ===== */
+  @keyframes heroChipPulse{
+    0%{outline-color:rgba(15,118,110,.9);}
+    65%{outline-color:rgba(15,118,110,.55);}
+    100%{outline-color:rgba(15,118,110,0);}
+  }
+  .hero-chip-pulse{outline:3px solid rgba(15,118,110,.9);outline-offset:2px;animation:heroChipPulse 1.4s ease-out 1 both;}
+  .segmented,#quote,.addon,.addon-box{scroll-margin-top:12px;}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chip-pulse{animation:none;outline-color:rgba(15,118,110,.75);}
+  }
   .region-line{position:relative;display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
   .region-line svg{width:14px;height:14px;flex:none;opacity:.9;}
   .trust-row{
@@ -775,10 +793,10 @@ body{padding-bottom:88px;}
         <div class="brand-role"><b id="heroOwnerName">김대표</b><span class="bar">|</span><span id="heroOwnerTitle">대표이사</span></div>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip chip-key">입주청소</span>
-      <span class="chip">이사청소</span>
-      <span class="chip">사무실 청소</span>
+    <div class="chips" role="group" aria-label="빠른 이동: 청소 종류">
+      <button type="button" class="chip chip-key" data-chip="movein" aria-controls="serviceLabel serviceGrid" aria-pressed="true">입주청소</button>
+      <button type="button" class="chip" data-chip="move" aria-controls="serviceLabel serviceGrid" aria-pressed="false">이사청소</button>
+      <button type="button" class="chip" data-chip="office" aria-controls="serviceLabel serviceGrid" aria-pressed="false">사무실 청소</button>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1510,6 +1528,7 @@ body{padding-bottom:88px;}
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     v11UpdateMeta(q);
+    cleaningSyncHeroChips();
   }
 
   function setArea(v){
@@ -2451,6 +2470,54 @@ body{padding-bottom:88px;}
     { id: 'addonName_addHood', terms: ['주방 후드 집중'] }
   ]);
 
+  var heroChipPulseTimer = null;
+  function heroChipClearPulse(){
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-chip-pulse'), function(el){ el.classList.remove('hero-chip-pulse'); });
+    if (heroChipPulseTimer) { clearTimeout(heroChipPulseTimer); heroChipPulseTimer = null; }
+  }
+  function heroChipApplyPulse(targets){
+    heroChipClearPulse();
+    var hit = (targets || []).filter(Boolean);
+    if (!hit.length) return;
+    hit.forEach(function(el){ el.classList.add('hero-chip-pulse'); });
+    heroChipPulseTimer = setTimeout(function(){
+      hit.forEach(function(el){ el.classList.remove('hero-chip-pulse'); });
+      heroChipPulseTimer = null;
+    }, 1500);
+  }
+  function heroChipScroll(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (err) { el.scrollIntoView(); }
+  }
+  /* ================= V1.1.3 상단 히어로 칩 클릭 동작 =================
+     · 입주청소(movein) / 이사청소(move) / 사무실 청소(office): 청소 종류 라디오(.seg-item)를 선택하고
+       견적을 즉시 다시 계산(평수가 이미 입력돼 있으면 금액도 바로 바뀜) + 청소 종류 선택 영역으로 이동
+     .chip-key = 현재 선택된 청소 종류(state.service)와 항상 동기화 */
+  function cleaningSyncHeroChips(){
+    var cur = state.service;
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      var on = ch.getAttribute('data-chip') === cur;
+      ch.classList.toggle('chip-key', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function initHeroChips(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      ch.addEventListener('click', function(e){
+        e.preventDefault();
+        var k = ch.getAttribute('data-chip');
+        if (!SERVICES[k]) return;
+        state.service = k;
+        renderQuote();
+        var seg = document.querySelector('#quote .segmented') || $('serviceLabel');
+        heroChipApplyPulse([seg]);
+        heroChipScroll(seg, 'start');
+      });
+    });
+    cleaningSyncHeroChips();
+  }
+
   /* ================= 초기화 ================= */
   (function init(){
     // 희망 날짜 최소값 = 오늘
@@ -2463,6 +2530,7 @@ body{padding-bottom:88px;}
     initAdmin();
     renderQuote();
     renderCrm();
+    initHeroChips();
   })();
 })();
 </script>

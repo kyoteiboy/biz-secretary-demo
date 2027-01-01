@@ -86,12 +86,30 @@
   .brand-role .bar{margin:0 5px;opacity:.5;}
   .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chip{
+    font-family:inherit;line-height:inherit;
     font-size:12px;font-weight:600;letter-spacing:-.1px;
     padding:5px 9px;border-radius:9px;
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
     color:#f2fffb;
+    cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+    transition:background .12s ease,border-color .12s ease,transform .1s ease;
   }
   .chip.chip-key{background:#ffffff;color:var(--teal-deep);border-color:#fff;}
+  .chip:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.24);}
+  .chip.chip-key:hover{background:#ffffff;border-color:#fff;}
+  .chip:active{transform:scale(.96);}
+  .chip:focus-visible{outline:3px solid rgba(255,255,255,.85);outline-offset:2px;}
+  /* ===== V1.1.3 상단 히어로 칩 클릭: 도착 영역 하이라이트 링(1.4초) ===== */
+  @keyframes heroChipPulse{
+    0%{outline-color:rgba(15,118,110,.9);}
+    65%{outline-color:rgba(15,118,110,.55);}
+    100%{outline-color:rgba(15,118,110,0);}
+  }
+  .hero-chip-pulse{outline:3px solid rgba(15,118,110,.9);outline-offset:2px;animation:heroChipPulse 1.4s ease-out 1 both;}
+  #quote,.calc-card,.stepper-row,.addon,.addon-box{scroll-margin-top:12px;}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chip-pulse{animation:none;outline-color:rgba(15,118,110,.75);}
+  }
   .region-line{position:relative;display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.92);}
   .region-line svg{width:14px;height:14px;flex:none;opacity:.9;}
   .trust-row{
@@ -593,11 +611,11 @@
         <div class="brand-role"><b id="heroOwnerName">대표님</b><span class="bar">|</span><span id="heroOwnerTitle">대표</span></div>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip chip-key">욕실 리모델링</span>
-      <span class="chip">덧방·올수리</span>
-      <span class="chip">도기·수전 교체</span>
-      <span class="chip">샤워부스·욕실장</span>
+    <div class="chips" role="group" aria-label="빠른 이동: 욕실 시공 유형">
+      <button type="button" class="chip chip-key" data-chip="remodel" aria-controls="quote" aria-pressed="true">욕실 리모델링</button>
+      <button type="button" class="chip" data-chip="overlayfull" aria-controls="itemCount_overlay itemCount_full" aria-pressed="false">덧방·올수리</button>
+      <button type="button" class="chip" data-chip="fixture" aria-controls="itemCount_fixture" aria-pressed="false">도기·수전 교체</button>
+      <button type="button" class="chip" data-chip="shower" aria-controls="itemCount_shower itemCount_cabinet" aria-pressed="false">샤워부스·욕실장</button>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1645,12 +1663,106 @@
     });
   }
 
+  var heroChipPulseTimer = null;
+  function heroChipClearPulse(){
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-chip-pulse'), function(el){ el.classList.remove('hero-chip-pulse'); });
+    if (heroChipPulseTimer) { clearTimeout(heroChipPulseTimer); heroChipPulseTimer = null; }
+  }
+  function heroChipApplyPulse(targets){
+    heroChipClearPulse();
+    var hit = (targets || []).filter(Boolean);
+    if (!hit.length) return;
+    hit.forEach(function(el){ el.classList.add('hero-chip-pulse'); });
+    heroChipPulseTimer = setTimeout(function(){
+      hit.forEach(function(el){ el.classList.remove('hero-chip-pulse'); });
+      heroChipPulseTimer = null;
+    }, 1500);
+  }
+  function heroChipScroll(el, block){
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (err) { el.scrollIntoView(); }
+  }
+  /* ================= V1.1.3 상단 히어로 칩 클릭 동작 =================
+     · 욕실 리모델링(remodel): 자동 견적 계산기(#quote)로 이동
+     · 덧방·올수리(overlayfull): 덧방·올수리 수량이 모두 0일 때만 덧방 1칸을 채워 견적에 반영 + 해당 행으로 이동
+     · 도기·수전 교체(fixture): 도기·수전 세트가 0일 때만 1세트를 채워 견적에 반영 + 해당 행으로 이동
+     · 샤워부스·욕실장(shower): 둘 다 0일 때만 샤워부스 1개·욕실장 1개를 채워 견적에 반영 + 두 행으로 이동
+     .chip-key = 마지막으로 고른 시공 유형 칩 (계산기 수량 ± 를 직접 눌러도 맞춰 동기화) */
+  var heroChipActive = 'remodel';
+  var HERO_CHIP_ITEMS = {
+    overlayfull: ['overlay', 'full'],
+    fixture: ['fixture'],
+    shower: ['shower', 'cabinet']
+  };
+  var HERO_CHIP_FILL = {
+    overlayfull: ['overlay'],
+    fixture: ['fixture'],
+    shower: ['shower', 'cabinet']
+  };
+  function heroChipSync(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      var on = ch.getAttribute('data-chip') === heroChipActive;
+      ch.classList.toggle('chip-key', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function heroChipItemCategory(id){
+    if (id === 'overlay' || id === 'full') return 'overlayfull';
+    if (id === 'fixture') return 'fixture';
+    if (id === 'shower' || id === 'cabinet') return 'shower';
+    return null;
+  }
+  function heroChipClick(k){
+    if (k === 'remodel') {
+      heroChipActive = 'remodel';
+      heroChipSync();
+      var card = document.querySelector('#quote .calc-card') || $('quote');
+      heroChipApplyPulse([card]);
+      heroChipScroll($('quote') || card, 'start');
+      return;
+    }
+    var ids = HERO_CHIP_ITEMS[k];
+    if (!ids) return;
+    var any = false;
+    ids.forEach(function(id){ if ((counts[id] || 0) > 0) any = true; });
+    if (!any) {
+      HERO_CHIP_FILL[k].forEach(function(id){
+        var def = itemDef(id);
+        if (def) counts[id] = Math.max(1, Math.min(def.max, 1));
+      });
+      renderQuote();
+    }
+    heroChipActive = k;
+    heroChipSync();
+    var rows = ids.map(function(id){ return document.querySelector('.stepper-row[data-item="' + id + '"]'); }).filter(Boolean);
+    heroChipApplyPulse(rows);
+    heroChipScroll(rows[0], 'start');
+  }
+  function initHeroChips(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chips .chip[data-chip]'), function(ch){
+      ch.addEventListener('click', function(e){
+        e.preventDefault();
+        heroChipClick(ch.getAttribute('data-chip'));
+      });
+    });
+    // 계산기 수량 ± 를 직접 눌러도 상단 활성 칩이 어긋나지 않게
+    Array.prototype.forEach.call(document.querySelectorAll('.step-btn[data-item]'), function(btn){
+      btn.addEventListener('click', function(){
+        var cat = heroChipItemCategory(btn.getAttribute('data-item'));
+        if (cat && cat !== heroChipActive) { heroChipActive = cat; heroChipSync(); }
+      });
+    });
+    heroChipSync();
+  }
+
   /* ================= 초기화 ================= */
   (function init(){
     currentConfig = loadConfig();
     applyConfig();
     initAdmin();
     renderQuote();
+    initHeroChips();
   })();
 })();
 </script>
