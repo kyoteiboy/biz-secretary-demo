@@ -391,6 +391,17 @@ a.c-value:hover{color:var(--teal-deep); border-bottom-color:rgba(43,122,132,.4);
 .memo-input::placeholder{color:#A8ABAF; font-size:12.5px; font-weight:400;}
 .memo-input:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(43,122,132,.14);}
 
+/* ===== V1.3.4: 샘플북 QR 품번 딥링크 배지 ===== */
+.code-link-badge{
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px;
+  margin:0 0 10px; padding:9px 11px; border-radius:12px;
+  background:var(--teal-soft); border:1px solid rgba(43,122,132,.30);
+  color:var(--teal-deep); font-size:11.5px; font-weight:700; line-height:1.45; letter-spacing:-.01em;
+}
+.code-link-badge[hidden]{display:none;}
+.code-link-badge .clb-ico{flex:0 0 auto; font-size:13px; line-height:1;}
+.code-link-badge b{font-weight:800; color:var(--ink); letter-spacing:.01em; word-break:break-all;}
+
 .sms-preview{
   margin-top:12px; padding:12px 13px; border-radius:16px;
   background:#F7F3EC; border:1px dashed #DCD2C4;
@@ -451,6 +462,16 @@ a.c-value:hover{color:var(--teal-deep); border-bottom-color:rgba(43,122,132,.4);
 .qr-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
 .qr-actions .btn{min-height:44px; padding:0 8px; font-size:12px; gap:6px;}
 .qr-actions .btn svg{width:15px; height:15px; flex:0 0 15px;}
+/* V1.3.4: 인쇄용 SVG QR · ?src=qr 옵션 */
+.qr-svg-save{margin-top:8px; min-height:46px; font-size:13px;}
+.qr-src-opt{
+  display:flex; align-items:center; gap:7px; margin:9px 0 0;
+  font-size:11.5px; font-weight:700; color:#4A5057; line-height:1.45; cursor:pointer;
+}
+.qr-src-opt input{width:16px; height:16px; margin:0; flex:0 0 16px; accent-color:var(--teal);}
+.qr-src-opt code{font-family:inherit; font-weight:800; color:var(--bronze-deep); background:#F7F3EC; border-radius:4px; padding:0 4px;}
+.qr-fineprint{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); letter-spacing:-.01em; word-break:keep-all;}
+.qr-fineprint b{color:var(--bronze-deep); font-weight:800;}
 
 /* QR 크게 보기 모달 */
 .modal-card.qr-modal-card{max-width:356px; padding:24px 20px 22px; text-align:center;}
@@ -469,6 +490,10 @@ a.c-value:hover{color:var(--teal-deep); border-bottom-color:rgba(43,122,132,.4);
   background:#F7F3EC; border:1px solid #EDE6DA;
   font-size:10px; font-weight:700; color:var(--bronze-deep); line-height:1.5; word-break:break-all;
 }
+.qr-modal-actions{margin-top:10px;}
+.qr-modal-actions .btn{min-height:44px; font-size:12.5px; gap:6px;}
+.qr-modal-actions .btn svg{width:15px; height:15px; flex:0 0 15px;}
+.qr-modal-fine{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); letter-spacing:-.01em; word-break:keep-all;}
 
 /* ===== V1.3.3: 사장님 모드 (?admin 전용 · 이 기기 localStorage 임시 저장) ===== */
 .admin-bar{
@@ -535,6 +560,26 @@ select.adm-select{
 .adm-actions-2{display:grid; grid-template-columns:1.2fr .8fr; gap:8px;}
 .adm-actions-2 .btn{min-height:44px; padding:0 6px; font-size:11.5px; gap:5px;}
 .adm-actions-2 .btn svg{width:14px; height:14px; flex:0 0 14px;}
+/* V1.3.4: 사장님 모드 안내 보강 + 설정 파일(JSON) 백업·복원 */
+.admin-notice .an-v2{display:block; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(179,116,68,.4); font-size:11.5px; font-weight:700; color:#5A3410;}
+.adm-backup{margin-top:14px; padding-top:12px; border-top:1px dashed #DCD2C4;}
+.adm-backup-h{margin:0 0 8px; font-size:12px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em;}
+.adm-backup-h span{font-weight:600; color:var(--muted); font-size:11px;}
+.adm-backup-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.adm-backup-row .btn{min-height:44px; padding:0 6px; font-size:11px; gap:5px;}
+.adm-backup-row .btn svg{width:14px; height:14px; flex:0 0 14px;}
+.adm-import-box{
+  margin-top:10px; padding:11px 12px 12px; border-radius:14px;
+  background:#F2F8F8; border:1px solid rgba(43,122,132,.32);
+  font-size:12px; color:var(--ink-2); line-height:1.5;
+}
+.adm-import-box[hidden]{display:none;}
+.adm-import-box > b{display:block; margin-bottom:6px; font-size:12.5px; font-weight:800; color:var(--teal-deep);}
+.adm-import-sum{display:flex; flex-direction:column; gap:4px; margin-bottom:10px;}
+.adm-import-sum .ais-row{display:flex; justify-content:space-between; gap:10px; font-size:11.5px;}
+.adm-import-sum .ais-row span{flex:0 0 auto; color:var(--muted); font-weight:600;}
+.adm-import-sum .ais-row b{flex:1; min-width:0; text-align:right; font-weight:800; color:var(--ink); word-break:break-word;}
+.adm-import-box .adm-actions-2 .btn{min-height:40px; font-size:11.5px;}
 
 /* ===== Official site ===== */
 .site-link{
@@ -1112,6 +1157,8 @@ body.modal-open{overflow:hidden;}
       </header>
 
       <div class="card inquiry-card">
+        <!-- V1.3.4: 샘플북 QR (?code=) 품번 자동 입력 배지 -->
+        <p class="code-link-badge" id="codeLinkBadge" hidden><span class="clb-ico" aria-hidden="true">📷</span><span>샘플북 QR에서 품번이 자동 입력되었습니다</span> · <b id="codeLinkVal"></b></p>
         <div class="qtabs" role="tablist" aria-label="문의 유형 선택">
           <button class="qtab" type="button" role="tab" id="qtab-svc" aria-selected="true" aria-controls="panelSvc">시공·샘플 상담</button>
           <button class="qtab" type="button" role="tab" id="qtab-ord" aria-selected="false" aria-controls="panelOrd" tabindex="-1">자재 발주·재고 확인</button>
@@ -1382,6 +1429,13 @@ body.modal-open{overflow:hidden;}
             링크 복사
           </button>
         </div>
+        <!-- V1.3.4: 인쇄용 SVG QR 저장 + ?src=qr 유입 구분 옵션 -->
+        <button class="btn btn-ghost btn-block qr-svg-save" id="qrSaveSvg" type="button">
+          <svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          인쇄용 SVG QR 저장
+        </button>
+        <label class="qr-src-opt" for="qrSrcOpt"><input type="checkbox" id="qrSrcOpt" checked> 인쇄용 QR에 유입 구분(<code>?src=qr</code>) 포함</label>
+        <p class="qr-fineprint">인쇄용 SVG QR은 벡터라 크게 인쇄해도 선명하고, 기본으로 유입 구분 <b>?src=qr</b> 주소가 들어갑니다. 화면·카톡 전달용 PNG QR은 기본 주소입니다.<br>QR 이미지는 오프라인에서도 표시되며, 웹명함 첫 접속에는 인터넷 연결이 필요합니다.</p>
       </div>
     </section>
 
@@ -1496,6 +1550,13 @@ body.modal-open{overflow:hidden;}
     <p class="qr-modal-sub">현대 L&amp;C 인테리어필름 · 송파총판뉴해냄</p>
     <p class="qr-modal-hint">고객이 카메라로 이 QR을 비추면 전자명함 페이지가 바로 열립니다.</p>
     <span class="qr-modal-url" id="qrModalUrl">https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/</span>
+    <div class="qr-modal-actions">
+      <button class="btn btn-ghost btn-block" id="qrModalSaveSvg" type="button">
+        <svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+        인쇄용 SVG QR 저장
+      </button>
+    </div>
+    <p class="qr-modal-fine">인쇄용 SVG QR에는 유입 구분(?src=qr) 주소가 포함됩니다. 화면·카톡 전달용 위 QR은 기본 주소입니다.</p>
   </section>
 </div>
 
@@ -1505,7 +1566,7 @@ body.modal-open{overflow:hidden;}
     <button class="modal-close" id="adminModalClose" type="button" aria-label="사장님 모드 설정 닫기">×</button>
     <span class="modal-badge">사장님 모드 · 설정</span>
     <h3 id="adminModalTitle">명함 화면 설정</h3>
-    <p class="admin-notice" id="adminNoticeText"><span class="an-tag">⚠ 꼭 확인해 주세요</span>이 화면의 설정값은 <b>이 기기(브라우저)에만 임시 저장</b>됩니다(<code>localStorage</code> 전용). 다른 고객 화면에는 자동 반영되지 않으니, 실제 전체 반영할 숫자는 비즈비서(또는 담당자)에게 전달해 주세요.</p>
+    <p class="admin-notice" id="adminNoticeText"><span class="an-tag">⚠ 꼭 확인해 주세요</span>이 화면의 설정값은 <b>이 기기(브라우저)에만 임시 저장</b>됩니다(<code>localStorage</code> 전용). 다른 고객 화면에는 자동 반영되지 않으니, 실제 전체 반영할 숫자는 비즈비서(또는 담당자)에게 전달해 주세요.<span class="an-v2">본인 기기 테스트용 · 다른 고객 폰 실시간 반영·진짜 관리자 인증은 V2(서버 연동) 기능입니다.</span></p>
 
     <div class="f-grid adm-grid">
       <div class="f-field">
@@ -1552,6 +1613,29 @@ body.modal-open{overflow:hidden;}
         </button>
       </div>
     </div>
+    <!-- V1.3.4: 설정 파일(.json) 저장 · 불러오기 (엄격 검증 + 복원 전 요약 확인) -->
+    <div class="adm-backup">
+      <div class="adm-backup-h">설정 백업 · 복원 <span>(JSON 파일 · 이 기기 저장용)</span></div>
+      <div class="adm-backup-row">
+        <button class="btn btn-ghost" id="admExport" type="button">
+          <svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          설정 파일 저장(.json)
+        </button>
+        <button class="btn btn-ghost" id="admImportBtn" type="button">
+          <svg aria-hidden="true" focusable="false"><use href="#i-save"/></svg>
+          설정 파일 불러오기(.json)
+        </button>
+      </div>
+      <input type="file" id="admImportFile" accept=".json,application/json" hidden>
+      <div class="adm-import-box" id="admImportBox" hidden>
+        <b>이 설정 파일로 복원할까요?</b>
+        <div class="adm-import-sum" id="admImportSummary"></div>
+        <div class="adm-actions-2">
+          <button class="btn btn-primary" id="admImportApply" type="button">이 설정으로 복원</button>
+          <button class="btn btn-ghost" id="admImportCancel" type="button">취소</button>
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -1582,6 +1666,35 @@ body.modal-open{overflow:hidden;}
   };
 
   function $(id){ return document.getElementById(id); }
+
+  /* ================= V1.3.4: URL 파라미터 (?src=qr 유입 구분 · ?code= 샘플북 딥링크) ================= */
+  var QR_SRC_KEY = 'hyundai_lnc_src_qr';
+  var QR_INFLOW_TAG = '[QR 유입]';
+  var qrSrcActive = false;
+  function readQs(name){
+    try { if (typeof URLSearchParams !== 'undefined') return new URLSearchParams(window.location.search).get(name); } catch(e){}
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch(e){ return null; }
+  }
+  (function detectQrSrc(){
+    var v = readQs('src');
+    if (v != null && String(v).trim().toLowerCase() === 'qr') {
+      qrSrcActive = true;
+      try { window.sessionStorage.setItem(QR_SRC_KEY, '1'); } catch(e){}
+      return;
+    }
+    /* 주소에 ?src=qr이 없어도 같은 세션(탭)에서 QR로 들어온 기록이 있으면 유지 */
+    try { if (window.sessionStorage.getItem(QR_SRC_KEY) === '1') qrSrcActive = true; } catch(e){}
+  })();
+  function sanitizeCode(raw){
+    if (raw == null) return '';
+    var s = String(raw).replace(/[\u0000-\u001F\u007F]/g, '').trim();
+    if (!s || s.length > 30) return '';
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,29}$/.test(s)) return '';
+    return s.toUpperCase();
+  }
+  var qrCodeValue = sanitizeCode(readQs('code'));
 
   /* ================= Toast ================= */
   var toastEl = $('toast');
@@ -1694,10 +1807,288 @@ body.modal-open{overflow:hidden;}
     }
   });
 
-  /* ================= V1.4: QR 명함 공유 ================= */
+  /* ================= V1.3.4: 내장 QR 생성 모듈(순수 JS · 외부 CDN 없음 · ECC H · 바이트 모드) ================= */
+  var MiniQr = (function(){
+    'use strict';
+    var ECC_H = 2; /* format bits for ECC level H (10b) */
+    var ECC_PER_BLOCK = [0, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28];
+    var NUM_BLOCKS    = [0, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8];
+    var ALIGN_POS = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50]];
+    function getBit(x, i){ return ((x >>> i) & 1) !== 0; }
+    function numRawDataModules(ver){
+      var result = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) {
+        var numAlign = Math.floor(ver / 7) + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7) result -= 36;
+      }
+      return result;
+    }
+    function numDataCodewords(ver){
+      return Math.floor(numRawDataModules(ver) / 8) - ECC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+    }
+    function utf8Bytes(str){
+      var out = [];
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F)); }
+        else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+          var c2 = str.charCodeAt(++i);
+          var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+          out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+        } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F)); }
+      }
+      return out;
+    }
+    function encodeData(bytes, ver){
+      var bits = [];
+      function appendBits(val, len){ for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+      appendBits(4, 4); /* byte mode */
+      appendBits(bytes.length, ver <= 9 ? 8 : 16);
+      for (var i = 0; i < bytes.length; i++) appendBits(bytes[i], 8);
+      var capBits = numDataCodewords(ver) * 8;
+      for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var data = [];
+      for (var j = 0; j < bits.length; j += 8) {
+        var b = 0;
+        for (var k = 0; k < 8; k++) b = (b << 1) | bits[j + k];
+        data.push(b);
+      }
+      for (var pad = 0xEC; data.length < numDataCodewords(ver); pad ^= 0xFD) data.push(pad); /* 0xEC ^ 0xFD = 0x11 */
+      return data;
+    }
+    function rsMultiply(x, y){
+      var z = 0;
+      for (var i = 7; i >= 0; i--) {
+        z = (z << 1) ^ ((z >>> 7) * 0x11D);
+        z ^= ((y >>> i) & 1) * x;
+      }
+      return z;
+    }
+    function rsDivisor(degree){
+      var result = [];
+      for (var i = 0; i < degree - 1; i++) result.push(0);
+      result.push(1);
+      var root = 1;
+      for (var k = 0; k < degree; k++) {
+        for (var j = 0; j < result.length; j++) {
+          result[j] = rsMultiply(result[j], root);
+          if (j + 1 < result.length) result[j] ^= result[j + 1];
+        }
+        root = rsMultiply(root, 0x02);
+      }
+      return result;
+    }
+    function rsRemainder(data, divisor){
+      var result = divisor.map(function(){ return 0; });
+      for (var i = 0; i < data.length; i++) {
+        var factor = data[i] ^ result.shift();
+        result.push(0);
+        for (var j = 0; j < divisor.length; j++) result[j] ^= rsMultiply(divisor[j], factor);
+      }
+      return result;
+    }
+    function addEccAndInterleave(data, ver){
+      var numBlocks = NUM_BLOCKS[ver], blockEccLen = ECC_PER_BLOCK[ver];
+      var rawCodewords = Math.floor(numRawDataModules(ver) / 8);
+      var numShortBlocks = numBlocks - rawCodewords % numBlocks;
+      var shortBlockLen = Math.floor(rawCodewords / numBlocks);
+      var blocks = [], rsDiv = rsDivisor(blockEccLen), k = 0;
+      for (var i = 0; i < numBlocks; i++) {
+        var datLen = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+        var dat = data.slice(k, k + datLen); k += datLen;
+        var ecc = rsRemainder(dat, rsDiv);
+        if (i < numShortBlocks) dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      var result = [];
+      for (var col = 0; col < blocks[0].length; col++) {
+        for (var b = 0; b < blocks.length; b++) {
+          if (col !== shortBlockLen - blockEccLen || b >= numShortBlocks) result.push(blocks[b][col]);
+        }
+      }
+      return result;
+    }
+    function build(text){
+      var bytes = utf8Bytes(String(text));
+      var ver = 0;
+      for (var v = 1; v <= 10; v++) {
+        var ccBits = v <= 9 ? 8 : 16;
+        if (4 + ccBits + bytes.length * 8 <= numDataCodewords(v) * 8) { ver = v; break; }
+      }
+      if (!ver) throw new Error('QR data too long');
+      var data = encodeData(bytes, ver);
+      var codewords = addEccAndInterleave(data, ver);
+      var size = ver * 4 + 17;
+      var modules = [], isFunc = [];
+      for (var y = 0; y < size; y++) {
+        modules.push(new Array(size).fill(false));
+        isFunc.push(new Array(size).fill(false));
+      }
+      function setFunc(x, y, dark){ modules[y][x] = dark; isFunc[y][x] = true; }
+      for (var i = 0; i < size; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+      function drawFinder(cx, cy){
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var xx = cx + dx, yy = cy + dy;
+          if (xx >= 0 && xx < size && yy >= 0 && yy < size) {
+            var dist = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunc(xx, yy, dist !== 2 && dist !== 4);
+          }
+        }
+      }
+      drawFinder(3, 3); drawFinder(size - 4, 3); drawFinder(3, size - 4);
+      function drawAlign(cx, cy){
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++)
+          setFunc(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+      var ap = ALIGN_POS[ver], na = ap.length;
+      for (var ai = 0; ai < na; ai++) for (var aj = 0; aj < na; aj++) {
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === na - 1) || (ai === na - 1 && aj === 0)) continue;
+        drawAlign(ap[ai], ap[aj]);
+      }
+      function writeFormat(m, mask){
+        var dataBits = (ECC_H << 3) | mask;
+        var rem = dataBits;
+        for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+        var bits = ((dataBits << 10) | rem) ^ 0x5412;
+        function sf(x, y, d){ m[y][x] = d; }
+        for (var b = 0; b <= 5; b++) sf(8, b, getBit(bits, b));
+        sf(8, 7, getBit(bits, 6));
+        sf(8, 8, getBit(bits, 7));
+        sf(7, 8, getBit(bits, 8));
+        for (var b2 = 9; b2 < 15; b2++) sf(14 - b2, 8, getBit(bits, b2));
+        for (var b3 = 0; b3 < 8; b3++) sf(size - 1 - b3, 8, getBit(bits, b3));
+        for (var b4 = 8; b4 < 15; b4++) sf(8, size - 15 + b4, getBit(bits, b4));
+        sf(8, size - 8, true);
+      }
+      /* format info 영역을 함수 모듈로 예약 */
+      for (var fb = 0; fb <= 5; fb++) isFunc[fb][8] = true;
+      isFunc[7][8] = true; isFunc[8][8] = true; isFunc[8][7] = true;
+      for (var fb2 = 9; fb2 < 15; fb2++) isFunc[8][14 - fb2] = true;
+      for (var fb3 = 0; fb3 < 8; fb3++) isFunc[8][size - 1 - fb3] = true;
+      for (var fb4 = 8; fb4 < 15; fb4++) isFunc[size - 15 + fb4][8] = true;
+      isFunc[size - 8][8] = true;
+      if (ver >= 7) {
+        var vrem = ver;
+        for (var vr = 0; vr < 12; vr++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1F25);
+        var vbits = (ver << 12) | vrem;
+        for (var vb = 0; vb < 18; vb++) {
+          var vcol = getBit(vbits, vb);
+          var va = size - 11 + vb % 3;
+          var vc = Math.floor(vb / 3);
+          setFunc(va, vc, vcol);
+          setFunc(vc, va, vcol);
+        }
+      }
+      var bitIdx = 0, totalBits = codewords.length * 8;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) {
+          for (var j = 0; j < 2; j++) {
+            var x = right - j;
+            var upward = ((right + 1) & 2) === 0;
+            var yy = upward ? size - 1 - vert : vert;
+            if (!isFunc[yy][x]) {
+              var dark = false;
+              if (bitIdx < totalBits) dark = getBit(codewords[bitIdx >>> 3], 7 - (bitIdx & 7));
+              modules[yy][x] = dark;
+              bitIdx++;
+            }
+          }
+        }
+      }
+      function maskBit(mask, x, y){
+        switch (mask) {
+          case 0: return (x + y) % 2 === 0;
+          case 1: return y % 2 === 0;
+          case 2: return x % 3 === 0;
+          case 3: return (x + y) % 3 === 0;
+          case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+          case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+          case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+          default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+        }
+      }
+      function applyMaskTo(m, mask){
+        for (var y2 = 0; y2 < size; y2++) for (var x2 = 0; x2 < size; x2++) {
+          if (!isFunc[y2][x2] && maskBit(mask, x2, y2)) m[y2][x2] = !m[y2][x2];
+        }
+      }
+      function penaltyFor(m){
+        var score = 0;
+        function runsLine(get){
+          var run = 1, cur = get(0);
+          for (var i2 = 1; i2 < size; i2++) {
+            var c2 = get(i2);
+            if (c2 === cur) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+            else { cur = c2; run = 1; }
+          }
+        }
+        for (var y1 = 0; y1 < size; y1++) (function(yy1){ runsLine(function(i3){ return m[yy1][i3]; }); })(y1);
+        for (var x1 = 0; x1 < size; x1++) (function(xx1){ runsLine(function(i3){ return m[i3][xx1]; }); })(x1);
+        for (var y3 = 0; y3 < size - 1; y3++) for (var x3 = 0; x3 < size - 1; x3++) {
+          var c3 = m[y3][x3];
+          if (c3 === m[y3][x3 + 1] && c3 === m[y3 + 1][x3] && c3 === m[y3 + 1][x3 + 1]) score += 3;
+        }
+        function finderLine(get){
+          var cnt = 0;
+          for (var i4 = 0; i4 + 11 <= size; i4++) {
+            var vv = 0;
+            for (var k4 = 0; k4 < 11; k4++) vv = (vv << 1) | (get(i4 + k4) ? 1 : 0);
+            if (vv === 0x5D0 || vv === 0x05D) cnt += 40;
+          }
+          return cnt;
+        }
+        for (var y4 = 0; y4 < size; y4++) (function(yy4){ score += finderLine(function(i5){ return m[yy4][i5]; }); })(y4);
+        for (var x4 = 0; x4 < size; x4++) (function(xx4){ score += finderLine(function(i5){ return m[i5][xx4]; }); })(x4);
+        var darkCnt = 0;
+        for (var yy5 = 0; yy5 < size; yy5++) for (var xx5 = 0; xx5 < size; xx5++) if (m[yy5][xx5]) darkCnt++;
+        var total = size * size;
+        score += Math.floor(Math.abs(darkCnt * 100 / total - 50) / 5) * 10;
+        return score;
+      }
+      var bestModules = null, bestMask = 0, bestScore = Infinity;
+      for (var mask = 0; mask < 8; mask++) {
+        var copy = modules.map(function(row){ return row.slice(); });
+        applyMaskTo(copy, mask);
+        writeFormat(copy, mask);
+        var sc = penaltyFor(copy);
+        if (sc < bestScore) { bestScore = sc; bestMask = mask; bestModules = copy; }
+      }
+      return { version: ver, size: size, mask: bestMask, modules: bestModules };
+    }
+    function toSvg(qr, opt){
+      opt = opt || {};
+      var n = qr.size, qz = (opt.quiet === undefined) ? 4 : opt.quiet;
+      var total = n + qz * 2;
+      var scale = opt.scale || 20;
+      var dim = total * scale;
+      var segs = [];
+      for (var y = 0; y < n; y++) {
+        var x = 0;
+        while (x < n) {
+          if (!qr.modules[y][x]) { x++; continue; }
+          var x0 = x;
+          while (x < n && qr.modules[y][x]) x++;
+          segs.push('M' + (x0 + qz) + ' ' + (y + qz) + 'h' + (x - x0) + 'v1h-' + (x - x0) + 'z');
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + dim + '" height="' + dim + '" shape-rendering="crispEdges" role="img" aria-label="박주현 실장 전자명함 QR코드">' +
+        '<rect width="' + total + '" height="' + total + '" fill="#FFFFFF"/>' +
+        '<path d="' + segs.join('') + '" fill="#000000"/>' +
+        '</svg>';
+    }
+    return { build: build, toSvg: toSvg };
+  })();
+
+  /* ================= V1.4: QR 명함 공유 (+ V1.3.4 인쇄용 SVG QR · ?src=qr 옵션) ================= */
   (function initQrShare(){
     var QR_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/hyundai-lnc-songpa/';
+    var QR_URL_SRC = QR_URL + '?src=qr';
     var QR_PNG_NAME = 'hyundai-lnc-songpa-qr.png';
+    var QR_SVG_NAME = 'hyundai-lnc-songpa-qr.svg';
     var qrImg = $('qrImg');
     var qrModal = $('qrModal');
     var qrModalImg = $('qrModalImg');
@@ -1731,6 +2122,36 @@ body.modal-open{overflow:hidden;}
       } catch(e) {
         toast('저장에 실패했어요. 다시 시도해 주세요');
       }
+    });
+
+    /* V1.3.4: 인쇄용 SVG QR — 페이지 안에서 벡터로 직접 생성(외부 CDN·라이브러리 없음) */
+    function qrTargetUrlForSvg(){
+      var opt = $('qrSrcOpt');
+      return (!opt || opt.checked) ? QR_URL_SRC : QR_URL;
+    }
+    function buildSvgQrText(){
+      return MiniQr.toSvg(MiniQr.build(qrTargetUrlForSvg()));
+    }
+    function saveSvgQr(){
+      try {
+        var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + buildSvgQrText();
+        var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = QR_SVG_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        toast('인쇄용 SVG QR을 저장했어요');
+      } catch(e) {
+        toast('SVG QR 저장에 실패했어요. 다시 시도해 주세요');
+      }
+    }
+    ['qrSaveSvg', 'qrModalSaveSvg'].forEach(function(id){
+      var b = $(id);
+      if (b) b.addEventListener('click', saveSvgQr);
     });
   })();
 
@@ -2026,6 +2447,7 @@ body.modal-open{overflow:hidden;}
     if (q) lines.push('· 수량·규모: ' + q);
     if (a) lines.push('· 현장 지역: ' + a);
     if (m) lines.push('· 요청사항: ' + m);
+    if (qrSrcActive) lines.push(QR_INFLOW_TAG);
     return lines.join('\n');
   }
 
@@ -2384,6 +2806,7 @@ body.modal-open{overflow:hidden;}
     if (ordAddr.value.trim()) lines.push('· 배송 지역: ' + ordAddr.value.trim());
     if (ordDate.value) lines.push('· 희망 납품일: ' + ordDate.value);
     lines.push('· 세금계산서: ' + segTax);
+    if (qrSrcActive) lines.push(QR_INFLOW_TAG);
     return lines.join('\n');
   }
 
@@ -3230,11 +3653,94 @@ body.modal-open{overflow:hidden;}
   function adminJsonText(s){
     return JSON.stringify({
       page: 'hyundai-lnc-songpa',
-      version: 'V1.3.3',
+      version: 'V1.3.4',
       exportedAt: new Date().toISOString(),
       settings: { rollWidth: s.rollWidth, marginPct: s.marginPct, minUnit: s.minUnit, hoursText: s.hoursText, noticeText: s.noticeText },
       note: '이 값은 이 기기(브라우저)에만 임시 저장된 설정입니다. 실제 사이트에 적용하려면 비즈비서(담당자)에게 전달해 주세요.'
     }, null, 2);
+  }
+
+  /* ----- V1.3.4: 설정 파일(.json) 저장 · 불러오기 (엄격 스키마·타입·범위 검증) ----- */
+  var ADMIN_EXPORT_NAME = 'hyundai-lnc-songpa-settings.json';
+  var ADMIN_SETTING_KEYS = ['rollWidth', 'marginPct', 'minUnit', 'hoursText', 'noticeText'];
+  var pendingAdminImport = null;
+  function adminIsPlainObj(o){ return !!o && typeof o === 'object' && !Array.isArray(o); }
+  function adminFirstUnknownKey(obj, allowed){
+    var ks = Object.keys(obj);
+    for (var i = 0; i < ks.length; i++) if (allowed.indexOf(ks[i]) < 0) return ks[i];
+    return '';
+  }
+  function adminImportTextCheck(v, name, label, max, required){
+    if (typeof v !== 'string') return { ok: false, msg: label + '(' + name + ')은 문자열이어야 해요.' };
+    if (/[\u0000-\u001F\u007F]/.test(v)) return { ok: false, msg: label + '에 사용할 수 없는 제어 문자가 있어요.' };
+    if (/[<>]/.test(v)) return { ok: false, msg: label + '에는 <, > 문자를 사용할 수 없어요.' };
+    var t = v.replace(/\s+/g, ' ').trim();
+    if (required && !t) return { ok: false, msg: label + '은 비울 수 없어요.' };
+    if (t.length > max) return { ok: false, msg: label + '은 ' + max + '자 이하여야 해요.' };
+    return { ok: true, val: t };
+  }
+  function adminValidateImport(obj){
+    if (!adminIsPlainObj(obj)) return { ok: false, msg: 'JSON 객체 형식이 아니어요.' };
+    var sObj;
+    if (Object.prototype.hasOwnProperty.call(obj, 'settings')) {
+      var badTop = adminFirstUnknownKey(obj, ['page', 'version', 'exportedAt', 'settings', 'note']);
+      if (badTop) return { ok: false, msg: '알 수 없는 항목이 포함되어 있어요: ' + badTop };
+      if (Object.prototype.hasOwnProperty.call(obj, 'page') && obj.page !== 'hyundai-lnc-songpa') return { ok: false, msg: '이 명함(hyundai-lnc-songpa)의 설정 파일이 아니에요.' };
+      if (obj.version !== undefined && typeof obj.version !== 'string') return { ok: false, msg: '파일 버전(version) 형식이 올바르지 않아요.' };
+      if (obj.exportedAt !== undefined && typeof obj.exportedAt !== 'string') return { ok: false, msg: '내보낸 시각(exportedAt) 형식이 올바르지 않아요.' };
+      if (obj.note !== undefined && typeof obj.note !== 'string') return { ok: false, msg: '메모(note) 형식이 올바르지 않아요.' };
+      sObj = obj.settings;
+      if (!adminIsPlainObj(sObj)) return { ok: false, msg: 'settings 항목이 올바른 객체가 아니에요.' };
+    } else {
+      sObj = obj;
+    }
+    var badKey = adminFirstUnknownKey(sObj, ADMIN_SETTING_KEYS);
+    if (badKey) return { ok: false, msg: '알 수 없는 설정 항목이에요: ' + badKey };
+    for (var i = 0; i < ADMIN_SETTING_KEYS.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(sObj, ADMIN_SETTING_KEYS[i])) return { ok: false, msg: '필수 설정 항목이 빠져 있어요: ' + ADMIN_SETTING_KEYS[i] };
+    }
+    var rw = sObj.rollWidth;
+    if (typeof rw !== 'number' || !isFinite(rw) || rw <= 0 || rw > 300) return { ok: false, msg: '필름 기본 폭(rollWidth)은 0보다 크고 300 이하인 숫자여야 해요.' };
+    var mg = sObj.marginPct;
+    if (typeof mg !== 'number' || !isFinite(mg) || mg < 0 || mg > 300) return { ok: false, msg: '재단 여유분(marginPct)은 0 이상 300 이하인 숫자여야 해요.' };
+    if (typeof sObj.minUnit !== 'string' || ADMIN_UNITS.indexOf(sObj.minUnit) < 0) return { ok: false, msg: '최소 판매 단위(minUnit)는 0.1 · 0.5 · 1 · 2 중 하나여야 해요.' };
+    var ch = adminImportTextCheck(sObj.hoursText, 'hoursText', '영업시간/안내 문구', 60, true);
+    if (!ch.ok) return ch;
+    var cn = adminImportTextCheck(sObj.noticeText, 'noticeText', '공지 배너 문구', 120, false);
+    if (!cn.ok) return cn;
+    return { ok: true, settings: {
+      rollWidth: Math.round(rw * 100) / 100,
+      marginPct: Math.round(mg * 100) / 100,
+      minUnit: sObj.minUnit,
+      hoursText: ch.val,
+      noticeText: cn.val
+    } };
+  }
+  function adminHideImport(){
+    pendingAdminImport = null;
+    var b = $('admImportBox'); if (b) b.hidden = true;
+    var sm = $('admImportSummary'); if (sm) sm.textContent = '';
+  }
+  function adminShowImportSummary(s){
+    var box = $('admImportSummary');
+    if (!box) return;
+    box.textContent = '';
+    var rows = [
+      ['필름 기본 폭', s.rollWidth + ' cm'],
+      ['재단 여유분', s.marginPct + ' %'],
+      ['최소 판매 단위', s.minUnit + ' m'],
+      ['영업시간 / 안내 문구', s.hoursText],
+      ['공지 배너 문구', s.noticeText || '(없음)']
+    ];
+    rows.forEach(function(r){
+      var d = document.createElement('div'); d.className = 'ais-row';
+      var k = document.createElement('span'); k.textContent = r[0];
+      var v = document.createElement('b'); v.textContent = r[1];
+      d.appendChild(k); d.appendChild(v);
+      box.appendChild(d);
+    });
+    $('admImportBox').hidden = false;
+    var e = $('adminError'); if (e) { e.hidden = true; e.textContent = ''; }
   }
   (function initAdminMode(){
     adminApplyToPage(adminSettings);
@@ -3263,6 +3769,75 @@ body.modal-open{overflow:hidden;}
       if (!s) return;
       copyText(adminJsonText(s), '설정 JSON을 복사했어요 · 담당자에게 전달해 주세요');
     });
+    $('admExport').addEventListener('click', function(){
+      var s = adminCollect();
+      if (!s) return;
+      try {
+        var blob = new Blob([adminJsonText(s)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = ADMIN_EXPORT_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        toast('설정 파일(.json)을 저장했어요');
+      } catch(e) {
+        toast('설정 파일 저장에 실패했어요. 다시 시도해 주세요');
+      }
+    });
+    $('admImportBtn').addEventListener('click', function(){
+      var inp = $('admImportFile');
+      if (inp) { try { inp.value = ''; inp.click(); } catch(e){} }
+    });
+    $('admImportFile').addEventListener('change', function(){
+      var inp = $('admImportFile');
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      adminHideImport();
+      if (f.size > 50 * 1024) {
+        adminShowError('설정 파일이 너무 커요. 50KB 이하의 JSON 파일을 선택해 주세요.');
+        inp.value = '';
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var obj;
+        try { obj = JSON.parse(String(reader.result || '')); }
+        catch(e) {
+          adminShowError('설정 파일을 읽을 수 없어요. 올바른 JSON 파일인지 확인해 주세요.');
+          inp.value = '';
+          return;
+        }
+        var v = adminValidateImport(obj);
+        if (!v.ok) {
+          adminShowError('설정 파일을 불러올 수 없어요. ' + v.msg);
+          inp.value = '';
+          return;
+        }
+        pendingAdminImport = v.settings;
+        adminShowImportSummary(v.settings);
+        inp.value = '';
+      };
+      reader.onerror = function(){
+        adminShowError('설정 파일을 읽지 못했어요. 다시 시도해 주세요.');
+        inp.value = '';
+      };
+      reader.readAsText(f, 'utf-8');
+    });
+    $('admImportApply').addEventListener('click', function(){
+      if (!pendingAdminImport) return;
+      var s = adminNormalize(pendingAdminImport);
+      adminSettings = s;
+      var ok = adminWrite(s);
+      adminApplyToPage(s);
+      adminFillForm(s);
+      adminHideImport();
+      if (ok) toast('설정 파일을 불러와 이 기기에 저장했어요');
+      else toast('이 브라우저에서는 저장할 수 없어요. 설정은 화면에만 적용했어요');
+    });
+    $('admImportCancel').addEventListener('click', function(){ adminHideImport(); });
     Array.prototype.forEach.call(adminModal.querySelectorAll('input'), function(el){
       el.addEventListener('input', function(){
         el.classList.remove('is-invalid');
@@ -3284,12 +3859,26 @@ body.modal-open{overflow:hidden;}
     copyText('kyotei22@gmail.com', '이메일 주소를 복사했어요');
   });
 
+  /* ================= V1.3.4: 샘플북 QR 딥링크 (?code=품번) 자동 입력 ================= */
+  function applyCodeDeepLink(rec){
+    if (!qrCodeValue || !rec) return false;
+    if (rec.nocode.checked) { rec.nocode.checked = false; rec.code.disabled = false; }
+    rec.code.value = qrCodeValue;
+    var badge = $('codeLinkBadge'), val = $('codeLinkVal');
+    if (badge) badge.hidden = false;
+    if (val) val.textContent = qrCodeValue;
+    switchQTab('ord', false);
+    refreshOrd();
+    toast('샘플북 QR에서 품번이 자동 입력되었습니다');
+    return true;
+  }
+
   /* ================= 초기화 ================= */
   renderSwatches();
   paintFilm(false);
   recs = readRecs();
   renderRecs();
-  addItem();
+  var firstItemRecord = addItem();
   renumberItems();
   ordDate.min = todayKST();
   setOrdPurpose('stock');
@@ -3299,6 +3888,7 @@ body.modal-open{overflow:hidden;}
   renderCalc();
   updatePicks(false);
   refreshOrd();
+  if (qrCodeValue) applyCodeDeepLink(firstItemRecord);
 
 })();
 </script>
