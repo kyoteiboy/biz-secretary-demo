@@ -668,6 +668,15 @@ body{padding-bottom:88px;}
 @media (prefers-reduced-motion: reduce){
   .chip-jump-pulse{animation:none;outline-color:rgba(15,118,110,.75);}
 }
+
+/* ===== V1.1.2 최소 시공비 정책 분해 · 대량 시공 안내 ===== */
+.stepper-bulk{margin:0 8px 6px;padding:6px 10px;border-radius:10px;background:#fff8e8;border:1px dashed #ecd7a6;font-size:10.5px;font-weight:700;color:#7a5a1c;line-height:1.4;letter-spacing:-.1px;word-break:keep-all;}
+.stepper-bulk[hidden]{display:none;}
+.q-row.q-minbase{background:#f7fbfa;}
+.q-row.q-minadjust .q-val{color:#b45309;font-weight:800;}
+.q-row.q-minnotice{display:block;background:#fff8e8;color:#7a5a1c;font-weight:700;line-height:1.45;}
+#v11PrintSheet .ps-minnotice{margin-top:8px;padding:8px 10px;border:1px dashed #b45309;border-radius:6px;font-size:10.5px;font-weight:700;color:#7a5a1c;}
+#cfgMinJobPolicy{width:100%;}
 </style>
 </head>
 <body>
@@ -802,6 +811,14 @@ body{padding-bottom:88px;}
           <label for="cfgMinJob">최소 시공비</label>
           <div class="unit-input"><input type="number" id="cfgMinJob" inputmode="numeric" min="0" step="10000"><span>원</span></div>
         </div>
+        <div class="field">
+          <label for="cfgMinJobPolicy">최소 시공비 적용 방식</label>
+          <select id="cfgMinJobPolicy" aria-label="최소 시공비 적용 방식">
+            <option value="enforce">의무 적용 (최종 견적을 최소 시공비로 올림)</option>
+            <option value="notice">선택 안내 (항목 합계 표시 + 최소 시공비 안내 병기)</option>
+          </select>
+        </div>
+        <p class="g-note">‘의무 적용’은 시공 항목 합계가 최소 시공비보다 적으면 차액을 더해 최종 견적을 최소 시공비로 올리고, ‘선택 안내’는 항목 합계 그대로 표시하면서 최소 시공비를 함께 안내해요.</p>
         <div class="field">
           <label for="cfgWarrantyText">보증 / A/S 안내 문구</label>
           <input type="text" id="cfgWarrantyText" maxlength="60" placeholder="예) 시공 후 1년 A/S 보증">
@@ -1005,6 +1022,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="door" data-delta="1" aria-label="방문·문틀 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_door" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
         <div class="stepper-row" data-item="sink">
           <div class="stepper-info">
             <div class="stepper-title" id="itemName_sink">싱크대 하부장/상부장(전체)</div>
@@ -1016,6 +1034,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="sink" data-delta="1" aria-label="싱크대 하부장/상부장(전체) 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_sink" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
         <div class="stepper-row" data-item="sash">
           <div class="stepper-info">
             <div class="stepper-title" id="itemName_sash">샷시/창틀</div>
@@ -1027,6 +1046,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="sash" data-delta="1" aria-label="샷시/창틀 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_sash" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
         <div class="stepper-row" data-item="entry">
           <div class="stepper-info">
             <div class="stepper-title" id="itemName_entry">현관문(내부)</div>
@@ -1038,6 +1058,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="entry" data-delta="1" aria-label="현관문(내부) 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_entry" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
         <div class="stepper-row" data-item="closet">
           <div class="stepper-info">
             <div class="stepper-title" id="itemName_closet">붙박이장/신발장</div>
@@ -1049,6 +1070,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="closet" data-delta="1" aria-label="붙박이장/신발장 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_closet" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
         <div class="stepper-row" data-item="molding">
           <div class="stepper-info">
             <div class="stepper-title" id="itemName_molding">걸레받이/몰딩(평형 패키지)</div>
@@ -1060,6 +1082,7 @@ body{padding-bottom:88px;}
             <button type="button" class="step-btn" data-item="molding" data-delta="1" aria-label="걸레받이/몰딩(평형 패키지) 수량 늘리기">+</button>
           </div>
         </div>
+        <p class="stepper-bulk" id="itemBulk_molding" hidden>7개 이상 또는 대량 시공은 별도 견적 상담이 가능합니다.</p>
       </div>
 
 
@@ -1378,9 +1401,9 @@ body{padding-bottom:88px;}
 
 
   <footer>
-    <button type="button" class="promo-banner" id="bizPromo" aria-label="비즈비서 무료 전자명함 만들기 안내">
-      <span class="promo-q">사장님도 이런 전자명함이 필요하신가요?</span>
-      <span class="promo-cta">무료 전자명함 만들기 →</span>
+    <button type="button" class="promo-banner" id="bizPromo" aria-label="비즈비서 자동견적 전자명함 맞춤 제작 문의 안내">
+      <span class="promo-q">사장님도 이런 자동견적 명함이 필요하신가요?</span>
+      <span class="promo-cta">내 업체 맞춤 제작 문의하기 →</span>
       <span class="promo-powered">Powered by 비즈비서</span>
     </button>
     <span class="disclaim">시범 샘플 · 가상 업체 · 가상 단가 · 실제 상호 아님</span>
@@ -1393,14 +1416,14 @@ body{padding-bottom:88px;}
 <div class="modal-backdrop" id="bizModal" hidden>
   <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-describedby="bizModalDesc">
     <button type="button" class="modal-close" id="bizModalClose" aria-label="문의 안내 닫기">×</button>
-    <span class="modal-badge">비즈비서 · 무료 전자명함</span>
+    <span class="modal-badge">비즈비서 · 자동견적 전자명함</span>
     <h3 id="bizModalTitle">소개·문의 연락처</h3>
     <p class="modal-desc" id="bizModalDesc">이런 전자명함이 필요하신 분께 편하게 소개해 주세요.<br><b>메일(kyotei22@gmail.com)로 업종·상호(원하시면 연락처·편한 시간)를 남겨 주시면, 사용설명서를 이메일로 보내드리고 추가 문의는 담당자가 안내해 드립니다.</b></p>
     <div class="modal-mail-row">
       <span class="modal-mail-k">비즈비서 공식 이메일</span>
       <span class="modal-mail" id="bizModalEmail">kyotei22@gmail.com</span>
     </div>
-    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com?subject=%5B%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%97%85%EC%A2%85%3A%20%0A%EC%83%81%ED%98%B8%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%C2%B7%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%28%EC%84%A0%ED%83%9D%29%3A%20%0A%0A%EC%9C%84%20%EB%82%B4%EC%9A%A9%EC%9C%BC%EB%A1%9C%20%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%20%EB%AC%B4%EB%A3%8C%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">
+    <a class="btn btn-primary btn-block" id="bizModalMailto" href="mailto:kyotei22@gmail.com?subject=%5B%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%5D%20%EC%9E%90%EB%8F%99%EA%B2%AC%EC%A0%81%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%97%85%EC%A2%85%3A%20%0A%EC%83%81%ED%98%B8%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%C2%B7%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%28%EC%84%A0%ED%83%9D%29%3A%20%0A%0A%EC%9C%84%20%EB%82%B4%EC%9A%A9%EC%9C%BC%EB%A1%9C%20%EB%B9%84%EC%A6%88%EB%B9%84%EC%84%9C%20%EC%9E%90%EB%8F%99%EA%B2%AC%EC%A0%81%20%EC%A0%84%EC%9E%90%EB%AA%85%ED%95%A8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
       이메일로 보내기
     </a>
@@ -1409,9 +1432,9 @@ body{padding-bottom:88px;}
       이메일 주소 복사
     </button>
     <ul class="modal-notes">
-      <li><b>업종·상호만 적어 주시면</b> 무료 샘플 링크를 보내 드려요.</li>
+      <li><b>업종·상호만 적어 주시면</b> 샘플 링크를 보내 드려요.</li>
       <li>원하실 때만 <b>연락처·편한 시간</b>을 남겨 주세요. (전화번호·집주소는 꼭 적지 않으셔도 돼요)</li>
-      <li>앱 설치·가입·월 구독료 <b>0원</b> · 업종별 선착순 3곳(총 12곳) 초기 사례 무료 제작 + 후기 1줄 + 주변 소개 · 전 기기 동기화·CRM·AI 상담은 유료</li>
+      <li>앱 설치·가입 없이 링크 하나로 안내해 드려요 · 내 업체에 맞춘 자동견적 명함 문의·상담은 이메일로 받아요</li>
     </ul>
   </section>
 </div>
@@ -1512,6 +1535,7 @@ body{padding-bottom:88px;}
     vatText: '부가세 포함',
     travelText: '방문 견적 무료 (서울·경기)',
     minJob: 200000,
+    minJobPolicy: 'enforce',
     warrantyText: '시공 후 1년 A/S 보증',
     rangePct: 5,
     artWallPrice: 55000,
@@ -1579,6 +1603,23 @@ body{padding-bottom:88px;}
   }
   function hasKakao(){
     return !!(currentConfig && /^https?:\/\//i.test(currentConfig.kakaoUrl || ''));
+  }
+  /* V1.1.2 카카오 채널 미등록 → 하단 버튼 문자 상담 / 등록 → 카톡 버튼 */
+  function filmSyncKakaoCta(){
+    var bb = $('v11BbKakao');
+    if (bb) {
+      if (hasKakao()) {
+        bb.textContent = '💬 카톡';
+        bb.setAttribute('data-cta', 'kakao');
+        bb.setAttribute('aria-label', '카카오톡 채널 상담');
+      } else {
+        bb.textContent = '✉️ 문자 상담';
+        bb.setAttribute('data-cta', 'sms');
+        bb.setAttribute('aria-label', '문자 상담 (현재 견적 초안 포함)');
+      }
+    }
+    var kSub = $('kakaoSub');
+    if (kSub) kSub.textContent = hasKakao() ? '채널 1:1 상담' : '채널 주소 미등록';
   }
   var toastTimer = null;
   function toast(msg, ms){
@@ -1709,6 +1750,7 @@ body{padding-bottom:88px;}
     out.vatText = strOr(raw.vatText, def.vatText, 30);
     out.travelText = strOr(raw.travelText, def.travelText, 40);
     out.minJob = numOr(raw.minJob, def.minJob);
+    out.minJobPolicy = (raw.minJobPolicy === 'notice') ? 'notice' : 'enforce';
     out.warrantyText = strOr(raw.warrantyText, def.warrantyText, 60);
     var v11Allowed = [0, 5, 10, 15, 20];
     var v11rp = (raw.rangePct === undefined || raw.rangePct === null)
@@ -1749,6 +1791,32 @@ body{padding-bottom:88px;}
     var low = Math.round(total * (1 - RULES.rangePct / 100) / 100) * 100;
     var high = Math.round(total * (1 + RULES.rangePct / 100) / 100) * 100;
     return { low: low, high: high };
+  }
+  /* V1.1.2 최소 시공비 정책 유틸 */
+  function minPolicyOf(cfg){
+    return (cfg && cfg.minJobPolicy === 'notice') ? 'notice' : 'enforce';
+  }
+  function minJobOf(cfg){
+    var n = Number(cfg && cfg.minJob);
+    return (isFinite(n) && n > 0) ? Math.round(n) : 0;
+  }
+  function minNoticeText(q){
+    return '최소 시공비 ' + won(q.minJob) + ' 안내 (최종 금액은 실측/상담 후 확정)';
+  }
+  /* 최소 시공비 적용 시에만 표시 하한을 최소 시공비(최종 견적) 아래로 내리지 않게 보정 — 미적용 시엔 기존 ±% 범위 그대로 */
+  function quoteRangeInfo(q){
+    if (!(currentConfig && currentConfig.showRange && RULES.rangePct > 0 && q && q.total > 0)) return null;
+    var rb = rangeBounds(q.total);
+    var low = rb.low, high = rb.high, prefix = '';
+    if (q.minApplied) {
+      low = Math.max(rb.low, q.minJob, q.total);
+      high = Math.max(rb.high, q.total);
+      prefix = '최소 시공비 적용 · ';
+    }
+    return {
+      low: low, high: high,
+      text: prefix + '참고용 예상 범위: ' + won(low) + ' ~ ' + won(high) + ' (±' + RULES.rangePct + '% · 업체 설정 참고용)'
+    };
   }
   function firstThreshold(){
     var c = currentConfig, ths = [];
@@ -1805,9 +1873,8 @@ body{padding-bottom:88px;}
       $('discountSub').textContent = '설정된 할인 금액이 없어요 (?admin에서 입력)';
     }
 
-    // 카카오톡 채널
-    var kSub = $('kakaoSub');
-    if (kSub) kSub.textContent = hasKakao() ? '채널 1:1 상담' : '채널 주소 미등록';
+    // 카카오톡 채널 (미등록 시 하단 버튼을 문자 상담으로 전환)
+    filmSyncKakaoCta();
 
     var digits = phoneDigits();
     if (isDemoPhone()) {
@@ -1918,7 +1985,14 @@ body{padding-bottom:88px;}
 
     // 필름 자재 브랜드 (선택 정보)
     var brand = filmBrandDef(selBrand) || FILM_BRANDS[FILM_BRANDS.length - 1];
-    var total = subtotal - discount + addonsTotal + stateSurcharge;
+    var rawTotal = subtotal - discount + addonsTotal + stateSurcharge;
+    // V1.1.2 최소 시공비 정책: enforce(의무 적용) / notice(선택 안내)
+    var minPolicy = minPolicyOf(currentConfig);
+    var minJob = minJobOf(currentConfig);
+    var minApplied = (minPolicy === 'enforce' && minJob > 0 && rawTotal > 0 && rawTotal < minJob);
+    var minAdjust = minApplied ? (minJob - rawTotal) : 0;
+    var minNotice = (minPolicy === 'notice' && minJob > 0 && rawTotal > 0 && rawTotal < minJob);
+    var total = minApplied ? minJob : rawTotal;
     return {
       itemRows: itemRows,
       addonRows: addonRows,
@@ -1936,6 +2010,12 @@ body{padding-bottom:88px;}
       brand: brand,
       brandLine: brand.name + ' · ' + brand.desc,
       visitLine: visitLineText(),
+      rawTotal: rawTotal,
+      minJob: minJob,
+      minPolicy: minPolicy,
+      minApplied: minApplied,
+      minAdjust: minAdjust,
+      minNotice: minNotice,
       total: total
     };
   }
@@ -2010,19 +2090,54 @@ body{padding-bottom:88px;}
       els.quoteRows.appendChild(strow);
     }
 
+    // V1.1.2 최소 시공비 정책: 분해 행(의무 적용) 또는 안내 행(선택 안내)
+    if (q.minApplied) {
+      var mbRow = document.createElement('div');
+      mbRow.className = 'q-row q-minbase';
+      mbRow.setAttribute('data-row', 'minBase');
+      var mbLbl = document.createElement('span');
+      mbLbl.className = 'q-label';
+      mbLbl.textContent = '시공 항목 합계';
+      var mbVal = document.createElement('span');
+      mbVal.className = 'q-val';
+      mbVal.textContent = won(q.rawTotal);
+      mbRow.appendChild(mbLbl); mbRow.appendChild(mbVal);
+      els.quoteRows.appendChild(mbRow);
+      var maRow = document.createElement('div');
+      maRow.className = 'q-row q-minadjust';
+      maRow.setAttribute('data-row', 'minAdjust');
+      var maLbl = document.createElement('span');
+      maLbl.className = 'q-label';
+      maLbl.textContent = '최소 시공비 적용분';
+      var maVal = document.createElement('span');
+      maVal.className = 'q-val';
+      maVal.textContent = '+' + won(q.minAdjust);
+      maRow.appendChild(maLbl); maRow.appendChild(maVal);
+      els.quoteRows.appendChild(maRow);
+    } else if (q.minNotice) {
+      var mnRow = document.createElement('div');
+      mnRow.className = 'q-row q-minnotice';
+      mnRow.setAttribute('data-row', 'minNotice');
+      mnRow.textContent = minNoticeText(q);
+      els.quoteRows.appendChild(mnRow);
+    }
+
     // 선택 정보 · 문자 미리보기 갱신
     filmRenderQuoteExtras(q);
 
     // 최종 금액
     els.totalOut.textContent = won(q.total);
     els.totalOut.setAttribute('data-total', String(q.total));
+    els.totalOut.setAttribute('data-raw-total', String(q.rawTotal));
+    els.totalOut.setAttribute('data-min-applied', q.minApplied ? '1' : '0');
+    els.totalOut.setAttribute('data-min-notice', q.minNotice ? '1' : '0');
     els.totalLbl.textContent = '최종 예상 견적 · 총 ' + q.units + '개';
 
-    // 참고용 예상 범위 (±5%)
+    // 참고용 예상 범위 (±5%) — 최소 시공비 적용 시 하한을 최종 견적 아래로 내리지 않음
     if (els.quoteRange) {
-      if (currentConfig && currentConfig.showRange && RULES.rangePct > 0 && q.total > 0) {
-        var rb = rangeBounds(q.total);
-        els.quoteRange.textContent = '참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RULES.rangePct + '% · 업체 설정 참고용)';
+      var ri = quoteRangeInfo(q);
+      if (ri) {
+        els.quoteRange.textContent = ri.text;
         els.quoteRange.removeAttribute('hidden');
       } else if (q.total <= 0) {
         els.quoteRange.textContent = RULES.rangePct > 0 ? ('항목을 선택하면 참고용 예상 범위(±' + RULES.rangePct + '%)가 함께 표시돼요.') : '항목을 선택하면 예상 견적이 바로 계산돼요.';
@@ -2061,6 +2176,11 @@ body{padding-bottom:88px;}
       var plus = document.querySelector('.step-btn[data-item="' + it.id + '"][data-delta="1"]');
       if (minus) minus.disabled = n <= 0;
       if (plus) plus.disabled = n >= it.max;
+      var bulk = $('itemBulk_' + it.id);
+      if (bulk) {
+        if (n >= it.max) bulk.removeAttribute('hidden');
+        else bulk.setAttribute('hidden', '');
+      }
     });
 
     // 문자 보내기 링크 갱신
@@ -2068,14 +2188,24 @@ body{padding-bottom:88px;}
     v11UpdateMeta(q);
   }
 
-  function updateSmsLink(q){
-    var el = $('smsQuoteBtn');
-    if (!el) return;
+  function buildQuoteSmsHref(q){
     var body = (q && q.total > 0)
       ? buildQuoteText(q)
       : '인테리어 필름 견적 문의드립니다.';
-    if (isDemoPhone()) { el.setAttribute('href', '#'); return; }
-    el.setAttribute('href', 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(body));
+    return 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(body);
+  }
+  function updateSmsLink(q){
+    var el = $('smsQuoteBtn');
+    if (el) {
+      if (isDemoPhone()) el.setAttribute('href', '#');
+      else el.setAttribute('href', buildQuoteSmsHref(q));
+    }
+    // V1.1.2 카카오 미등록 시 하단 버튼은 문자 상담 — 현재 견적 초안 기준 sms: 주소 동기화
+    var bb = $('v11BbKakao');
+    if (bb) {
+      if (hasKakao()) bb.removeAttribute('data-sms-href');
+      else bb.setAttribute('data-sms-href', isDemoPhone() ? '#' : buildQuoteSmsHref(q));
+    }
   }
 
   function buildQuoteText(q){
@@ -2096,11 +2226,14 @@ body{padding-bottom:88px;}
       lines.push('• ' + q.stateRow.label + ': ' + q.stateRow.valueText);
     }
     lines.push('────────────────');
-    lines.push('총 ' + q.units + '개 · 최종 예상 견적: ' + won(q.total));
-    if (c.showRange && RULES.rangePct > 0 && q.total > 0) {
-      var rb = rangeBounds(q.total);
-      lines.push('참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RULES.rangePct + '% · 업체 설정 참고용)');
+    if (q.minApplied) {
+      lines.push('시공 항목 합계: ' + won(q.rawTotal));
+      lines.push('최소 시공비 적용분: +' + won(q.minAdjust));
     }
+    lines.push('총 ' + q.units + '개 · 최종 예상 견적: ' + won(q.total));
+    if (q.minNotice) lines.push(minNoticeText(q));
+    var ri = quoteRangeInfo(q);
+    if (ri) lines.push(ri.text);
     lines.push('필름 브랜드: ' + q.brandLine);
     lines.push('방문 실측 희망: ' + q.visitLine);
     lines.push('');
@@ -2311,6 +2444,7 @@ body{padding-bottom:88px;}
     $('cfgVatText').value = cfg.vatText;
     $('cfgTravelText').value = cfg.travelText;
     $('cfgMinJob').value = cfg.minJob;
+    if ($('cfgMinJobPolicy')) $('cfgMinJobPolicy').value = cfg.minJobPolicy === 'notice' ? 'notice' : 'enforce';
     $('cfgWarrantyText').value = cfg.warrantyText;
     $('cfgRangePct').value = String(cfg.rangePct);
     $('cfgArtWallPrice').value = cfg.artWallPrice;
@@ -2360,6 +2494,7 @@ body{padding-bottom:88px;}
     v = readAdminText('cfgVatText', '부가세 안내', 30); if (v === null) return null; c.vatText = v;
     v = readAdminText('cfgTravelText', '출장비 안내', 40); if (v === null) return null; c.travelText = v;
     v = readAdminNumber('cfgMinJob', '최소 시공비', 0, 10000000); if (v === null) return null; c.minJob = v;
+    c.minJobPolicy = ($('cfgMinJobPolicy') && $('cfgMinJobPolicy').value === 'notice') ? 'notice' : 'enforce';
     v = readAdminText('cfgWarrantyText', '보증 / A/S 안내', 60); if (v === null) return null; c.warrantyText = v;
     var v11rpv = Number($('cfgRangePct').value);
     c.rangePct = [0, 5, 10, 15, 20].indexOf(v11rpv) >= 0 ? v11rpv : 5;
@@ -2527,6 +2662,12 @@ body{padding-bottom:88px;}
         return;
       }
       e.preventDefault(); e.stopImmediatePropagation();
+      if (t.id === 'v11BbKakao') {
+        // 카카오 채널 미등록: 하단 버튼은 '문자 상담'으로 동작 (기존 문자 상담 핸들러와 동일)
+        if (isDemoPhone()) { v11DemoNotice('sms'); return; }
+        location.href = buildQuoteSmsHref(currentQuote);
+        return;
+      }
       v11DemoNotice('kakao');
       return;
     }
@@ -2617,15 +2758,22 @@ body{padding-bottom:88px;}
     var c = currentConfig;
     var s = '부가세 ' + v11VatShort(c.vatText) + ' · 출장비 ' + c.travelText + ' · 최소 시공비 ' + won(c.minJob) + ' · 보증/AS ' + c.warrantyText;
     if (v11GetPct() > 0) s += ' · 오차 범위 ±' + v11GetPct() + '%';
-    if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) s += ' (최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요)';
+    if (q && q.total > 0 && q.minJob > 0) {
+      if (q.minApplied) s += ' · 최소 시공비 적용: 시공 항목 합계 ' + won(q.rawTotal) + ' + ' + won(q.minAdjust) + ' = ' + won(q.total);
+      else if (q.minNotice) s += ' · ' + minNoticeText(q);
+    }
     return s;
   }
   function v11CostInfoHtml(q){
     var c = currentConfig;
     var s = '<b>부가세</b> ' + v11Esc(v11VatShort(c.vatText)) + ' · <b>출장비</b> ' + v11Esc(c.travelText) + ' · <b>최소 시공비</b> ' + won(c.minJob) + ' · <b>보증/AS</b> ' + v11Esc(c.warrantyText);
     if (v11GetPct() > 0) s += ' · <b>오차 범위</b> ±' + v11GetPct() + '%';
-    if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) {
-      s += '<span class="v11-minwarn">※ 최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요.</span>';
+    if (q && q.total > 0 && q.minJob > 0) {
+      if (q.minApplied) {
+        s += '<span class="v11-minwarn">최소 시공비 적용 — 시공 항목 합계 ' + won(q.rawTotal) + ' + ' + won(q.minAdjust) + ' = ' + won(q.total) + '</span>';
+      } else if (q.minNotice) {
+        s += '<span class="v11-minwarn">' + v11Esc(minNoticeText(q)) + '</span>';
+      }
     }
     return s;
   }
@@ -2663,9 +2811,8 @@ body{padding-bottom:88px;}
     return '※ 본 견적서는 참고용 예상 금액이며, 현장 조건(평형·현장 상태·자재) 확인 후 최종 금액이 확정됩니다.\n※ 비용 안내: ' + v11CostInfoText(currentQuote) + '\n※ 예약 확정은 전화 또는 문자 확인 후 완료됩니다.';
   }
   function v11RangeLine(q){
-    if (!(currentConfig && currentConfig.showRange && v11GetPct() > 0 && q && q.total > 0)) return '';
-    var rb = rangeBounds(q.total);
-    return '참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + v11GetPct() + '% · 업체 설정 참고용)';
+    var ri = quoteRangeInfo(q);
+    return ri ? ri.text : '';
   }
 
   /* ---- V1.1 빠른 패키지 · 예시 · 전체 초기화 ---- */
@@ -2735,12 +2882,20 @@ body{padding-bottom:88px;}
         valueText: q.stateRow.amount > 0 ? ('+' + won(q.stateRow.amount)) : q.stateRow.valueText
       });
     }
+    // V1.1.2 최소 시공비 정책(의무 적용) 분해 행
+    if (q.minApplied) {
+      rows.push({ label: '시공 항목 합계', amount: q.rawTotal });
+      rows.push({ label: '최소 시공비 적용분', amount: q.minAdjust, valueText: '+' + won(q.minAdjust) });
+    }
     var totalLabel = '최종 예상 견적 (총 ' + q.units + '개)';
+    var minNoticeHtml = '';
+    if (q.minNotice) minNoticeHtml = '<div class="ps-minnotice">' + v11Esc(minNoticeText(q)) + '</div>';
     el.innerHTML = v11PrintHead()
       + '<table><thead><tr><th>항목</th><th class="num">금액</th></tr></thead><tbody>'
       + (rows.length ? v11PrintRowsHtml(rows) : '<tr><td colspan="2">선택된 항목이 없습니다.</td></tr>')
       + '</tbody></table>'
       + '<div class="ps-total"><span>' + v11Esc(totalLabel) + '</span><span>' + won(q.total) + '</span></div>'
+      + minNoticeHtml
       + '<div class="ps-info"><div>• 필름 브랜드: ' + v11Esc(q.brandLine) + '</div><div>• 방문 실측 희망: ' + v11Esc(q.visitLine) + '</div></div>'
       + '<div class="ps-info">' + v11Esc(v11CostInfoText(q)) + '</div>'
       + '<div class="ps-note">' + v11Esc(v11PrintNote()) + '</div>'
