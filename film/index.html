@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b5f63">
 <title>OO필름인테리어 (샘플) | 인테리어 필름 자동견적 디지털 명함 (비즈비서 시범 샘플)</title>
-<meta name="description" content="OO필름인테리어 인테리어 필름 시공 디지털 명함 · 방문·문틀, 싱크대, 샷시·창틀, 현관문, 붙박이장, 몰딩 수량만 눌러 예상 견적을 1초 만에 계산해 보세요. (비즈비서 시범 샘플 · 가상 단가)">
+<meta name="description" content="OO필름인테리어 인테리어 필름 시공 디지털 명함 · 방문·문틀, 싱크대, 샷시·창틀, 현관문, 붙박이장, 몰딩, 아트월, 전체 시공을 골라 예상 견적을 1초 만에 계산하고 시공 전후 비교·현장 사진 가이드·방문 실측 예약까지 받아 보세요. (비즈비서 시범 샘플 · 가상 단가)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M16 18h32v28H16zM25 18v28M39 18v28' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -502,6 +502,152 @@ body{padding-bottom:88px;}
   #v11PrintSheet .ps-foot{margin-top:16px;padding-top:8px;border-top:1px solid #bbb;font-size:10px;color:#666;display:flex;justify-content:space-between;gap:8px;}
 }
 </style>
+
+<style id="film-v11-css">
+/* ================= V1.1 필름 전용 (아트월 · 전체 시공 · 브랜드 · 현장 상태 · 촬영 가이드 · 전후 비교 · 방문 실측 예약) ================= */
+.film-block{margin-top:15px;padding-top:13px;border-top:1px solid #edf4f1;}
+.film-block-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.film-block-head h4{margin:0;font-size:13px;font-weight:800;letter-spacing:-.2px;color:var(--ink);}
+.film-block-note{font-size:10.5px;color:var(--muted);letter-spacing:-.1px;flex:none;text-align:right;line-height:1.35;}
+.film-note{margin:8px 1px 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+.film-sub-label{font-size:11.5px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;letter-spacing:-.1px;}
+.film-sub-label:first-child{margin-top:0;}
+.film-chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+.film-chip{position:relative;display:inline-flex;cursor:pointer;}
+.film-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+.film-chip > span{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px;border-radius:12px;border:1.5px solid #cfe7de;background:#fff;font-size:12px;font-weight:700;color:#2f4b48;letter-spacing:-.2px;line-height:1.25;text-align:center;}
+.film-chip input:checked + span{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:800;box-shadow:0 3px 10px rgba(15,118,110,.2);}
+.film-chip input:focus-visible + span{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+.film-radio-list{display:grid;gap:6px;}
+.film-radio{position:relative;display:flex;cursor:pointer;}
+.film-radio input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+.film-radio > span{display:flex;flex:1;min-width:0;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);background:#fbfdfc;line-height:1.3;}
+.film-radio > span::before{content:"";flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;border:2px solid #b9d4cc;background:#fff;box-sizing:border-box;}
+.film-radio input:checked + span{border-color:#0f766e;background:#eaf6f2;box-shadow:0 2px 8px rgba(15,118,110,.08);}
+.film-radio input:checked + span::before{border:5px solid #0f766e;}
+.film-radio input:focus-visible + span{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+.fr-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+.fr-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;}
+.fr-name{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+.fr-cost{font-style:normal;font-size:10.5px;font-weight:800;color:#0b5f63;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.fr-sub{font-size:10.5px;color:var(--muted);letter-spacing:-.1px;line-height:1.4;}
+
+/* 아트월 */
+.film-art-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
+.film-unit-price{font-size:10.5px;font-weight:800;color:#0b5f63;letter-spacing:-.1px;font-variant-numeric:tabular-nums;}
+.film-unit-label{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.film-unit-select{min-height:34px;border:1.5px solid #cfe7de;border-radius:10px;padding:3px 8px;font-weight:800;font-size:12px;background:#fff;color:#0b5f63;}
+.film-art-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.film-inline{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.film-inline > span:first-child{font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:-.1px;}
+.film-num-wrap{position:relative;display:flex;align-items:center;min-width:0;}
+.film-num-wrap input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdfc;padding:9px 38px 9px 10px;font-size:13.5px;font-weight:700;color:var(--ink);outline:none;font-variant-numeric:tabular-nums;}
+.film-num-wrap input:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12);background:#fff;}
+.film-num-wrap input.invalid{border-color:#e06a2b;box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+.film-num-wrap .num-unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--muted);pointer-events:none;}
+.film-err{margin:5px 1px 0;font-size:10.5px;font-weight:700;color:#b45309;line-height:1.45;letter-spacing:-.1px;}
+.film-err[hidden]{display:none;}
+.film-art-preview{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#f5faf8;border:1px solid #e1efe9;font-size:11px;color:#3d5a57;line-height:1.5;letter-spacing:-.1px;font-variant-numeric:tabular-nums;}
+
+/* 전체 시공 */
+.film-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:10px 11px;border-radius:12px;background:#f2faf7;border:1.5px solid #cde7de;}
+.film-toggle b{display:block;font-size:12.5px;font-weight:800;color:var(--teal-deep);letter-spacing:-.15px;}
+.film-toggle .ft-sub{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.35;}
+.film-toggle-body{margin-top:9px;padding:10px 11px 11px;border-radius:13px;border:1px dashed #cfe7de;background:#fbfdfc;}
+.film-toggle-body[hidden]{display:none;}
+.film-inline-row{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.film-inline-row label{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
+.film-inline-row .film-num-wrap{flex:1;max-width:150px;}
+.film-inline-row[hidden]{display:none;}
+
+/* 선택 정보 요약 */
+.film-selinfo{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fbfdfc;border:1px solid var(--line);display:grid;gap:6px;}
+.film-selinfo-row{display:flex;flex-direction:column;gap:1px;font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-.1px;}
+.film-selinfo-row b{font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:-.05px;}
+.film-selinfo-row span{font-weight:700;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.q-row.q-state .q-val{font-weight:800;color:#0b5f63;}
+
+/* 문자 미리보기 */
+.film-sms-preview{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fbfdfc;overflow:hidden;}
+.film-sms-preview summary{padding:10px 12px;font-size:11.5px;font-weight:800;color:var(--teal-deep);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.film-sms-preview summary::-webkit-details-marker{display:none;}
+.film-sms-preview summary::after{content:"▾";font-size:11px;color:var(--muted);}
+.film-sms-preview[open] summary::after{content:"▴";}
+.film-sms-preview summary:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:-3px;}
+.film-sms-preview pre{margin:0;padding:0 12px 12px;font-family:inherit;font-size:11.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+
+/* 현장 사진 촬영 가이드 */
+.film-guide{padding:0;overflow:hidden;}
+.film-guide summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;cursor:pointer;list-style:none;}
+.film-guide summary::-webkit-details-marker{display:none;}
+.film-guide summary:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:-3px;}
+.film-guide-sum{display:flex;align-items:center;gap:10px;min-width:0;}
+.film-guide-sum b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.2px;}
+.film-guide-sum small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.film-guide-chev{flex:none;width:20px;height:20px;color:var(--muted);transition:transform .15s ease;}
+.film-guide[open] .film-guide-chev{transform:rotate(180deg);}
+.film-guide-body{padding:0 15px 15px;border-top:1px dashed var(--line);}
+.film-guide-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;}
+.film-guide-item{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border-radius:13px;background:#f7fbfa;border:1px solid #e1efe9;}
+.film-guide-ic{flex:none;width:36px;height:36px;border-radius:11px;background:#dcf2ea;color:#0f766e;display:grid;place-items:center;}
+.film-guide-ic svg{width:20px;height:20px;}
+.film-guide-txt{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.film-guide-txt b{font-size:12.5px;font-weight:800;letter-spacing:-.15px;color:var(--ink);}
+.film-guide-txt small{font-size:10.5px;color:var(--ink-2);line-height:1.45;}
+.film-guide-foot{margin:11px 1px 0;font-size:10.5px;color:var(--muted);line-height:1.5;}
+
+/* 시공 전·후 비교 슬라이더 */
+.ba-card{padding:14px;}
+.ba-tabs{margin-bottom:10px;flex-wrap:nowrap;}
+.ba-tab{flex:1 1 0;min-width:0;min-height:38px;padding:6px 4px;border-radius:12px;border:1.5px solid #cfe7de;background:#fff;font-size:12px;font-weight:700;color:#2f4b48;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;}
+.ba-tab.on{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:800;box-shadow:0 3px 10px rgba(15,118,110,.2);}
+.ba-tab:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+.ba-stage{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#e8efec;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize;box-shadow:inset 0 0 0 1px rgba(15,118,110,.08);}
+.ba-layer{position:absolute;inset:0;}
+.ba-layer svg,.ba-layer img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;}
+.ba-after{clip-path:inset(0 0 0 var(--ba, 50%));-webkit-clip-path:inset(0 0 0 var(--ba, 50%));}
+.ba-tag{position:absolute;top:10px;z-index:3;font-size:10.5px;font-weight:800;letter-spacing:-.1px;padding:4px 9px;border-radius:999px;color:#fff;background:rgba(12,42,42,.62);pointer-events:none;}
+.ba-tag-before{left:10px;}
+.ba-tag-after{right:10px;background:rgba(15,118,110,.85);}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--ba, 50%);width:0;z-index:4;pointer-events:none;}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(10,60,60,.22),0 0 10px rgba(0,0,0,.22);}
+.ba-handle span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);display:grid;place-items:center;color:#0b5f63;}
+.ba-handle span svg{width:20px;height:20px;}
+.ba-range-wrap{margin-top:10px;}
+.ba-range{display:block;width:100%;height:34px;margin:0;accent-color:#0f766e;cursor:pointer;}
+.ba-badge{margin:8px 1px 0;padding:8px 10px;border-radius:11px;background:#fff8e8;border:1px dashed #ecd7a6;font-size:10.5px;font-weight:700;color:#7a5a1c;line-height:1.45;letter-spacing:-.1px;}
+.ba-badge.is-real{background:#eaf6f2;border-color:#bfe3d5;color:#0b5f63;}
+
+/* 방문 실측 예약 */
+.visit-card{padding:15px 15px 16px;}
+.film-field{margin-bottom:12px;}
+.film-field > label, .film-field-label{display:block;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.15px;margin-bottom:5px;}
+.film-req{display:inline-block;font-size:9.5px;font-weight:800;color:#0f766e;background:#dff2ec;border-radius:999px;padding:2px 6px;margin-left:3px;line-height:1.3;vertical-align:1px;letter-spacing:0;}
+.film-field input[type="date"],.film-field input[type="text"],.film-field textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfc;padding:9px 11px;font-size:13.5px;color:var(--ink);outline:none;}
+.film-field input:focus,.film-field textarea:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12);background:#fff;}
+.film-field input.invalid,.film-field textarea.invalid{border-color:#e06a2b;box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+.film-field textarea{resize:vertical;min-height:66px;line-height:1.5;}
+.visit-region-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.film-sublabel{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.film-hint{margin:4px 1px 0;font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+.visit-saved{margin-top:10px;padding:11px 12px;border-radius:14px;background:#eaf6f2;border:1.5px solid #bfe3d5;font-size:11.5px;color:#0b5f63;line-height:1.55;letter-spacing:-.1px;}
+.visit-saved[hidden]{display:none;}
+.visit-saved b{display:block;font-size:12px;font-weight:800;margin-bottom:3px;}
+.visit-saved-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.visit-saved-btns button{min-height:36px;padding:6px 11px;border-radius:10px;border:1.5px solid #a9d6c8;background:#fff;font-size:11.5px;font-weight:800;color:#0b5f63;}
+.visit-saved-btns button:active{transform:scale(.98);}
+.visit-summary{margin:10px 0 12px;padding:11px 12px;border-radius:13px;background:#f4faf8;border:1px solid #d5eae2;font-family:inherit;font-size:12px;line-height:1.6;color:#12302e;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-height:46vh;overflow:auto;}
+
+/* ?admin 필름 전용 설정 */
+.admin-panel .unit-input.wide{width:152px;}
+.admin-panel .unit-input.wide input{padding-right:60px !important;}
+.admin-panel .unit-input.wide span{right:8px;font-size:10.5px;}
+.film-admin-h{margin:12px 0 6px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.1px;}
+.admin-toggle-row + .admin-toggle-row{margin-top:6px;}
+.film-admin-photo-tab{font-size:11px;font-weight:800;color:var(--teal-deep);margin:8px 0 4px;}
+.film-admin-photo-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.admin-panel .film-admin-photo-row input[type="text"]{font-size:11.5px;padding:8px 9px;min-height:40px;}
+</style>
 </head>
 <body>
 <div class="page">
@@ -646,6 +792,87 @@ body{padding-bottom:88px;}
         <p class="g-note" style="margin-top:4px;">고객 화면의 견적 아래에 <b>부가세 · 출장비 · 최소 시공비 · 보증/AS · 오차 범위</b>가 한 줄로 표시돼요. ‘미표시’를 고르면 범위 표시가 꺼져요.</p>
       </div>
 
+      <div class="admin-group" id="filmAdminGroup">
+        <h3>V1.1 필름 전용 설정</h3>
+        <p class="g-note">아트월·전체 시공·현장 상태의 예시 단가와 필름 자재 브랜드 선택지, 시공 전·후 비교 사진을 바꿀 수 있어요. 바꾼 값은 이 기기 브라우저에만 저장돼요.</p>
+
+        <div class="film-admin-h">아트월 · 전체 시공 예시 단가</div>
+        <div class="admin-row">
+          <label for="cfgArtWallPrice">아트월 단가</label>
+          <div class="unit-input wide"><input type="number" id="cfgArtWallPrice" inputmode="numeric" min="100" step="1000" aria-label="아트월 단가"><span>원/㎡</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgWholePrice">전체 시공 평당 단가</label>
+          <div class="unit-input wide"><input type="number" id="cfgWholePrice" inputmode="numeric" min="100" step="1000" aria-label="전체 시공 평당 단가"><span>원/평</span></div>
+        </div>
+        <p class="g-note">아트월은 가로×세로 면적(㎡) × 단가, 전체 시공은 평수 × 평당 단가 × 시공 범위(기본 ×1.0 · 표준 ×1.5 · 전체 ×2.0)로 계산돼요.</p>
+
+        <div class="film-admin-h">현장 상태별 예상 추가비 (0원이면 ‘추가비 없음’으로 표시)</div>
+        <div class="admin-row">
+          <label for="cfgState_remove">기존 필름 제거 필요</label>
+          <div class="unit-input"><input type="number" id="cfgState_remove" inputmode="numeric" min="0" step="1000" aria-label="기존 필름 제거 필요 추가비"><span>원</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgState_lifted">기존 필름 들뜸</label>
+          <div class="unit-input"><input type="number" id="cfgState_lifted" inputmode="numeric" min="0" step="1000" aria-label="기존 필름 들뜸 추가비"><span>원</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgState_damaged">표면 손상 및 보수 필요</label>
+          <div class="unit-input"><input type="number" id="cfgState_damaged" inputmode="numeric" min="0" step="1000" aria-label="표면 손상 및 보수 필요 추가비"><span>원</span></div>
+        </div>
+        <div class="admin-row">
+          <label for="cfgState_painted">기존 도장면</label>
+          <div class="unit-input"><input type="number" id="cfgState_painted" inputmode="numeric" min="0" step="1000" aria-label="기존 도장면 추가비"><span>원</span></div>
+        </div>
+        <p class="g-note">‘신규 시공’은 추가비 없음(0원), ‘잘 모르겠음’은 ‘현장 확인 후 확정’으로 안내돼요.</p>
+
+        <div class="film-admin-h">필름 자재 브랜드 선택지 표시</div>
+        <p class="g-note">실제 취급하는 브랜드만 켜 두세요. 끈 브랜드는 고객 화면 선택지에서 숨겨져요. (최소 1개는 켜 두어야 해요)</p>
+        <label class="admin-toggle-row" for="cfgBrand_hyundai">
+          <span><span class="t">현대L&amp;C</span><span class="s">국산 브랜드 예시</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_hyundai" aria-label="현대L&amp;C 선택지 표시"><span class="slider"></span></span>
+        </label>
+        <label class="admin-toggle-row" for="cfgBrand_lx">
+          <span><span class="t">LX하우시스</span><span class="s">국산 브랜드 예시</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_lx" aria-label="LX하우시스 선택지 표시"><span class="slider"></span></span>
+        </label>
+        <label class="admin-toggle-row" for="cfgBrand_kcc">
+          <span><span class="t">KCC글라스</span><span class="s">국산 브랜드 예시</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_kcc" aria-label="KCC글라스 선택지 표시"><span class="slider"></span></span>
+        </label>
+        <label class="admin-toggle-row" for="cfgBrand_etc">
+          <span><span class="t">기타 브랜드</span><span class="s">기타 브랜드 예시</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_etc" aria-label="기타 브랜드 선택지 표시"><span class="slider"></span></span>
+        </label>
+        <label class="admin-toggle-row" for="cfgBrand_recommend">
+          <span><span class="t">사장님 추천</span><span class="s">현장 추천 예시</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_recommend" aria-label="사장님 추천 선택지 표시"><span class="slider"></span></span>
+        </label>
+        <label class="admin-toggle-row" for="cfgBrand_undecided">
+          <span><span class="t">아직 결정하지 못함</span><span class="s">상담 후 확정 선택지</span></span>
+          <span class="switch switch-teal"><input type="checkbox" id="cfgBrand_undecided" aria-label="아직 결정하지 못함 선택지 표시"><span class="slider"></span></span>
+        </label>
+
+        <div class="film-admin-h">시공 전·후 비교 사진 (선택 · 비워 두면 예시 그래픽)</div>
+        <p class="g-note">실제 시공 사진은 https://로 시작하는 이미지 주소를 넣어 주세요. 사진 파일은 kyotei22@gmail.com으로 보내 주시면 대신 올려 드려요.</p>
+        <div class="film-admin-photo-tab">싱크대 리폼</div>
+        <div class="film-admin-photo-row">
+          <input type="text" id="cfgPhoto_sink_before" maxlength="300" inputmode="url" placeholder="전 사진 https://..." aria-label="싱크대 리폼 전 사진 주소">
+          <input type="text" id="cfgPhoto_sink_after" maxlength="300" inputmode="url" placeholder="후 사진 https://..." aria-label="싱크대 리폼 후 사진 주소">
+        </div>
+        <div class="film-admin-photo-tab">방문·문틀</div>
+        <div class="film-admin-photo-row">
+          <input type="text" id="cfgPhoto_door_before" maxlength="300" inputmode="url" placeholder="전 사진 https://..." aria-label="방문·문틀 전 사진 주소">
+          <input type="text" id="cfgPhoto_door_after" maxlength="300" inputmode="url" placeholder="후 사진 https://..." aria-label="방문·문틀 후 사진 주소">
+        </div>
+        <div class="film-admin-photo-tab">현관문</div>
+        <div class="film-admin-photo-row">
+          <input type="text" id="cfgPhoto_entry_before" maxlength="300" inputmode="url" placeholder="전 사진 https://..." aria-label="현관문 전 사진 주소">
+          <input type="text" id="cfgPhoto_entry_after" maxlength="300" inputmode="url" placeholder="후 사진 https://..." aria-label="현관문 후 사진 주소">
+        </div>
+        <p class="g-note">전·후 사진 두 장을 모두 넣으면 해당 탭에 실제 사진이 보여요. 한 장만 넣거나 사진을 불러오지 못하면 예시 그래픽으로 표시돼요.</p>
+      </div>
+
       <button type="submit" class="btn btn-primary btn-block" id="adminSaveBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
         저장하고 고객 화면 미리보기
@@ -679,6 +906,7 @@ body{padding-bottom:88px;}
       <span class="chip">싱크대·붙박이장 리폼</span>
       <span class="chip">문·문틀·샷시</span>
       <span class="chip">현관문·몰딩</span>
+      <span class="chip">아트월·전체 시공</span>
     </div>
     <div class="region-line">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -813,6 +1041,90 @@ body{padding-bottom:88px;}
         </div>
       </div>
 
+
+      <!-- ===== 추가 시공 부위: 아트월 · 전체 시공 ===== -->
+      <div class="film-block" id="artWallBlock">
+        <div class="film-block-head">
+          <h4>아트월</h4>
+          <span class="film-block-note">가로·세로 입력 · 면적(㎡)으로 계산</span>
+        </div>
+        <div class="film-art-tools">
+          <span class="film-unit-price" id="artUnitPriceOut">예시 단가 55,000원/㎡</span>
+          <label class="film-unit-label" for="artUnit">단위
+            <select id="artUnit" class="film-unit-select" aria-label="아트월 길이 단위">
+              <option value="cm" selected>cm</option>
+              <option value="m">m</option>
+            </select>
+          </label>
+        </div>
+        <div class="film-art-grid">
+          <label class="film-inline" for="artW">
+            <span>가로</span>
+            <span class="film-num-wrap"><input type="text" id="artW" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="예) 200" aria-describedby="artWErr artPreview"><span class="num-unit" id="artWUnit">cm</span></span>
+          </label>
+          <label class="film-inline" for="artH">
+            <span>세로</span>
+            <span class="film-num-wrap"><input type="text" id="artH" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="예) 240" aria-describedby="artHErr artPreview"><span class="num-unit" id="artHUnit">cm</span></span>
+          </label>
+        </div>
+        <p class="film-err" id="artWErr" role="alert" hidden></p>
+        <p class="film-err" id="artHErr" role="alert" hidden></p>
+        <p class="film-art-preview" id="artPreview" aria-live="polite">가로·세로를 입력하면 면적과 예상 금액이 여기에 표시돼요.</p>
+      </div>
+
+      <div class="film-block" id="wholeBlock">
+        <label class="film-toggle" for="wholeToggle">
+          <span>
+            <b>전체 시공</b>
+            <span class="ft-sub" id="wholePriceNote">평수 × 예시 단가(30,000원/평) × 시공 범위로 계산해요</span>
+          </span>
+          <span class="switch switch-teal"><input type="checkbox" id="wholeToggle" aria-label="전체 시공 추가"><span class="slider"></span></span>
+        </label>
+        <div class="film-toggle-body" id="wholeBody" hidden>
+          <div class="film-sub-label">평수 선택</div>
+          <div class="film-chip-row" role="radiogroup" aria-label="전체 시공 평수">
+            <label class="film-chip"><input type="radio" name="wholePreset" value="p20"><span>20평대</span></label>
+            <label class="film-chip"><input type="radio" name="wholePreset" value="p30"><span>30평대</span></label>
+            <label class="film-chip"><input type="radio" name="wholePreset" value="p40"><span>40평대</span></label>
+            <label class="film-chip"><input type="radio" name="wholePreset" value="custom"><span>직접 입력</span></label>
+          </div>
+          <div class="film-inline-row" id="wholeCustomWrap" hidden>
+            <label for="wholeCustom">직접 입력 평수</label>
+            <span class="film-num-wrap"><input type="text" id="wholeCustom" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="예) 27" aria-describedby="wholeErr"><span class="num-unit">평</span></span>
+          </div>
+          <p class="film-err" id="wholeErr" role="alert" hidden></p>
+          <div class="film-sub-label">시공 범위</div>
+          <div class="film-radio-list" role="radiogroup" aria-label="전체 시공 범위">
+            <label class="film-radio"><input type="radio" name="wholeScope" value="basic"><span><span class="fr-body"><span class="fr-top"><b class="fr-name">기본</b><em class="fr-cost">×1.0</em></span><small class="fr-sub">문·문틀·몰딩·걸레받이</small></span></span></label>
+            <label class="film-radio"><input type="radio" name="wholeScope" value="standard"><span><span class="fr-body"><span class="fr-top"><b class="fr-name">표준</b><em class="fr-cost">×1.5</em></span><small class="fr-sub">기본 + 싱크대·수납장(붙박이장·신발장)</small></span></span></label>
+            <label class="film-radio"><input type="radio" name="wholeScope" value="full"><span><span class="fr-body"><span class="fr-top"><b class="fr-name">전체</b><em class="fr-cost">×2.0</em></span><small class="fr-sub">표준 + 샷시·현관문·아트월</small></span></span></label>
+          </div>
+          <p class="film-note">20평대=25평, 30평대=35평, 40평대=45평 기준으로 계산돼요. 정확한 평수는 ‘직접 입력’을 골라 주세요.</p>
+          <p class="film-note">개별 시공 항목과 함께 선택하면 같은 부위가 두 번 계산될 수 있어요. 한쪽만 선택해 주세요.</p>
+        </div>
+      </div>
+
+      <!-- ===== 필름 자재 브랜드 ===== -->
+      <div class="film-block" id="brandBlock">
+        <div class="film-block-head">
+          <h4>필름 자재 브랜드</h4>
+          <span class="film-block-note">선택 정보로 견적서·문자에 표시</span>
+        </div>
+        <div class="film-chip-row" id="brandChips" role="radiogroup" aria-label="필름 자재 브랜드"></div>
+        <p class="film-note" id="brandNote">예시 취급 브랜드이며 ?admin에서 실제 취급 브랜드만 켜고 끌 수 있습니다</p>
+        <p class="film-note">브랜드 선택은 견적서·문자에 선택 정보로 표시돼요(브랜드별 추가 할증 없음). 수입·프리미엄 필름은 아래 추가 옵션에서 체크해 주세요.</p>
+      </div>
+
+      <!-- ===== 현장 상태 ===== -->
+      <div class="film-block" id="stateBlock">
+        <div class="film-block-head">
+          <h4>현장 상태</h4>
+          <span class="film-block-note">상태별 예상 추가비가 견적에 반영</span>
+        </div>
+        <div class="film-radio-list" id="stateList" role="radiogroup" aria-label="현장 상태"></div>
+        <p class="film-note">‘기존 필름 제거 필요’는 철거 예상 추가비가 자동 반영돼요. 부분 철거·밑작업이 따로 필요할 때만 아래 ‘추가 옵션’을 함께 체크하세요.</p>
+      </div>
+
       <!-- 추가 옵션 -->
       <div class="addon-label">추가 옵션 (필요한 것만 체크)</div>
       <div class="addons-grid">
@@ -865,7 +1177,12 @@ body{padding-bottom:88px;}
         </div>
         <div class="q-range" id="quoteRange">시공할 항목을 선택하면 참고용 예상 범위가 함께 표시돼요.</div>
       </div>
-      <p class="fine">※ 현장 평형·자재 등급·밑작업에 따라 최종 금액이 확정됩니다. 위 ±5% 범위는 업체가 설정한 참고용 금액입니다.</p>
+      <!-- V1.1 필름: 선택 정보 요약 (견적 결과 · 문자 · PDF 공통) -->
+      <div class="film-selinfo" id="filmSelInfo" aria-live="polite">
+        <div class="film-selinfo-row"><b>필름 브랜드</b><span id="selBrandOut">아직 결정하지 못함 · 상담 후 확정</span></div>
+        <div class="film-selinfo-row"><b>방문 실측 희망</b><span id="selVisitOut">미신청</span></div>
+      </div>
+      <p class="fine">※ 현장 평형·자재 등급·밑작업에 따라 최종 금액이 확정됩니다. 위 오차 범위는 업체가 설정한 참고용 금액입니다.</p>
 
       <button type="button" id="copyQuoteBtn" class="btn btn-primary btn-block">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -876,9 +1193,149 @@ body{padding-bottom:88px;}
         이 견적 그대로 문자 보내기
       </a>
       <button type="button" id="printQuoteBtn" class="btn btn-secondary btn-block v11-print-btn">🖨 예상 견적서 인쇄 / PDF 저장</button>
+      <details class="film-sms-preview" id="smsPreviewBox">
+        <summary>문자·카톡으로 보낼 내용 미리보기</summary>
+        <pre id="smsPreview" tabindex="0"></pre>
+      </details>
     </div>
   </section>
 
+
+
+
+  <!-- ============ V1.1 현장 사진 촬영 가이드 ============ -->
+  <section class="section" id="photoGuide">
+    <div class="section-head">
+      <span class="eyebrow">현장 사진 촬영 가이드</span>
+      <h2>사진 5장이면 현장 확인이 빨라요</h2>
+      <p>아래 순서대로 찍어 문자로 보내 주시면 현장 상태와 추가비를 미리 확인해 드려요.</p>
+    </div>
+    <details class="card film-guide" id="photoGuideBox">
+      <summary>
+        <span class="film-guide-sum">
+          <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
+          <span><b>현장 사진 촬영 가이드 5컷 보기</b><small>공간 전체 · 정면 · 모서리·굴곡 · 손상 부위 · 손잡이·경첩</small></span>
+        </span>
+        <span class="film-guide-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </summary>
+      <div class="film-guide-body">
+        <ol class="film-guide-list">
+          <li class="film-guide-item">
+            <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="9" width="8" height="6" rx="1"/></svg></span>
+            <span class="film-guide-txt"><b>1. 시공할 공간 전체 사진</b><small>벽·바닥·천장이 함께 보이도록 문가에서 멀리서 한 장 찍어 주세요.</small></span>
+          </li>
+          <li class="film-guide-item">
+            <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+            <span class="film-guide-txt"><b>2. 시공 부위 정면 사진</b><small>필름을 붙일 면을 비스듬하지 않게 정면에서 찍어 주세요.</small></span>
+          </li>
+          <li class="film-guide-item">
+            <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10a5 5 0 0 1 5-5h9"/><path d="M3 20h6M19 3v6"/></svg></span>
+            <span class="film-guide-txt"><b>3. 모서리 및 굴곡 사진</b><small>코너·기둥·둥근 면처럼 굴곡진 부분을 가까이에서 찍어 주세요.</small></span>
+          </li>
+          <li class="film-guide-item">
+            <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+            <span class="film-guide-txt"><b>4. 기존 필름 손상 사진</b><small>들뜸·긁힘·변색·찢어짐 부위를 가까이에서 찍어 주세요.</small></span>
+          </li>
+          <li class="film-guide-item">
+            <span class="film-guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.2" cy="12" r="1.1"/><path d="M8 8h4M8 12h4M8 16h4"/></svg></span>
+            <span class="film-guide-txt"><b>5. 손잡이 및 경첩 주변 사진</b><small>손잡이·경첩·경첩 홈 주변을 클로즈업해서 찍어 주세요.</small></span>
+          </li>
+        </ol>
+        <p class="film-guide-foot">사진은 ‘문자 상담’으로 보내 주시면 돼요. 촬영이 어려우면 아래 ‘방문 실측 예약’에 희망 날짜를 남겨 주세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ V1.1 시공 전·후 비교 슬라이더 (예시 그래픽) ============ -->
+  <section class="section" id="beforeAfter">
+    <div class="section-head">
+      <span class="eyebrow">시공 전 · 후 비교</span>
+      <h2>필름 시공 전과 후를 밀어서 비교해 보세요</h2>
+      <p>화면을 손가락으로 드래그하거나 아래 막대를 좌우로 움직여 보세요.</p>
+    </div>
+    <div class="card ba-card">
+      <div class="film-chip-row ba-tabs" id="baTabs" role="tablist" aria-label="시공 전후 비교 예시 탭">
+        <button type="button" class="ba-tab on" role="tab" aria-selected="true" data-ba="sink" id="baTab_sink">싱크대 리폼</button>
+        <button type="button" class="ba-tab" role="tab" aria-selected="false" data-ba="door" id="baTab_door">방문·문틀</button>
+        <button type="button" class="ba-tab" role="tab" aria-selected="false" data-ba="entry" id="baTab_entry">현관문</button>
+      </div>
+      <div class="ba-stage" id="baStage" aria-label="시공 전후 비교 예시 그림">
+        <div class="ba-layer ba-before" id="baBefore"></div>
+        <div class="ba-layer ba-after" id="baAfter"></div>
+        <span class="ba-tag ba-tag-before">시공 전</span>
+        <span class="ba-tag ba-tag-after">시공 후</span>
+        <div class="ba-handle" id="baHandle" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
+      </div>
+      <div class="ba-range-wrap">
+        <input type="range" class="ba-range" id="baRange" min="0" max="100" step="1" value="50" aria-label="시공 전후 비교 위치 (왼쪽은 시공 전, 오른쪽은 시공 후)">
+      </div>
+      <p class="ba-badge" id="baBadge">예시 비교 화면 · ?admin에서 실제 시공 사진(URL/업로드 안내)으로 교체 가능</p>
+    </div>
+  </section>
+
+  <!-- ============ V1.1 방문 실측 예약 ============ -->
+  <section class="section" id="visit">
+    <div class="section-head">
+      <span class="eyebrow">방문 실측 예약</span>
+      <h2>방문 실측 희망일을 남겨 주세요</h2>
+      <p>희망 날짜·시간대·지역을 남기면 예약 요약이 만들어져요. 샘플에서는 실제 예약이 접수되지 않아요.</p>
+    </div>
+    <div class="card visit-card">
+      <form id="visitForm" novalidate autocomplete="off">
+        <div class="film-field">
+          <label for="visitDate">희망 날짜 <span class="film-req">필수</span></label>
+          <input type="date" id="visitDate" min="" aria-describedby="visitDateErr">
+          <p class="film-err" id="visitDateErr" role="alert" hidden></p>
+        </div>
+        <div class="film-field">
+          <span class="film-field-label" id="visitTimeLbl">시간대 <span class="film-req">필수</span></span>
+          <div class="film-chip-row" role="radiogroup" aria-labelledby="visitTimeLbl">
+            <label class="film-chip"><input type="radio" name="visitTime" value="am"><span>오전</span></label>
+            <label class="film-chip"><input type="radio" name="visitTime" value="pm"><span>오후</span></label>
+            <label class="film-chip"><input type="radio" name="visitTime" value="any" checked><span>협의</span></label>
+          </div>
+          <p class="film-note">오전 09:00~12:00 · 오후 13:00~18:00 · 협의는 전화로 조율해요.</p>
+        </div>
+        <div class="film-field">
+          <span class="film-field-label">지역 <span class="film-req">시·구 필수</span></span>
+          <div class="visit-region-grid">
+            <div>
+              <label class="film-sublabel" for="visitCity">시·도</label>
+              <input type="text" id="visitCity" maxlength="20" placeholder="예) 서울" aria-describedby="visitCityErr">
+              <p class="film-err" id="visitCityErr" role="alert" hidden></p>
+            </div>
+            <div>
+              <label class="film-sublabel" for="visitDistrict">시·군·구</label>
+              <input type="text" id="visitDistrict" maxlength="20" placeholder="예) 송파구" aria-describedby="visitDistrictErr">
+              <p class="film-err" id="visitDistrictErr" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+        <div class="film-field">
+          <span class="film-field-label" id="visitContactLbl">연락 방법</span>
+          <div class="film-chip-row" role="radiogroup" aria-labelledby="visitContactLbl">
+            <label class="film-chip"><input type="radio" name="visitContact" value="sms" checked><span>문자</span></label>
+            <label class="film-chip"><input type="radio" name="visitContact" value="kakao"><span>카카오</span></label>
+          </div>
+        </div>
+        <div class="film-field">
+          <label for="visitMemo">메모 (선택)</label>
+          <textarea id="visitMemo" rows="2" maxlength="100" placeholder="예) 현관 앞 주차 가능 · 오후 3시 이후 편해요"></textarea>
+          <p class="film-hint"><span id="visitMemoCount">0</span>/100</p>
+        </div>
+        <p class="film-err" id="visitFormErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="visitSubmitBtn">방문 실측 예약 확인</button>
+      </form>
+      <div class="visit-saved" id="visitSaved" hidden>
+        <b>예약 요약이 만들어졌어요 (샘플 · 실제 접수 아님)</b>
+        <span id="visitSavedText"></span>
+        <div class="visit-saved-btns">
+          <button type="button" id="visitReopenBtn">요약 다시 보기</button>
+          <button type="button" id="visitReCopyBtn">요약 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ 안내 / 푸터 ============ -->
   <section class="notice">
@@ -890,7 +1347,10 @@ body{padding-bottom:88px;}
       <li>모든 견적은 상담과 현장 조건 확인 후 최종 금액이 확정됩니다.</li>
       <li>평형(면적)·문/창 개수·기존 필름 상태(제거 난이도)에 따라 작업 시간과 비용이 달라질 수 있습니다.</li>
       <li>자재 등급(국산/수입·프리미엄)과 밑작업 범위에 따라 금액이 달라질 수 있습니다.</li>
-      <li>표시된 ±5% 범위는 업체가 설정한 참고용 금액입니다.</li>
+      <li>표시된 오차 범위(±%)는 업체가 설정한 참고용 금액입니다.</li>
+      <li>아트월·전체 시공·현장 상태 추가비는 예시 단가로 계산한 참고 금액이며, 현장 확인 후 확정됩니다.</li>
+      <li>시공 전후 비교 화면은 실제 시공 사진이 아닌 예시 그래픽이고, 취급 브랜드는 예시입니다.</li>
+      <li>샘플 데모 페이지에서는 전화·문자·예약이 실제로 연결·접수되지 않습니다.</li>
       <li>예약 확정은 전화 또는 문자 확인 후 완료됩니다.</li>
     </ul>
   </section>
@@ -950,6 +1410,23 @@ body{padding-bottom:88px;}
     <h3 id="v11InfoTitle">안내</h3>
     <p id="v11InfoBody"></p>
     <div class="v11-modal-btns" id="v11InfoBtns"></div>
+  </section>
+</div>
+
+
+<!-- ============ V1.1 방문 실측 예약 요약 모달 ============ -->
+<div class="v11-modal-backdrop" id="visitModal" hidden>
+  <section class="v11-modal-card" role="dialog" aria-modal="true" aria-labelledby="visitModalTitle" aria-describedby="visitModalDesc">
+    <button type="button" class="v11-modal-close" id="visitModalClose" aria-label="예약 요약 닫기">×</button>
+    <h3 id="visitModalTitle">방문 실측 예약 요약</h3>
+    <p id="visitModalDesc">샘플 데모 페이지입니다. 실제 예약 접수·문자 발송은 되지 않아요. 아래 요약을 복사해 두었다가 실제 상담에 사용해 주세요.</p>
+    <pre class="visit-summary" id="visitSummary" tabindex="0"></pre>
+    <div class="v11-modal-btns">
+      <button type="button" class="v11-modal-ok" id="visitCopyBtn">예약 요약 복사</button>
+      <button type="button" class="v11-modal-sub" id="visitSmsBtn">문자로 보내기</button>
+      <button type="button" class="v11-modal-sub" id="visitKakaoBtn">카카오로 보내기</button>
+      <button type="button" class="v11-modal-sub" id="visitModalClose2">닫기</button>
+    </div>
   </section>
 </div>
 
@@ -1015,7 +1492,16 @@ body{padding-bottom:88px;}
     travelText: '방문 견적 무료 (서울·경기)',
     minJob: 200000,
     warrantyText: '시공 후 1년 A/S 보증',
-    rangePct: 5
+    rangePct: 5,
+    artWallPrice: 55000,
+    wholePrice: 30000,
+    siteCosts: { remove: 120000, lifted: 60000, damaged: 90000, painted: 40000 },
+    brandVisible: { hyundai: true, lx: true, kcc: true, etc: true, recommend: true, undecided: true },
+    photos: {
+      sink: { before: '', after: '' },
+      door: { before: '', after: '' },
+      entry: { before: '', after: '' }
+    }
   };
   var currentConfig = null;
 
@@ -1145,6 +1631,21 @@ body{padding-bottom:88px;}
     }
     return v;
   }
+  function readAdminPhotoUrl(id, label){
+    var el = $(id);
+    var v = String(el.value || '').trim();
+    if (!v) return '';
+    if (!/^https?:\/\/\S+$/i.test(v) || v.length > 300) {
+      return adminFieldError(el, label + ' 주소는 http:// 또는 https://로 시작하는 이미지 주소(300자 이내)를 넣거나 비워 두세요.');
+    }
+    return v;
+  }
+  function photoUrlOr(v){
+    if (typeof v !== 'string') return '';
+    v = v.trim();
+    if (v.length > 300 || !/^https?:\/\/\S+$/i.test(v)) return '';
+    return v;
+  }
 
   /* ================= 사장님 설정 저장/불러오기 (biz_film_config_v1) ================= */
   function normalizeConfig(raw){
@@ -1194,6 +1695,32 @@ body{padding-bottom:88px;}
     if (v11Allowed.indexOf(v11rp) < 0) v11rp = def.rangePct;
     out.rangePct = v11rp;
     out.showRange = v11rp > 0;
+    out.artWallPrice = clamp(numOr(raw.artWallPrice, def.artWallPrice), RULES.priceMin, RULES.priceMax);
+    out.wholePrice = clamp(numOr(raw.wholePrice, def.wholePrice), RULES.priceMin, RULES.priceMax);
+    var sc = (raw.siteCosts && typeof raw.siteCosts === 'object') ? raw.siteCosts : {};
+    out.siteCosts = {
+      remove: clamp(numOr(sc.remove, def.siteCosts.remove), 0, RULES.priceMax),
+      lifted: clamp(numOr(sc.lifted, def.siteCosts.lifted), 0, RULES.priceMax),
+      damaged: clamp(numOr(sc.damaged, def.siteCosts.damaged), 0, RULES.priceMax),
+      painted: clamp(numOr(sc.painted, def.siteCosts.painted), 0, RULES.priceMax)
+    };
+    var bv = (raw.brandVisible && typeof raw.brandVisible === 'object') ? raw.brandVisible : {};
+    out.brandVisible = {};
+    var anyVis = false;
+    for (var bi2 = 0; bi2 < FILM_BRANDS.length; bi2++) {
+      var bid2 = FILM_BRANDS[bi2].id;
+      var on2 = bv[bid2] === undefined ? true : !!bv[bid2];
+      out.brandVisible[bid2] = on2;
+      if (on2) anyVis = true;
+    }
+    if (!anyVis) out.brandVisible = cloneDefaults().brandVisible;
+    var phs = (raw.photos && typeof raw.photos === 'object') ? raw.photos : {};
+    out.photos = {};
+    for (var pi2 = 0; pi2 < BA_TABS.length; pi2++) {
+      var tid2 = BA_TABS[pi2].id;
+      var srcP = (phs[tid2] && typeof phs[tid2] === 'object') ? phs[tid2] : {};
+      out.photos[tid2] = { before: photoUrlOr(srcP.before), after: photoUrlOr(srcP.after) };
+    }
     return out;
   }
   function rangeBounds(total){
@@ -1278,6 +1805,7 @@ body{padding-bottom:88px;}
     callSub.textContent = c.phone;
     callSub.appendChild(document.createElement('br'));
     callSub.appendChild(document.createTextNode('(' + phoneTag() + ')'));
+    if (typeof filmRefreshConfigUI === 'function') filmRefreshConfigUI();
   }
 
   /* ================= 계산기 상태 ================= */
@@ -1325,6 +1853,22 @@ body{padding-bottom:88px;}
       }
     });
 
+    // 아트월 (가로 × 세로 면적 × ㎡당 단가)
+    var aw = readArtWall();
+    if (aw.active) {
+      itemRows.push({ key: 'artwall', name: '아트월', count: 1, price: aw.price, amount: aw.amount, label: aw.label });
+      subtotal += aw.amount;
+      units += 1;
+    }
+
+    // 전체 시공 (평수 × 평당 단가 × 시공 범위)
+    var wh = readWhole();
+    if (wh.active) {
+      itemRows.push({ key: 'whole', name: '전체 시공', count: 1, price: wh.price, amount: wh.amount, label: wh.label });
+      subtotal += wh.amount;
+      units += 1;
+    }
+
     var d = computeDiscount(subtotal, units);
     var discount = Math.min(d.amount, subtotal);
     var discountLabel = '';
@@ -1346,7 +1890,14 @@ body{padding-bottom:88px;}
       }
     });
 
-    var total = subtotal - discount + addonsTotal;
+    // 현장 상태 (추가비 가산 또는 현장 확인 후 확정 안내)
+    var state = filmStateDef(selState);
+    var stateRow = buildStateRow(state, subtotal);
+    var stateSurcharge = stateRow.amount;
+
+    // 필름 자재 브랜드 (선택 정보)
+    var brand = filmBrandDef(selBrand) || FILM_BRANDS[FILM_BRANDS.length - 1];
+    var total = subtotal - discount + addonsTotal + stateSurcharge;
     return {
       itemRows: itemRows,
       addonRows: addonRows,
@@ -1356,6 +1907,14 @@ body{padding-bottom:88px;}
       discountType: d.type,
       discountLabel: discountLabel,
       addonsTotal: addonsTotal,
+      artWall: aw,
+      whole: wh,
+      state: state,
+      stateRow: stateRow,
+      stateSurcharge: stateSurcharge,
+      brand: brand,
+      brandLine: brand.name + ' · ' + brand.desc,
+      visitLine: visitLineText(),
       total: total
     };
   }
@@ -1414,6 +1973,24 @@ body{padding-bottom:88px;}
       row.appendChild(val);
       els.quoteRows.appendChild(row);
     });
+    // 현장 상태 행 (추가비 가산 또는 현장 확인 후 확정 안내)
+    if (q.stateRow) {
+      var strow = document.createElement('div');
+      strow.className = 'q-row q-state' + (q.stateRow.amount > 0 ? ' is-extra' : '');
+      strow.setAttribute('data-row', 'siteState');
+      var stl = document.createElement('span');
+      stl.className = 'q-label';
+      stl.textContent = q.stateRow.label;
+      var stv = document.createElement('span');
+      stv.className = 'q-val';
+      stv.textContent = q.stateRow.valueText;
+      strow.appendChild(stl);
+      strow.appendChild(stv);
+      els.quoteRows.appendChild(strow);
+    }
+
+    // 선택 정보 · 문자 미리보기 갱신
+    filmRenderQuoteExtras(q);
 
     // 최종 금액
     els.totalOut.textContent = won(q.total);
@@ -1494,12 +2071,17 @@ body{padding-bottom:88px;}
     q.addonRows.forEach(function(r){
       lines.push('• ' + r.name + ': ' + won(r.amount));
     });
+    if (q.stateRow) {
+      lines.push('• ' + q.stateRow.label + ': ' + q.stateRow.valueText);
+    }
     lines.push('────────────────');
     lines.push('총 ' + q.units + '개 · 최종 예상 견적: ' + won(q.total));
     if (c.showRange && RULES.rangePct > 0 && q.total > 0) {
       var rb = rangeBounds(q.total);
       lines.push('참고용 예상 범위: ' + won(rb.low) + ' ~ ' + won(rb.high) + ' (±' + RULES.rangePct + '% · 업체 설정 참고용)');
     }
+    lines.push('필름 브랜드: ' + q.brandLine);
+    lines.push('방문 실측 희망: ' + q.visitLine);
     lines.push('');
     lines.push('※ 현장 평형·자재 등급·밑작업에 따라 최종 금액이 확정됩니다.');
     lines.push('문의: ' + c.phone + ' (' + phoneTag() + ')');
@@ -1710,7 +2292,22 @@ body{padding-bottom:88px;}
     $('cfgMinJob').value = cfg.minJob;
     $('cfgWarrantyText').value = cfg.warrantyText;
     $('cfgRangePct').value = String(cfg.rangePct);
-
+    $('cfgArtWallPrice').value = cfg.artWallPrice;
+    $('cfgWholePrice').value = cfg.wholePrice;
+    $('cfgState_remove').value = cfg.siteCosts.remove;
+    $('cfgState_lifted').value = cfg.siteCosts.lifted;
+    $('cfgState_damaged').value = cfg.siteCosts.damaged;
+    $('cfgState_painted').value = cfg.siteCosts.painted;
+    FILM_BRANDS.forEach(function(b){
+      var cb = $('cfgBrand_' + b.id);
+      if (cb) cb.checked = cfg.brandVisible[b.id] !== false;
+    });
+    BA_TABS.forEach(function(t){
+      var ph = (cfg.photos && cfg.photos[t.id]) || { before: '', after: '' };
+      var bEl = $('cfgPhoto_' + t.id + '_before'), aEl = $('cfgPhoto_' + t.id + '_after');
+      if (bEl) bEl.value = ph.before || '';
+      if (aEl) aEl.value = ph.after || '';
+    });
   }
 
   function readAdminForm(){
@@ -1746,7 +2343,30 @@ body{padding-bottom:88px;}
     var v11rpv = Number($('cfgRangePct').value);
     c.rangePct = [0, 5, 10, 15, 20].indexOf(v11rpv) >= 0 ? v11rpv : 5;
     c.showRange = c.rangePct > 0;
-
+    v = readAdminNumber('cfgArtWallPrice', '아트월 단가(원/㎡)', RULES.priceMin, RULES.priceMax); if (v === null) return null; c.artWallPrice = v;
+    v = readAdminNumber('cfgWholePrice', '전체 시공 평당 단가(원/평)', RULES.priceMin, RULES.priceMax); if (v === null) return null; c.wholePrice = v;
+    v = readAdminNumber('cfgState_remove', '기존 필름 제거 필요 추가비', 0, RULES.priceMax); if (v === null) return null; c.siteCosts.remove = v;
+    v = readAdminNumber('cfgState_lifted', '기존 필름 들뜸 추가비', 0, RULES.priceMax); if (v === null) return null; c.siteCosts.lifted = v;
+    v = readAdminNumber('cfgState_damaged', '표면 손상 및 보수 필요 추가비', 0, RULES.priceMax); if (v === null) return null; c.siteCosts.damaged = v;
+    v = readAdminNumber('cfgState_painted', '기존 도장면 추가비', 0, RULES.priceMax); if (v === null) return null; c.siteCosts.painted = v;
+    c.brandVisible = {};
+    var anyBrand = false;
+    for (var bi3 = 0; bi3 < FILM_BRANDS.length; bi3++) {
+      var bid3 = FILM_BRANDS[bi3].id;
+      var bOn = !!$('cfgBrand_' + bid3).checked;
+      c.brandVisible[bid3] = bOn;
+      if (bOn) anyBrand = true;
+    }
+    if (!anyBrand) return adminFieldError($('cfgBrand_undecided'), '필름 자재 브랜드 선택지는 최소 1개 이상 켜 두어야 해요.');
+    c.photos = {};
+    for (var pi3 = 0; pi3 < BA_TABS.length; pi3++) {
+      var tid3 = BA_TABS[pi3].id;
+      var pb3 = readAdminPhotoUrl('cfgPhoto_' + tid3 + '_before', BA_TABS[pi3].label + ' 전 사진');
+      if (pb3 === null) return null;
+      var pa3 = readAdminPhotoUrl('cfgPhoto_' + tid3 + '_after', BA_TABS[pi3].label + ' 후 사진');
+      if (pa3 === null) return null;
+      c.photos[tid3] = { before: pb3, after: pa3 };
+    }
     return c;
   }
 
@@ -1806,6 +2426,7 @@ body{padding-bottom:88px;}
   function v11SetCounts(map){
     ITEMS.forEach(function(it){ counts[it.id] = map[it.id] || 0; });
     ADDONS.forEach(function(a){ var cb = $(a.id); if (cb) cb.checked = false; });
+    if (typeof filmClearExtra === 'function') filmClearExtra();
   }
 
   /* ================= V1.1 통합 업그레이드 (공통) ================= */
@@ -1966,16 +2587,21 @@ body{padding-bottom:88px;}
   });
   window.addEventListener('beforeprint', function(){ if (currentQuote) v11BuildPrintSheet(currentQuote); });
 
+  function v11VatShort(v){
+    var s = String(v == null ? '' : v).trim();
+    if (s.indexOf('부가세') === 0) s = s.slice(3).trim();
+    return s || '포함';
+  }
   function v11CostInfoText(q){
     var c = currentConfig;
-    var s = '부가세 ' + c.vatText + ' · 출장비 ' + c.travelText + ' · 최소 시공비 ' + won(c.minJob) + ' · 보증/AS ' + c.warrantyText;
+    var s = '부가세 ' + v11VatShort(c.vatText) + ' · 출장비 ' + c.travelText + ' · 최소 시공비 ' + won(c.minJob) + ' · 보증/AS ' + c.warrantyText;
     if (v11GetPct() > 0) s += ' · 오차 범위 ±' + v11GetPct() + '%';
     if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) s += ' (최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요)';
     return s;
   }
   function v11CostInfoHtml(q){
     var c = currentConfig;
-    var s = '<b>부가세</b> ' + v11Esc(c.vatText) + ' · <b>출장비</b> ' + v11Esc(c.travelText) + ' · <b>최소 시공비</b> ' + won(c.minJob) + ' · <b>보증/AS</b> ' + v11Esc(c.warrantyText);
+    var s = '<b>부가세</b> ' + v11Esc(v11VatShort(c.vatText)) + ' · <b>출장비</b> ' + v11Esc(c.travelText) + ' · <b>최소 시공비</b> ' + won(c.minJob) + ' · <b>보증/AS</b> ' + v11Esc(c.warrantyText);
     if (v11GetPct() > 0) s += ' · <b>오차 범위</b> ±' + v11GetPct() + '%';
     if (q && q.total > 0 && c.minJob > 0 && q.total < c.minJob) {
       s += '<span class="v11-minwarn">※ 최소 시공비 ' + won(c.minJob) + ' 미만은 최소 시공비로 안내될 수 있어요.</span>';
@@ -2007,12 +2633,13 @@ body{padding-bottom:88px;}
   function v11PrintRowsHtml(rows){
     var html = '';
     rows.forEach(function(r){
-      html += '<tr' + (r.amount < 0 ? ' class="disc"' : '') + '><td>' + v11Esc(r.label) + '</td><td class="num">' + (r.amount < 0 ? '-' : '') + won(Math.abs(r.amount)) + '</td></tr>';
+      var val = r.valueText ? v11Esc(r.valueText) : ((r.amount < 0 ? '-' : '') + won(Math.abs(r.amount)));
+      html += '<tr' + (r.amount < 0 ? ' class="disc"' : '') + '><td>' + v11Esc(r.label) + '</td><td class="num">' + val + '</td></tr>';
     });
     return html;
   }
   function v11PrintNote(){
-    return '※ 본 견적서는 참고용 예상 금액이며, 현장 조건(오염도·기종·면적·자재) 확인 후 최종 금액이 확정됩니다.\n※ 부가세·출장비·최소 시공비·보증/AS 안내: ' + v11CostInfoText(currentQuote) + '\n※ 예약 확정은 전화 또는 문자 확인 후 완료됩니다.';
+    return '※ 본 견적서는 참고용 예상 금액이며, 현장 조건(평형·현장 상태·자재) 확인 후 최종 금액이 확정됩니다.\n※ 비용 안내: ' + v11CostInfoText(currentQuote) + '\n※ 예약 확정은 전화 또는 문자 확인 후 완료됩니다.';
   }
   function v11RangeLine(q){
     if (!(currentConfig && currentConfig.showRange && v11GetPct() > 0 && q && q.total > 0)) return '';
@@ -2061,6 +2688,7 @@ body{padding-bottom:88px;}
     rs.textContent = '전체 초기화';
     rs.addEventListener('click', function(){
       (function(){ v11SetCounts({}); })();
+      filmResetSelections();
       renderQuote();
       toast('모든 선택을 초기화했어요. (0원)');
     });
@@ -2079,12 +2707,20 @@ body{padding-bottom:88px;}
     q.itemRows.forEach(function(r){ rows.push({ label: r.label, amount: r.amount }); });
     if (q.discount > 0) rows.push({ label: q.discountLabel, amount: -q.discount });
     q.addonRows.forEach(function(r){ rows.push({ label: r.name, amount: r.amount }); });
+    if (q.stateRow) {
+      rows.push({
+        label: q.stateRow.label + (q.stateRow.amount > 0 ? ' (예상 추가비)' : ''),
+        amount: q.stateRow.amount,
+        valueText: q.stateRow.amount > 0 ? ('+' + won(q.stateRow.amount)) : q.stateRow.valueText
+      });
+    }
     var totalLabel = '최종 예상 견적 (총 ' + q.units + '개)';
     el.innerHTML = v11PrintHead()
       + '<table><thead><tr><th>항목</th><th class="num">금액</th></tr></thead><tbody>'
       + (rows.length ? v11PrintRowsHtml(rows) : '<tr><td colspan="2">선택된 항목이 없습니다.</td></tr>')
       + '</tbody></table>'
       + '<div class="ps-total"><span>' + v11Esc(totalLabel) + '</span><span>' + won(q.total) + '</span></div>'
+      + '<div class="ps-info"><div>• 필름 브랜드: ' + v11Esc(q.brandLine) + '</div><div>• 방문 실측 희망: ' + v11Esc(q.visitLine) + '</div></div>'
       + '<div class="ps-info">' + v11Esc(v11CostInfoText(q)) + '</div>'
       + '<div class="ps-note">' + v11Esc(v11PrintNote()) + '</div>'
       + v11PrintFoot();
@@ -2105,9 +2741,784 @@ body{padding-bottom:88px;}
     { id: 'addonName_addSilicone', terms: ['실리콘 마감'] }
   ]);
 
+  /* ================= V1.1 필름 전용 (아트월 · 전체 시공 · 브랜드 · 현장 상태 · 전후 비교 · 방문 실측 예약) ================= */
+  var FILM_BRANDS = [
+    { id: 'hyundai',   name: '현대L&C',          desc: '국산 브랜드' },
+    { id: 'lx',        name: 'LX하우시스',        desc: '국산 브랜드' },
+    { id: 'kcc',       name: 'KCC글라스',         desc: '국산 브랜드' },
+    { id: 'etc',       name: '기타 브랜드',        desc: '기타 브랜드' },
+    { id: 'recommend', name: '사장님 추천',        desc: '현장 추천' },
+    { id: 'undecided', name: '아직 결정하지 못함', desc: '상담 후 확정' }
+  ];
+  var FILM_STATES = [
+    { id: 'new',     name: '신규 시공',             costKey: null,      sub: '기존 필름 없이 새로 시공해요' },
+    { id: 'remove',  name: '기존 필름 제거 필요',    costKey: 'remove',  sub: '기존 필름을 떼어 낸 뒤 시공해요' },
+    { id: 'lifted',  name: '기존 필름 들뜸',         costKey: 'lifted',  sub: '들뜬 부위를 정리·보수한 뒤 시공해요' },
+    { id: 'damaged', name: '표면 손상 및 보수 필요',  costKey: 'damaged', sub: '퍼티·샌딩 등 표면 보수가 필요해요' },
+    { id: 'painted', name: '기존 도장면',            costKey: 'painted', sub: '도장면 전처리 후 시공해요' },
+    { id: 'unknown', name: '잘 모르겠음',            costKey: null,      sub: '사진 상담으로 현장 상태를 확인해 드려요' }
+  ];
+  var WHOLE_SCOPES = [
+    { id: 'basic',    name: '기본', mult: 1.0, desc: '문·문틀·몰딩·걸레받이' },
+    { id: 'standard', name: '표준', mult: 1.5, desc: '기본 + 싱크대·수납장' },
+    { id: 'full',     name: '전체', mult: 2.0, desc: '표준 + 샷시·현관문·아트월' }
+  ];
+  var WHOLE_PRESETS = {
+    p20: { pyeong: 25, name: '20평대' },
+    p30: { pyeong: 35, name: '30평대' },
+    p40: { pyeong: 45, name: '40평대' }
+  };
+  var BA_TABS = [
+    { id: 'sink',  label: '싱크대 리폼' },
+    { id: 'door',  label: '방문·문틀' },
+    { id: 'entry', label: '현관문' }
+  ];
+  var ART_MIN = { cm: 10, m: 0.1 };
+  var ART_MAX = { cm: 1000, m: 10 };
+  var WHOLE_PYEONG_MIN = 1;
+  var WHOLE_PYEONG_MAX = 300;
+  var VISIT_TIMES = { am: '오전 (09:00~12:00)', pm: '오후 (13:00~18:00)', any: '협의' };
+  var VISIT_CONTACTS = { sms: '문자', kakao: '카카오톡' };
+  var VISIT_MEMO_MAX = 100;
+
+  var selBrand = 'undecided';
+  var selState = 'new';
+  var reservation = null;
+  var visitLastFocus = null;
+  var baTab = 'sink';
+  var baPos = 50;
+  var baDrag = false;
+  var baBroken = {};
+
+  function filmBrandDef(id){
+    for (var i = 0; i < FILM_BRANDS.length; i++) { if (FILM_BRANDS[i].id === id) return FILM_BRANDS[i]; }
+    return null;
+  }
+  function filmStateDef(id){
+    for (var i = 0; i < FILM_STATES.length; i++) { if (FILM_STATES[i].id === id) return FILM_STATES[i]; }
+    return FILM_STATES[0];
+  }
+  function wholeScopeDef(id){
+    for (var i = 0; i < WHOLE_SCOPES.length; i++) { if (WHOLE_SCOPES[i].id === id) return WHOLE_SCOPES[i]; }
+    return WHOLE_SCOPES[0];
+  }
+  function baTabDef(id){
+    for (var i = 0; i < BA_TABS.length; i++) { if (BA_TABS[i].id === id) return BA_TABS[i]; }
+    return BA_TABS[0];
+  }
+  function getVisibleBrands(){
+    var out = [];
+    var c = currentConfig;
+    FILM_BRANDS.forEach(function(b){
+      if (!c || !c.brandVisible || c.brandVisible[b.id] !== false) out.push(b);
+    });
+    return out.length ? out : [FILM_BRANDS[0]];
+  }
+  function defaultBrandId(){
+    var vis = getVisibleBrands();
+    for (var i = 0; i < vis.length; i++) { if (vis[i].id === 'undecided') return 'undecided'; }
+    return vis[0].id;
+  }
+  function ensureBrandSelection(){
+    var vis = getVisibleBrands(), ok = false;
+    for (var i = 0; i < vis.length; i++) { if (vis[i].id === selBrand) { ok = true; break; } }
+    if (!ok) selBrand = defaultBrandId();
+  }
+
+  /* ---- 엄격 숫자 파서: 0·-1·abc·1.5장·1,5·1 5 차단, 1,000(세 자리 쉼표)은 허용 ---- */
+  function parseStrictNumber(raw, opt){
+    opt = opt || {};
+    var allowDecimal = !!opt.allowDecimal;
+    var allowComma = opt.allowComma !== false;
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { ok: false, reason: 'empty' };
+    if (/\s/.test(s)) return { ok: false, reason: 'format' };
+    if (s.charAt(0) === '-') {
+      var neg = s.slice(1);
+      if (allowComma) neg = neg.replace(/,/g, '');
+      var negRe = allowDecimal ? /^\d+(\.\d+)?$/ : /^\d+$/;
+      return { ok: false, reason: negRe.test(neg) ? 'range' : 'format' };
+    }
+    var norm = s;
+    if (s.indexOf(',') >= 0) {
+      if (!allowComma) return { ok: false, reason: 'format' };
+      var reComma = allowDecimal ? /^\d{1,3}(,\d{3})+(\.\d+)?$/ : /^\d{1,3}(,\d{3})+$/;
+      if (!reComma.test(s)) return { ok: false, reason: 'format' };
+      norm = s.replace(/,/g, '');
+    }
+    var reNum = allowDecimal ? /^\d+(\.\d+)?$/ : /^\d+$/;
+    if (!reNum.test(norm)) return { ok: false, reason: 'format' };
+    var n = Number(norm);
+    if (!isFinite(n)) return { ok: false, reason: 'format' };
+    if (opt.min !== undefined && n < opt.min) return { ok: false, reason: 'range' };
+    if (opt.max !== undefined && n > opt.max) return { ok: false, reason: 'range' };
+    return { ok: true, value: n };
+  }
+  function fmtNumKo(v){ return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
+  function fmtLen(cm){ return (Math.round(cm * 10) / 10).toLocaleString('ko-KR'); }
+  function fmtArea(a){ return (Math.round(a * 100) / 100).toLocaleString('ko-KR'); }
+
+  function readArtWall(){
+    var unitEl = $('artUnit');
+    var unit = unitEl && unitEl.value === 'm' ? 'm' : 'cm';
+    var minU = unit === 'm' ? ART_MIN.m : ART_MIN.cm;
+    var maxU = unit === 'm' ? ART_MAX.m : ART_MAX.cm;
+    var exStr = unit === 'm' ? '2.4' : '200';
+    var res = { active: false, unit: unit, wErr: null, hErr: null, hint: '' };
+    function one(raw, label){
+      if (String(raw == null ? '' : raw).trim() === '') return { empty: true };
+      var p = parseStrictNumber(raw, { allowDecimal: true, allowComma: true, min: minU, max: maxU });
+      if (p.ok) return { ok: true, value: p.value };
+      var msg;
+      if (p.reason === 'range') msg = label + '는 ' + fmtNumKo(minU) + '~' + fmtNumKo(maxU) + unit + ' 사이로 입력해 주세요 (예: ' + exStr + ').';
+      else msg = label + '는 숫자만 입력해 주세요 (1,000 같은 세 자리 쉼표만 가능 · 1,5 · 1 5 · 1.5장 불가).';
+      return { ok: false, msg: msg };
+    }
+    var w = one($('artW').value, '아트월 가로');
+    var h = one($('artH').value, '아트월 세로');
+    res.wErr = w.ok ? null : (w.empty ? null : w.msg);
+    res.hErr = h.ok ? null : (h.empty ? null : h.msg);
+    if (w.ok && h.ok) {
+      var wCm = unit === 'm' ? w.value * 100 : w.value;
+      var hCm = unit === 'm' ? h.value * 100 : h.value;
+      wCm = Math.round(wCm * 10) / 10;
+      hCm = Math.round(hCm * 10) / 10;
+      var area = Math.round((wCm / 100) * (hCm / 100) * 100) / 100;
+      var price = currentConfig.artWallPrice;
+      var amount = Math.round(area * price);
+      res.active = true; res.wCm = wCm; res.hCm = hCm; res.area = area; res.price = price; res.amount = amount;
+      res.label = '아트월 ' + fmtLen(wCm) + 'cm × ' + fmtLen(hCm) + 'cm (' + fmtArea(area) + '㎡) × ' + won(price) + '/㎡';
+      res.hint = '면적 ' + fmtArea(area) + '㎡ × ' + won(price) + '/㎡ = ' + won(amount) + ' (아트월 ' + fmtLen(wCm) + 'cm × ' + fmtLen(hCm) + 'cm)';
+    } else if (w.ok || h.ok) {
+      res.hint = '가로·세로를 모두 입력하면 견적에 반영돼요.';
+    } else if (w.empty && h.empty) {
+      res.hint = '가로·세로를 입력하면 면적과 예상 금액이 여기에 표시돼요.';
+    } else {
+      res.hint = '입력값을 확인해 주세요.';
+    }
+    return res;
+  }
+
+  function readWhole(){
+    var on = !!($('wholeToggle') && $('wholeToggle').checked);
+    var res = { on: on, active: false, error: null, custom: false };
+    if (!on) return res;
+    var presetEl = document.querySelector('input[name="wholePreset"]:checked');
+    var preset = presetEl ? presetEl.value : '';
+    var scopeEl = document.querySelector('input[name="wholeScope"]:checked');
+    var scope = wholeScopeDef(scopeEl ? scopeEl.value : 'basic');
+    var pyeong = null, presetName = '';
+    if (preset === 'custom') {
+      res.custom = true;
+      var p = parseStrictNumber($('wholeCustom').value, { allowDecimal: false, allowComma: true, min: WHOLE_PYEONG_MIN, max: WHOLE_PYEONG_MAX });
+      if (p.ok) { pyeong = p.value; presetName = '직접 입력'; }
+      else if (p.reason === 'format') res.error = '평수는 숫자만 입력해 주세요 (1,000 같은 세 자리 쉼표만 가능 · 1,5 · 1 5 · 1.5장 불가).';
+      else res.error = '평수는 ' + WHOLE_PYEONG_MIN + '~' + WHOLE_PYEONG_MAX + ' 사이 정수로 입력해 주세요 (예: 27).';
+    } else if (WHOLE_PRESETS[preset]) {
+      pyeong = WHOLE_PRESETS[preset].pyeong; presetName = WHOLE_PRESETS[preset].name;
+    } else {
+      res.error = '평수를 선택해 주세요.';
+    }
+    if (pyeong) {
+      var price = currentConfig.wholePrice;
+      var amount = Math.round(pyeong * price * scope.mult);
+      res.active = true; res.pyeong = pyeong; res.presetName = presetName; res.scope = scope;
+      res.price = price; res.amount = amount;
+      res.label = '전체 시공 ' + pyeong + '평(' + presetName + ') · ' + scope.name + '(×' + scope.mult.toFixed(1) + ') × ' + won(price) + '/평';
+    }
+    return res;
+  }
+
+  function buildStateRow(state, subtotal){
+    var row = { key: 'siteState', label: '현장 상태 · ' + state.name, amount: 0, valueText: '추가비 없음' };
+    if (state.id === 'unknown') { row.valueText = '현장 확인 후 확정'; return row; }
+    if (!state.costKey) return row;
+    var costs = (currentConfig && currentConfig.siteCosts) || {};
+    var cost = Math.max(0, Number(costs[state.costKey]) || 0);
+    if (!(subtotal > 0)) { row.valueText = '시공 항목 선택 후 반영'; return row; }
+    if (cost > 0) { row.amount = cost; row.valueText = '+' + won(cost); return row; }
+    row.valueText = '추가비 없음';
+    return row;
+  }
+
+  /* ---- 방문 실측 예약 도우미 ---- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function localDateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayDateStr(){ return localDateStr(new Date()); }
+  function weekdayKo(dateStr){
+    var p = String(dateStr).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  }
+  function dateLabelKo(dateStr){ return dateStr + ' (' + weekdayKo(dateStr) + ')'; }
+  function visitLineText(){
+    if (!reservation) return '미신청';
+    var s = reservation.dateLabel + ' · ' + VISIT_TIMES[reservation.time] + ' · ' + reservation.city + ' ' + reservation.district + ' · ' + VISIT_CONTACTS[reservation.contact] + ' 연락';
+    if (reservation.memo) s += ' · 메모: ' + reservation.memo;
+    return s;
+  }
+  function visitStateText(q){
+    var st = filmStateDef(selState);
+    var row = q && q.stateRow ? q.stateRow : { amount: 0, valueText: '' };
+    if (row.amount > 0) return st.name + ' (예상 추가비 +' + won(row.amount) + ' · 현장 확인 후 확정)';
+    if (st.id === 'unknown') return st.name + ' (현장 확인 후 확정)';
+    if (st.costKey && !(q && q.subtotal > 0)) return st.name + ' (시공 항목 선택 후 추가비 반영)';
+    return st.name + ' (추가비 없음)';
+  }
+  function buildVisitText(){
+    if (!reservation) return '';
+    var q = computeQuote();
+    var c = currentConfig;
+    var lines = [];
+    lines.push('[' + c.bizName + ' · 방문 실측 예약 요청]');
+    lines.push('');
+    lines.push('• 희망 날짜: ' + reservation.dateLabel);
+    lines.push('• 희망 시간대: ' + VISIT_TIMES[reservation.time]);
+    lines.push('• 지역: ' + reservation.city + ' ' + reservation.district);
+    lines.push('• 연락 방법: ' + VISIT_CONTACTS[reservation.contact]);
+    if (reservation.memo) lines.push('• 메모: ' + reservation.memo);
+    lines.push('• 필름 브랜드: ' + q.brandLine);
+    lines.push('• 현장 상태: ' + visitStateText(q));
+    if (q.total > 0) lines.push('• 예상 견적(참고): ' + won(q.total));
+    lines.push('');
+    lines.push(isDemoPhone() ? '※ 샘플 데모 페이지입니다. 실제 예약 접수는 되지 않아요.' : '※ 예약 확정은 전화·문자 확인 후 끝나요.');
+    return lines.join('\n');
+  }
+
+  /* ---- 브랜드 · 현장 상태 렌더 ---- */
+  function renderBrandChips(){
+    var box = $('brandChips');
+    if (!box) return;
+    ensureBrandSelection();
+    box.textContent = '';
+    getVisibleBrands().forEach(function(b){
+      var label = document.createElement('label');
+      label.className = 'film-chip';
+      var input = document.createElement('input');
+      input.type = 'radio'; input.name = 'filmBrand'; input.value = b.id; input.checked = (b.id === selBrand);
+      input.addEventListener('change', function(){ if (input.checked) { selBrand = b.id; renderQuote(); } });
+      var span = document.createElement('span');
+      span.textContent = b.name;
+      label.appendChild(input); label.appendChild(span);
+      box.appendChild(label);
+    });
+  }
+  function stateCostText(st){
+    if (st.id === 'unknown') return '현장 확인 후 확정';
+    if (!st.costKey) return '추가비 없음';
+    var costs = (currentConfig && currentConfig.siteCosts) || {};
+    var cost = Math.max(0, Number(costs[st.costKey]) || 0);
+    return cost > 0 ? '예상 추가비 +' + won(cost) : '추가비 없음';
+  }
+  function renderStateList(){
+    var box = $('stateList');
+    if (!box) return;
+    box.textContent = '';
+    FILM_STATES.forEach(function(st){
+      var label = document.createElement('label');
+      label.className = 'film-radio';
+      var input = document.createElement('input');
+      input.type = 'radio'; input.name = 'filmState'; input.value = st.id; input.checked = (st.id === selState);
+      input.addEventListener('change', function(){ if (input.checked) { selState = st.id; renderQuote(); } });
+      var span = document.createElement('span');
+      var body = document.createElement('span'); body.className = 'fr-body';
+      var top = document.createElement('span'); top.className = 'fr-top';
+      var nm = document.createElement('b'); nm.className = 'fr-name'; nm.textContent = st.name;
+      var cost = document.createElement('em'); cost.className = 'fr-cost'; cost.textContent = stateCostText(st);
+      var sub = document.createElement('small'); sub.className = 'fr-sub'; sub.textContent = st.sub;
+      top.appendChild(nm); top.appendChild(cost);
+      body.appendChild(top); body.appendChild(sub);
+      span.appendChild(body);
+      label.appendChild(input); label.appendChild(span);
+      box.appendChild(label);
+    });
+  }
+
+  function filmRefreshConfigUI(){
+    var c = currentConfig;
+    var ap = $('artUnitPriceOut'); if (ap) ap.textContent = '예시 단가 ' + won(c.artWallPrice) + '/㎡';
+    var wp = $('wholePriceNote'); if (wp) wp.textContent = '평수 × 예시 단가(' + won(c.wholePrice) + '/평) × 시공 범위로 계산해요';
+    renderBrandChips();
+    renderStateList();
+    baRenderScene();
+  }
+
+  function filmRenderQuoteExtras(q){
+    var aw = q.artWall || readArtWall();
+    var wh = q.whole || readWhole();
+    var wErr = $('artWErr'), hErr = $('artHErr');
+    if (wErr) {
+      if (aw.wErr) { wErr.textContent = aw.wErr; wErr.removeAttribute('hidden'); }
+      else { wErr.textContent = ''; wErr.setAttribute('hidden', ''); }
+    }
+    if (hErr) {
+      if (aw.hErr) { hErr.textContent = aw.hErr; hErr.removeAttribute('hidden'); }
+      else { hErr.textContent = ''; hErr.setAttribute('hidden', ''); }
+    }
+    var wIn = $('artW'), hIn = $('artH');
+    if (wIn) {
+      if (aw.wErr) { wIn.classList.add('invalid'); wIn.setAttribute('aria-invalid', 'true'); }
+      else { wIn.classList.remove('invalid'); wIn.removeAttribute('aria-invalid'); }
+    }
+    if (hIn) {
+      if (aw.hErr) { hIn.classList.add('invalid'); hIn.setAttribute('aria-invalid', 'true'); }
+      else { hIn.classList.remove('invalid'); hIn.removeAttribute('aria-invalid'); }
+    }
+    if (wIn) wIn.placeholder = aw.unit === 'm' ? '예) 2.4' : '예) 200';
+    if (hIn) hIn.placeholder = aw.unit === 'm' ? '예) 2.4' : '예) 240';
+    var uW = $('artWUnit'); if (uW) uW.textContent = aw.unit;
+    var uH = $('artHUnit'); if (uH) uH.textContent = aw.unit;
+    var prev = $('artPreview'); if (prev) prev.textContent = aw.hint || '';
+
+    var wBody = $('wholeBody');
+    if (wBody) { if (wh.on) wBody.removeAttribute('hidden'); else wBody.setAttribute('hidden', ''); }
+    var wErrEl = $('wholeErr');
+    if (wErrEl) {
+      if (wh.on && wh.error) { wErrEl.textContent = wh.error; wErrEl.removeAttribute('hidden'); }
+      else { wErrEl.textContent = ''; wErrEl.setAttribute('hidden', ''); }
+    }
+    var wCustWrap = $('wholeCustomWrap');
+    if (wCustWrap) { if (wh.on && wh.custom) wCustWrap.removeAttribute('hidden'); else wCustWrap.setAttribute('hidden', ''); }
+    var wCust = $('wholeCustom');
+    if (wCust) {
+      if (wh.on && wh.custom && wh.error) { wCust.classList.add('invalid'); wCust.setAttribute('aria-invalid', 'true'); }
+      else { wCust.classList.remove('invalid'); wCust.removeAttribute('aria-invalid'); }
+    }
+
+    var sb = $('selBrandOut'); if (sb) sb.textContent = q.brandLine;
+    var sv = $('selVisitOut'); if (sv) sv.textContent = q.visitLine;
+    var pv = $('smsPreview');
+    if (pv) pv.textContent = (q.total > 0) ? buildQuoteText(q) : '시공할 항목을 선택하면 문자·카톡으로 보낼 견적 내용이 여기에 표시돼요.';
+  }
+
+  function filmConvertArtUnit(newUnit){
+    var oldUnit = newUnit === 'cm' ? 'm' : 'cm';
+    var minO = oldUnit === 'm' ? ART_MIN.m : ART_MIN.cm;
+    var maxO = oldUnit === 'm' ? ART_MAX.m : ART_MAX.cm;
+    ['artW', 'artH'].forEach(function(id){
+      var el = $(id); if (!el) return;
+      if (String(el.value || '').trim() === '') return;
+      var p = parseStrictNumber(el.value, { allowDecimal: true, allowComma: true, min: minO, max: maxO });
+      if (!p.ok) return;
+      var out;
+      if (newUnit === 'm') out = Math.round(p.value * 100) / 10000;
+      else out = Math.round(p.value * 10000) / 100;
+      el.value = String(out);
+    });
+  }
+
+  function filmClearExtra(){
+    var w = $('artW'), h = $('artH'), u = $('artUnit');
+    if (w) w.value = '';
+    if (h) h.value = '';
+    if (u) u.value = 'cm';
+    var wt = $('wholeToggle'); if (wt) wt.checked = false;
+    var wc = $('wholeCustom'); if (wc) wc.value = '';
+    var p20 = document.querySelector('input[name="wholePreset"][value="p20"]'); if (p20) p20.checked = false;
+    var bs = document.querySelector('input[name="wholeScope"][value="basic"]'); if (bs) bs.checked = true;
+  }
+  function filmResetSelections(){
+    selBrand = defaultBrandId();
+    selState = 'new';
+    renderBrandChips();
+    renderStateList();
+  }
+
+  /* ---- 시공 전·후 비교 슬라이더 ---- */
+  var BA_SCENES = {
+    sink: {
+      before: { wall: '#e3d5bf', wall2: '#d3c1a6', tile: '#c3ad8d', tileLine: '#a68f70', counter: '#4b4e52', counterHi: '#666a6f', cab: '#8a5a36', cabLine: '#6c4526', handle: '#d9a441', floor: '#cbb9a0', floorLine: '#b5a184', accent: '#b98a5f', sink: '#b7c0c2' },
+      after:  { wall: '#eef4f1', wall2: '#e0ebe6', tile: '#cfe5da', tileLine: '#b6d5c7', counter: '#f7f7f4', counterHi: '#ffffff', cab: '#fbfcfb', cabLine: '#d3e0db', handle: '#2c3a38', floor: '#e1e6e3', floorLine: '#cfd7d3', accent: '#8fc2ad', sink: '#c9d3d6' },
+      draw: function(c, phase, gid){
+        var wear = phase === 'before'
+          ? '<g opacity=".38" stroke="#3c2a1a" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M60 182l28 22M68 214l22-14M250 180l34 24M318 226l20 10M52 128l16 8M350 190l18-10"/></g>'
+          : '<g fill="#ffffff" opacity=".5"><path d="M54 190l36-14 3 9-36 14z"/><path d="M248 190l42-14 3 9-42 14z"/><path d="M348 46l4.5 10.5 10.5 4.5-10.5 4.5-4.5 10.5-4.5-10.5-10.5-4.5 10.5-4.5z"/></g>';
+        return ''
+          + '<defs><linearGradient id="' + gid + '-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.wall + '"/><stop offset="1" stop-color="' + c.wall2 + '"/></linearGradient></defs>'
+          + '<rect width="400" height="300" fill="url(#' + gid + '-w)"/>'
+          + '<rect x="30" y="96" width="340" height="58" fill="' + c.tile + '"/>'
+          + '<g stroke="' + c.tileLine + '" stroke-width="1.4" opacity=".85"><path d="M30 115h340M30 134h340"/>'
+          + '<path d="M70 96v58M110 96v58M150 96v58M190 96v58M230 96v58M270 96v58M310 96v58M350 96v58"/></g>'
+          + '<rect x="44" y="16" width="134" height="82" rx="6" fill="' + c.cab + '" stroke="' + c.cabLine + '" stroke-width="2"/>'
+          + '<rect x="190" y="16" width="134" height="82" rx="6" fill="' + c.cab + '" stroke="' + c.cabLine + '" stroke-width="2"/>'
+          + '<rect x="50" y="21" width="122" height="9" rx="4" fill="#ffffff" opacity=".28"/>'
+          + '<rect x="196" y="21" width="122" height="9" rx="4" fill="#ffffff" opacity=".28"/>'
+          + '<rect x="104" y="84" width="14" height="4.5" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="250" y="84" width="14" height="4.5" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="24" y="150" width="352" height="16" rx="4" fill="' + c.counter + '"/>'
+          + '<rect x="24" y="150" width="352" height="5" rx="2.5" fill="' + c.counterHi + '" opacity=".6"/>'
+          + '<rect x="138" y="153" width="96" height="9" rx="4.5" fill="' + c.sink + '" stroke="#879396" stroke-width="1.4"/>'
+          + '<path d="M186 150V124q0-9-10-9h-12" fill="none" stroke="#879396" stroke-width="5" stroke-linecap="round"/>'
+          + '<rect x="30" y="166" width="164" height="104" rx="5" fill="' + c.cab + '" stroke="' + c.cabLine + '" stroke-width="2"/>'
+          + '<rect x="206" y="166" width="164" height="104" rx="5" fill="' + c.cab + '" stroke="' + c.cabLine + '" stroke-width="2"/>'
+          + '<path d="M112 171v94M288 171v94" stroke="' + c.cabLine + '" stroke-width="1.6"/>'
+          + '<rect x="101" y="204" width="4.5" height="20" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="118" y="204" width="4.5" height="20" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="278" y="204" width="4.5" height="20" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="294" y="204" width="4.5" height="20" rx="2.2" fill="' + c.handle + '"/>'
+          + '<rect x="30" y="270" width="340" height="6" fill="' + c.cabLine + '" opacity=".55"/>'
+          + '<rect x="0" y="276" width="400" height="24" fill="' + c.floor + '"/>'
+          + '<path d="M0 276h400" stroke="' + c.floorLine + '" stroke-width="2"/>'
+          + '<g><rect x="330" y="128" width="24" height="22" rx="4" fill="' + c.accent + '"/><path d="M342 128q-10-18 2-26 4 12-2 26M342 128q12-16 22-14-4 12-22 14" fill="none" stroke="#6d9c74" stroke-width="3" stroke-linecap="round"/></g>'
+          + wear;
+      }
+    },
+    door: {
+      before: { wall: '#e8dcc4', wall2: '#d9c9ab', frame: '#7a3f2a', door: '#8b4a31', panel: '#6d3521', handle: '#d9a441', base: '#cbb794', floor: '#b99f7c', floorLine: '#a48865' },
+      after:  { wall: '#eef3f1', wall2: '#e0eae6', frame: '#ffffff', door: '#9aa3a0', panel: '#87908d', handle: '#2c3a38', base: '#dfe7e3', floor: '#cfd8d4', floorLine: '#bcc7c2' },
+      draw: function(c, phase, gid){
+        var wear = phase === 'before'
+          ? '<g opacity=".4" stroke="#4a2414" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M168 78l22 18M210 132l16-10M160 232l26 8M212 250l22-14M120 60v18"/></g><path d="M132 238q40 12 136 0v20H132z" fill="#4a2414" opacity=".22"/>'
+          : '<path d="M150 60l44-14 3 9-44 14z" fill="#ffffff" opacity=".45"/><path d="M338 72l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffffff" opacity=".75"/>';
+        return ''
+          + '<defs><linearGradient id="' + gid + '-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.wall + '"/><stop offset="1" stop-color="' + c.wall2 + '"/></linearGradient></defs>'
+          + '<rect width="400" height="300" fill="url(#' + gid + '-w)"/>'
+          + '<rect x="0" y="252" width="400" height="10" fill="' + c.base + '"/>'
+          + '<rect x="0" y="262" width="400" height="38" fill="' + c.floor + '"/>'
+          + '<path d="M0 262h400" stroke="' + c.floorLine + '" stroke-width="2"/>'
+          + '<path d="M100 262h200M104 300l-10-38M296 300l10-38" stroke="' + c.floorLine + '" stroke-width="1.4" opacity=".7"/>'
+          + '<rect x="66" y="146" width="16" height="24" rx="3" fill="#ffffff" opacity=".75"/>'
+          + '<rect x="318" y="70" width="52" height="64" rx="4" fill="none" stroke="' + c.frame + '" stroke-width="3" opacity=".6"/>'
+          + '<rect x="324" y="76" width="40" height="52" rx="2" fill="#ffffff" opacity=".35"/>'
+          + '<rect x="112" y="18" width="176" height="244" rx="8" fill="' + c.frame + '" stroke="#000000" stroke-opacity=".08" stroke-width="2"/>'
+          + '<rect x="132" y="36" width="136" height="222" fill="' + c.door + '"/>'
+          + '<rect x="256" y="36" width="12" height="222" fill="#000000" opacity=".08"/>'
+          + '<rect x="146" y="52" width="108" height="108" rx="4" fill="none" stroke="' + c.panel + '" stroke-width="2.2"/>'
+          + '<rect x="146" y="172" width="108" height="66" rx="4" fill="none" stroke="' + c.panel + '" stroke-width="2.2"/>'
+          + (phase === 'before'
+              ? '<rect x="236" y="132" width="10" height="34" rx="5" fill="' + c.handle + '"/><circle cx="241" cy="150" r="7.5" fill="' + c.handle + '" stroke="#7a5a1c" stroke-width="1.2"/>'
+              : '<rect x="228" y="132" width="9" height="34" rx="4.5" fill="' + c.handle + '"/><rect x="228" y="148" width="32" height="8" rx="4" fill="' + c.handle + '"/>')
+          + wear;
+      }
+    },
+    entry: {
+      before: { wall: '#d9cdb9', wall2: '#c7b89f', frame: '#5c4634', door: '#6f4a34', inlay: '#5a3a28', lock: '#8f8f8f', handle: '#c9a14c', base: '#b7a58b', floor: '#b6a48c', floorLine: '#9d8a70', mat: '#8d6a4a' },
+      after:  { wall: '#e8eeec', wall2: '#d6e1dd', frame: '#2f3b45', door: '#3a4a57', inlay: '#b28b5d', lock: '#1c2429', handle: '#e8d7b5', base: '#cbd6d2', floor: '#c2cdc8', floorLine: '#aebbb5', mat: '#7fa596' },
+      draw: function(c, phase, gid){
+        var wear = phase === 'before'
+          ? '<g opacity=".4" stroke="#3a2516" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M138 64l26 18M160 196l30 10M250 210l24-12M136 222l22 6"/></g><ellipse cx="206" cy="232" rx="46" ry="12" fill="#3a2516" opacity=".18"/>'
+          : '<path d="M136 60l40-12 3 9-40 12z" fill="#ffffff" opacity=".35"/><path d="M336 58l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffffff" opacity=".7"/>';
+        return ''
+          + '<defs><linearGradient id="' + gid + '-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.wall + '"/><stop offset="1" stop-color="' + c.wall2 + '"/></linearGradient></defs>'
+          + '<rect width="400" height="300" fill="url(#' + gid + '-w)"/>'
+          + '<rect x="0" y="60" width="34" height="178" fill="' + c.frame + '" opacity=".12"/>'
+          + '<rect x="0" y="238" width="400" height="8" fill="' + c.base + '"/>'
+          + '<rect x="0" y="246" width="400" height="54" fill="' + c.floor + '"/>'
+          + '<path d="M0 246h400M0 270h400M90 246v54M180 246v54M270 246v54" stroke="' + c.floorLine + '" stroke-width="1.6" opacity=".7"/>'
+          + '<rect x="92" y="14" width="216" height="232" rx="8" fill="' + c.frame + '"/>'
+          + '<rect x="112" y="32" width="176" height="214" fill="' + c.door + '"/>'
+          + '<rect x="112" y="128" width="176" height="20" fill="' + c.inlay + '"/>'
+          + '<path d="M112 60h176M112 206h176" stroke="#000000" stroke-opacity=".12" stroke-width="2"/>'
+          + '<rect x="240" y="92" width="24" height="62" rx="7" fill="' + c.lock + '" stroke="#000000" stroke-opacity=".18" stroke-width="1.4"/>'
+          + (phase === 'before'
+              ? '<g fill="#d7d7d7" opacity=".8"><circle cx="252" cy="108" r="2.2"/><circle cx="252" cy="120" r="2.2"/><circle cx="252" cy="132" r="2.2"/></g><rect x="236" y="162" width="30" height="7" rx="3.5" fill="' + c.handle + '"/>'
+              : '<circle cx="252" cy="142" r="2.8" fill="#5be3a0"/><g fill="#5b6a72" opacity=".9"><circle cx="252" cy="108" r="2"/><circle cx="252" cy="120" r="2"/><circle cx="252" cy="132" r="2"/></g><rect x="234" y="162" width="36" height="8" rx="4" fill="' + c.handle + '"/>')
+          + '<rect x="120" y="262" width="160" height="20" rx="5" fill="' + c.mat + '"/>'
+          + wear;
+      }
+    }
+  };
+  function baSceneSvg(tabId, phase){
+    var t = BA_SCENES[tabId] || BA_SCENES.sink;
+    var c = t[phase];
+    var gid = 'bag-' + tabId + '-' + phase;
+    var label = baTabDef(tabId).label + (phase === 'before' ? ' 시공 전 예시 그림' : ' 시공 후 예시 그림');
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + t.draw(c, phase, gid) + '</svg>';
+  }
+  function filmPhotoUrls(tabId){
+    var c = currentConfig;
+    var ph = c && c.photos && c.photos[tabId];
+    if (!ph || baBroken[tabId]) return null;
+    var b = String(ph.before || ''), a = String(ph.after || '');
+    if (/^https?:\/\/\S+$/i.test(b) && /^https?:\/\/\S+$/i.test(a)) return { before: b, after: a };
+    return null;
+  }
+  function baRenderScene(){
+    var beforeEl = $('baBefore'), afterEl = $('baAfter'), badge = $('baBadge');
+    if (!beforeEl || !afterEl) return;
+    var td = baTabDef(baTab);
+    var photos = filmPhotoUrls(baTab);
+    if (photos) {
+      beforeEl.textContent = '';
+      afterEl.textContent = '';
+      var ib = document.createElement('img');
+      ib.alt = td.label + ' 시공 전 실제 사진'; ib.src = photos.before; ib.draggable = false;
+      var ia = document.createElement('img');
+      ia.alt = td.label + ' 시공 후 실제 사진'; ia.src = photos.after; ia.draggable = false;
+      var onErr = function(){ if (!baBroken[baTab]) { baBroken[baTab] = true; baRenderScene(); } };
+      ib.addEventListener('error', onErr);
+      ia.addEventListener('error', onErr);
+      beforeEl.appendChild(ib);
+      afterEl.appendChild(ia);
+      if (badge) { badge.textContent = '실제 시공 사진 · ?admin에서 등록한 사진 (' + td.label + ')'; badge.classList.add('is-real'); }
+    } else {
+      beforeEl.innerHTML = baSceneSvg(baTab, 'before');
+      afterEl.innerHTML = baSceneSvg(baTab, 'after');
+      if (badge) { badge.textContent = '예시 비교 화면 · ?admin에서 실제 시공 사진(URL/업로드 안내)으로 교체 가능'; badge.classList.remove('is-real'); }
+    }
+    baSetPos(baPos);
+  }
+  function baSetPos(p){
+    p = Math.max(0, Math.min(100, Math.round(Number(p) || 0)));
+    baPos = p;
+    var stage = $('baStage'); if (stage) stage.style.setProperty('--ba', p + '%');
+    var range = $('baRange');
+    if (range) {
+      if (Number(range.value) !== p) range.value = String(p);
+      range.setAttribute('aria-valuetext', '시공 전 ' + (100 - p) + '% · 시공 후 ' + p + '%');
+    }
+  }
+  function baPosFromClientX(clientX){
+    var stage = $('baStage'); if (!stage) return;
+    var rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    baSetPos(((clientX - rect.left) / rect.width) * 100);
+  }
+  function baSetTab(id){
+    var ok = false;
+    for (var i = 0; i < BA_TABS.length; i++) { if (BA_TABS[i].id === id) ok = true; }
+    if (!ok) return;
+    baTab = id;
+    Array.prototype.forEach.call(document.querySelectorAll('#baTabs button[data-ba]'), function(b){
+      var on = b.getAttribute('data-ba') === baTab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    baPos = 50;
+    baRenderScene();
+  }
+
+  /* ---- 방문 실측 예약 ---- */
+  function filmSetFieldError(el, errId, msg){
+    var e = $(errId);
+    if (e) {
+      if (msg) { e.textContent = msg; e.removeAttribute('hidden'); }
+      else { e.textContent = ''; e.setAttribute('hidden', ''); }
+    }
+    if (el) {
+      if (msg) { el.classList.add('invalid'); el.setAttribute('aria-invalid', 'true'); }
+      else { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }
+    }
+  }
+  function filmSubmitVisit(){
+    var ok = true;
+    var firstEl = null;
+    var dateEl = $('visitDate'), cityEl = $('visitCity'), distEl = $('visitDistrict'), formErr = $('visitFormErr');
+    function fail(el, errId, msg){
+      ok = false;
+      filmSetFieldError(el, errId, msg);
+      if (!firstEl) firstEl = el;
+    }
+    var today = todayDateStr();
+    dateEl.min = today;
+    var dv = dateEl.value;
+    if (!dv) fail(dateEl, 'visitDateErr', '희망 날짜를 선택해 주세요.');
+    else if (dv < today) fail(dateEl, 'visitDateErr', '과거 날짜는 예약할 수 없어요. 오늘(' + dateLabelKo(today) + ') 이후 날짜를 선택해 주세요.');
+    else filmSetFieldError(dateEl, 'visitDateErr', '');
+
+    var timeEl = document.querySelector('input[name="visitTime"]:checked');
+    var time = timeEl ? timeEl.value : '';
+    if (!time || !VISIT_TIMES[time]) ok = false;
+
+    function regionOk(s){ return /^[가-힣a-zA-Z\s·.\-]{2,20}$/.test(s); }
+    var city = String(cityEl.value || '').trim();
+    var dist = String(distEl.value || '').trim();
+    if (!city) fail(cityEl, 'visitCityErr', '시·도를 입력해 주세요 (예: 서울).');
+    else if (!regionOk(city)) fail(cityEl, 'visitCityErr', '시·도는 한글·영문 2~20자로 입력해 주세요 (예: 서울).');
+    else filmSetFieldError(cityEl, 'visitCityErr', '');
+    if (!dist) fail(distEl, 'visitDistrictErr', '시·군·구를 입력해 주세요 (예: 송파구).');
+    else if (!regionOk(dist)) fail(distEl, 'visitDistrictErr', '시·군·구는 한글·영문 2~20자로 입력해 주세요 (예: 송파구).');
+    else filmSetFieldError(distEl, 'visitDistrictErr', '');
+
+    var contEl = document.querySelector('input[name="visitContact"]:checked');
+    var contact = contEl ? contEl.value : '';
+    if (!contact || !VISIT_CONTACTS[contact]) ok = false;
+
+    var memoEl = $('visitMemo');
+    var memo = String(memoEl.value || '').replace(/\s+/g, ' ').trim();
+    if (memo.length > VISIT_MEMO_MAX) memo = memo.slice(0, VISIT_MEMO_MAX);
+
+    if (!ok) {
+      if (formErr) {
+        formErr.textContent = '입력하지 않았거나 형식이 맞지 않는 항목이 있어요. 표시된 항목을 확인해 주세요.';
+        formErr.removeAttribute('hidden');
+      }
+      if (firstEl && firstEl.focus) { try { firstEl.focus(); } catch (e) { /* ignore */ } }
+      return;
+    }
+    if (formErr) { formErr.textContent = ''; formErr.setAttribute('hidden', ''); }
+    reservation = {
+      date: dv, dateLabel: dateLabelKo(dv), time: time,
+      city: city, district: dist, contact: contact, memo: memo
+    };
+    var saved = $('visitSaved'), savedText = $('visitSavedText');
+    if (savedText) savedText.textContent = visitLineText();
+    if (saved) saved.removeAttribute('hidden');
+    renderQuote();
+    filmOpenVisitModal();
+    toast('방문 실측 예약 요약을 만들었어요. (샘플 · 실제 접수 아님)');
+  }
+  function filmOpenVisitModal(){
+    if (!reservation) return;
+    var sum = $('visitSummary');
+    if (sum) sum.textContent = buildVisitText();
+    var desc = $('visitModalDesc');
+    if (desc) desc.textContent = isDemoPhone()
+      ? '샘플 데모 페이지입니다. 실제 예약 접수·문자 발송은 되지 않아요. 아래 요약을 복사해 두었다가 실제 상담에 사용해 주세요.'
+      : '아래 예약 요약을 문자로 보내면 사장님께 전달돼요. 예약 확정은 전화·문자 확인 후 완료됩니다.';
+    visitLastFocus = document.activeElement;
+    var m = $('visitModal');
+    if (m) m.removeAttribute('hidden');
+    var c = $('visitModalClose'); if (c) { try { c.focus(); } catch (e) { /* ignore */ } }
+  }
+  function filmCloseVisitModal(){
+    var m = $('visitModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (visitLastFocus && visitLastFocus.focus) { try { visitLastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  function filmCopy(text, okMsg){
+    if (!text) return;
+    copyText(text).then(function(result){
+      if (result === false) toast('복사가 막혀 있으면 요약을 길게 눌러 직접 복사해 주세요.');
+      else toast(okMsg || '복사했어요.');
+    });
+  }
+  function filmVisitSms(){
+    var text = buildVisitText();
+    if (!text) return;
+    if (isDemoPhone()) {
+      filmCloseVisitModal();
+      openDemoContactNotice('sms');
+      return;
+    }
+    filmCloseVisitModal();
+    location.href = 'sms:' + phoneDigits() + '?body=' + encodeURIComponent(text);
+  }
+  function filmVisitKakao(){
+    var text = buildVisitText();
+    if (!text) return;
+    if (hasKakao()) {
+      filmCloseVisitModal();
+      copyText(text);
+      window.open(currentConfig.kakaoUrl, '_blank', 'noopener');
+      toast('카카오톡 채널을 열었어요. 복사된 예약 요약을 붙여넣어 보내 주세요.');
+      return;
+    }
+    filmCloseVisitModal();
+    v11DemoNotice('kakao');
+  }
+
+  function initFilmV11(){
+    ['artW', 'artH'].forEach(function(id){
+      var el = $(id);
+      if (el) el.addEventListener('input', function(){ renderQuote(); });
+    });
+    var unitSel = $('artUnit');
+    if (unitSel) unitSel.addEventListener('change', function(){
+      filmConvertArtUnit(unitSel.value === 'm' ? 'm' : 'cm');
+      renderQuote();
+    });
+    var wt = $('wholeToggle');
+    if (wt) wt.addEventListener('change', function(){
+      if (wt.checked && !document.querySelector('input[name="wholePreset"]:checked')) {
+        var p20 = document.querySelector('input[name="wholePreset"][value="p20"]');
+        if (p20) p20.checked = true;
+      }
+      renderQuote();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="wholePreset"]'), function(r){
+      r.addEventListener('change', function(){ renderQuote(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="wholeScope"]'), function(r){
+      r.addEventListener('change', function(){ renderQuote(); });
+    });
+    var wc = $('wholeCustom');
+    if (wc) wc.addEventListener('input', function(){ renderQuote(); });
+
+    var tabs = $('baTabs');
+    if (tabs) tabs.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('button[data-ba]') : null;
+      if (!b) return;
+      baSetTab(b.getAttribute('data-ba'));
+    });
+    var range = $('baRange');
+    if (range) range.addEventListener('input', function(){ baSetPos(Number(range.value)); });
+    var stage = $('baStage');
+    if (stage) {
+      stage.addEventListener('pointerdown', function(e){
+        baDrag = true;
+        try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        baPosFromClientX(e.clientX);
+        e.preventDefault();
+      });
+      stage.addEventListener('pointermove', function(e){
+        if (baDrag) { baPosFromClientX(e.clientX); e.preventDefault(); }
+      });
+      var endDrag = function(e){
+        if (!baDrag) return;
+        baDrag = false;
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('touchstart', function(e){
+        if (e.touches && e.touches.length === 1) { baDrag = true; baPosFromClientX(e.touches[0].clientX); }
+      }, { passive: true });
+      stage.addEventListener('touchmove', function(e){
+        if (baDrag && e.touches && e.touches.length === 1) { baPosFromClientX(e.touches[0].clientX); e.preventDefault(); }
+      }, { passive: false });
+      stage.addEventListener('touchend', function(){ baDrag = false; });
+    }
+
+    var form = $('visitForm');
+    if (form) form.addEventListener('submit', function(e){ e.preventDefault(); filmSubmitVisit(); });
+    var dateEl = $('visitDate');
+    if (dateEl) {
+      var syncMin = function(){ dateEl.min = todayDateStr(); };
+      syncMin();
+      dateEl.addEventListener('focus', syncMin);
+      dateEl.addEventListener('click', syncMin);
+      var checkPast = function(){
+        var v = dateEl.value;
+        if (v && v < todayDateStr()) {
+          dateEl.value = '';
+          filmSetFieldError(dateEl, 'visitDateErr', '과거 날짜는 예약할 수 없어요. 오늘(' + dateLabelKo(todayDateStr()) + ') 이후 날짜를 선택해 주세요.');
+        } else if (v) {
+          filmSetFieldError(dateEl, 'visitDateErr', '');
+        }
+      };
+      dateEl.addEventListener('change', checkPast);
+      dateEl.addEventListener('input', checkPast);
+    }
+    var memo = $('visitMemo');
+    if (memo) memo.addEventListener('input', function(){
+      if (memo.value.length > VISIT_MEMO_MAX) memo.value = memo.value.slice(0, VISIT_MEMO_MAX);
+      var cnt = $('visitMemoCount'); if (cnt) cnt.textContent = String(memo.value.length);
+    });
+    ['visitCity', 'visitDistrict'].forEach(function(id){
+      var el = $(id);
+      if (el) el.addEventListener('input', function(){ filmSetFieldError(el, id + 'Err', ''); });
+    });
+    var vm = $('visitModal');
+    if (vm) vm.addEventListener('click', function(e){ if (e.target === vm) filmCloseVisitModal(); });
+    var c1 = $('visitModalClose'); if (c1) c1.addEventListener('click', filmCloseVisitModal);
+    var c2 = $('visitModalClose2'); if (c2) c2.addEventListener('click', filmCloseVisitModal);
+    var cp = $('visitCopyBtn'); if (cp) cp.addEventListener('click', function(){ filmCopy(buildVisitText(), '예약 요약을 복사했어요. 문자·카카오톡에 붙여넣어 보내 주세요.'); });
+    var sm = $('visitSmsBtn'); if (sm) sm.addEventListener('click', filmVisitSms);
+    var ka = $('visitKakaoBtn'); if (ka) ka.addEventListener('click', filmVisitKakao);
+    var ro = $('visitReopenBtn'); if (ro) ro.addEventListener('click', filmOpenVisitModal);
+    var rc = $('visitReCopyBtn'); if (rc) rc.addEventListener('click', function(){ filmCopy(buildVisitText(), '예약 요약을 복사했어요. 문자·카카오톡에 붙여넣어 보내 주세요.'); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' || e.key === 'Esc') filmCloseVisitModal();
+    });
+  }
+
+
   /* ================= 초기화 ================= */
   (function init(){
     currentConfig = loadConfig();
+    initFilmV11();
     applyConfig();
     initAdmin();
     renderQuote();
