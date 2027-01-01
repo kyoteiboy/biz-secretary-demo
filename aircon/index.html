@@ -512,6 +512,48 @@ body{padding-bottom:88px;}
   #v11PrintSheet .ps-foot{margin-top:16px;padding-top:8px;border-top:1px solid #bbb;font-size:10px;color:#666;display:flex;justify-content:space-between;gap:8px;}
 }
 </style>
+
+<style id="qr-css">
+/* ================= 명함 QR 코드 (V1.2) ================= */
+.qr-share .section-head h2 .qr-h-sub{font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:-.2px;}
+.qr-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 16px 15px;}
+.qr-box{width:100%;max-width:232px;aspect-ratio:1/1;background:#fff;border-radius:16px;border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(10,60,60,.08);padding:6px;display:grid;place-items:center;}
+.qr-svg{display:block;width:100%;height:100%;border-radius:10px;background:#fff;}
+.qr-lead{margin:12px 0 0;font-size:14px;font-weight:800;letter-spacing:-.25px;color:var(--ink);}
+.qr-desc{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;letter-spacing:-.1px;}
+.qr-url{margin-top:11px;width:100%;font-size:11px;font-weight:700;color:var(--teal-deep);background:var(--mint-2);border:1.5px dashed #a9d6c8;border-radius:12px;padding:8px 10px;word-break:break-all;letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1.4;}
+.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:12px;}
+.qr-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:46px;border-radius:13px;border:1.5px solid #a9d6c8;background:#fff;color:var(--teal-deep);font-size:12.5px;font-weight:800;letter-spacing:-.3px;padding:6px 8px;line-height:1.25;}
+.qr-btn:hover{background:#f3faf7;}
+.qr-btn:active{transform:scale(.98);}
+.qr-btn:focus-visible{outline:3px solid rgba(15,118,110,.38);outline-offset:2px;}
+.qr-btn.primary{border-color:transparent;background:linear-gradient(135deg,#12857c,#0b5f6a);color:#fff;box-shadow:0 6px 16px rgba(11,95,106,.24);}
+.qr-btn.primary:hover{filter:brightness(1.06);background:linear-gradient(135deg,#12857c,#0b5f6a);}
+.qr-fine{margin:10px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;letter-spacing:-.1px;}
+/* QR 공유 모달 */
+.qr-modal-card{max-width:360px;text-align:center;padding:18px 16px 16px;}
+.qr-modal-card h3{margin:2px 0 0;padding-right:30px;font-size:17px;text-align:center;}
+.qr-modal-desc{margin:3px 0 0 !important;font-size:11.5px !important;color:var(--muted) !important;line-height:1.5 !important;}
+.qr-modal-art{width:100%;max-width:232px;aspect-ratio:1/1;margin:10px auto 0;background:#fff;border-radius:14px;border:1.5px solid var(--line);padding:6px;}
+.qr-modal-url{margin:10px 0 0;font-size:11px;letter-spacing:-.2px;}
+.qr-modal-btns{display:grid;gap:8px;margin-top:10px;}
+.qr-modal-row{margin-top:0;}
+.toast{z-index:80;}
+/* QR 인쇄 전용 시트 */
+.qr-print-sheet{display:none;}
+@media print{
+  body.qr-print-mode > *{display:none!important;}
+  body.qr-print-mode #v11PrintSheet{display:none!important;}
+  body.qr-print-mode #qrPrintSheet{display:block!important;position:static!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;color:#111!important;}
+  #qrPrintSheet .qrps-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4mm;padding-top:4mm;}
+  #qrPrintSheet .qrps-brand{font-size:24px;font-weight:800;color:#0b5f63;letter-spacing:-.4px;}
+  #qrPrintSheet .qrps-sub{font-size:12px;color:#333;}
+  #qrPrintSheet .qrps-art{width:82mm;height:82mm;background:#fff;}
+  #qrPrintSheet .qrps-art svg{display:block;width:100%;height:100%;}
+  #qrPrintSheet .qrps-url{font-size:11px;color:#222;word-break:break-all;}
+  #qrPrintSheet .qrps-hint{font-size:11px;color:#555;}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -751,7 +793,7 @@ body{padding-bottom:88px;}
       </button>
       <button type="button" class="qa-btn" id="shareCardBtn">
         <span class="qa-ic ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-        <span class="qa-txt"><span class="qa-title">명함 공유</span><span class="qa-sub">링크·정보 복사</span></span>
+        <span class="qa-txt"><span class="qa-title">명함 공유</span><span class="qa-sub">QR·링크 공유</span></span>
       </button>
     </div>
   </nav>
@@ -989,6 +1031,30 @@ body{padding-bottom:88px;}
     </ul>
   </section>
 
+  <!-- ============ 명함 QR 코드 (스캔해서 바로 열기 · V1.2) ============ -->
+  <section class="section qr-share" id="qrShare" aria-labelledby="qrShareTitle">
+    <div class="section-head">
+      <span class="eyebrow">📱 명함 공유</span>
+      <h2 id="qrShareTitle">📱 명함 QR 코드 <span class="qr-h-sub">(스캔해서 바로 열기)</span></h2>
+      <p>카메라로 QR을 비추면 에어컨·세탁기 분해청소 자동견적 전자명함이 바로 열려요.</p>
+    </div>
+    <div class="card qr-card">
+      <div class="qr-box">
+        <svg id="qrSectionSvg" class="qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" role="img" aria-label="비즈비서 에어컨·세탁기 분해청소 전자명함 QR 코드"><rect width="49" height="49" fill="#ffffff"/><path d="M4 4h7v1h-7zM12 4h2v1h-2zM15 4h2v1h-2zM19 4h2v1h-2zM22 4h4v1h-4zM32 4h5v1h-5zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM22 5h2v1h-2zM25 5h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM16 6h3v1h-3zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h3v1h-3zM26 7h1v1h-1zM28 7h1v1h-1zM31 7h1v1h-1zM33 7h2v1h-2zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM23 8h2v1h-2zM30 8h1v1h-1zM32 8h5v1h-5zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM22 9h3v1h-3zM26 9h1v1h-1zM28 9h2v1h-2zM31 9h4v1h-4zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h1v1h-1zM15 11h3v1h-3zM20 11h1v1h-1zM24 11h2v1h-2zM28 11h3v1h-3zM32 11h1v1h-1zM36 11h1v1h-1zM6 12h3v1h-3zM10 12h1v1h-1zM12 12h1v1h-1zM16 12h2v1h-2zM22 12h2v1h-2zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM37 12h3v1h-3zM42 12h3v1h-3zM4 13h2v1h-2zM11 13h2v1h-2zM14 13h6v1h-6zM22 13h1v1h-1zM24 13h1v1h-1zM27 13h2v1h-2zM32 13h1v1h-1zM35 13h6v1h-6zM42 13h3v1h-3zM4 14h1v1h-1zM6 14h5v1h-5zM14 14h3v1h-3zM21 14h1v1h-1zM23 14h5v1h-5zM29 14h1v1h-1zM31 14h4v1h-4zM36 14h5v1h-5zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM15 15h3v1h-3zM19 15h2v1h-2zM23 15h3v1h-3zM29 15h1v1h-1zM31 15h2v1h-2zM34 15h3v1h-3zM39 15h3v1h-3zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h2v1h-2zM20 16h2v1h-2zM25 16h1v1h-1zM29 16h3v1h-3zM33 16h3v1h-3zM41 16h2v1h-2zM44 16h1v1h-1zM4 17h1v1h-1zM6 17h2v1h-2zM11 17h5v1h-5zM18 17h1v1h-1zM22 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h3v1h-3zM38 17h5v1h-5zM44 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h2v1h-2zM16 18h3v1h-3zM20 18h6v1h-6zM28 18h2v1h-2zM34 18h1v1h-1zM36 18h2v1h-2zM39 18h1v1h-1zM41 18h2v1h-2zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM15 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM29 19h2v1h-2zM32 19h1v1h-1zM35 19h2v1h-2zM38 19h4v1h-4zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h2v1h-2zM16 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM33 20h1v1h-1zM35 20h3v1h-3zM39 20h1v1h-1zM41 20h4v1h-4zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h3v1h-3zM15 21h2v1h-2zM19 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM29 21h2v1h-2zM32 21h2v1h-2zM35 21h2v1h-2zM38 21h3v1h-3zM42 21h3v1h-3zM7 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h5v1h-5zM28 22h1v1h-1zM31 22h3v1h-3zM36 22h3v1h-3zM40 22h1v1h-1zM42 22h1v1h-1zM4 23h2v1h-2zM9 23h1v1h-1zM15 23h3v1h-3zM27 23h2v1h-2zM31 23h2v1h-2zM36 23h1v1h-1zM40 23h1v1h-1zM43 23h2v1h-2zM5 24h1v1h-1zM7 24h2v1h-2zM10 24h2v1h-2zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM23 24h1v1h-1zM26 24h2v1h-2zM30 24h1v1h-1zM34 24h1v1h-1zM36 24h1v1h-1zM42 24h2v1h-2zM8 25h1v1h-1zM15 25h2v1h-2zM18 25h4v1h-4zM23 25h2v1h-2zM27 25h2v1h-2zM30 25h1v1h-1zM33 25h4v1h-4zM38 25h7v1h-7zM4 26h2v1h-2zM9 26h4v1h-4zM14 26h1v1h-1zM16 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h2v1h-2zM27 26h1v1h-1zM29 26h1v1h-1zM31 26h2v1h-2zM34 26h1v1h-1zM37 26h1v1h-1zM39 26h4v1h-4zM6 27h3v1h-3zM14 27h2v1h-2zM18 27h4v1h-4zM23 27h2v1h-2zM27 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM38 27h1v1h-1zM40 27h1v1h-1zM43 27h2v1h-2zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h8v1h-8zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h2v1h-2zM33 28h1v1h-1zM35 28h1v1h-1zM42 28h1v1h-1zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h5v1h-5zM17 29h1v1h-1zM21 29h1v1h-1zM23 29h2v1h-2zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h4v1h-4zM38 29h4v1h-4zM43 29h2v1h-2zM4 30h1v1h-1zM6 30h2v1h-2zM10 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h2v1h-2zM28 30h4v1h-4zM33 30h1v1h-1zM36 30h2v1h-2zM39 30h1v1h-1zM5 31h3v1h-3zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM23 31h1v1h-1zM30 31h3v1h-3zM34 31h5v1h-5zM40 31h2v1h-2zM4 32h4v1h-4zM9 32h3v1h-3zM15 32h2v1h-2zM21 32h3v1h-3zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h4v1h-4zM35 32h1v1h-1zM41 32h2v1h-2zM4 33h2v1h-2zM9 33h1v1h-1zM11 33h2v1h-2zM14 33h2v1h-2zM18 33h1v1h-1zM20 33h1v1h-1zM22 33h4v1h-4zM28 33h4v1h-4zM34 33h7v1h-7zM42 33h3v1h-3zM4 34h1v1h-1zM7 34h2v1h-2zM10 34h5v1h-5zM16 34h2v1h-2zM21 34h3v1h-3zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h5v1h-5zM36 34h3v1h-3zM41 34h1v1h-1zM4 35h1v1h-1zM7 35h3v1h-3zM12 35h6v1h-6zM20 35h1v1h-1zM24 35h5v1h-5zM31 35h1v1h-1zM34 35h2v1h-2zM37 35h3v1h-3zM43 35h2v1h-2zM4 36h1v1h-1zM7 36h2v1h-2zM10 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM27 36h5v1h-5zM33 36h1v1h-1zM36 36h5v1h-5zM42 36h2v1h-2zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h2v1h-2zM19 37h2v1h-2zM22 37h5v1h-5zM29 37h1v1h-1zM33 37h1v1h-1zM36 37h1v1h-1zM40 37h5v1h-5zM4 38h7v1h-7zM14 38h1v1h-1zM17 38h1v1h-1zM21 38h1v1h-1zM23 38h1v1h-1zM25 38h3v1h-3zM29 38h1v1h-1zM31 38h3v1h-3zM35 38h2v1h-2zM38 38h1v1h-1zM40 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM19 39h1v1h-1zM22 39h1v1h-1zM26 39h2v1h-2zM31 39h1v1h-1zM33 39h4v1h-4zM40 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h1v1h-1zM16 40h1v1h-1zM18 40h2v1h-2zM21 40h1v1h-1zM25 40h2v1h-2zM28 40h1v1h-1zM36 40h9v1h-9zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h2v1h-2zM15 41h1v1h-1zM18 41h1v1h-1zM20 41h5v1h-5zM26 41h2v1h-2zM30 41h1v1h-1zM32 41h3v1h-3zM36 41h2v1h-2zM39 41h1v1h-1zM41 41h2v1h-2zM44 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM14 42h1v1h-1zM22 42h4v1h-4zM28 42h1v1h-1zM31 42h3v1h-3zM37 42h7v1h-7zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h1v1h-1zM15 43h1v1h-1zM19 43h2v1h-2zM23 43h1v1h-1zM25 43h5v1h-5zM31 43h1v1h-1zM36 43h1v1h-1zM40 43h2v1h-2zM43 43h1v1h-1zM4 44h7v1h-7zM13 44h1v1h-1zM17 44h1v1h-1zM20 44h2v1h-2zM24 44h1v1h-1zM26 44h2v1h-2zM32 44h2v1h-2zM35 44h1v1h-1zM37 44h1v1h-1zM39 44h2v1h-2zM42 44h1v1h-1z" fill="#000000"/></svg>
+      </div>
+      <p class="qr-lead">스캔하면 바로 열리는 내 명함 QR</p>
+      <p class="qr-desc">휴대폰 카메라나 QR 스캔 앱으로 비춰 보세요.<br>이미지로 저장하거나 인쇄해서 종이 명함·스티커에 붙여도 좋아요.</p>
+      <div class="qr-url" id="qrUrlText">https://kyoteiboy.github.io/biz-secretary-demo/aircon/</div>
+      <div class="qr-actions">
+        <button type="button" class="qr-btn primary" id="qrSavePngBtn">⬇ QR 이미지 저장</button>
+        <button type="button" class="qr-btn" id="qrPrintBtn">🖨 QR 인쇄</button>
+        <button type="button" class="qr-btn" id="qrCopyLinkBtn">🔗 링크 복사</button>
+        <button type="button" class="qr-btn" id="qrBigBtn" aria-haspopup="dialog" aria-controls="qrShareModal">🔍 QR 크게 보기</button>
+      </div>
+      <p class="qr-fine">※ 인쇄할 때는 가로 4cm 이상 크기로 뽑으면 더 잘 읽혀요.</p>
+    </div>
+  </section>
+
   <footer>
     <button type="button" class="promo-banner" id="bizPromo" aria-label="비즈비서 무료 전자명함 만들기 안내">
       <span class="promo-q">사장님도 이런 전자명함이 필요하신가요?</span>
@@ -1045,8 +1111,38 @@ body{padding-bottom:88px;}
   </section>
 </div>
 
+<!-- ============ 명함 QR 공유 모달 (명함 공유 버튼 · QR 크게 보기) ============ -->
+<div class="v11-modal-backdrop qr-modal-backdrop" id="qrShareModal" hidden>
+  <section class="v11-modal-card qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" aria-describedby="qrModalDesc">
+    <button type="button" class="v11-modal-close" id="qrModalClose" aria-label="QR 공유 닫기">×</button>
+    <h3 id="qrModalTitle">📱 명함 QR 코드</h3>
+    <p class="qr-modal-desc" id="qrModalDesc">카메라로 스캔하면 전자명함과 자동견적이 바로 열려요.</p>
+    <div class="qr-modal-art" id="qrModalArt"></div>
+    <div class="qr-url qr-modal-url" id="qrModalUrl">https://kyoteiboy.github.io/biz-secretary-demo/aircon/</div>
+    <div class="qr-modal-btns">
+      <button type="button" class="qr-btn primary" id="qrModalCopyBtn">📋 명함 정보 복사</button>
+      <div class="qr-actions qr-modal-row">
+        <button type="button" class="qr-btn" id="qrModalSaveBtn">⬇ QR 이미지 저장</button>
+        <button type="button" class="qr-btn" id="qrModalPrintBtn">🖨 QR 인쇄</button>
+      </div>
+      <button type="button" class="qr-btn" id="qrModalLinkBtn">🔗 링크 복사</button>
+    </div>
+  </section>
+</div>
+
 <!-- ============ V1.1 브라우저 인쇄/PDF 전용 견적서 ============ -->
 <div class="v11-print-sheet" id="v11PrintSheet" aria-hidden="true"></div>
+
+<!-- ============ QR 인쇄 전용 시트 ============ -->
+<div class="qr-print-sheet" id="qrPrintSheet" aria-hidden="true">
+  <div class="qrps-inner">
+    <div class="qrps-brand" id="qrpsBrand">OO클린케어 (샘플) · 에어컨·세탁기 분해청소</div>
+    <div class="qrps-sub">스캔하면 1초 자동견적 전자명함이 바로 열립니다</div>
+    <div class="qrps-art" id="qrPrintArt"></div>
+    <div class="qrps-url">https://kyoteiboy.github.io/biz-secretary-demo/aircon/</div>
+    <div class="qrps-hint">휴대폰 카메라로 QR을 비춰 보세요.</div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1726,8 +1822,9 @@ body{padding-bottom:88px;}
     toast('연락처 파일(.vcf)을 저장했어요. 열면 주소록에 바로 들어가요!');
   });
 
-  // 명함 공유
-  $('shareCardBtn').addEventListener('click', function(){
+  // 명함 공유 · 명함 QR 코드 (V1.2)
+  var QR_CARD_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/aircon/';
+  function buildShareText(){
     var c = currentConfig;
     var shareUrl = '(데모 파일 미리보기)';
     try {
@@ -1736,7 +1833,7 @@ body{padding-bottom:88px;}
       u.hash = '';
       if (u.protocol === 'http:' || u.protocol === 'https:') shareUrl = u.toString();
     } catch (e) { /* ignore */ }
-    var text = [
+    return [
       '[디지털 명함] ' + c.bizName,
       c.ownerName + ' | ' + c.ownerTitle + ' · ' + SERVICE_TAGS,
       c.region,
@@ -1744,10 +1841,125 @@ body{padding-bottom:88px;}
       '전화: ' + c.phone + ' (' + phoneTag() + ')',
       '※ 비즈비서 시범 샘플 · 가상 업체입니다.'
     ].join('\n');
-    copyText(text).then(function(result){
+  }
+  function copyShareText(){
+    copyText(buildShareText()).then(function(result){
       if (result === false) toast('공유 문구 복사가 막혀 있어요. 직접 길게 눌러 복사해 주세요.');
       else toast('명함 정보를 복사했어요. 카카오톡·문자에 붙여넣어 공유해 보세요!');
     });
+  }
+
+  // 인라인 SVG QR을 모달·인쇄 시트에도 같은 그림으로 복제(외부 요청 0 · 오프라인 동작)
+  (function initQrArtClones(){
+    var src = $('qrSectionSvg');
+    if (!src) return;
+    ['qrModalArt', 'qrPrintArt'].forEach(function(id){
+      var host = $(id);
+      if (!host) return;
+      var clone = src.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-hidden', 'true');
+      host.appendChild(clone);
+    });
+  })();
+
+  var qrModalLastFocus = null;
+  function openQrModal(){
+    var m = $('qrShareModal');
+    if (!m) return;
+    qrModalLastFocus = document.activeElement;
+    m.removeAttribute('hidden');
+    var c = $('qrModalClose');
+    if (c) { try { c.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeQrModal(){
+    var m = $('qrShareModal');
+    if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (qrModalLastFocus && qrModalLastFocus.focus) { try { qrModalLastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  $('shareCardBtn').addEventListener('click', function(){ openQrModal(); });
+  if ($('qrBigBtn')) $('qrBigBtn').addEventListener('click', openQrModal);
+  if ($('qrModalClose')) $('qrModalClose').addEventListener('click', closeQrModal);
+  if ($('qrShareModal')) $('qrShareModal').addEventListener('click', function(e){ if (e.target === $('qrShareModal')) closeQrModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeQrModal();
+  });
+
+  function qrCopyLink(){
+    copyText(QR_CARD_URL).then(function(result){
+      if (result === false) toast('복사가 막혀 있으면 주소를 길게 눌러 직접 복사해 주세요.');
+      else toast('명함 링크를 복사했어요: ' + QR_CARD_URL);
+    });
+  }
+  function qrToPngBlob(cb){
+    var src = $('qrSectionSvg');
+    if (!src || !window.Blob || !window.XMLSerializer) { cb(null); return; }
+    var clone = src.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.setAttribute('width', '1000');
+    clone.setAttribute('height', '1000');
+    var xml = new XMLSerializer().serializeToString(clone);
+    var url = null;
+    var done = false;
+    function finish(blob){
+      if (done) return;
+      done = true;
+      if (url) { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }
+      cb(blob);
+    }
+    try {
+      url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    } catch (e) { cb(null); return; }
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var size = 1000;
+        var canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, size, size);
+        if (canvas.toBlob) canvas.toBlob(function(blob){ finish(blob); }, 'image/png');
+        else finish(null);
+      } catch (e) { finish(null); }
+    };
+    img.onerror = function(){ finish(null); };
+    img.src = url;
+  }
+  function qrDownloadPng(){
+    qrToPngBlob(function(blob){
+      if (!blob) { toast('QR 이미지 저장이 막혀 있어요. QR을 길게 눌러 캡처해 주세요.'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'bizbiseo-aircon-qr.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      toast('QR 이미지(PNG)를 저장했어요. 명함·스티커에 붙여 인쇄해 보세요!');
+    });
+  }
+  var qrPrinting = false;
+  function qrPrint(){
+    var brand = $('qrpsBrand');
+    if (brand && currentConfig) brand.textContent = currentConfig.bizName + ' · 에어컨·세탁기 분해청소';
+    document.body.classList.add('qr-print-mode');
+    qrPrinting = true;
+    try { window.print(); } catch (e) { /* ignore */ }
+    setTimeout(function(){ if (qrPrinting) { qrPrinting = false; document.body.classList.remove('qr-print-mode'); } }, 1500);
+  }
+  window.addEventListener('afterprint', function(){ qrPrinting = false; document.body.classList.remove('qr-print-mode'); });
+
+  [['qrCopyLinkBtn', qrCopyLink], ['qrModalLinkBtn', qrCopyLink],
+   ['qrSavePngBtn', qrDownloadPng], ['qrModalSaveBtn', qrDownloadPng],
+   ['qrPrintBtn', qrPrint], ['qrModalPrintBtn', qrPrint],
+   ['qrModalCopyBtn', copyShareText]].forEach(function(pair){
+    var el = $(pair[0]);
+    if (el) el.addEventListener('click', pair[1]);
   });
 
   /* ================= 사장님 관리 모드 (?admin) ================= */
