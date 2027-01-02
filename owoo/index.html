@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3F7E">
+<title>고 일 이사 | 주식회사영우 (owoo) · 아레나 서울·경기·온라인총판</title>
+<meta name="description" content="주식회사영우 고 일 이사 디지털 명함. 아레나 서울·경기·온라인총판. 전화·문자·이메일·연락처 저장, 대리점 입점·단체 납품·온라인몰/재고 문의 문구 자동 정리.">
+<meta property="og:title" content="주식회사영우 · 고 일 이사 | 아레나 서울·경기·온라인총판">
+<meta property="og:description" content="대리점 입점 · 단체 납품 · 온라인몰/재고 문의를 한곳에서. 전화·문자·연락처 저장까지 원터치.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyoteiboy.github.io/biz-secretary-demo/owoo/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="주식회사영우">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230077C8'/%3E%3Cstop offset='1' stop-color='%231F5AA6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#EDF3FA;
+  --paper:#FFFFFF;
+  --ink:#0D1B2E;
+  --ink2:#2F4258;
+  --muted:#66788D;
+  --line:#E0E8F2;
+  --line2:#CFDCEC;
+  --blue:#0077C8;
+  --blue-deep:#1F5AA6;
+  --navy:#0E3F7E;
+  --sky:#E9F4FD;
+  --sky-2:#D9ECFB;
+  --shadow:0 18px 48px rgba(16,48,92,.11), 0 2px 8px rgba(16,48,92,.05);
+  --shadow-sm:0 6px 16px rgba(16,48,92,.07);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{scroll-behavior:smooth;}
+html.modal-open, body.modal-open{overflow:hidden;}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #FBFDFF 0%, rgba(251,253,255,0) 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(0,119,200,.09) 0%, rgba(0,119,200,0) 70%),
+    linear-gradient(180deg, #F1F6FC 0%, #E7EFF8 100%);
+}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+:focus-visible{outline:3px solid rgba(0,119,200,.38); outline-offset:2px;}
+img,svg{display:block;}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ===== Stage / Page ===== */
+.stage{position:relative; min-height:100vh;}
+.page{position:relative; z-index:1; max-width:440px; margin:0 auto; padding:12px 14px 40px;}
+.stage-note{display:none;}
+@media (min-width:720px){
+  body::before{
+    background:
+      radial-gradient(60% 50% at 50% 14%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(50% 40% at 86% 90%, rgba(0,119,200,.14) 0%, rgba(0,119,200,0) 70%),
+      radial-gradient(50% 40% at 10% 82%, rgba(31,90,166,.12) 0%, rgba(31,90,166,0) 70%),
+      linear-gradient(180deg, #E4EDF7 0%, #D8E5F3 100%);
+  }
+  .page{
+    max-width:430px; margin:40px auto 64px; padding:16px 16px 30px;
+    background:linear-gradient(180deg,#F5F9FE 0%,#EDF3FA 100%);
+    border-radius:46px;
+    box-shadow:
+      0 0 0 10px #13273F,
+      0 0 0 11.5px rgba(0,119,200,.55),
+      0 54px 120px rgba(13,27,46,.36),
+      0 18px 40px rgba(13,27,46,.16);
+  }
+}
+@media (min-width:1080px){
+  .stage-note{
+    display:block; position:fixed; top:50%; z-index:0; pointer-events:none;
+    writing-mode:vertical-rl; font-size:10px; font-weight:700; letter-spacing:.44em;
+    color:rgba(13,27,46,.32); text-transform:uppercase; white-space:nowrap;
+  }
+  .stage-note.left{left:max(36px, calc(50% - 520px)); transform:translateY(-50%) rotate(180deg);}
+  .stage-note.right{right:max(36px, calc(50% - 520px)); transform:translateY(-50%);}
+}
+
+/* ===== 사장님 모드 (?admin 전용) ===== */
+.admin-panel{
+  margin-bottom:12px; padding:16px 15px; border-radius:24px;
+  background:linear-gradient(180deg,#0E2C52 0%,#0A2140 100%);
+  color:#EAF3FD; box-shadow:var(--shadow);
+}
+.admin-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em;
+  color:#08203D; background:#8FD3FF; border-radius:99px; padding:3px 10px;
+}
+.admin-head h2{margin:9px 0 0; font-size:19px; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.3;}
+.admin-head p{margin:6px 0 0; font-size:11.5px; line-height:1.55; color:#B9D2EE;}
+.admin-head p b{color:#fff;}
+.admin-group{margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,.14);}
+.admin-group h3{margin:0 0 4px; font-size:13px; font-weight:800; color:#8FD3FF; letter-spacing:-.01em;}
+.g-note{margin:0 0 8px; font-size:11px; line-height:1.5; color:#A9C4E4;}
+.g-note b{color:#fff;}
+.admin-url{
+  display:block; padding:9px 11px; border-radius:11px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px; color:#EAF3FD; word-break:break-all; line-height:1.45;
+}
+.admin-msg{
+  margin:0; padding:11px 12px; border-radius:12px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+  font-family:inherit; font-size:11.5px; line-height:1.6; color:#DCE9F9;
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+}
+.admin-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+.admin-btns .btn{flex:1 1 auto; min-height:44px; font-size:12.5px; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.22); color:#fff;}
+.admin-btns .btn:hover{background:rgba(255,255,255,.18);}
+.admin-btns .btn.primary{background:linear-gradient(135deg,#2C9BE8 0%,#1F6FC4 100%); border-color:transparent; color:#fff;}
+.adm-opts,.adm-check{margin:0; padding:0; list-style:none; font-size:11.5px; line-height:1.55; color:#D6E6F8;}
+.adm-opts li,.adm-check li{padding:6px 0; border-top:1px solid rgba(255,255,255,.1);}
+.adm-opts li:first-child,.adm-check li:first-child{border-top:0;}
+.adm-opts b{color:#8FD3FF; font-weight:800;}
+.adm-opts .vals{color:#B9D2EE;}
+.adm-check li{display:flex; gap:7px; align-items:flex-start;}
+.adm-check li::before{content:""; flex:none; width:8px; height:8px; margin-top:5px; border-radius:50%; background:#FFC65C; box-shadow:0 0 0 3px rgba(255,198,92,.2);}
+
+/* ===== Hero (디지털 명함) ===== */
+.hero{
+  position:relative; overflow:hidden; border-radius:28px; padding:12px 18px 0;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(0,119,200,.07) 0%, rgba(0,119,200,0) 55%),
+    linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 100%);
+  border:1px solid rgba(16,48,92,.08);
+  box-shadow:var(--shadow);
+}
+.hero::before{
+  content:""; position:absolute; right:-70px; top:-96px; width:210px; height:210px; border-radius:50%;
+  border:1px solid rgba(0,119,200,.14);
+  box-shadow:0 0 0 24px rgba(0,119,200,.03), 0 0 0 25px rgba(0,119,200,.07);
+  pointer-events:none;
+}
+.sim-row{position:relative; display:none; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;}
+body.admin-mode .sim-row{display:flex;}                    /* 사장님 모드(?admin)에서만 상단 배지 표시 */
+body.admin-mode .sim-note{display:none;}
+.sim-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700; letter-spacing:-.1px;
+  color:var(--blue-deep); background:var(--sky); border:1px solid #CFE6F9;
+  padding:3px 9px; border-radius:999px; white-space:nowrap;
+}
+.sim-badge .dot{flex:none; width:6px; height:6px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 3px rgba(0,119,200,.16);}
+.sim-note{font-size:10.5px; color:var(--muted); white-space:nowrap; letter-spacing:-.1px;}
+.card-head{position:relative; display:flex; align-items:center; gap:12px;}
+.card-rule{flex:1; height:4px; border-radius:99px; background:linear-gradient(90deg,#C4E6FB 0%,#52B6EC 45%,#0077C8 100%);}
+.owoo-lockup{flex:none; display:flex; flex-direction:column; align-items:flex-end; line-height:1;}
+.owoo-word{font-size:25px; font-weight:900; letter-spacing:-.045em; color:var(--navy); line-height:1;}
+.owoo-corp{margin-top:3px; font-size:10.5px; font-weight:700; color:var(--ink2); letter-spacing:.02em;}
+.name-row{position:relative; display:flex; align-items:baseline; gap:8px; margin-top:13px;}
+.p-name{margin:0; font-size:31px; font-weight:800; letter-spacing:-.02em; line-height:1.15; color:var(--ink);}
+.p-title{font-size:15px; font-weight:700; color:var(--ink2);}
+.addr-line{position:relative; margin:8px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; display:flex; gap:5px; align-items:flex-start;}
+.addr-line .ic{width:14px; height:14px; flex:none; margin-top:2px; color:var(--blue);}
+.card-contact{position:relative; list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 10px;}
+.card-contact li{display:flex; align-items:center; gap:6px; min-width:0; font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em;}
+.card-contact .k{flex:none; width:15px; font-size:13px; font-weight:800; color:var(--blue);}
+.card-contact a{color:var(--ink); text-decoration:none; white-space:nowrap;}
+.card-contact a:hover{color:var(--blue); text-decoration:underline;}
+.card-contact button.plain{background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; white-space:nowrap;}
+.card-contact button.plain:hover{color:var(--blue); text-decoration:underline;}
+.arena-band{
+  position:relative; margin:14px -18px 0; padding:11px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:linear-gradient(120deg,#1F5AA6 0%,#0D4A93 55%,#083A7A 100%);
+  color:#fff;
+}
+.arena-left{display:flex; align-items:center; gap:8px; min-width:0;}
+.arena-word{font-size:17px; font-weight:900; letter-spacing:-.02em; line-height:1; color:#fff;}
+.arena-div{flex:none; width:1px; height:14px; background:rgba(255,255,255,.42);}
+.arena-role{font-size:11.5px; font-weight:600; letter-spacing:-.01em; color:rgba(255,255,255,.94); white-space:nowrap;}
+.band-owoo{flex:none; font-size:17px; font-weight:900; letter-spacing:-.03em; line-height:1; color:#fff;}
+
+/* ===== 상단 칩 탭 ===== */
+.chips{
+  position:sticky; top:8px; z-index:40;
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin:12px 0 0; padding:6px;
+  border-radius:16px; background:rgba(255,255,255,.93);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid rgba(16,48,92,.08); box-shadow:var(--shadow-sm);
+}
+.chip{
+  flex:1 1 auto; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+  line-height:1.3; padding:8px 9px; margin:0; border-radius:11px;
+  border:1px solid transparent; background:transparent; color:var(--ink2);
+  white-space:nowrap; -webkit-appearance:none; appearance:none;
+  transition:background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+}
+.chip:hover{background:var(--sky);}
+.chip:active{transform:scale(.97);}
+.chip.on{background:linear-gradient(135deg,#0077C8 0%,#1F5AA6 100%); color:#fff; box-shadow:0 4px 12px rgba(0,119,200,.28);}
+.chip:focus-visible{outline:3px solid rgba(0,119,200,.35); outline-offset:2px;}
+
+/* ===== Section ===== */
+.sec{margin-top:22px; scroll-margin-top:68px;}
+.sec-head{padding:0 4px;}
+.eyebrow{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.12em; color:var(--blue);}
+.sec-head h2{margin:4px 0 0; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.3;}
+.sec-sub{margin:5px 0 0; font-size:12.5px; color:var(--muted); line-height:1.55;}
+
+/* ===== Quick contact ===== */
+.quick-card{margin-top:12px; padding:11px; background:#fff; border-radius:22px; border:1px solid rgba(16,48,92,.07); box-shadow:var(--shadow);}
+.quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.qa-btn{
+  display:flex; align-items:center; gap:9px; min-height:56px; padding:9px 10px;
+  text-align:left; border-radius:14px; background:#F3F8FE; border:1px solid #DEEBFA;
+  color:inherit; text-decoration:none; cursor:pointer; font-family:inherit; font-size:inherit;
+  transition:transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.qa-btn:hover{background:#EAF4FD; border-color:#C6DFF6;}
+.qa-btn:active{transform:scale(.975);}
+.qa-ic{flex:none; width:36px; height:36px; border-radius:11px; display:grid; place-items:center;}
+.qa-ic svg{width:19px; height:19px;}
+.ic-blue{background:#DCEEFC; color:#0B6AB4;}
+.ic-navy{background:#DFE9F8; color:#1F5AA6;}
+.ic-sky{background:#DFF3FB; color:#0B82BE;}
+.ic-teal{background:#DDF3F1; color:#0E7C86;}
+.ic-indigo{background:#E4E7F9; color:#3B4CA8;}
+.ic-amber{background:#FDF0D8; color:#A9640A;}
+.qa-txt{min-width:0; display:block;}
+.qa-title{display:block; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.25; color:var(--ink);}
+.qa-sub{display:block; margin-top:2px; font-size:11px; color:var(--muted); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.detail-list{margin-top:10px; padding-top:4px; border-top:1px solid var(--line);}
+.detail-row{display:flex; align-items:center; gap:9px; padding:9px 2px;}
+.detail-row + .detail-row{border-top:1px dashed var(--line);}
+.dr-ic{flex:none; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:800; color:var(--blue-deep); background:var(--sky);}
+.dr-ic svg{width:14px; height:14px;}
+.dr-main{flex:1; min-width:0; display:flex; flex-direction:column;}
+.dr-k{font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.3;}
+.dr-v{font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.4;}
+.mini-btn{
+  flex:none; font-family:inherit; font-size:11.5px; font-weight:800; color:var(--blue-deep);
+  background:var(--sky); border:1px solid #CFE3F7; border-radius:9px; padding:6px 10px;
+  cursor:pointer; min-height:36px;
+}
+.mini-btn:hover{background:#DCEEFC;}
+.map-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+.map-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px; min-height:42px;
+  border-radius:12px; font-size:12.5px; font-weight:800; text-decoration:none;
+  letter-spacing:-.01em; border:1px solid transparent;
+}
+.map-btn.naver{background:#E8F8EC; color:#0B7D3E; border-color:#C9EBD3;}
+.map-btn.kakao{background:#FEF3C9; color:#5C4400; border-color:#F4E0A0;}
+
+/* ===== Inquiry forms ===== */
+.inq-card{
+  margin-top:12px; padding:14px; background:#fff; border-radius:22px;
+  border:1px solid rgba(16,48,92,.07); box-shadow:var(--shadow);
+  scroll-margin-top:68px;
+}
+.inq-head{display:flex; align-items:center; gap:11px;}
+.inq-ic{flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;}
+.inq-ic svg{width:21px; height:21px;}
+.inq-head h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3;}
+.inq-head p{margin:2px 0 0; font-size:11.5px; color:var(--muted); line-height:1.4;}
+.inq-form{margin-top:12px; padding-top:12px; border-top:1px solid var(--line);}
+.field{margin-top:12px;}
+.field:first-child{margin-top:0;}
+.flabel{display:flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:var(--ink2); letter-spacing:-.01em; margin-bottom:6px;}
+.req{font-size:9.5px; font-weight:800; color:var(--blue-deep); background:var(--sky); border:1px solid #CFE3F7; border-radius:99px; padding:1px 6px; letter-spacing:0;}
+.inp{
+  display:block; width:100%; min-height:46px; padding:10px 12px;
+  font-family:inherit; font-size:14px; color:var(--ink);
+  background:#F8FBFE; border:1.5px solid #D9E6F4; border-radius:12px;
+  -webkit-appearance:none; appearance:none; outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.inp::placeholder{color:#98A8BA;}
+.inp:focus{border-color:var(--blue); background:#fff; box-shadow:0 0 0 3px rgba(0,119,200,.13);}
+.inp.invalid{border-color:#E06A2B; background:#FFF9F4; box-shadow:0 0 0 3px rgba(224,106,43,.12);}
+textarea.ta{resize:vertical; min-height:84px; line-height:1.5;}
+.opts{display:flex; flex-wrap:wrap; gap:6px; border-radius:12px;}
+.opts.invalid{box-shadow:0 0 0 2px rgba(224,106,43,.35); padding:3px;}
+.opt{position:relative; display:inline-flex; cursor:pointer;}
+.opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+.opt span{
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:6px 12px;
+  border-radius:11px; border:1.5px solid #D5E4F4; background:#F8FBFE;
+  font-size:12.5px; font-weight:700; color:var(--ink2); letter-spacing:-.01em; line-height:1.25;
+  transition:background .12s ease, border-color .12s ease, color .12s ease;
+}
+.opt input:checked + span{background:linear-gradient(135deg,#0077C8,#1F5AA6); border-color:transparent; color:#fff; font-weight:800; box-shadow:0 3px 10px rgba(0,119,200,.24);}
+.opt input:focus-visible + span{outline:3px solid rgba(0,119,200,.35); outline-offset:2px;}
+.opt input:active + span{transform:scale(.97);}
+.err{margin:5px 2px 0; font-size:11.5px; font-weight:700; color:#C8501A;}
+.form-btns{display:flex; gap:8px; margin-top:14px;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:9px 14px;
+  border-radius:13px; font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+  text-decoration:none; cursor:pointer; border:1.5px solid #CFE0F2; background:#F4F8FD; color:var(--blue-deep);
+  transition:transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.btn:hover{background:#E9F3FC;}
+.btn:active{transform:scale(.975);}
+.btn.primary{border-color:transparent; background:linear-gradient(135deg,#0077C8 0%,#1F5AA6 100%); color:#fff; box-shadow:0 6px 16px rgba(0,119,200,.26);}
+.btn.primary:hover{background:linear-gradient(135deg,#0A80D2 0%,#2362AF 100%);}
+.btn.ghost{background:#fff;}
+.btn.block{width:100%;}
+.form-btns .btn.primary{flex:1;}
+
+.result{margin-top:14px; padding:13px; border-radius:16px; background:linear-gradient(180deg,#F2F9FF 0%,#E9F4FD 100%); border:1.5px solid #C6E0F7;}
+.result-badge{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#0B6AB4; background:#fff; border:1px solid #C6E0F7; border-radius:99px; padding:3px 9px;}
+.summary{
+  margin:9px 0 0; padding:11px 12px; border-radius:12px; background:#fff; border:1px solid #D7E7F6;
+  font-family:inherit; font-size:12.5px; line-height:1.6; color:var(--ink);
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+  max-height:300px; overflow:auto;
+}
+.result-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+.result-btns .btn{min-height:46px; padding:8px 10px; font-size:13px;}
+.result-btns .btn.primary{grid-column:1 / -1;}
+.result-note{margin:9px 2px 0; font-size:11px; color:var(--muted); line-height:1.5;}
+
+/* ===== QR share ===== */
+.qr-card{margin-top:12px; padding:14px; background:#fff; border-radius:22px; border:1px solid rgba(16,48,92,.07); box-shadow:var(--shadow);}
+.qr-top{display:flex; align-items:center; gap:13px;}
+.qr-thumb{flex:none; width:118px; height:118px; padding:6px; border-radius:14px; background:#fff; border:1px solid var(--line);}
+.qr-thumb svg{width:100%; height:100%;}
+.qr-lead{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+.qr-desc{margin:4px 0 0; font-size:12px; color:var(--muted); line-height:1.5;}
+.qr-url{
+  display:block; margin-top:11px; padding:9px 11px; border-radius:11px;
+  background:#F3F8FE; border:1px solid #DEEBFA;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px; color:var(--ink2); word-break:break-all; line-height:1.45;
+}
+.qr-note{margin:8px 0 0; font-size:11px; color:var(--ink2); line-height:1.5; background:#F3F8FE; border:1px solid #DEEBFA; border-radius:11px; padding:8px 10px;}
+.qr-note b{font-weight:800; color:var(--navy);}
+#qrOpen{margin-top:10px;}
+.qr-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+
+/* ===== Footer ===== */
+.foot{margin-top:26px; padding:18px 6px 0; border-top:1px solid var(--line2); text-align:center;}
+.foot-brand{display:flex; justify-content:center; align-items:baseline; gap:7px; font-size:12.5px; font-weight:800; color:var(--ink2);}
+.foot .owoo-word{font-size:17px; color:var(--navy);}
+.foot p{margin:5px 0 0; font-size:11.5px; color:var(--muted);}
+
+/* ===== Modal ===== */
+.modal-backdrop{position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:18px; background:rgba(8,24,44,.58);}
+.modal-card{
+  position:relative; width:100%; max-width:390px; max-height:calc(100vh - 36px); overflow:auto;
+  padding:18px 16px 16px; border-radius:24px; background:#fff;
+  box-shadow:0 30px 80px rgba(5,20,40,.4); text-align:center;
+}
+.modal-x{position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:0; background:#F0F6FC; color:var(--ink2); font-size:19px; line-height:1; cursor:pointer;}
+.modal-x:hover{background:#E3EEF9;}
+.modal-card h3{margin:6px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.02em;}
+.qr-big{width:min(64vw,250px); margin:12px auto 0; padding:8px; border-radius:16px; border:1px solid var(--line); background:#fff;}
+.qr-big svg{width:100%; height:auto;}
+.modal-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px;}
+.modal-btns .btn{min-height:44px; font-size:12.5px;}
+.modal-btns .btn.primary{grid-column:1 / -1;}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed; left:50%; bottom:24px; z-index:90; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  max-width:calc(100vw - 32px); padding:10px 16px; border-radius:999px;
+  background:#0E2C52; color:#fff; font-size:12.5px; font-weight:700; box-shadow:0 12px 30px rgba(5,20,40,.35);
+  transition:opacity .2s ease, transform .2s ease; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h3M20 17v4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9"/><path d="M3 5h18l1 4a3 3 0 0 1-5 1.5A3 3 0 0 1 12 12a3 3 0 0 1-5-1.5A3 3 0 0 1 2 9z"/><path d="M9 20v-5h6v5"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.2L21 7H6.1"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-fax" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 15h12v6H6z"/></symbol>
+</svg>
+
+<div class="stage">
+  <span class="stage-note left" aria-hidden="true">OWOO · ARENA</span>
+  <span class="stage-note right" aria-hidden="true">SEOUL · GYEONGGI · ONLINE</span>
+
+  <div class="page">
+
+    <!-- ============ 사장님 모드 (?admin 전용) ============ -->
+    <section class="admin-panel" id="adminPanel" hidden aria-label="사장님 모드">
+      <div class="admin-head">
+        <span class="admin-badge">사장님 모드</span>
+        <h2>공유 도구 · 고객 안내</h2>
+        <p>주소 끝에 <b>?admin</b>을 붙였을 때만 보이는 사장님용 화면입니다. 고객 화면에는 표시되지 않습니다.</p>
+      </div>
+
+      <div class="admin-group">
+        <h3>공유 링크</h3>
+        <p class="g-note">고객에게 보낼 명함 주소입니다. 버튼으로 링크를 복사하고, 고객용 QR은 크게 열어 보세요.</p>
+        <code class="admin-url" id="admUrl">https://kyoteiboy.github.io/biz-secretary-demo/owoo/</code>
+        <div class="admin-btns">
+          <button type="button" class="btn primary" id="admCopyLink">공유 링크 복사</button>
+          <button type="button" class="btn" id="admQrOpen" aria-haspopup="dialog" aria-controls="qrModal">고객용 QR 크게 보기</button>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>문자 전송용 기본 안내 문구</h3>
+        <p class="g-note">고객에게 문자로 보낼 기본 안내 문구입니다. 명함 주소가 함께 들어 있습니다.</p>
+        <pre class="admin-msg" id="admMsg"></pre>
+        <div class="admin-btns">
+          <button type="button" class="btn primary" id="admCopyMsg">기본 안내 문구 복사</button>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <h3>문의 폼 기본 옵션</h3>
+        <p class="g-note">고객 화면의 3종 문의 폼에 들어 있는 선택지와 필수 항목입니다.</p>
+        <ul class="adm-opts" id="admOpts">
+          <li><b>대리점 입점 문의</b><br><span class="vals">희망 지역: 서울 / 경기 / 기타 (필수) · 매장 형태: 오프라인 매장 / 샵인샵 / 기타 · 오픈·입점 예정일 · 담당자 성함·연락처 (필수) · 추가 메모</span></li>
+          <li><b>단체 납품 문의</b><br><span class="vals">단체 유형: 수영장 / 학교 / 수영팀·동호회 / 기업 / 기타 (필수) · 희망 품목(다중 선택): 수영복 / 수경 / 수모 / 훈련용품 / 가방/의류 · 예상 인원/수량 · 희망 납기일 · 담당자 성함·연락처 (필수) · 추가 메모</span></li>
+          <li><b>온라인몰 / 재고 문의</b><br><span class="vals">판매 채널: 자사몰 / 스마트스토어 / 오픈마켓 / 기타 (필수) · 품번 또는 상품명 · 사이즈·색상·수량 · 문의 구분: 재고 확인 / 발주·납기 / 단가·거래조건 (필수) · 담당자 성함·연락처 (필수) · 추가 메모</span></li>
+        </ul>
+      </div>
+
+      <div class="admin-group">
+        <h3>사장님 확인 메모</h3>
+        <p class="g-note">명함 정보를 한 번 더 확인해 주세요. 주소나 연락처가 바뀌면 QR도 다시 만들어 주세요.</p>
+        <ul class="adm-check" id="admCheck">
+          <li>고 일 이사님 실명·연락처·이메일 공개 동의</li>
+          <li>arena / owoo 상표·로고 사용 허락 (현재는 텍스트 워드마크)</li>
+          <li>대표전화·팩스·이메일 표기 정확성 최종 확인</li>
+          <li>영업시간·홈페이지 주소 추가 여부</li>
+          <li>문의 수신 번호(010-4147-7511)·메일(nagoil@msn.com) 확인</li>
+          <li>명함 주소 변경 시 QR 재생성</li>
+        </ul>
+      </div>
+
+      <div class="admin-btns">
+        <a class="btn" href="?">고객 화면으로 보기</a>
+      </div>
+    </section>
+
+    <!-- ============ 디지털 명함 ============ -->
+    <header class="hero" id="card" aria-label="주식회사영우 고 일 이사 디지털 명함">
+      <div class="sim-row">
+        <span class="sim-badge"><i class="dot"></i><span id="simBadgeText">사장님 모드</span></span>
+        <span class="sim-note" id="modeNote"></span>
+      </div>
+
+      <div class="card-head">
+        <span class="card-rule" aria-hidden="true"></span>
+        <div class="owoo-lockup">
+          <span class="owoo-word">owoo</span>
+          <span class="owoo-corp">주식회사영우</span>
+        </div>
+      </div>
+
+      <div class="name-row">
+        <h1 class="p-name">고 일</h1>
+        <span class="p-title">이사</span>
+      </div>
+
+      <p class="addr-line">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+        <span>(31233) 충남 천안시 동남구 목천읍 신계5길 16 주식회사영우</span>
+      </p>
+
+      <ul class="card-contact">
+        <li><span class="k">T</span><a href="tel:0419020001">041-902-0001</a></li>
+        <li><span class="k">F</span><button type="button" class="plain js-copy" data-copy="070-4727-1649" data-msg="팩스 번호를 복사했어요" aria-label="팩스 번호 070-4727-1649 복사">070-4727-1649</button></li>
+        <li><span class="k">M</span><a href="tel:01041477511">010-4147-7511</a></li>
+        <li><span class="k">E</span><a href="mailto:nagoil@msn.com">nagoil@msn.com</a></li>
+      </ul>
+
+      <div class="arena-band">
+        <div class="arena-left">
+          <span class="arena-word">arena</span>
+          <span class="arena-div" aria-hidden="true"></span>
+          <span class="arena-role">아레나 서울·경기·온라인총판</span>
+        </div>
+        <span class="band-owoo" aria-hidden="true">owoo</span>
+      </div>
+    </header>
+
+    <!-- ============ 상단 칩 탭 ============ -->
+    <nav class="chips" id="chips" role="group" aria-label="문의 유형 선택">
+      <button type="button" class="chip on" data-chip="all" aria-pressed="true">전체</button>
+      <button type="button" class="chip" data-chip="retail" aria-pressed="false">대리점 입점</button>
+      <button type="button" class="chip" data-chip="group" aria-pressed="false">단체 납품</button>
+      <button type="button" class="chip" data-chip="online" aria-pressed="false">온라인몰·재고</button>
+    </nav>
+
+    <!-- ============ 원터치 연락처 ============ -->
+    <section class="sec" id="contact" aria-labelledby="contactTitle">
+      <div class="sec-head">
+        <span class="eyebrow">01 · CONTACT</span>
+        <h2 id="contactTitle">원터치 연락처</h2>
+        <p class="sec-sub">전화·문자·이메일·연락처 저장까지 한 번에 이어집니다.</p>
+      </div>
+
+      <div class="quick-card">
+        <div class="quick-grid">
+          <a class="qa-btn" id="qaMobile" href="tel:01041477511">
+            <span class="qa-ic ic-blue"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">휴대폰 전화</span><span class="qa-sub">010-4147-7511</span></span>
+          </a>
+          <a class="qa-btn" id="qaTel" href="tel:0419020001">
+            <span class="qa-ic ic-navy"><svg class="ic" aria-hidden="true"><use href="#i-office"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">대표전화</span><span class="qa-sub">041-902-0001</span></span>
+          </a>
+          <a class="qa-btn" id="qaSms" href="sms:01041477511">
+            <span class="qa-ic ic-sky"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">문자 문의</span><span class="qa-sub">휴대폰으로 문자 보내기</span></span>
+          </a>
+          <a class="qa-btn" id="qaMail" href="mailto:nagoil@msn.com">
+            <span class="qa-ic ic-indigo"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">이메일</span><span class="qa-sub">nagoil@msn.com</span></span>
+          </a>
+          <button type="button" class="qa-btn" id="qaVcard">
+            <span class="qa-ic ic-teal"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">연락처 저장</span><span class="qa-sub">주소록 .vcf 저장</span></span>
+          </button>
+          <button type="button" class="qa-btn" id="qaShare">
+            <span class="qa-ic ic-amber"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span>
+            <span class="qa-txt"><span class="qa-title">명함 공유</span><span class="qa-sub">QR·링크 보기</span></span>
+          </button>
+        </div>
+
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="dr-ic" aria-hidden="true">F</span>
+            <div class="dr-main">
+              <span class="dr-k">팩스</span>
+              <span class="dr-v">070-4727-1649</span>
+            </div>
+            <button type="button" class="mini-btn js-copy" data-copy="070-4727-1649" data-msg="팩스 번호를 복사했어요" aria-label="팩스 번호 복사">복사</button>
+          </div>
+          <div class="detail-row">
+            <span class="dr-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div class="dr-main">
+              <span class="dr-k">주소</span>
+              <span class="dr-v">(31233) 충남 천안시 동남구 목천읍 신계5길 16 주식회사영우</span>
+            </div>
+            <button type="button" class="mini-btn js-copy" data-copy="(31233) 충남 천안시 동남구 목천읍 신계5길 16 주식회사영우" data-msg="주소를 복사했어요" aria-label="주소 복사">복사</button>
+          </div>
+          <div class="map-btns">
+            <a class="map-btn naver" id="mapNaver" href="#" target="_blank" rel="noopener">네이버 지도</a>
+            <a class="map-btn kakao" id="mapKakao" href="#" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 맞춤 문의 ============ -->
+    <section class="sec" id="inquiry" aria-labelledby="inquiryTitle">
+      <div class="sec-head">
+        <span class="eyebrow">02 · INQUIRY</span>
+        <h2 id="inquiryTitle">맞춤 문의</h2>
+        <p class="sec-sub">유형을 고르고 내용을 적으면 문의 문구가 자동으로 정리됩니다. 문자나 이메일로 바로 보내세요.</p>
+      </div>
+
+      <!-- 대리점 입점 문의 -->
+      <article class="inq-card" id="retail" aria-labelledby="retailTitle">
+        <header class="inq-head">
+          <span class="inq-ic ic-blue"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span>
+          <div>
+            <h3 id="retailTitle">대리점 입점 문의</h3>
+            <p>아레나 서울·경기·온라인총판 대리점 입점 상담</p>
+          </div>
+        </header>
+        <form class="inq-form" id="formRetail" novalidate autocomplete="off">
+          <div class="field">
+            <span class="flabel">희망 지역 <b class="req">필수</b></span>
+            <div class="opts" id="rtRegionOpts" role="radiogroup" aria-label="희망 지역">
+              <label class="opt"><input type="radio" name="retail_region" value="서울"><span>서울</span></label>
+              <label class="opt"><input type="radio" name="retail_region" value="경기"><span>경기</span></label>
+              <label class="opt"><input type="radio" name="retail_region" value="기타"><span>기타</span></label>
+            </div>
+            <p class="err" id="rtRegionErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <span class="flabel">매장 형태</span>
+            <div class="opts" id="rtStoreOpts" role="radiogroup" aria-label="매장 형태">
+              <label class="opt"><input type="radio" name="retail_store" value="오프라인 매장"><span>오프라인 매장</span></label>
+              <label class="opt"><input type="radio" name="retail_store" value="샵인샵"><span>샵인샵</span></label>
+              <label class="opt"><input type="radio" name="retail_store" value="기타"><span>기타</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="flabel" for="rtDate">오픈·입점 예정일</label>
+            <input class="inp" type="text" id="rtDate" name="rtDate" maxlength="40" placeholder="예) 2027년 3월 · 미정이면 비워 두세요">
+          </div>
+          <div class="field">
+            <label class="flabel" for="rtName">담당자 성함 <b class="req">필수</b></label>
+            <input class="inp" type="text" id="rtName" name="rtName" maxlength="30" placeholder="예) 홍길동" aria-describedby="rtNameErr">
+            <p class="err" id="rtNameErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="rtPhone">담당자 연락처 <b class="req">필수</b></label>
+            <input class="inp" type="tel" id="rtPhone" name="rtPhone" maxlength="20" inputmode="tel" placeholder="예) 010-1234-5678" aria-describedby="rtPhoneErr">
+            <p class="err" id="rtPhoneErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="rtMemo">추가 메모</label>
+            <textarea class="inp ta" id="rtMemo" name="rtMemo" rows="3" maxlength="500" placeholder="상권·매장 규모 등 알려 주실 내용이 있으면 적어 주세요."></textarea>
+          </div>
+          <div class="form-btns">
+            <button type="submit" class="btn primary" id="rtSubmit">문의 문구 만들기</button>
+            <button type="reset" class="btn ghost" id="rtReset">초기화</button>
+          </div>
+        </form>
+        <div class="result" id="rtResult" hidden aria-live="polite">
+          <span class="result-badge">문의 문구가 만들어졌어요</span>
+          <pre class="summary" id="rtSummary" tabindex="0"></pre>
+          <div class="result-btns">
+            <a class="btn primary" id="rtSms" href="#">문자 보내기</a>
+            <a class="btn" id="rtMail" href="#">이메일 보내기</a>
+            <button type="button" class="btn" id="rtCopy">내용 복사</button>
+          </div>
+          <p class="result-note">문자·이메일 앱이 열리면 내용을 확인한 뒤 보내 주세요. 문구는 보내기 전에 자유롭게 고쳐도 됩니다.</p>
+        </div>
+      </article>
+
+      <!-- 단체 납품 문의 -->
+      <article class="inq-card" id="group" aria-labelledby="groupTitle">
+        <header class="inq-head">
+          <span class="inq-ic ic-teal"><svg class="ic" aria-hidden="true"><use href="#i-group"/></svg></span>
+          <div>
+            <h3 id="groupTitle">단체 납품 문의</h3>
+            <p>수영장·학교·수영팀·동호회·기업 단체 납품 상담</p>
+          </div>
+        </header>
+        <form class="inq-form" id="formGroup" novalidate autocomplete="off">
+          <div class="field">
+            <span class="flabel">단체 유형 <b class="req">필수</b></span>
+            <div class="opts" id="gpTypeOpts" role="radiogroup" aria-label="단체 유형">
+              <label class="opt"><input type="radio" name="group_type" value="수영장"><span>수영장</span></label>
+              <label class="opt"><input type="radio" name="group_type" value="학교"><span>학교</span></label>
+              <label class="opt"><input type="radio" name="group_type" value="수영팀·동호회"><span>수영팀·동호회</span></label>
+              <label class="opt"><input type="radio" name="group_type" value="기업"><span>기업</span></label>
+              <label class="opt"><input type="radio" name="group_type" value="기타"><span>기타</span></label>
+            </div>
+            <p class="err" id="gpTypeErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <span class="flabel">희망 품목 <span class="req" style="color:var(--muted);background:#F1F5FA;border-color:#E0E8F2">여러 개 선택</span></span>
+            <div class="opts" id="gpItemsOpts" role="group" aria-label="희망 품목">
+              <label class="opt"><input type="checkbox" name="group_items" value="수영복"><span>수영복</span></label>
+              <label class="opt"><input type="checkbox" name="group_items" value="수경"><span>수경</span></label>
+              <label class="opt"><input type="checkbox" name="group_items" value="수모"><span>수모</span></label>
+              <label class="opt"><input type="checkbox" name="group_items" value="훈련용품"><span>훈련용품</span></label>
+              <label class="opt"><input type="checkbox" name="group_items" value="가방/의류"><span>가방/의류</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="flabel" for="gpQty">예상 인원/수량</label>
+            <input class="inp" type="text" id="gpQty" name="gpQty" maxlength="40" placeholder="예) 30명 · 수영복 30벌">
+          </div>
+          <div class="field">
+            <label class="flabel" for="gpDue">희망 납기일</label>
+            <input class="inp" type="text" id="gpDue" name="gpDue" maxlength="40" placeholder="예) 2027년 2월 20일">
+          </div>
+          <div class="field">
+            <label class="flabel" for="gpName">담당자 성함 <b class="req">필수</b></label>
+            <input class="inp" type="text" id="gpName" name="gpName" maxlength="30" placeholder="예) 홍길동" aria-describedby="gpNameErr">
+            <p class="err" id="gpNameErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="gpPhone">담당자 연락처 <b class="req">필수</b></label>
+            <input class="inp" type="tel" id="gpPhone" name="gpPhone" maxlength="20" inputmode="tel" placeholder="예) 010-1234-5678" aria-describedby="gpPhoneErr">
+            <p class="err" id="gpPhoneErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="gpMemo">추가 메모</label>
+            <textarea class="inp ta" id="gpMemo" name="gpMemo" rows="3" maxlength="500" placeholder="단체 이름·사용 일정 등 알려 주실 내용이 있으면 적어 주세요."></textarea>
+          </div>
+          <div class="form-btns">
+            <button type="submit" class="btn primary" id="gpSubmit">문의 문구 만들기</button>
+            <button type="reset" class="btn ghost" id="gpReset">초기화</button>
+          </div>
+        </form>
+        <div class="result" id="gpResult" hidden aria-live="polite">
+          <span class="result-badge">문의 문구가 만들어졌어요</span>
+          <pre class="summary" id="gpSummary" tabindex="0"></pre>
+          <div class="result-btns">
+            <a class="btn primary" id="gpSms" href="#">문자 보내기</a>
+            <a class="btn" id="gpMail" href="#">이메일 보내기</a>
+            <button type="button" class="btn" id="gpCopy">내용 복사</button>
+          </div>
+          <p class="result-note">문자·이메일 앱이 열리면 내용을 확인한 뒤 보내 주세요. 문구는 보내기 전에 자유롭게 고쳐도 됩니다.</p>
+        </div>
+      </article>
+
+      <!-- 온라인몰 / 재고 문의 -->
+      <article class="inq-card" id="online" aria-labelledby="onlineTitle">
+        <header class="inq-head">
+          <span class="inq-ic ic-indigo"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></span>
+          <div>
+            <h3 id="onlineTitle">온라인몰 / 재고 문의</h3>
+            <p>판매 채널 입점·재고 확인·발주·단가 문의</p>
+          </div>
+        </header>
+        <form class="inq-form" id="formOnline" novalidate autocomplete="off">
+          <div class="field">
+            <span class="flabel">판매 채널 <b class="req">필수</b></span>
+            <div class="opts" id="onChannelOpts" role="radiogroup" aria-label="판매 채널">
+              <label class="opt"><input type="radio" name="online_channel" value="자사몰"><span>자사몰</span></label>
+              <label class="opt"><input type="radio" name="online_channel" value="스마트스토어"><span>스마트스토어</span></label>
+              <label class="opt"><input type="radio" name="online_channel" value="오픈마켓"><span>오픈마켓</span></label>
+              <label class="opt"><input type="radio" name="online_channel" value="기타"><span>기타</span></label>
+            </div>
+            <p class="err" id="onChannelErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="onItem">품번 또는 상품명</label>
+            <input class="inp" type="text" id="onItem" name="onItem" maxlength="80" placeholder="예) 아레나 수영복 품번 또는 상품명">
+          </div>
+          <div class="field">
+            <label class="flabel" for="onSpec">사이즈·색상·수량</label>
+            <input class="inp" type="text" id="onSpec" name="onSpec" maxlength="80" placeholder="예) 100 사이즈 · 블랙 · 20개">
+          </div>
+          <div class="field">
+            <span class="flabel">문의 구분 <b class="req">필수</b></span>
+            <div class="opts" id="onKindOpts" role="radiogroup" aria-label="문의 구분">
+              <label class="opt"><input type="radio" name="online_kind" value="재고 확인"><span>재고 확인</span></label>
+              <label class="opt"><input type="radio" name="online_kind" value="발주·납기"><span>발주·납기</span></label>
+              <label class="opt"><input type="radio" name="online_kind" value="단가·거래조건"><span>단가·거래조건</span></label>
+            </div>
+            <p class="err" id="onKindErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="onName">담당자 성함 <b class="req">필수</b></label>
+            <input class="inp" type="text" id="onName" name="onName" maxlength="30" placeholder="예) 홍길동" aria-describedby="onNameErr">
+            <p class="err" id="onNameErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="onPhone">담당자 연락처 <b class="req">필수</b></label>
+            <input class="inp" type="tel" id="onPhone" name="onPhone" maxlength="20" inputmode="tel" placeholder="예) 010-1234-5678" aria-describedby="onPhoneErr">
+            <p class="err" id="onPhoneErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="onMemo">추가 메모</label>
+            <textarea class="inp ta" id="onMemo" name="onMemo" rows="3" maxlength="500" placeholder="판매 예정 채널·일정 등 알려 주실 내용이 있으면 적어 주세요."></textarea>
+          </div>
+          <div class="form-btns">
+            <button type="submit" class="btn primary" id="onSubmit">문의 문구 만들기</button>
+            <button type="reset" class="btn ghost" id="onReset">초기화</button>
+          </div>
+        </form>
+        <div class="result" id="onResult" hidden aria-live="polite">
+          <span class="result-badge">문의 문구가 만들어졌어요</span>
+          <pre class="summary" id="onSummary" tabindex="0"></pre>
+          <div class="result-btns">
+            <a class="btn primary" id="onSms" href="#">문자 보내기</a>
+            <a class="btn" id="onMail" href="#">이메일 보내기</a>
+            <button type="button" class="btn" id="onCopy">내용 복사</button>
+          </div>
+          <p class="result-note">문자·이메일 앱이 열리면 내용을 확인한 뒤 보내 주세요. 문구는 보내기 전에 자유롭게 고쳐도 됩니다.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ QR 공유 ============ -->
+    <section class="sec" id="qrShare" aria-labelledby="qrTitle">
+      <div class="sec-head">
+        <span class="eyebrow">03 · SHARE</span>
+        <h2 id="qrTitle">QR로 명함 공유</h2>
+        <p class="sec-sub">상대방이 카메라로 QR을 비추면 이 명함 페이지가 열립니다.</p>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-top">
+          <div class="qr-thumb" id="qrInline" role="img" aria-label="주식회사영우 고 일 이사 명함 QR코드"></div>
+          <div class="qr-info">
+            <p class="qr-lead">주식회사영우 고 일 이사</p>
+            <p class="qr-desc">아레나 서울·경기·온라인총판<br>스캔하면 명함이 바로 열립니다.</p>
+          </div>
+        </div>
+        <span class="qr-url" id="qrUrlText">https://kyoteiboy.github.io/biz-secretary-demo/owoo/</span>
+        <p class="qr-note">※ 이 QR을 스캔하면 <b>위 명함 주소</b>가 바로 열립니다. 명함 주소가 바뀌면 QR을 다시 만들어 주세요.</p>
+        <button class="btn primary block" id="qrOpen" type="button" aria-haspopup="dialog" aria-controls="qrModal">
+          <svg class="ic" width="17" height="17" aria-hidden="true"><use href="#i-qr"/></svg>
+          QR 크게 보기
+        </button>
+        <div class="qr-btns">
+          <button class="btn ghost" id="qrSavePng" type="button">
+            <svg class="ic" width="17" height="17" aria-hidden="true"><use href="#i-download"/></svg>
+            QR 이미지 저장
+          </button>
+          <button class="btn ghost" id="qrCopyLink" type="button">
+            <svg class="ic" width="17" height="17" aria-hidden="true"><use href="#i-copy"/></svg>
+            링크 복사
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 푸터 ============ -->
+    <footer class="foot">
+      <div class="foot-brand"><span class="owoo-word">owoo</span> 주식회사영우 · 고 일 이사</div>
+      <p>아레나 서울·경기·온라인총판</p>
+      <p>T 041-902-0001 · M 010-4147-7511 · E nagoil@msn.com</p>
+      <p>(31233) 충남 천안시 동남구 목천읍 신계5길 16 주식회사영우</p>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ============ QR 크게 보기 모달 ============ -->
+<div class="modal-backdrop" id="qrModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <button class="modal-x" id="qrModalClose" type="button" aria-label="QR 크게 보기 닫기">×</button>
+    <span class="eyebrow">명함 QR</span>
+    <h3 id="qrModalTitle">주식회사영우 · 고 일 이사</h3>
+    <div class="qr-big" id="qrModalQr" role="img" aria-label="주식회사영우 고 일 이사 명함 QR코드 크게 보기"></div>
+    <span class="qr-url" id="qrModalUrl">https://kyoteiboy.github.io/biz-secretary-demo/owoo/</span>
+    <p class="qr-note">※ 이 QR을 스캔하면 <b>위 명함 주소</b>가 바로 열립니다. 명함 주소가 바뀌면 QR을 다시 만들어 주세요.</p>
+    <div class="modal-btns">
+      <button class="btn primary" id="qrModalSavePng" type="button">QR 이미지 저장 (PNG)</button>
+      <button class="btn" id="qrModalSaveSvg" type="button">인쇄용 SVG 저장</button>
+      <button class="btn" id="qrModalCopyLink" type="button">링크 복사</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CARD = {
+    company: '주식회사영우',
+    name: '고 일',
+    title: '이사',
+    address: '(31233) 충남 천안시 동남구 목천읍 신계5길 16 주식회사영우',
+    mapQuery: '충남 천안시 동남구 목천읍 신계5길 16',
+    tel: '041-902-0001',
+    fax: '070-4727-1649',
+    mobile: '010-4147-7511',
+    email: 'nagoil@msn.com',
+    telDigits: '0419020001',
+    mobileDigits: '01041477511',
+    vcfName: '고일_이사_주식회사영우.vcf'
+  };
+  var CARD_URL = 'https://kyoteiboy.github.io/biz-secretary-demo/owoo/';
+
+  var ADMIN_MSG = [
+    '안녕하세요, 주식회사영우 고 일 이사입니다.',
+    '아레나 서울·경기·온라인총판 문의 안내드립니다.',
+    '',
+    '아래 항목 중 해당하는 내용을 알려 주시면 빠르게 안내드리겠습니다.',
+    '1) 대리점 입점 문의 – 희망 지역, 매장 형태, 오픈·입점 예정일',
+    '2) 단체 납품 문의 – 단체 유형, 희망 품목, 예상 인원/수량, 희망 납기일',
+    '3) 온라인몰·재고 문의 – 판매 채널, 품번·상품명, 사이즈·색상·수량, 문의 구분',
+    '',
+    '명함 페이지에서 항목을 고르면 문의 내용이 자동으로 정리됩니다.',
+    '▶ 명함 페이지: ' + CARD_URL,
+    '',
+    '주식회사영우',
+    'T 041-902-0001 · M 010-4147-7511',
+    'E nagoil@msn.com',
+    '(31233) 충남 천안시 동남구 목천읍 신계5길 16'
+  ].join('\n');
+
+  function $(id){ return document.getElementById(id); }
+  function qsa(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function clean(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+
+  /* ================= Toast ================= */
+  var toastEl = $('toast'), toastTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ================= 복사 (Clipboard API + 폴백) ================= */
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      ta.remove();
+      toast(ok ? (okMsg || '복사했어요') : '복사가 안 되었어요. 길게 눌러서 복사해 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        toast(okMsg || '복사했어요');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  qsa('.js-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.getAttribute('data-copy') || '', btn.getAttribute('data-msg') || '복사했어요');
+    });
+  });
+
+  /* ================= vCard (.vcf) 저장 ================= */
+  function vcardText(){
+    var crlf = '\r\n';
+    return [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:고;일;;;',
+      'FN:고 일',
+      'ORG:주식회사영우',
+      'TITLE:이사',
+      'TEL;TYPE=CELL:' + CARD.mobile,
+      'TEL;TYPE=WORK,VOICE:' + CARD.tel,
+      'TEL;TYPE=FAX,VOICE:' + CARD.fax,
+      'EMAIL;TYPE=WORK:' + CARD.email,
+      'ADR;TYPE=WORK:;;' + CARD.address + ';;;;',
+      'NOTE:주식회사영우 · 아레나 서울·경기·온라인총판',
+      'END:VCARD',
+      ''
+    ].join(crlf);
+  }
+  function downloadBlob(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function downloadVcard(){
+    try {
+      downloadBlob(new Blob([vcardText()], { type: 'text/vcard;charset=utf-8' }), CARD.vcfName);
+      toast('연락처 파일(.vcf)을 저장했어요');
+    } catch(e) {
+      toast('저장에 실패했어요. 다시 시도해 주세요');
+    }
+  }
+  $('qaVcard').addEventListener('click', downloadVcard);
+
+  /* ================= 지도 링크 (주소 기반 검색 URL) ================= */
+  (function initMapLinks(){
+    var q = encodeURIComponent(CARD.mapQuery);
+    $('mapNaver').href = 'https://map.naver.com/p/search/' + q;
+    $('mapKakao').href = 'https://map.kakao.com/link/search/' + q;
+  })();
+
+  /* ================= 대화상자 공통 ================= */
+  function openDialog(el){
+    el.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    var f = el.querySelector('button, [href]');
+    if (f) try { f.focus(); } catch(e){}
+  }
+  function closeDialog(el){
+    el.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      qsa('.modal-backdrop').forEach(function(bd){ if (!bd.hidden) closeDialog(bd); });
+    }
+  });
+  qsa('.modal-backdrop').forEach(function(bd){
+    bd.addEventListener('click', function(e){ if (e.target === bd) closeDialog(bd); });
+  });
+
+  /* ================= 내장 QR 생성 모듈 (순수 JS · 외부 CDN 없음 · ECC H · 바이트 모드) ================= */
+  var MiniQr = (function(){
+    var ECC_H = 2;
+    var ECC_PER_BLOCK = [0, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28];
+    var NUM_BLOCKS    = [0, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8];
+    var ALIGN_POS = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50]];
+    function getBit(x, i){ return ((x >>> i) & 1) !== 0; }
+    function numRawDataModules(ver){
+      var result = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) {
+        var numAlign = Math.floor(ver / 7) + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7) result -= 36;
+      }
+      return result;
+    }
+    function numDataCodewords(ver){
+      return Math.floor(numRawDataModules(ver) / 8) - ECC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+    }
+    function utf8Bytes(str){
+      var out = [];
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F)); }
+        else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+          var c2 = str.charCodeAt(++i);
+          var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+          out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+        } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F)); }
+      }
+      return out;
+    }
+    function encodeData(bytes, ver){
+      var bits = [];
+      function appendBits(val, len){ for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+      appendBits(4, 4); /* byte mode */
+      appendBits(bytes.length, ver <= 9 ? 8 : 16);
+      for (var i = 0; i < bytes.length; i++) appendBits(bytes[i], 8);
+      var capBits = numDataCodewords(ver) * 8;
+      for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var data = [];
+      for (var j = 0; j < bits.length; j += 8) {
+        var b = 0;
+        for (var k = 0; k < 8; k++) b = (b << 1) | bits[j + k];
+        data.push(b);
+      }
+      for (var pad = 0xEC; data.length < numDataCodewords(ver); pad ^= 0xFD) data.push(pad);
+      return data;
+    }
+    function rsMultiply(x, y){
+      var z = 0;
+      for (var i = 7; i >= 0; i--) {
+        z = (z << 1) ^ ((z >>> 7) * 0x11D);
+        z ^= ((y >>> i) & 1) * x;
+      }
+      return z;
+    }
+    function rsDivisor(degree){
+      var result = [];
+      for (var i = 0; i < degree - 1; i++) result.push(0);
+      result.push(1);
+      var root = 1;
+      for (var k = 0; k < degree; k++) {
+        for (var j = 0; j < result.length; j++) {
+          result[j] = rsMultiply(result[j], root);
+          if (j + 1 < result.length) result[j] ^= result[j + 1];
+        }
+        root = rsMultiply(root, 0x02);
+      }
+      return result;
+    }
+    function rsRemainder(data, divisor){
+      var result = divisor.map(function(){ return 0; });
+      for (var i = 0; i < data.length; i++) {
+        var factor = data[i] ^ result.shift();
+        result.push(0);
+        for (var j = 0; j < divisor.length; j++) result[j] ^= rsMultiply(divisor[j], factor);
+      }
+      return result;
+    }
+    function addEccAndInterleave(data, ver){
+      var numBlocks = NUM_BLOCKS[ver], blockEccLen = ECC_PER_BLOCK[ver];
+      var rawCodewords = Math.floor(numRawDataModules(ver) / 8);
+      var numShortBlocks = numBlocks - rawCodewords % numBlocks;
+      var shortBlockLen = Math.floor(rawCodewords / numBlocks);
+      var blocks = [], rsDiv = rsDivisor(blockEccLen), k = 0;
+      for (var i = 0; i < numBlocks; i++) {
+        var datLen = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+        var dat = data.slice(k, k + datLen); k += datLen;
+        var ecc = rsRemainder(dat, rsDiv);
+        if (i < numShortBlocks) dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      var result = [];
+      for (var col = 0; col < blocks[0].length; col++) {
+        for (var b = 0; b < blocks.length; b++) {
+          if (col !== shortBlockLen - blockEccLen || b >= numShortBlocks) result.push(blocks[b][col]);
+        }
+      }
+      return result;
+    }
+    function build(text){
+      var bytes = utf8Bytes(String(text));
+      var ver = 0;
+      for (var v = 1; v <= 10; v++) {
+        var ccBits = v <= 9 ? 8 : 16;
+        if (4 + ccBits + bytes.length * 8 <= numDataCodewords(v) * 8) { ver = v; break; }
+      }
+      if (!ver) throw new Error('QR data too long');
+      var data = encodeData(bytes, ver);
+      var codewords = addEccAndInterleave(data, ver);
+      var size = ver * 4 + 17;
+      var modules = [], isFunc = [];
+      for (var y = 0; y < size; y++) {
+        modules.push(new Array(size).fill(false));
+        isFunc.push(new Array(size).fill(false));
+      }
+      function setFunc(x, y, dark){ modules[y][x] = dark; isFunc[y][x] = true; }
+      for (var i = 0; i < size; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+      function drawFinder(cx, cy){
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var xx = cx + dx, yy = cy + dy;
+          if (xx >= 0 && xx < size && yy >= 0 && yy < size) {
+            var dist = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunc(xx, yy, dist !== 2 && dist !== 4);
+          }
+        }
+      }
+      drawFinder(3, 3); drawFinder(size - 4, 3); drawFinder(3, size - 4);
+      function drawAlign(cx, cy){
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++)
+          setFunc(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+      var ap = ALIGN_POS[ver], na = ap.length;
+      for (var ai = 0; ai < na; ai++) for (var aj = 0; aj < na; aj++) {
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === na - 1) || (ai === na - 1 && aj === 0)) continue;
+        drawAlign(ap[ai], ap[aj]);
+      }
+      function writeFormat(m, mask){
+        var dataBits = (ECC_H << 3) | mask;
+        var rem = dataBits;
+        for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+        var bits = ((dataBits << 10) | rem) ^ 0x5412;
+        function sf(x, y, d){ m[y][x] = d; }
+        for (var b = 0; b <= 5; b++) sf(8, b, getBit(bits, b));
+        sf(8, 7, getBit(bits, 6));
+        sf(8, 8, getBit(bits, 7));
+        sf(7, 8, getBit(bits, 8));
+        for (var b2 = 9; b2 < 15; b2++) sf(14 - b2, 8, getBit(bits, b2));
+        for (var b3 = 0; b3 < 8; b3++) sf(size - 1 - b3, 8, getBit(bits, b3));
+        for (var b4 = 8; b4 < 15; b4++) sf(8, size - 15 + b4, getBit(bits, b4));
+        sf(8, size - 8, true);
+      }
+      for (var fb = 0; fb <= 5; fb++) isFunc[fb][8] = true;
+      isFunc[7][8] = true; isFunc[8][8] = true; isFunc[8][7] = true;
+      for (var fb2 = 9; fb2 < 15; fb2++) isFunc[8][14 - fb2] = true;
+      for (var fb3 = 0; fb3 < 8; fb3++) isFunc[8][size - 1 - fb3] = true;
+      for (var fb4 = 8; fb4 < 15; fb4++) isFunc[size - 15 + fb4][8] = true;
+      isFunc[size - 8][8] = true;
+      if (ver >= 7) {
+        var vrem = ver;
+        for (var vr = 0; vr < 12; vr++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1F25);
+        var vbits = (ver << 12) | vrem;
+        for (var vb = 0; vb < 18; vb++) {
+          var vcol = getBit(vbits, vb);
+          var va = size - 11 + vb % 3;
+          var vc = Math.floor(vb / 3);
+          setFunc(va, vc, vcol);
+          setFunc(vc, va, vcol);
+        }
+      }
+      var bitIdx = 0, totalBits = codewords.length * 8;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) {
+          for (var j = 0; j < 2; j++) {
+            var x = right - j;
+            var upward = ((right + 1) & 2) === 0;
+            var yy = upward ? size - 1 - vert : vert;
+            if (!isFunc[yy][x]) {
+              var dark = false;
+              if (bitIdx < totalBits) dark = getBit(codewords[bitIdx >>> 3], 7 - (bitIdx & 7));
+              modules[yy][x] = dark;
+              bitIdx++;
+            }
+          }
+        }
+      }
+      function maskBit(mask, x, y){
+        switch (mask) {
+          case 0: return (x + y) % 2 === 0;
+          case 1: return y % 2 === 0;
+          case 2: return x % 3 === 0;
+          case 3: return (x + y) % 3 === 0;
+          case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+          case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+          case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+          default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+        }
+      }
+      function applyMaskTo(m, mask){
+        for (var y2 = 0; y2 < size; y2++) for (var x2 = 0; x2 < size; x2++) {
+          if (!isFunc[y2][x2] && maskBit(mask, x2, y2)) m[y2][x2] = !m[y2][x2];
+        }
+      }
+      function penaltyFor(m){
+        var score = 0;
+        function runsLine(get){
+          var run = 1, cur = get(0);
+          for (var i2 = 1; i2 < size; i2++) {
+            var c2 = get(i2);
+            if (c2 === cur) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+            else { cur = c2; run = 1; }
+          }
+        }
+        for (var y1 = 0; y1 < size; y1++) (function(yy1){ runsLine(function(i3){ return m[yy1][i3]; }); })(y1);
+        for (var x1 = 0; x1 < size; x1++) (function(xx1){ runsLine(function(i3){ return m[i3][xx1]; }); })(x1);
+        for (var y3 = 0; y3 < size - 1; y3++) for (var x3 = 0; x3 < size - 1; x3++) {
+          var c3 = m[y3][x3];
+          if (c3 === m[y3][x3 + 1] && c3 === m[y3 + 1][x3] && c3 === m[y3 + 1][x3 + 1]) score += 3;
+        }
+        function finderLine(get){
+          var cnt = 0;
+          for (var i4 = 0; i4 + 11 <= size; i4++) {
+            var vv = 0;
+            for (var k4 = 0; k4 < 11; k4++) vv = (vv << 1) | (get(i4 + k4) ? 1 : 0);
+            if (vv === 0x5D0 || vv === 0x05D) cnt += 40;
+          }
+          return cnt;
+        }
+        for (var y4 = 0; y4 < size; y4++) (function(yy4){ score += finderLine(function(i5){ return m[yy4][i5]; }); })(y4);
+        for (var x4 = 0; x4 < size; x4++) (function(xx4){ score += finderLine(function(i5){ return m[i5][xx4]; }); })(x4);
+        var darkCnt = 0;
+        for (var yy5 = 0; yy5 < size; yy5++) for (var xx5 = 0; xx5 < size; xx5++) if (m[yy5][xx5]) darkCnt++;
+        var total = size * size;
+        score += Math.floor(Math.abs(darkCnt * 100 / total - 50) / 5) * 10;
+        return score;
+      }
+      var bestModules = null, bestMask = 0, bestScore = Infinity;
+      for (var mask = 0; mask < 8; mask++) {
+        var copy = modules.map(function(row){ return row.slice(); });
+        applyMaskTo(copy, mask);
+        writeFormat(copy, mask);
+        var sc = penaltyFor(copy);
+        if (sc < bestScore) { bestScore = sc; bestMask = mask; bestModules = copy; }
+      }
+      return { version: ver, size: size, mask: bestMask, modules: bestModules };
+    }
+    function toSvg(qr, opt){
+      opt = opt || {};
+      var n = qr.size, qz = (opt.quiet === undefined) ? 4 : opt.quiet;
+      var total = n + qz * 2;
+      var scale = opt.scale || 20;
+      var dim = total * scale;
+      var segs = [];
+      for (var y = 0; y < n; y++) {
+        var x = 0;
+        while (x < n) {
+          if (!qr.modules[y][x]) { x++; continue; }
+          var x0 = x;
+          while (x < n && qr.modules[y][x]) x++;
+          segs.push('M' + (x0 + qz) + ' ' + (y + qz) + 'h' + (x - x0) + 'v1h-' + (x - x0) + 'z');
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + dim + '" height="' + dim + '" shape-rendering="crispEdges" role="img" aria-label="' + (opt.label || 'QR 코드') + '">' +
+        '<rect width="' + total + '" height="' + total + '" fill="#FFFFFF"/>' +
+        '<path d="' + segs.join('') + '" fill="#000000"/>' +
+        '</svg>';
+    }
+    return { build: build, toSvg: toSvg };
+  })();
+
+  /* ================= QR 공유 ================= */
+  var QR_URL = CARD_URL;
+  var qrObj = null, qrSvgPrint = '';
+  (function initQr(){
+    qrObj = MiniQr.build(QR_URL);
+    $('qrInline').innerHTML = MiniQr.toSvg(qrObj, { scale: 6, quiet: 4, label: '주식회사영우 고 일 이사 명함 QR코드' });
+    $('qrModalQr').innerHTML = MiniQr.toSvg(qrObj, { scale: 10, quiet: 4, label: '주식회사영우 고 일 이사 명함 QR코드 크게 보기' });
+    qrSvgPrint = MiniQr.toSvg(qrObj, { scale: 20, quiet: 4, label: '주식회사영우 고 일 이사 명함 QR코드' });
+    $('qrUrlText').textContent = QR_URL;
+    $('qrModalUrl').textContent = QR_URL;
+  })();
+
+  var qrModal = $('qrModal');
+  function openQrModal(){ openDialog(qrModal); }
+  $('qrOpen').addEventListener('click', openQrModal);
+  $('qaShare').addEventListener('click', openQrModal);
+  $('qrModalClose').addEventListener('click', function(){ closeDialog(qrModal); });
+
+  function bindCopy(id, text, msg){
+    var b = $(id);
+    if (b) b.addEventListener('click', function(){ copyText(text, msg); });
+  }
+  bindCopy('qrCopyLink', CARD_URL, '명함 링크를 복사했어요');
+  bindCopy('qrModalCopyLink', CARD_URL, '명함 링크를 복사했어요');
+  bindCopy('admCopyLink', CARD_URL, '명함 링크를 복사했어요');
+  bindCopy('admCopyMsg', ADMIN_MSG, '문자 기본 안내 문구를 복사했어요');
+
+  function qrPngDataUrl(scale, quiet){
+    var qz = quiet == null ? 4 : quiet, sc = scale || 14;
+    var n = qrObj.size, total = n + qz * 2, dim = total * sc;
+    var c = document.createElement('canvas');
+    c.width = dim; c.height = dim;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, dim, dim);
+    ctx.fillStyle = '#000000';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qrObj.modules[y][x]) ctx.fillRect((x + qz) * sc, (y + qz) * sc, sc, sc);
+    return c.toDataURL('image/png');
+  }
+  function dataUriToBlob(dataUri){
+    var parts = dataUri.split(',');
+    var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || 'image/png';
+    var bin = atob(parts[1]);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+  function saveQrPng(){
+    try {
+      downloadBlob(dataUriToBlob(qrPngDataUrl(16, 4)), 'owoo_card_qr.png');
+      toast('QR 이미지를 저장했어요');
+    } catch(e) {
+      toast('저장에 실패했어요. 다시 시도해 주세요');
+    }
+  }
+  function saveQrSvg(){
+    try {
+      var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + qrSvgPrint;
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'owoo_card_qr.svg');
+      toast('인쇄용 SVG QR을 저장했어요');
+    } catch(e) {
+      toast('SVG 저장에 실패했어요. 다시 시도해 주세요');
+    }
+  }
+  ['qrSavePng', 'qrModalSavePng'].forEach(function(id){ var b = $(id); if (b) b.addEventListener('click', saveQrPng); });
+  ['qrSaveSvg', 'qrModalSaveSvg'].forEach(function(id){ var b = $(id); if (b) b.addEventListener('click', saveQrSvg); });
+
+  /* ================= 상단 칩 탭: 문의 폼 필터 + 스크롤 ================= */
+  var chipBtns = qsa('#chips .chip');
+  var inqCards = { retail: $('retail'), group: $('group'), online: $('online') };
+  function selectChip(key, doScroll){
+    chipBtns.forEach(function(b){
+      var on = b.getAttribute('data-chip') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Object.keys(inqCards).forEach(function(k){
+      inqCards[k].hidden = !(key === 'all' || key === k);
+    });
+    if (doScroll) {
+      var target = key === 'all' ? $('inquiry') : inqCards[key];
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  chipBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectChip(b.getAttribute('data-chip'), true); });
+  });
+  selectChip('all', false);
+
+  /* ================= 3종 맞춤 문의 폼 ================= */
+  function radioVal(form, name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function checkVals(form, name){
+    return qsa('input[name="' + name + '"]:checked', form).map(function(el){ return el.value; });
+  }
+  function validPhone(s){
+    var d = String(s).replace(/[^0-9]/g, '');
+    return d.length >= 9 && d.length <= 12 && /^[0-9+\-().\s]+$/.test(String(s));
+  }
+
+  var FORMS = [
+    {
+      key: 'retail', prefix: 'rt', formId: 'formRetail', short: '대리점 입점',
+      radios: [{ name: 'retail_region', err: 'rtRegionErr', empty: '희망 지역을 선택해 주세요.' }],
+      texts: [
+        { id: 'rtName', err: 'rtNameErr', empty: '담당자 성함을 입력해 주세요.' },
+        { id: 'rtPhone', err: 'rtPhoneErr', empty: '담당자 연락처를 입력해 주세요.', format: '연락처를 숫자로 정확히 입력해 주세요.', phone: true }
+      ],
+      build: function(f){
+        var lines = ['[주식회사영우 · 대리점 입점 문의]'];
+        lines.push('• 희망 지역: ' + radioVal(f, 'retail_region'));
+        var store = radioVal(f, 'retail_store'); if (store) lines.push('• 매장 형태: ' + store);
+        var date = clean($('rtDate').value); if (date) lines.push('• 오픈·입점 예정일: ' + date);
+        lines.push('• 담당자: ' + clean($('rtName').value));
+        lines.push('• 연락처: ' + clean($('rtPhone').value));
+        var memo = clean($('rtMemo').value); if (memo) lines.push('• 추가 메모: ' + memo);
+        return lines.join('\n');
+      }
+    },
+    {
+      key: 'group', prefix: 'gp', formId: 'formGroup', short: '단체 납품',
+      radios: [{ name: 'group_type', err: 'gpTypeErr', empty: '단체 유형을 선택해 주세요.' }],
+      texts: [
+        { id: 'gpName', err: 'gpNameErr', empty: '담당자 성함을 입력해 주세요.' },
+        { id: 'gpPhone', err: 'gpPhoneErr', empty: '담당자 연락처를 입력해 주세요.', format: '연락처를 숫자로 정확히 입력해 주세요.', phone: true }
+      ],
+      build: function(f){
+        var lines = ['[주식회사영우 · 단체 납품 문의]'];
+        lines.push('• 단체 유형: ' + radioVal(f, 'group_type'));
+        var items = checkVals(f, 'group_items'); if (items.length) lines.push('• 희망 품목: ' + items.join(', '));
+        var qty = clean($('gpQty').value); if (qty) lines.push('• 예상 인원/수량: ' + qty);
+        var due = clean($('gpDue').value); if (due) lines.push('• 희망 납기일: ' + due);
+        lines.push('• 담당자: ' + clean($('gpName').value));
+        lines.push('• 연락처: ' + clean($('gpPhone').value));
+        var memo = clean($('gpMemo').value); if (memo) lines.push('• 추가 메모: ' + memo);
+        return lines.join('\n');
+      }
+    },
+    {
+      key: 'online', prefix: 'on', formId: 'formOnline', short: '온라인몰 / 재고',
+      radios: [
+        { name: 'online_channel', err: 'onChannelErr', empty: '판매 채널을 선택해 주세요.' },
+        { name: 'online_kind', err: 'onKindErr', empty: '문의 구분을 선택해 주세요.' }
+      ],
+      texts: [
+        { id: 'onName', err: 'onNameErr', empty: '담당자 성함을 입력해 주세요.' },
+        { id: 'onPhone', err: 'onPhoneErr', empty: '담당자 연락처를 입력해 주세요.', format: '연락처를 숫자로 정확히 입력해 주세요.', phone: true }
+      ],
+      build: function(f){
+        var lines = ['[주식회사영우 · 온라인몰 / 재고 문의]'];
+        lines.push('• 판매 채널: ' + radioVal(f, 'online_channel'));
+        var item = clean($('onItem').value); if (item) lines.push('• 품번 또는 상품명: ' + item);
+        var spec = clean($('onSpec').value); if (spec) lines.push('• 사이즈·색상·수량: ' + spec);
+        lines.push('• 문의 구분: ' + radioVal(f, 'online_kind'));
+        lines.push('• 담당자: ' + clean($('onName').value));
+        lines.push('• 연락처: ' + clean($('onPhone').value));
+        var memo = clean($('onMemo').value); if (memo) lines.push('• 추가 메모: ' + memo);
+        return lines.join('\n');
+      }
+    }
+  ];
+
+  var state = {};
+
+  function validate(cfg, form){
+    var ok = true, firstBad = null, i;
+    for (i = 0; i < cfg.radios.length; i++) {
+      var r = cfg.radios[i];
+      var v = radioVal(form, r.name);
+      var errEl = $(r.err);
+      var held = form.querySelector('input[name="' + r.name + '"]');
+      var box = held ? held.closest('.opts') : null;
+      if (!v) {
+        ok = false;
+        if (errEl) { errEl.textContent = r.empty; errEl.hidden = false; }
+        if (box) box.classList.add('invalid');
+        if (!firstBad && held) firstBad = held;
+      } else {
+        if (errEl) errEl.hidden = true;
+        if (box) box.classList.remove('invalid');
+      }
+    }
+    for (i = 0; i < cfg.texts.length; i++) {
+      var t = cfg.texts[i];
+      var el = $(t.id), err2 = $(t.err), val = clean(el.value);
+      var bad = !val || (t.phone && !validPhone(val));
+      if (bad) {
+        ok = false;
+        el.classList.add('invalid');
+        if (err2) {
+          err2.textContent = (!val || !t.phone) ? (t.empty || '입력해 주세요.') : (t.format || t.empty || '다시 확인해 주세요.');
+          err2.hidden = false;
+        }
+        if (!firstBad) firstBad = el;
+      } else {
+        el.classList.remove('invalid');
+        if (err2) err2.hidden = true;
+      }
+    }
+    return { ok: ok, firstBad: firstBad };
+  }
+  function isValidSilent(cfg, form){
+    var i;
+    for (i = 0; i < cfg.radios.length; i++) if (!radioVal(form, cfg.radios[i].name)) return false;
+    for (i = 0; i < cfg.texts.length; i++) {
+      var t = cfg.texts[i], v = clean($(t.id).value);
+      if (!v) return false;
+      if (t.phone && !validPhone(v)) return false;
+    }
+    return true;
+  }
+  function applySummary(cfg, form){
+    var text = cfg.build(form);
+    state[cfg.key] = text;
+    $(cfg.prefix + 'Summary').textContent = text;
+    $(cfg.prefix + 'Result').hidden = false;
+    var name = clean($(cfg.prefix + 'Name').value);
+    $(cfg.prefix + 'Sms').href = 'sms:' + CARD.mobileDigits + '?body=' + encodeURIComponent(text);
+    $(cfg.prefix + 'Mail').href = 'mailto:' + CARD.email + '?subject=' + encodeURIComponent('[주식회사영우] ' + cfg.short + ' 문의 - ' + name) + '&body=' + encodeURIComponent(text);
+  }
+
+  FORMS.forEach(function(cfg){
+    var form = $(cfg.formId);
+    var resultEl = $(cfg.prefix + 'Result');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = validate(cfg, form);
+      if (!v.ok) {
+        if (v.firstBad) try { v.firstBad.focus(); } catch(err){}
+        return;
+      }
+      applySummary(cfg, form);
+      toast('문의 문구를 만들었어요');
+      try { resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(err){}
+    });
+    function refreshIfOpen(){
+      if (resultEl.hidden) return;
+      if (!isValidSilent(cfg, form)) return;
+      applySummary(cfg, form);
+    }
+    form.addEventListener('input', refreshIfOpen);
+    form.addEventListener('change', refreshIfOpen);
+    form.addEventListener('reset', function(){
+      setTimeout(function(){
+        resultEl.hidden = true;
+        qsa('.err', form).forEach(function(el){ el.hidden = true; });
+        qsa('.invalid', form).forEach(function(el){ el.classList.remove('invalid'); });
+        delete state[cfg.key];
+      }, 0);
+    });
+    $(cfg.prefix + 'Copy').addEventListener('click', function(){
+      if (state[cfg.key]) copyText(state[cfg.key], '문의 내용을 복사했어요');
+      else toast('먼저 문의 문구를 만들어 주세요');
+    });
+  });
+
+  /* ================= 사장님 모드 (?admin) ================= */
+  function isAdminMode(){
+    try { if (new URLSearchParams(window.location.search).has('admin')) return true; } catch(e){}
+    return /[?&]admin(=|&|$)/.test(window.location.search);
+  }
+  function initAdmin(){
+    $('admUrl').textContent = CARD_URL;
+    $('admMsg').textContent = ADMIN_MSG;
+    if (!isAdminMode()) return;
+    document.body.classList.add('admin-mode');
+    $('adminPanel').hidden = false;
+    $('admQrOpen').addEventListener('click', openQrModal);
+  }
+  initAdmin();
+
+})();
+</script>
+</body>
+</html>
